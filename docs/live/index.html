@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two speech models listen in noise, in your browser</title>
+<meta name="description" content="Play a Mandarin sentence in street, metro or wind noise and watch two small speech models write it down, inside the browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h1M5 5v6M8 2v12M11 5v6M14 7v2' stroke='%23257de0' stroke-width='1.6' stroke-linecap='round'/></svg>">
+<style>
+:root{color-scheme:light;--surface:#fff;--page:#f4f5f6;--ink:#191919;--soft:#5c5c5c;--grid:#e4e4e4;--edge:#cfd3d6;--pick:#17324f;--pick-ink:#fff;--before:#7a5cc4;--after:#0a7d67;--bad:#b3261e;--bad-bg:#fbe9e7;--note:#eaf1f8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--page:#101112;--ink:#efefef;--soft:#a6a6a6;--grid:#333;--edge:#484b4d;--pick:#cfe3f8;--pick-ink:#10233a;--before:#b09aec;--after:#3cc0a4;--bad:#ff9d94;--bad-bg:#42201d;--note:#1b2733}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:960px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.25rem;margin:36px 0 8px}
+p,ul{max-width:70ch;margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:16px;margin-top:18px}
+fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+legend,.label{font-size:.875rem;color:var(--soft);padding:0;margin-bottom:6px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid var(--edge);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{color:var(--soft);cursor:not-allowed;opacity:.7}
+button[aria-pressed=true],button.main:not(:disabled){background:var(--pick);color:var(--pick-ink);border-color:var(--pick)}
+:focus-visible{outline:3px solid #257de0;outline-offset:2px}
+audio{width:100%;display:block;margin:4px 0 12px}
+#state{background:var(--note);border-radius:7px;padding:9px 12px;margin:0 0 14px;max-width:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.model{border:1px solid var(--grid);border-top:4px solid var(--dot);border-radius:8px;padding:12px 14px}
+.model h3{font-size:1rem;margin:0 0 4px}
+.model .text{font-size:1.25rem;line-height:1.9;min-height:5.7em;margin:0;overflow-wrap:anywhere}
+.facts{font-size:.875rem;color:var(--soft);margin:6px 0 0;font-variant-numeric:tabular-nums;min-height:3.1em}
+.said{font-size:1.1rem;margin:0}
+.bad{color:var(--bad);background:var(--bad-bg);border-bottom:2px solid var(--bad)}
+.gone{color:var(--bad);border:1px dashed var(--bad);border-radius:3px;padding:0 2px;margin:0 1px}
+.extra{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+footer{font-size:.875rem;color:var(--soft);margin-top:36px}
+a{color:inherit;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>One speech model before and after training on noise, both running in this page</h1>
+<p>Play a sentence and watch two small models write it down while the sound goes on. The left one is the model as other people published it. The right one
+is the same model after it was trained in this project on speech with street, transport and wind noise.</p>
+<p><strong>Everything happens inside your browser.</strong> There is no server that listens. Sound from the microphone is not sent and not stored. You can check it: once the models
+are loaded, switch off your network and go on.</p>
+
+<section class="card" aria-label="Listen and compare">
+<p id="state" role="status">Loading the page …</p>
+<div class="row" id="loader"><button class="main" id="load">Load both models (<span id="size">about 60</span> MB)</button></div>
+
+<fieldset style="margin-top:16px"><legend>Eight test recordings, taken in list order and not picked by ear</legend><div class="row" id="clips"></div></fieldset>
+<audio id="sound" controls preload="metadata"></audio>
+<div class="row">
+<button id="fast" disabled>Run without waiting for the sound</button>
+<button id="mic" disabled aria-pressed="false">Use my microphone</button>
+</div>
+<p class="said" lang="zh" style="margin-top:14px"><span class="label" lang="en" id="saidlabel">The reader was given</span><span id="said"></span></p>
+
+<div class="pair" id="pair"></div>
+<p class="facts" style="min-height:0;margin-top:12px">Colours: <span class="bad">wrong character</span>, <span class="gone">missing</span>, <span class="extra">extra</span>. They appear when the sentence is finished. Digits and punctuation do not count.</p>
+</section>
+
+<h2>What to expect</h2>
+<ul>
+<li>Text appears in steps of 640 milliseconds, because both models listen in pieces of that length.</li>
+<li>Eight recordings prove nothing. The figures from 199 sentences in seven conditions are in the <a href="https://github.com/LUOaini1213/on-device-asr-check#readme">project description</a>.</li>
+<li>The times are measured on your device, in one thread, while the page is running. They are not a benchmark.</li>
+<li>The models know Mandarin. They were trained on read sentences; free talk and strong accents are harder.</li>
+</ul>
+<p lang="zh">中文说明：左边是公开发布的原模型，右边是在本项目里用带噪声的语音继续训练过的同一个模型。两个模型都在你的浏览器里运行，录音不上传、不保存；噪声是用电脑混进去的，不是在真实街头录的。</p>
+
+<footer>
+<p>Sentences read aloud: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS, Mandarin</a>, Google, CC BY 4.0. Noise, mixed in by computer: street from
+<a href="https://zenodo.org/records/23571516">CHiME-3</a>, CC BY 4.0; metro from <a href="https://zenodo.org/records/1227121">DEMAND</a>, CC BY 4.0; wind from the
+<a href="https://www.iks.rwth-aachen.de/forschung/tools-downloads/databases/wind-noise-database/">Wind Noise Database</a>, RWTH Aachen University, MIT.
+Model: <a href="https://huggingface.co/pkufool/zipformer-small-streaming">zipformer-small-streaming</a>, Apache 2.0. Engine:
+<a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx</a>, Apache 2.0, with ONNX Runtime, MIT. Details in <a href="SOURCES.md">SOURCES.md</a>.
+Page and training: Wenjie Luo. <a href="../index.html">The page of the first version</a> compares other models.</p>
+</footer>
+</main>
+<script src="clips.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

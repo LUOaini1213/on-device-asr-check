@@ -361,3 +361,5 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
    500 test sentences were drawn from every second block of 100 sentences of the test copy, to save half of the download.
 7. **Small things:** four training sentences hold a character the model does not know and are left out. PyTorch may use
    three quarters of the graphics memory, because beyond that Windows swaps and halves the speed.
+8. **A third learning rate, 0.0005, joins the short trial.** At 0.0045 the training error went up before it came down again (from 1.6 to
+   2.3 for each character), so the better value may lie below both planned ones. Added before any trial was scored.

@@ -1,0 +1,62 @@
+[
+ {
+  "file": "BGD_150203_010_STR.CH5.wav",
+  "from": "CHiME-3 background noise, one of six microphones",
+  "url": "https://zenodo.org/records/23571516",
+  "licence": "CC BY 4.0",
+  "bytes": 58748204,
+  "hash": "md5:95f2e2edb39c5853c733a6354f1eeb06",
+  "checked": "against the list inside the archive",
+  "use": "test noise, street"
+ },
+ {
+  "file": "BGD_150211_020_STR.CH5.wav",
+  "from": "CHiME-3 background noise, one of six microphones",
+  "url": "https://zenodo.org/records/23571516",
+  "licence": "CC BY 4.0",
+  "bytes": 59433260,
+  "hash": "md5:76106ad00285dbabbdab62cdf1b7c46d",
+  "checked": "against the list inside the archive",
+  "use": "test noise, street"
+ },
+ {
+  "file": "BGD_150211_030_STR.CH5.wav",
+  "from": "CHiME-3 background noise, one of six microphones",
+  "url": "https://zenodo.org/records/23571516",
+  "licence": "CC BY 4.0",
+  "bytes": 50903852,
+  "hash": "md5:f72876057437b5171491fa2bfecfaede",
+  "checked": "against the list inside the archive",
+  "use": "test noise, street"
+ },
+ {
+  "file": "BGD_150212_040_STR.CH5.wav",
+  "from": "CHiME-3 background noise, one of six microphones",
+  "url": "https://zenodo.org/records/23571516",
+  "licence": "CC BY 4.0",
+  "bytes": 39138092,
+  "hash": "md5:f9f0afeac85c5b47df53ce61b937a9a8",
+  "checked": "against the list inside the archive",
+  "use": "test noise, street"
+ },
+ {
+  "file": "843 point noises",
+  "from": "SLR28, first part of rirs_noises.zip",
+  "url": "https://www.openslr.org/28/",
+  "licence": "Apache-2.0",
+  "bytes": 612000000,
+  "hash": "sha256:d72361b64ee1730c2e5f7643e0886fa549090b15e4ddbf0698bea6777390ff60",
+  "checked": "CRC-32 of every file in the zip; the sum here is ours, over all samples in one file",
+  "use": "training noise"
+ },
+ {
+  "file": "500 sentences",
+  "from": "AISHELL-1 test part, copy AudioLLMs/aishell_1_zh_test",
+  "url": "https://huggingface.co/datasets/AudioLLMs/aishell_1_zh_test",
+  "licence": "Apache-2.0 (original)",
+  "bytes": 551000000,
+  "hash": "sha256 of every sentence in results/v2/lists/aishell_test.json",
+  "checked": "computed here, the source gives none",
+  "use": "forgetting check"
+ }
+]
