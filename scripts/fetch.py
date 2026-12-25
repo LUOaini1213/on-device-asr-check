@@ -3,30 +3,36 @@
 Nothing downloaded by this script is committed. Files are pinned to a revision and a hash,
 so a later change on the server is caught instead of silently used.
 
-    python scripts/fetch.py            # everything (about 2 GB)
+    python scripts/fetch.py            # everything of the first version (about 2 GB)
     python scripts/fetch.py models     # only names that contain "models"
+    python scripts/fetch.py --v2       # what the second version adds; files go to ASR_WORK if that is set
 """
 import hashlib
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "scripts" / "downloads.json"
+LOCK_V2 = ROOT / "scripts" / "downloads_v2.json"
 AGENT = {"User-Agent": "Mozilla/5.0 (compatible; python-urllib)"}
 
 
 def digest(path: Path, kind: str) -> str:
-    h = hashlib.new(kind)
+    """The hash the source gives. Small files on Hugging Face only have git's own: sha1 over length and content."""
+    h = hashlib.new(kind.removeprefix("git-"))
+    if kind.startswith("git-"):
+        h.update(b"blob %d\0" % path.stat().st_size)
     with path.open("rb") as f:
         while block := f.read(1 << 20):
             h.update(block)
     return h.hexdigest()
 
 
-def fetch(item: dict) -> None:
-    out = ROOT / item["path"]
+def fetch(item: dict, base: Path = ROOT) -> None:
+    out = base / item["path"]
     out.parent.mkdir(parents=True, exist_ok=True)
     kind, want = item["hash"].split(":")
     if out.exists() and out.stat().st_size == item["bytes"] and digest(out, kind) == want:
@@ -55,7 +61,9 @@ def fetch(item: dict) -> None:
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[1:]
-    for entry in json.loads(LOCK.read_text(encoding="utf-8")):
+    second = "--v2" in sys.argv
+    wanted = [a for a in sys.argv[1:] if a != "--v2"]
+    base = Path(os.environ.get("ASR_WORK", ROOT)) if second else ROOT
+    for entry in json.loads((LOCK_V2 if second else LOCK).read_text(encoding="utf-8")):
         if not wanted or any(w in entry["path"] for w in wanted):
-            fetch(entry)
+            fetch(entry, base)

@@ -88,8 +88,8 @@ def _fraction(match: re.Match) -> str:
     return (whole + "又" if whole else "") + spell_number(int(bottom)) + "分之" + spell_number(int(top))
 
 
-def normalise(text: str) -> list[str]:
-    """Return the units that are compared: one per Chinese character, one per Latin word."""
+def spoken(text: str) -> str:
+    """The sentence in simplified characters with digits written as they are said. Punctuation is still there."""
     # "29¾" must become 二十九又四分之三, so the whole part is kept away from the fraction.
     text = re.sub(r"(?<=\d)(?=[¼-¾⅐-⅞])", " ", text)
     text = unicodedata.normalize("NFKC", text).lower()
@@ -97,7 +97,12 @@ def normalise(text: str) -> list[str]:
     text = ZHE.sub("着", _converter().convert(text).translate(LEFT_OVER)).replace("'", "").replace("’", "")
     text = re.sub(r"(?:(\d+) )?(\d+)\u2044(\d+)", _fraction, text)
     text = re.sub(r"(?<=[\u4e00-\u9fffa-z])\s*/\s*(?=小时|分钟|秒|天|年|人)", "每", text)  # 公里/小时 is said 公里每小时
-    text = _numbers(text).translate(FOLD)
+    return _numbers(text)
+
+
+def normalise(text: str) -> list[str]:
+    """Return the units that are compared: one per Chinese character, one per Latin word."""
+    text = spoken(text).translate(FOLD)
     # "u s a" and "u.s.a." are one spoken abbreviation, the same as "usa".
     text = re.sub(r"(?<![a-z])[a-z](?:[\s.]+[a-z](?![a-z]))+", lambda m: re.sub(r"[\s.]", "", m[0]), text)
     return re.findall(rf"[{HAN}]|[a-z]+", text)

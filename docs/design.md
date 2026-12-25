@@ -178,3 +178,160 @@ sentences that contain digits or Latin letters, to show whether these rules driv
 8. **Section 8 first said that the streaming model "suits a small device".** The results do not support that: the
    compressed Conformer is the smaller file and needs less computing. The streaming model stays the main result
    because it writes while the person talks.
+
+# Second version: a small model trained here on noisy speech
+
+Written and committed before any training and before any new recording was scored. Sections 1 to 10 above describe the
+first version and stay as they were. Later changes to this part are listed in section 21.
+
+## 11. The question
+
+The first version compared models that other people had made. In strong street and metro noise a fifth to a third of the
+characters were wrong. The second version asks:
+
+1. Can a small streaming model (23 million weights, about 26 MB when compressed) be taught to make fewer errors in street,
+   metro and wind noise, on one laptop graphics card, without getting worse in quiet?
+2. If it gets better, is that the noise, or only more practice with this kind of read sentence?
+3. How small can the file become before errors rise?
+4. Does it help to clean the sound first with a small noise filter?
+
+## 12. The two trainings
+
+Two runs start from the same published weights and see the same sentences in the same order, for the same number of
+steps, with the same settings and the same random seeds.
+
+- **Clean control:** no noise is added.
+- **Noisy run:** noise is added to 80% of the sentences, a new piece at a new strength every time.
+
+The clean control is needed because the training sentences (FLEURS) are of the same kind as the test sentences. A gain
+over the published model could come from that alone. Only the difference between the two runs belongs to the noise.
+
+| | |
+|---|---|
+| Speech | FLEURS Mandarin, training part: 2,564 recordings, 7.2 h. AISHELL-1: 20 readers, 6,951 recordings, 8.8 h, so that the model does not forget other speech |
+| Left out | sentences with Latin letters, unclear signs, or a single 2 (said 两 or 二), and recordings over 20 s; the label must be what was said |
+| Length | 8 passes, about 128 h of sound per run |
+| Loudness | changed by -8 to +4 dB at random, in both runs |
+| Masks | short gaps in time and pitch (SpecAugment), in both runs |
+| Loss | CTC, the head the published model has |
+| Optimiser | ScaledAdam as in the icefall fine-tuning recipe; rate falls to a tenth of its start over the run |
+| Batch | about 80 s of sound, two batches for each step; 32-bit numbers |
+| Steps while listening | 320, 640 or 1,280 ms or the whole sentence, drawn at random, as in the original training |
+
+**Noise in the noisy run.** The strength is measured as in section 4.
+
+| Kind | Share | Source | Voice against noise |
+|---|---|---|---|
+| Places | 45% | DEMAND: bus, car, station, public square, cafeteria; each 5 minutes, one of 16 microphones | -10 to +15 dB |
+| Single sounds | 25% | SLR28 point noises, 843 pieces, strung together | -10 to +15 dB |
+| Wind | 30% | recordings on a mobile phone (Zenodo 6687982), 28 of 34 sessions | -20 to +5 dB |
+
+In a quarter of the cases a second noise of another kind is added, 0 to 10 dB below the first. Places and single
+sounds get a random tilt of up to 3 dB per octave, because 25 minutes of places are not much. Wind gets a lower range,
+because nearly all of it lies below the voice: at the same figure it does far less harm.
+
+**The learning rate** is picked by a short trial: 0.0045 (the icefall default) and 0.0015, 400 steps each of the noisy
+recipe, scored on the tuning set in the three strong noises. The better one is used for both runs.
+
+**The final weights** of each run are the average of its last 1, 2 or 4 passes, whichever makes fewer errors on
+the tuning set (mean of all seven conditions). The same rule is used for both runs.
+
+## 13. Which model to start from
+
+Two small streaming CTC models are public under Apache 2.0: *2025* (22.6 million weights, 1,000 byte pieces, Chinese)
+and *2026* (about 25 million, 11,661 characters and pieces, Chinese and English, trained on some 200,000 hours). Both are
+run on the tuning set as 32-bit files with 640 ms steps. **The one with fewer errors, averaged over the three strong
+noises, is trained.**
+
+**Check before training:** the PyTorch weights must give the same text as the published ONNX file for every
+quiet and every strong-street recording of the tuning set, when both hear the same features; and our features must give the
+same text as sherpa-onnx for at least 99% of them. If this fails, there is no training. The project then
+publishes the compression, the filter and the page with existing models, and says that nothing was trained.
+
+## 14. Recordings: what is for tuning and what is for the test
+
+| Set | Speech | Noise | Used for |
+|---|---|---|---|
+| Tuning | 93 FLEURS sentences from the validation part that the first version did not use; 100 AISHELL sentences by two readers who are not in the training | street and metro: the first minute of the two DEMAND recordings, as before; wind: 6 of the 34 phone sessions, not in the training | every choice in this part |
+| **New test** | the 199 suitable FLEURS test sentences that were never drawn, one recording each | street: CHiME-3, four recordings; metro: DEMAND `TMETRO` from 60 to 300 s; wind: RWTH Aachen, two outdoor recordings | scored once |
+| Forgetting | 500 sentences drawn from AISHELL-1's test part, 20 readers | none | scored once |
+
+- **The first 100 test recordings are not a test any more** for anything tuned here. They were looked at while this part
+  was planned. They are neither tuned on nor reported for the new models.
+- No sentence is in two lists. `python -m tune.lists --check` stops if one is. FLEURS says that its training readers are not
+  in the other parts; validation and test readers may overlap with each other.
+- Street and wind in the test were recorded by other people with other microphones than the noise in training. The metro test
+  recording comes from the same collection, and the same microphones, as the "places" used in training, though from
+  another place. A gain on the metro may therefore be flattered.
+- The phone wind and the test wind are both sorted into "normal" and "strong". We searched the test wind for every
+  phone clip and found no copy (`scripts/wind_overlap.py`).
+- Strength: **mild +5 dB and strong -5 dB** for street and metro, as before. For wind **mild -5 dB and strong -15 dB**. An early
+  try with nine pieces of phone wind on the first version's 30 threshold recordings gave the 2025 model 12.5% wrong
+  characters at -5 dB and 26.8% at -15 dB, against 8.0% without noise.
+
+## 15. Compression
+
+The trained weights are exported with 640 ms steps, the setting of the published file, and with 320 ms steps. Fixed parts are
+computed beforehand, then three small files are made from each: 8-bit with one scale per table (INT8), 8-bit with one
+scale per row (INT8 per channel), and 4-bit (blocks of 32 weights). Chosen on the tuning set, mean of all seven conditions:
+
+- *The 8-bit file*: the version with fewer errors; within 0.1 points the smaller file.
+- *The small file*: 4-bit, if it is at most 1.0 points worse than 32-bit there; otherwise there is none.
+- *The step*: 320 ms, if the 8-bit file makes at most 1.0 points more errors in strong noise than with 640 ms, because text then
+  shows earlier. **The main comparison stays at 640 ms either way**, since the published file has that step and a longer step
+  alone lowers errors. For 320 ms the published weights are exported here in the same way.
+
+## 16. The noise filter
+
+Two small noise filters are tried in front of the trained model: GTCRN (0.5 MB, MIT) and DPDFNet2 (10 MB, Apache 2.0). A
+filter also damages the voice, so its output is mixed with the original sound: 25, 50, 75 or 100% filtered, against 0%. The filter
+and the share with the fewest errors in the three strong noises on the tuning set, with quiet at most 0.5 points worse, is
+scored once on the new test. Both filters were trained on a collection that contains DEMAND, so a gain on the metro is flattered.
+
+## 17. What is scored on the new test, once
+
+1. the trained model: 32-bit, 8-bit and the small file, 640 ms
+2. the clean control, 8-bit, 640 ms
+3. the model as published, 8-bit, 640 ms
+4. the trained and the published weights with 320 ms steps, 8-bit
+5. from the first version: the 199 MB streaming Zipformer and the Conformer, both 8-bit
+6. X-ASR 480 ms, 8-bit, a larger streaming model from June 2026
+7. the trained model with the chosen filter mix
+
+Every system gets seven conditions of 199 sentences and the 500 AISHELL sentences (the filter mix, too). Text rules, score and
+bootstrap as in sections 5 and 6: 5,000 rounds, whole sentences drawn, the same draws for all systems, seed 20261231. "Strong
+noise" is the plain mean of the three error rates in strong street, metro and wind.
+
+Computing time is measured on 20 quiet recordings with two threads. It is marked provisional when other programs use more
+than 15% of the processor.
+
+## 18. Pass marks
+
+| | Question | Passed if |
+|---|---|---|
+| A | Main: trained 8-bit against published 8-bit, strong noise | at least 15% fewer errors, and the interval of the difference excludes zero |
+| B | Is it the noise? Noisy run against clean control, strong noise | fewer errors, and the interval excludes zero |
+| C | No harm in quiet | at most 0.5 points more errors than the published model |
+| D | No forgetting: AISHELL | at most 1.0 points more |
+| E | 8-bit against 32-bit, mean of seven conditions | at most 0.5 points more, at most 27 MB |
+| F | 4-bit against 32-bit, mean of seven conditions | at most 1.0 points more, at most 19 MB |
+| G | Filter mix against none | at least 1 point fewer in strong noise, quiet at most 0.5 more; otherwise the filter is left out |
+| H | Stretch: trained 8-bit against the 199 MB file, strong noise | at most 1.0 points more |
+
+1 MB is 1,000,000 bytes. C to H are judged by the measured figure; the interval is printed beside it. A mark that is missed is written
+next to the number.
+
+## 19. What this cannot show
+
+- People read written sentences, and noise is added by calculation. Nobody spoke louder because of it.
+- One metro recording, four street recordings and two wind recordings. The intervals cover sentences, not places.
+- Wind was recorded on phones, not on earphones or watches.
+- One run of each kind. Another random seed would give somewhat other numbers; the intervals do not contain that.
+
+## 20. If it fails
+
+If the check in section 13 fails or mark A is missed, the README says so in its first lines and reports the run all the same.
+
+## 21. Changes after this part was first committed
+
+None yet.

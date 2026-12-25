@@ -1,0 +1,356 @@
+[
+ {
+  "path": "models/small2025/model.onnx",
+  "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01/resolve/ce6c0e7342259a17015a318dee3bf4b525b4ef48/model.onnx",
+  "bytes": 91497053,
+  "hash": "sha256:965221b3f80f253b2dbbd8f309ea5fc213cfc66ad649c8c0825d678837838e91",
+  "licence": "Apache-2.0",
+  "use": "starting model A, 32-bit"
+ },
+ {
+  "path": "models/small2025/tokens.txt",
+  "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01/resolve/ce6c0e7342259a17015a318dee3bf4b525b4ef48/tokens.txt",
+  "bytes": 13366,
+  "hash": "git-sha1:cf0617eb6c2d38e5d865b39ec287f9ec18e7d960",
+  "licence": "Apache-2.0",
+  "use": "starting model A, 32-bit"
+ },
+ {
+  "path": "models/small2025/bbpe.model",
+  "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-2025-04-01/resolve/ce6c0e7342259a17015a318dee3bf4b525b4ef48/bbpe.model",
+  "bytes": 255180,
+  "hash": "sha256:503204e0690eff065e30d0e01898c9ab06d0e6dc376a741eb6846198f95b2f82",
+  "licence": "Apache-2.0",
+  "use": "starting model A, 32-bit"
+ },
+ {
+  "path": "models/small2025/model.int8.onnx",
+  "url": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/resolve/763e4e5169ede1a08c65ee03b20ee6adb797ad0a/model.int8.onnx",
+  "bytes": 26342340,
+  "hash": "sha256:68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "licence": "Apache-2.0",
+  "use": "starting model A as published, 8-bit"
+ },
+ {
+  "path": "models/small2025/pretrained.pt",
+  "url": "https://huggingface.co/csukuangfj/icefall-streaming-zipformer-small-ctc-zh-2025-04-01/resolve/6768aa8b65bc68e128af2ee08a7142dd0abe4be4/pretrained.pt",
+  "bytes": 90695731,
+  "hash": "sha256:e745df2115972e0570e6f5879cbaf3cecee458a78f35bc72932d96e0659f002e",
+  "licence": "Apache-2.0",
+  "use": "weights of model A for training"
+ },
+ {
+  "path": "models/small2026/ctc-chunk-16-left-64.onnx",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/ctc-chunk-16-left-64.onnx",
+  "bytes": 102478583,
+  "hash": "sha256:3fd29827d1695676db69b78f1ae8fbec0437ad89095a28b19c33b739d991f3dc",
+  "licence": "Apache-2.0",
+  "use": "starting model B"
+ },
+ {
+  "path": "models/small2026/ctc-chunk-16-left-64.int8.onnx",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/ctc-chunk-16-left-64.int8.onnx",
+  "bytes": 29146304,
+  "hash": "sha256:210c84e337b2288aa09b5318f855ca9bb0e83c9ceb49d7c37bcecbaf252b42ed",
+  "licence": "Apache-2.0",
+  "use": "starting model B"
+ },
+ {
+  "path": "models/small2026/ctc-chunk-32-left-128.int8.onnx",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/ctc-chunk-32-left-128.int8.onnx",
+  "bytes": 29144714,
+  "hash": "sha256:c82f67125c87e06b2cdb11e7ac3d5a7d3d81539634e384b4b60ccfb8cc1f3c82",
+  "licence": "Apache-2.0",
+  "use": "starting model B"
+ },
+ {
+  "path": "models/small2026/tokens.txt",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/data/tokens.txt",
+  "bytes": 114134,
+  "hash": "git-sha1:adb2444fb43e31c7aef3bbd3eb0327f168ef9f09",
+  "licence": "Apache-2.0",
+  "use": "starting model B"
+ },
+ {
+  "path": "data/fleurs/train.tar.gz",
+  "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/audio/train.tar.gz",
+  "bytes": 1771862730,
+  "hash": "sha256:812346f79314a46347e1ed481c4948626fa63a6220e511907d1ec5860855df68",
+  "licence": "CC BY 4.0",
+  "use": "training speech"
+ },
+ {
+  "path": "data/fleurs/train.tsv",
+  "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/cmn_hans_cn/train.tsv",
+  "bytes": 1658957,
+  "hash": "git-sha1:bec324393c5018fbb00c48021cb4a4b3f56f0250",
+  "licence": "CC BY 4.0",
+  "use": "training speech"
+ },
+ {
+  "path": "data/aishell/train/S0006.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0006.tar.gz",
+  "bytes": 33459193,
+  "hash": "sha256:90f1bf29e19e2ed512122896f67314ff6df551ac2d38ef78719478f4c911c626",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0009.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0009.tar.gz",
+  "bytes": 41045508,
+  "hash": "sha256:df35e0c9ac3e28c13172ffc23360b33fbf1935c2b871f1449b38434a6f856333",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0010.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0010.tar.gz",
+  "bytes": 36789063,
+  "hash": "sha256:965c41ccb7e0b3faab059ab6ddab7f99ad9020c993fcfa85cd9f77d745078e7b",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0013.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0013.tar.gz",
+  "bytes": 44549302,
+  "hash": "sha256:06a3f73739af34e2baf4da13480fe473e77703dd6757775b9d10ae32bf9ee728",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0020.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0020.tar.gz",
+  "bytes": 37812440,
+  "hash": "sha256:fdafd0add9e79de872f259387c514d7012ec5ac6b1c5c190eb69a096ac284db2",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0025.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0025.tar.gz",
+  "bytes": 38810408,
+  "hash": "sha256:7a8a675eb35ef03bae027a90be9e192a7d090355f002d0aa47e877493249f626",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0044.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0044.tar.gz",
+  "bytes": 30157135,
+  "hash": "sha256:9a93f3fdc952446717d0744a39c0fb1317c1795d4d704b538ce7c3c77c05ee54",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0046.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0046.tar.gz",
+  "bytes": 39212603,
+  "hash": "sha256:ec3107e8d117b9b098fb30b710ba2f1a6b4fe6b9ef4967d7510a604d7ecfe44d",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0048.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0048.tar.gz",
+  "bytes": 38357701,
+  "hash": "sha256:5ad73311efa07a33fa9dc92f0a5ae4ee04379e52e5ce814829eed24216a83d9f",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0054.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0054.tar.gz",
+  "bytes": 39451069,
+  "hash": "sha256:b47ee57cc6b75ff4b5c09fc0371b6dc307e5fbe9946327428117c53027b89d0d",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0060.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0060.tar.gz",
+  "bytes": 35684121,
+  "hash": "sha256:757b96cbb3f27088a0161f0441b8e079d75587f79d248b10edbfcfc011ac3d78",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0061.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0061.tar.gz",
+  "bytes": 36948717,
+  "hash": "sha256:c187753df1d42b873b6e5686298286a2502a5f65d713cb9cadb060b96f41560a",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0062.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0062.tar.gz",
+  "bytes": 34503444,
+  "hash": "sha256:0c0a0d54ced2599a07b0e791256590a0c773401de528b2730e0d7ce5bfbfbf15",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0067.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0067.tar.gz",
+  "bytes": 38771053,
+  "hash": "sha256:9aa6c5478c8dc2453ba052f055070b8c0ee89319564f6b8ec7ef1b08d5dad23b",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0072.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0072.tar.gz",
+  "bytes": 35381331,
+  "hash": "sha256:c90daa38eff4cff5f039f7a9ac059e18c027a00a7fb4fda62aa992253c13bb44",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0082.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0082.tar.gz",
+  "bytes": 36892233,
+  "hash": "sha256:676643859bac0f35bae2230fc6d77b7b0a499e50e9989e4b0de0e2dac04f62c7",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0085.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0085.tar.gz",
+  "bytes": 42582004,
+  "hash": "sha256:933083a9acb8464c7936c63dd6f7f1d5dd13f99c4afe0f9711f729d8dd5bccaf",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0088.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0088.tar.gz",
+  "bytes": 35707027,
+  "hash": "sha256:46f367bc31f4e707cbb38ef7b28ef40528b56b463574eda13f0ccc001a7f7012",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0092.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0092.tar.gz",
+  "bytes": 33309071,
+  "hash": "sha256:1ae3913ff60575059620c5d94d2851b2ec78e9680f2ffb66c2c1ae8aae862117",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0098.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0098.tar.gz",
+  "bytes": 31523238,
+  "hash": "sha256:c659ea8306fe043c7c7a0845923a1dcad8fd4ea9e71d2c2d140d79aedfb7c29b",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0100.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0100.tar.gz",
+  "bytes": 40373236,
+  "hash": "sha256:19d7b8e94bd3e716874aa4319d5785cf279271929d3acf0a905699f91a9a90ed",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/train/S0101.tar.gz",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/wav/S0101.tar.gz",
+  "bytes": 44390872,
+  "hash": "sha256:48973002249c75c32cdf0e4aa3b159c2de8d91a55647d16c03c4744d41e56c05",
+  "licence": "Apache-2.0",
+  "use": "training speech, against forgetting"
+ },
+ {
+  "path": "data/aishell/aishell_transcript_v0.8.txt",
+  "url": "https://huggingface.co/datasets/AISHELL/AISHELL-1/resolve/bbe295d530192a4cd41644b711c9aecd087df653/data_aishell/transcript/aishell_transcript_v0.8.txt",
+  "bytes": 10091431,
+  "hash": "git-sha1:05217b79e3df3f9ea07f667bf028e7b1a4e39d2a",
+  "licence": "Apache-2.0",
+  "use": "sentences"
+ },
+ {
+  "path": "data/demand/TBUS_16k.zip",
+  "url": "https://zenodo.org/records/1227121/files/TBUS_16k.zip?download=1",
+  "bytes": 128916709,
+  "hash": "md5:706b11b0d8504f9f3b3f3211e91b3863",
+  "licence": "CC BY 4.0",
+  "use": "training noise"
+ },
+ {
+  "path": "data/demand/TCAR_16k.zip",
+  "url": "https://zenodo.org/records/1227121/files/TCAR_16k.zip?download=1",
+  "bytes": 130045975,
+  "hash": "md5:4d930012796bd298932245a26189f973",
+  "licence": "CC BY 4.0",
+  "use": "training noise"
+ },
+ {
+  "path": "data/demand/PSTATION_16k.zip",
+  "url": "https://zenodo.org/records/1227121/files/PSTATION_16k.zip?download=1",
+  "bytes": 119441094,
+  "hash": "md5:d7448009f6c2aeb6ba570375df1750a3",
+  "licence": "CC BY 4.0",
+  "use": "training noise"
+ },
+ {
+  "path": "data/demand/SPSQUARE_16k.zip",
+  "url": "https://zenodo.org/records/1227121/files/SPSQUARE_16k.zip?download=1",
+  "bytes": 110928528,
+  "hash": "md5:205d0e7b8fe74504a2f8d252fc414b9e",
+  "licence": "CC BY 4.0",
+  "use": "training noise"
+ },
+ {
+  "path": "data/demand/PCAFETER_16k.zip",
+  "url": "https://zenodo.org/records/1227121/files/PCAFETER_16k.zip?download=1",
+  "bytes": 107431494,
+  "hash": "md5:99927d148128254141a9417d051510bb",
+  "licence": "CC BY 4.0",
+  "use": "training noise"
+ },
+ {
+  "path": "data/wind/wind_noise_dataset.zip",
+  "url": "https://zenodo.org/records/6687982/files/wind_noise_dataset.zip?download=1",
+  "bytes": 137141772,
+  "hash": "md5:8b9034f8a83165d44b317635ef97a639",
+  "licence": "CC BY 4.0",
+  "use": "training and tuning wind"
+ },
+ {
+  "path": "models/xasr/sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05.tar.bz2",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05.tar.bz2",
+  "bytes": 134369642,
+  "hash": "sha256:14919f03b74d9001fc8f2689c2ab1ea42c436db269e8c809144492f41612bfff",
+  "licence": "Apache-2.0",
+  "use": "comparison model"
+ },
+ {
+  "path": "models/denoise/dpdfnet2.onnx",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/dpdfnet2.onnx",
+  "bytes": 10249356,
+  "hash": "sha256:ce35d6025fc71df0ef10d1540e1b7916837bbfe5f6896deb744508d2cad487a9",
+  "licence": "Apache-2.0",
+  "use": "denoiser"
+ },
+ {
+  "path": "models/denoise/gtcrn_simple.onnx",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/gtcrn_simple.onnx",
+  "bytes": 535638,
+  "hash": "sha256:e77603ac0c23dac3227dd2d7135b3a585cbee2679048aecfa886657d3ae1b534",
+  "licence": "MIT",
+  "use": "denoiser",
+  "hash_from": "computed here on first download; the source gives none"
+ },
+ {
+  "path": "data/rwth/wind_noise_database.zip",
+  "url": "https://www.iks.rwth-aachen.de/fileadmin/user_upload/downloads/forschung/tools-downloads/wind_noise_database.zip",
+  "bytes": 17506379,
+  "hash": "sha256:d32bfa809ce4ab759613ce1abab3027a4e5e428b2e972d65dce1f389114cc222",
+  "licence": "MIT",
+  "use": "test wind",
+  "hash_from": "computed here on first download; the source gives none"
+ }
+]
