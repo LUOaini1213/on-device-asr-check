@@ -64,5 +64,87 @@
     "seven": 0.15888
    }
   }
+ },
+ "passes_clean": {
+  "chosen": 2,
+  "rates": {
+   "1": {
+    "quiet": 0.08633,
+    "street_mild": 0.1213,
+    "street_strong": 0.33302,
+    "metro_mild": 0.10208,
+    "metro_strong": 0.21204,
+    "wind_mild": 0.11752,
+    "wind_strong": 0.2322,
+    "aishell": 0.08259,
+    "strong": 0.25908,
+    "seven": 0.17207
+   },
+   "2": {
+    "quiet": 0.08664,
+    "street_mild": 0.11972,
+    "street_strong": 0.33302,
+    "metro_mild": 0.10239,
+    "metro_strong": 0.21109,
+    "wind_mild": 0.11815,
+    "wind_strong": 0.23157,
+    "aishell": 0.08259,
+    "strong": 0.25856,
+    "seven": 0.1718
+   },
+   "4": {
+    "quiet": 0.08696,
+    "street_mild": 0.12224,
+    "street_strong": 0.3305,
+    "metro_mild": 0.10019,
+    "metro_strong": 0.21204,
+    "wind_mild": 0.11846,
+    "wind_strong": 0.23409,
+    "aishell": 0.08259,
+    "strong": 0.25887,
+    "seven": 0.17207
+   }
+  }
+ },
+ "passes_noisy-long": {
+  "chosen": 1,
+  "rates": {
+   "1": {
+    "quiet": 0.08223,
+    "street_mild": 0.11783,
+    "street_strong": 0.31411,
+    "metro_mild": 0.0983,
+    "metro_strong": 0.20132,
+    "wind_mild": 0.1109,
+    "wind_strong": 0.21802,
+    "aishell": 0.08328,
+    "strong": 0.24449,
+    "seven": 0.16325
+   },
+   "2": {
+    "quiet": 0.08349,
+    "street_mild": 0.11689,
+    "street_strong": 0.31411,
+    "metro_mild": 0.09767,
+    "metro_strong": 0.20416,
+    "wind_mild": 0.11059,
+    "wind_strong": 0.21708,
+    "aishell": 0.08191,
+    "strong": 0.24512,
+    "seven": 0.16343
+   },
+   "4": {
+    "quiet": 0.08286,
+    "street_mild": 0.11752,
+    "street_strong": 0.31411,
+    "metro_mild": 0.09798,
+    "metro_strong": 0.20353,
+    "wind_mild": 0.11122,
+    "wind_strong": 0.2196,
+    "aishell": 0.08123,
+    "strong": 0.24575,
+    "seven": 0.16383
+   }
+  }
  }
 }

@@ -16,13 +16,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from asrcheck.textnorm import normalise  # noqa: E402
+from tune.listen import SYSTEMS  # noqa: E402
 from tune.paths import LISTS, MODELS, read_json  # noqa: E402
+from tune.score import outputs_of  # noqa: E402
 
 LIVE = ROOT / "docs" / "live"
 CONDITIONS = ("street_strong", "metro_strong", "wind_strong", "street_mild", "metro_mild", "wind_mild", "street_strong", "quiet")
 LONGEST = 9.0
 MODELS_SHOWN = {"before": "published-int8", "after": "trained-int8"}
-FILES = {"published-640.int8.onnx": MODELS / "own" / "published-640.int8-repaired.onnx", "trained-640.int8.onnx": MODELS / "own" / "noisy-640.int8-repaired.onnx",
+FILES = {"published-640.int8.onnx": SYSTEMS["published-int8"][1], "trained-640.int8.onnx": SYSTEMS["trained-int8"][1],
          "tokens.txt": MODELS / "small2026" / "tokens.txt"}
 
 
@@ -32,7 +34,7 @@ def shown() -> list[dict]:
 
 
 def written(system: str) -> dict:
-    lines = (ROOT / "results" / "v2" / "outputs" / f"{system}.jsonl").read_text(encoding="utf-8").splitlines()
+    lines = outputs_of(system).read_text(encoding="utf-8").splitlines()
     return {(r["condition"], r["clip"]): r["text"] for r in map(json.loads, lines)}
 
 

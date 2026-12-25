@@ -1,7 +1,8 @@
 """A small noise filter in front of the recogniser, mixed with the original sound.
 
     python -m tune.denoise clean tuning gtcrn dpdfnet2      # keep the filtered sound, with the time it took
-    python -m tune.denoise listen tuning trained-int8       # every filter and share, results/v2/filter_choice.json
+    python -m tune.denoise listen tuning trained-int8       # every filter and share; a filter's name at the end runs only that one
+    python -m tune.denoise choose trained-int8              # results/v2/filter_choice.json
     python -m tune.denoise clean test && python -m tune.denoise listen test trained-int8    # once
 
 A filter takes away noise and a bit of the voice. Mixing the original back in hides that damage from the recogniser.
@@ -13,6 +14,7 @@ import time
 import numpy as np
 
 from asrcheck.mixing import RATE, read, save
+from tune import listen as listen_module
 from tune.listen import SYSTEMS, load, rates, recordings, run
 from tune.noises import CONDITIONS, STRONG
 from tune.paths import MODELS, RESULTS, RUNS, read_json, write_json
@@ -26,7 +28,7 @@ CHOICE = RESULTS / "filter_choice.json"
 def make(kind: str):
     import sherpa_onnx as s
 
-    model = s.OfflineSpeechDenoiserModelConfig(num_threads=2, provider="cpu")
+    model = s.OfflineSpeechDenoiserModelConfig(num_threads=listen_module.THREADS, provider="cpu")
     if kind == "gtcrn":
         model.gtcrn = s.OfflineSpeechDenoiserGtcrnModelConfig(model=str(FILES[kind]))
     else:
@@ -85,24 +87,26 @@ def choose(system: str) -> dict:
     return {"system": system, "strong": list(STRONG), "rates": table, "best": best, "gain_in_strong_noise": none["strong"] - table[best]["strong"]}
 
 
-def listen(split: str, system: str) -> None:
+def listen(split: str, system: str, *kinds: str) -> None:
     engine = load(*SYSTEMS[system])
     if split == "test":
         kind, share = read_json(CHOICE)["best"].rsplit("-", 1)
         pairs = [(kind, int(share) / 100)]
     else:
-        pairs = [(kind, share) for kind in FILES for share in SHARES]
-        run(system, split, engine)  # nothing in front, to compare with
+        pairs = [(kind, share) for kind in kinds or FILES for share in SHARES]
+        if "dpdfnet2" not in kinds:
+            run(system, split, engine)  # nothing in front, to compare with
     for kind, share in pairs:
         name = name_of(system, kind, share)
         run(name, split, engine, sound=reader(kind, split, share))
         print(name, {k: round(100 * v, 1) for k, v in rates(name, split).items()}, flush=True)
-    if split == "tuning":
-        write_json(CHOICE, choose(system))
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "clean":
         clean(sys.argv[2], sys.argv[3:] or [read_json(CHOICE)["best"].rsplit("-", 1)[0]])
+    elif sys.argv[1] == "listen":
+        listen(*sys.argv[2:])
     else:
-        listen(sys.argv[2], sys.argv[3])
+        write_json(CHOICE, choose(sys.argv[2]))
+        print(read_json(CHOICE)["best"], read_json(CHOICE)["gain_in_strong_noise"])
