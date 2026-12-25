@@ -185,6 +185,11 @@ def test_strong_noise_is_the_mean_of_the_three_strong_conditions():
     assert s.rate("trained-int8", score.STRONG)["cer"] == pytest.approx(want)
 
 
+def test_a_rate_is_wrong_characters_over_all_characters():
+    found = made_up(trained=0.20).rate("trained-int8", "quiet")
+    assert found["cer"] == pytest.approx(0.08, abs=0.002) and found["low"] <= found["cer"] <= found["high"] < 0.12
+
+
 def test_all_marks_pass_when_they_should():
     found = score.marks(made_up(filtered=0.02), SIZES, "mixed")
     assert {k: v["passed"] for k, v in found.items()} == dict.fromkeys("ABCDEFGH", True)

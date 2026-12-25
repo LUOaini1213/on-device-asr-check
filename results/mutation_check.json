@@ -1,6 +1,6 @@
 {
- "changes": 28,
- "caught": 28,
+ "changes": 46,
+ "caught": 45,
  "details": [
   {
    "file": "textnorm.py",
@@ -168,7 +168,115 @@
    "file": "report.py",
    "broken": "the sign of the compression cost flips",
    "caught": true,
-   "by": "tests/test_report.py::test_readme_numbers_come_from_the_summary"
+   "by": "tests/test_report.py::test_numbers_of_the_first_version_come_from_the_summary[docs/first_version.md-60]"
+  },
+  {
+   "file": "tune/lists.py",
+   "broken": "a test sentence may be trained on",
+   "caught": true,
+   "by": "tests/test_tune.py::test_an_overlap_is_noticed[train_fleurs-text]"
+  },
+  {
+   "file": "tune/lists.py",
+   "broken": "a tuning reader may be trained on",
+   "caught": true,
+   "by": "tests/test_tune.py::test_an_overlap_is_noticed[train_aishell-reader]"
+  },
+  {
+   "file": "tune/lists.py",
+   "broken": "labels say 二 where the reader said 两",
+   "caught": true,
+   "by": "tests/test_tune.py::test_training_labels_are_what_was_said[\\u5171\\u6709"
+  },
+  {
+   "file": "tune/data.py",
+   "broken": "the noise is not as strong as asked for",
+   "caught": true,
+   "by": "tests/test_tune.py::test_noise_lands_at_a_strength_inside_the_range_of_its_kind"
+  },
+  {
+   "file": "tune/data.py",
+   "broken": "noise far outside the stated range",
+   "caught": true,
+   "by": "tests/test_tune.py::test_shares_and_ranges_are_the_ones_of_the_design"
+  },
+  {
+   "file": "tune/data.py",
+   "broken": "the control run hears another loudness",
+   "caught": true,
+   "by": "tests/test_tune.py::test_both_runs_see_the_same_sentences_in_the_same_order_at_the_same_loudness"
+  },
+  {
+   "file": "tune/data.py",
+   "broken": "a restarted run begins the pass again",
+   "caught": true,
+   "by": "tests/test_tune.py::test_an_interrupted_pass_goes_on_with_the_same_batches"
+  },
+  {
+   "file": "tune/data.py",
+   "broken": "every pass has the same order",
+   "caught": true,
+   "by": "tests/test_tune.py::test_a_pass_holds_every_sentence_once_and_batches_fit"
+  },
+  {
+   "file": "tune/noises.py",
+   "broken": "the metro test reuses noise from tuning",
+   "caught": true,
+   "by": "tests/test_tune.py::test_tuning_and_test_never_share_a_piece_of_the_metro"
+  },
+  {
+   "file": "tune/export.py",
+   "broken": "the repair changes the model",
+   "caught": true,
+   "by": "tests/test_tune.py::test_the_repair_changes_no_probability_and_leaves_smaller_rounding_errors"
+  },
+  {
+   "file": "tune/denoise.py",
+   "broken": "the share of the filter is turned around",
+   "caught": true,
+   "by": "tests/test_tune.py::test_a_mix_with_the_filter_keeps_the_share_that_was_asked_for"
+  },
+  {
+   "file": "tune/score.py",
+   "broken": "the rate is upside down",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "tune/score.py",
+   "broken": "points are sold as a share",
+   "caught": true,
+   "by": "tests/test_tune.py::test_fewer_errors_is_a_share_of_the_errors_not_points"
+  },
+  {
+   "file": "tune/score.py",
+   "broken": "the main mark ignores its interval",
+   "caught": true,
+   "by": "tests/test_tune.py::test_main_mark_needs_an_interval_without_zero"
+  },
+  {
+   "file": "tune/score.py",
+   "broken": "the control run is not used",
+   "caught": true,
+   "by": "tests/test_tune.py::test_a_missed_mark_is_called_missed[B-change1-sizes1]"
+  },
+  {
+   "file": "tune/score.py",
+   "broken": "one half of a mark is enough",
+   "caught": true,
+   "by": "tests/test_tune.py::test_a_missed_mark_is_called_missed[E-change4-sizes4]"
+  },
+  {
+   "file": "tune/score.py",
+   "broken": "a filter that makes things worse passes",
+   "caught": true,
+   "by": "tests/test_tune.py::test_a_missed_mark_is_called_missed[G-change8-sizes8]"
+  },
+  {
+   "file": "tune/report.py",
+   "broken": "the README hides a missed mark",
+   "caught": true,
+   "by": "tests/test_tune_report.py::test_readme_figures_come_from_the_summary"
   }
  ]
 }

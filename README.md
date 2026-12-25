@@ -88,9 +88,10 @@ The other runs point the same way: one pass already gave <!-- =v2.dev.one_pass -
 The control run fits this. It learned the same sentences without noise, and in strong noise it beats the published model only in the street; on the metro, in wind and on AISHELL-1
 it is slightly worse. So the practice itself costs a little, and the noise has to win that back first.
 
-**Next step:** more different sentences and fewer passes. The full training part of [AISHELL-1](https://www.openslr.org/33/) (Apache 2.0) holds about 150 hours with
-<!-- =v2.next.sentences -->113,737<!-- / --> different sentences; this run used <!-- =v2.next.used -->6,831<!-- / --> of them. One pass over it and the FLEURS sentences is somewhat more computing than the eight passes here: about
-<!-- =v2.next.t4 -->68<!-- / --> minutes on a free T4 at the speed measured there, about <!-- =v2.next.laptop -->111<!-- / --> on this laptop. It would need new test recordings, because these have now been looked at.
+**Next step:** more different sentences, and a teacher. All of the training part of [AISHELL-1](https://www.openslr.org/33/) has <!-- =v2.next.sentences -->113,737<!-- / --> different sentences, of which this run used
+<!-- =v2.next.used -->6,831<!-- / -->; [AISHELL-3](https://www.openslr.org/93/) would add more. Both are Apache 2.0. A larger public model (X-ASR, Apache 2.0) would hear the clean sound while the small one hears the same
+sound with noise and learns from the transcript and from the larger model together. This needs a new test that nobody has used; the 199 sentences here then become
+development material.
 
 ## Making it small
 
