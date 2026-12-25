@@ -118,6 +118,8 @@ def street() -> None:
             assert got == sums[name], f"{name}: {got}"
             (folder / name).write_bytes(data)
             print(name, size, "md5 ok", flush=True)
+        if sums and all((folder / n).exists() for n in sums if n.endswith(f"STR.{MICROPHONE}.wav")):
+            break
         place += 512 + (size + 511) // 512 * 512
     print("received", round(sum(p.received for p in parts) / 1e6), "MB")
 

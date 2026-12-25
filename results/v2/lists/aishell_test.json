@@ -1,0 +1,6002 @@
+[
+ {
+  "clip": "aishell-000",
+  "place": [
+   0,
+   0,
+   1
+  ],
+  "reference": "一二线城市虽然也处于调整中",
+  "seconds": 4.12,
+  "speaker": "S0764",
+  "sha256": "5760c7ace0923a499f605d373011c7aaf658e304a0999a493c63669c756384e1"
+ },
+ {
+  "clip": "aishell-001",
+  "place": [
+   0,
+   0,
+   4
+  ],
+  "reference": "中原地产首席分析师张大伟说",
+  "seconds": 4.45,
+  "speaker": "S0764",
+  "sha256": "d71591e70d4e5f35a793ea4d69dbfb5cddda2beb4b8d3e0409283e4b63a8d7ea"
+ },
+ {
+  "clip": "aishell-002",
+  "place": [
+   0,
+   0,
+   8
+  ],
+  "reference": "开发边界将作为城市发展的刚性约定",
+  "seconds": 5.0,
+  "speaker": "S0764",
+  "sha256": "6df514cd243f7d23f23c96f1bb9512f3e30befa77a3a54191bb2d13f45463612"
+ },
+ {
+  "clip": "aishell-003",
+  "place": [
+   0,
+   0,
+   9
+  ],
+  "reference": "不得超越界限盲目扩张",
+  "seconds": 3.66,
+  "speaker": "S0764",
+  "sha256": "e7d9712ea6809ad347cdea03d8100a7488c6932ac3316ea2b42d21b490150878"
+ },
+ {
+  "clip": "aishell-004",
+  "place": [
+   0,
+   0,
+   10
+  ],
+  "reference": "目前挂牌的只有几宗土地",
+  "seconds": 3.56,
+  "speaker": "S0764",
+  "sha256": "737999eca038468ea42ba334e3309a4a50447085cd65d0dff9651f51bb3b767c"
+ },
+ {
+  "clip": "aishell-005",
+  "place": [
+   0,
+   0,
+   13
+  ],
+  "reference": "土地市场体现了房企对一二线市场的看重",
+  "seconds": 5.04,
+  "speaker": "S0764",
+  "sha256": "f2ff2213d0eaa0ffcf252f6c0cc35ce0651029e37b8bfef0f0e9adab4ba4da41"
+ },
+ {
+  "clip": "aishell-006",
+  "place": [
+   0,
+   0,
+   19
+  ],
+  "reference": "市场基数已不可同日而语",
+  "seconds": 3.47,
+  "speaker": "S0764",
+  "sha256": "1f2d6676b2e94e0f4a37b9673e4d5269af889036efa61cd1794302760a773a65"
+ },
+ {
+  "clip": "aishell-007",
+  "place": [
+   0,
+   0,
+   25
+  ],
+  "reference": "根据中原地产研究中心最新数据",
+  "seconds": 4.27,
+  "speaker": "S0764",
+  "sha256": "86a46d088066e38f726841d7e0ca064fd54baedc8e4a59ade3d74ce1b9c33d80"
+ },
+ {
+  "clip": "aishell-008",
+  "place": [
+   0,
+   0,
+   27
+  ],
+  "reference": "同比涨幅达到百分之四",
+  "seconds": 3.39,
+  "speaker": "S0764",
+  "sha256": "bd02f12c4648d160cd2acd61a6b153aa63a35b64637e90d7f479eab0ad4322ce"
+ },
+ {
+  "clip": "aishell-009",
+  "place": [
+   0,
+   0,
+   53
+  ],
+  "reference": "稳增长措施需更全面地考虑化解楼市风险问题",
+  "seconds": 6.15,
+  "speaker": "S0764",
+  "sha256": "465b38663510afc4f7e2a100e7143c997f457dcf0be88bcf12129ecfbf038650"
+ },
+ {
+  "clip": "aishell-010",
+  "place": [
+   0,
+   0,
+   80
+  ],
+  "reference": "相关公司股票走势农产品",
+  "seconds": 3.81,
+  "speaker": "S0764",
+  "sha256": "7524ca4f85d516f52cf2cf5f194ce02a429c1dc04695cff9eb8c89b6c1446f94"
+ },
+ {
+  "clip": "aishell-011",
+  "place": [
+   0,
+   0,
+   81
+  ],
+  "reference": "积极防范和妥善应对市场价格异常波动",
+  "seconds": 5.3,
+  "speaker": "S0764",
+  "sha256": "0457b8e0836ca2e2b2b9d634f8860b857c701a7600c508e52d8e473ff9f95b1c"
+ },
+ {
+  "clip": "aishell-012",
+  "place": [
+   0,
+   0,
+   92
+  ],
+  "reference": "二零一二年中央进一步加大了资金支持力度",
+  "seconds": 5.17,
+  "speaker": "S0764",
+  "sha256": "022b747cfb92dc738f95a262fded444df657c16feb872c2f4f02eb43bc7c70af"
+ },
+ {
+  "clip": "aishell-013",
+  "place": [
+   0,
+   0,
+   95
+  ],
+  "reference": "确保保障性安居工程年度建设任务的完成",
+  "seconds": 6.14,
+  "speaker": "S0764",
+  "sha256": "d29e7c3d46ee0a37a07faadb0ab7891f9f05e38597a2add68e77bd313aa6963f"
+ },
+ {
+  "clip": "aishell-014",
+  "place": [
+   0,
+   2,
+   6
+  ],
+  "reference": "可以有效的抵消年龄所带来的速度劣势",
+  "seconds": 4.81,
+  "speaker": "S0764",
+  "sha256": "48747306c3b1343a56cd05c75a1bdcc8dd1007ffee13b8f88ace242b6eb69397"
+ },
+ {
+  "clip": "aishell-015",
+  "place": [
+   0,
+   2,
+   12
+  ],
+  "reference": "研究者们选取了一些年龄大的跑者作为研究对象",
+  "seconds": 5.21,
+  "speaker": "S0764",
+  "sha256": "bc6301be01f6c27fb0b52cb0da8f36399295bc10a57cf151e2776b475f09b790"
+ },
+ {
+  "clip": "aishell-016",
+  "place": [
+   0,
+   2,
+   13
+  ],
+  "reference": "并让年轻跑者作为参照",
+  "seconds": 3.18,
+  "speaker": "S0764",
+  "sha256": "5516a30dfd429c5c4151a6b7bd1db3c1ca2ebbedc1c5996f39ea054d4495786d"
+ },
+ {
+  "clip": "aishell-017",
+  "place": [
+   0,
+   2,
+   17
+  ],
+  "reference": "研究者们选取了十九位跑者",
+  "seconds": 3.18,
+  "speaker": "S0764",
+  "sha256": "cffffa95e7621ab2d4e9d0723a27d99bf4f91be7bc1f66e118cab43782ef2443"
+ },
+ {
+  "clip": "aishell-018",
+  "place": [
+   0,
+   2,
+   32
+  ],
+  "reference": "很多六七十岁的跑者看到这个研究结果时",
+  "seconds": 5.0,
+  "speaker": "S0764",
+  "sha256": "4c370944f59951e40e4c5d3c5568b149886ba8b1fd1ac78b4c28d4b2fdc57b08"
+ },
+ {
+  "clip": "aishell-019",
+  "place": [
+   0,
+   2,
+   50
+  ],
+  "reference": "也看到了在冰雪运动综合实力上的欠缺和不足",
+  "seconds": 5.5,
+  "speaker": "S0764",
+  "sha256": "356880e2c97ae68efb1e3dde696fd96c6229eb54c106f97bff9a52c237d2cf12"
+ },
+ {
+  "clip": "aishell-020",
+  "place": [
+   0,
+   2,
+   51
+  ],
+  "reference": "经历过夏奥会的沉淀",
+  "seconds": 3.0,
+  "speaker": "S0764",
+  "sha256": "e8b646bb6fc55799c98846c7877899aac1a4226897543effef6b74057908be4f"
+ },
+ {
+  "clip": "aishell-021",
+  "place": [
+   0,
+   2,
+   63
+  ],
+  "reference": "从经济实力和基础设施建设上看",
+  "seconds": 4.83,
+  "speaker": "S0764",
+  "sha256": "7a8c15c5c6973deb5bdf897dd34e48db4b33a6ab7f7fdef8059646e9c3e581f0"
+ },
+ {
+  "clip": "aishell-022",
+  "place": [
+   0,
+   2,
+   69
+  ],
+  "reference": "好莱坞当红明星之前曾被盛传将扮演斯诺登",
+  "seconds": 5.1,
+  "speaker": "S0764",
+  "sha256": "10473fd5a88117772f40a8431787579fdb9fdd70001a36366dbc9284d581d405"
+ },
+ {
+  "clip": "aishell-023",
+  "place": [
+   0,
+   2,
+   83
+  ],
+  "reference": "今年三月底惊爆分手",
+  "seconds": 3.31,
+  "speaker": "S0764",
+  "sha256": "023ec9e6e3240e7099d0532b8ba07255d92491982162c04159bb1b9ba83d2174"
+ },
+ {
+  "clip": "aishell-024",
+  "place": [
+   0,
+   2,
+   86
+  ],
+  "reference": "有网友日前目击他俩在大稻埕分食炒饭",
+  "seconds": 5.31,
+  "speaker": "S0764",
+  "sha256": "26481e9c63c2f52d7566388b70ab95b4a29ada8d54eb8272690571feb99dfbd2"
+ },
+ {
+  "clip": "aishell-025",
+  "place": [
+   0,
+   2,
+   90
+  ],
+  "reference": "恰巧昨日记者碰见阮经天出门倒垃圾",
+  "seconds": 5.2,
+  "speaker": "S0764",
+  "sha256": "d6c4b48d74d7d499354c16845160ee13b333f094740438cb9c4564c40d24d733"
+ },
+ {
+  "clip": "aishell-026",
+  "place": [
+   0,
+   4,
+   9
+  ],
+  "reference": "在目前的法律框架下",
+  "seconds": 3.08,
+  "speaker": "S0765",
+  "sha256": "5ac11b409b8d43db6fea94a5a439961539d33dc79bafb575d4329fbe8743532e"
+ },
+ {
+  "clip": "aishell-027",
+  "place": [
+   0,
+   4,
+   10
+  ],
+  "reference": "这些税费均无法避免",
+  "seconds": 3.34,
+  "speaker": "S0765",
+  "sha256": "56940e6c51ed7f41d1bc153f9ef92f812f05065998df4e204d2e891f5435fdae"
+ },
+ {
+  "clip": "aishell-028",
+  "place": [
+   0,
+   4,
+   20
+  ],
+  "reference": "将发挥部际会议联席制度作用",
+  "seconds": 4.89,
+  "speaker": "S0765",
+  "sha256": "c4cf0eb479fa2e7b79aebbd1d4347eecab59f6ea46cb22cd67c4dd102155a6cf"
+ },
+ {
+  "clip": "aishell-029",
+  "place": [
+   0,
+   4,
+   33
+  ],
+  "reference": "下一步将进一步完善城投债券发行制度和防范风险机制",
+  "seconds": 8.33,
+  "speaker": "S0765",
+  "sha256": "5cd1f8c45347fe3a9b3978d8d86f2c314c62835a9dcb523f01ae9ac29a4e56ee"
+ },
+ {
+  "clip": "aishell-030",
+  "place": [
+   0,
+   4,
+   36
+  ],
+  "reference": "中国证券报随着欧美等国主权债务危机陆续爆发",
+  "seconds": 6.42,
+  "speaker": "S0765",
+  "sha256": "4e38fe2cae2c422b495cb11156b486d2745865d0ff2eff88f2c64b7e5e0c854b"
+ },
+ {
+  "clip": "aishell-031",
+  "place": [
+   0,
+   4,
+   46
+  ],
+  "reference": "当代人和后代人共同承担债务还本付息责任",
+  "seconds": 5.88,
+  "speaker": "S0765",
+  "sha256": "c2dd6b54000e4fcd277bf5862253801b3273a36634b2211266f7e5c910624cc2"
+ },
+ {
+  "clip": "aishell-032",
+  "place": [
+   0,
+   4,
+   51
+  ],
+  "reference": "政府举债建设形成了大量资产",
+  "seconds": 4.34,
+  "speaker": "S0765",
+  "sha256": "5b242280178a60b947316c860a3765820b1743284367da7664cbf85810566920"
+ },
+ {
+  "clip": "aishell-033",
+  "place": [
+   0,
+   4,
+   54
+  ],
+  "reference": "也具有间接的经济效益或社会效益",
+  "seconds": 4.49,
+  "speaker": "S0765",
+  "sha256": "056557a5340141cda89de62e2912985ad57a2fea8ddf71bbefd20876b3e5822f"
+ },
+ {
+  "clip": "aishell-034",
+  "place": [
+   0,
+   4,
+   58
+  ],
+  "reference": "关键是要把投资规模和债务规模",
+  "seconds": 4.42,
+  "speaker": "S0765",
+  "sha256": "33e57410edc0839003cf55f1dd2f9596b58a043f98ae7b6d48f1e9467d60ec25"
+ },
+ {
+  "clip": "aishell-035",
+  "place": [
+   0,
+   4,
+   63
+  ],
+  "reference": "国家审计署还专门组织力量",
+  "seconds": 3.79,
+  "speaker": "S0765",
+  "sha256": "1dc44d1ee12f0c8af7afdda5a2866de5d01fd6bec33864815a5716c1bcdf2f0f"
+ },
+ {
+  "clip": "aishell-036",
+  "place": [
+   0,
+   4,
+   66
+  ],
+  "reference": "我国地方政府的累积债务相对于偿付能力来看",
+  "seconds": 5.99,
+  "speaker": "S0765",
+  "sha256": "925d24d32fae23f73ad91c7b2340bc53d2aecb95a9d70ad1ce5040b121cd0e40"
+ },
+ {
+  "clip": "aishell-037",
+  "place": [
+   0,
+   4,
+   73
+  ],
+  "reference": "债券市场城投债券发行不畅",
+  "seconds": 4.77,
+  "speaker": "S0765",
+  "sha256": "630e1bdd4b68b22d4dce5a5be155540c101c68fcd84a2a2913e24a6ff03584e2"
+ },
+ {
+  "clip": "aishell-038",
+  "place": [
+   0,
+   4,
+   75
+  ],
+  "reference": "您如何看待这一现象",
+  "seconds": 2.83,
+  "speaker": "S0765",
+  "sha256": "09b09bfdfea069311ed8833cfdfb72b6c1ee901ed179fa72c72b19a44cc629b3"
+ },
+ {
+  "clip": "aishell-039",
+  "place": [
+   0,
+   4,
+   76
+  ],
+  "reference": "徐林出于对地方政府债务风险的担忧",
+  "seconds": 5.18,
+  "speaker": "S0765",
+  "sha256": "5c5d319c513cce0c55525d3eb54dcf90eda1c7bb05f8af27d494e071d66ddf49"
+ },
+ {
+  "clip": "aishell-040",
+  "place": [
+   0,
+   4,
+   78
+  ],
+  "reference": "但出于对我国地方政府债务风险的不合理判断",
+  "seconds": 5.36,
+  "speaker": "S0765",
+  "sha256": "9f27001880dfc965a200d4e719991f7d3e1757e2e9db0e231f16c619339b6651"
+ },
+ {
+  "clip": "aishell-041",
+  "place": [
+   0,
+   4,
+   79
+  ],
+  "reference": "并进而对城投债券进行唱空或做空",
+  "seconds": 5.6,
+  "speaker": "S0765",
+  "sha256": "683bfaeda80074625a741b7b3fd9f06442b4406c3c7b08d53cc8e9ae2242f4f9"
+ },
+ {
+  "clip": "aishell-042",
+  "place": [
+   0,
+   4,
+   87
+  ],
+  "reference": "作为美国本土著名社交游戏开发商",
+  "seconds": 4.93,
+  "speaker": "S0765",
+  "sha256": "2798e1e4cfbf458847541bc56206ddd8d8c0e338a92a70b1a91be240fb6e2d2f"
+ },
+ {
+  "clip": "aishell-043",
+  "place": [
+   0,
+   4,
+   88
+  ],
+  "reference": "在当年社交游戏风靡的时候",
+  "seconds": 3.73,
+  "speaker": "S0765",
+  "sha256": "eaa80a57488830921c2b4e3e0459d3a905e3a110fc0dfd089bb35e819b2411f1"
+ },
+ {
+  "clip": "aishell-044",
+  "place": [
+   0,
+   4,
+   95
+  ],
+  "reference": "大多数游戏产品往往病毒式地成长",
+  "seconds": 4.24,
+  "speaker": "S0765",
+  "sha256": "26590dc4ea62919cff5ed1c886ecd57bf9d64310fb51029bc6633e9b3b36e0e7"
+ },
+ {
+  "clip": "aishell-045",
+  "place": [
+   0,
+   4,
+   98
+  ],
+  "reference": "这些公司在海外市场上市往往除了获得融资机会",
+  "seconds": 6.24,
+  "speaker": "S0765",
+  "sha256": "5729b4a68ffede5899bcf14debe6b42af694b8fc7137c0dfffa14dd829fb29e2"
+ },
+ {
+  "clip": "aishell-046",
+  "place": [
+   0,
+   6,
+   6
+  ],
+  "reference": "二零一八年冬奥会的主办地韩国平昌是一个绝好的例子",
+  "seconds": 6.51,
+  "speaker": "S0765",
+  "sha256": "ad49a6c8eb3a5b36eebfb47da11e051ba99df13bddef71d7892245c7386ccaca"
+ },
+ {
+  "clip": "aishell-047",
+  "place": [
+   0,
+   6,
+   9
+  ],
+  "reference": "男子冰球的战绩均在二十五名左右",
+  "seconds": 4.38,
+  "speaker": "S0765",
+  "sha256": "69abcaf869e2beab00fb1e6d697425f629db77f540450430e5d0bb4734944216"
+ },
+ {
+  "clip": "aishell-048",
+  "place": [
+   0,
+   6,
+   12
+  ],
+  "reference": "业已正式启动斯诺登事件电影的拍摄",
+  "seconds": 5.42,
+  "speaker": "S0765",
+  "sha256": "3fa730542a2ce356d1fb9ab8cfa00bb62d40d2770273149b8776e69cc31e4def"
+ },
+ {
+  "clip": "aishell-049",
+  "place": [
+   0,
+   6,
+   13
+  ],
+  "reference": "影片发布了第一批定装照",
+  "seconds": 3.54,
+  "speaker": "S0765",
+  "sha256": "222c6dae807e1917335deceb1811026f1329466b2eb72ef6a5be1ebffdd4f6a0"
+ },
+ {
+  "clip": "aishell-050",
+  "place": [
+   0,
+   6,
+   35
+  ],
+  "reference": "不同于大家心中按部就班的乖乖女形象",
+  "seconds": 4.79,
+  "speaker": "S0765",
+  "sha256": "fa75fcbe714957e1dde250e9c81403586e80490ae8d0a483ce10af52dcb80918"
+ },
+ {
+  "clip": "aishell-051",
+  "place": [
+   0,
+   6,
+   38
+  ],
+  "reference": "但几乎一个都没有实现",
+  "seconds": 3.09,
+  "speaker": "S0765",
+  "sha256": "bdaf2f2f4d55805fd2c3abad56959f8e9ec651e493104f0bbb92bbde5dc459fd"
+ },
+ {
+  "clip": "aishell-052",
+  "place": [
+   0,
+   6,
+   40
+  ],
+  "reference": "日前因为广东省高院作出的无罪判决",
+  "seconds": 4.9,
+  "speaker": "S0765",
+  "sha256": "59ea310a3a23480b0f604d0fb2eca04e6f098827b42b6d50088074bfce301556"
+ },
+ {
+  "clip": "aishell-053",
+  "place": [
+   0,
+   6,
+   55
+  ],
+  "reference": "时年二三岁的杨柱军在北京抢劫杀害了一名出租车司机",
+  "seconds": 7.89,
+  "speaker": "S0765",
+  "sha256": "0d011f7369525daa1d8de4593a71a204715c11874bfc5c3b7b835a586000291e"
+ },
+ {
+  "clip": "aishell-054",
+  "place": [
+   0,
+   6,
+   57
+  ],
+  "reference": "公安机关并未查出其身上还背着命案",
+  "seconds": 4.85,
+  "speaker": "S0765",
+  "sha256": "1837e906fa611b986b0f32cae1ab295ede339b34821096fd4ec67b25c16cd42b"
+ },
+ {
+  "clip": "aishell-055",
+  "place": [
+   0,
+   6,
+   67
+  ],
+  "reference": "目前李斯达被关押在朝阳区看守所",
+  "seconds": 5.33,
+  "speaker": "S0765",
+  "sha256": "42dcac84956fceb111707ac34e829c1e9863977904f3879768ad950309e94150"
+ },
+ {
+  "clip": "aishell-056",
+  "place": [
+   0,
+   6,
+   77
+  ],
+  "reference": "杀害女教师疑犯行凶后脸有伤警方悬赏五万缉拿",
+  "seconds": 6.99,
+  "speaker": "S0765",
+  "sha256": "68c2a91eba0ee7a9702602963a6dd984e6b31426ee01e853f8c2c34099164af9"
+ },
+ {
+  "clip": "aishell-057",
+  "place": [
+   0,
+   6,
+   82
+  ],
+  "reference": "对提供重大线索协助破案者",
+  "seconds": 4.22,
+  "speaker": "S0765",
+  "sha256": "615c520f1ab7af9570dfbaa6faa9182e8790707ce1e9175b818605740ac0c438"
+ },
+ {
+  "clip": "aishell-058",
+  "place": [
+   0,
+   6,
+   83
+  ],
+  "reference": "我局将给予五万元奖励",
+  "seconds": 3.49,
+  "speaker": "S0765",
+  "sha256": "53ffb5e59c4ef0f020551585e151e71a4f47a3dde1fa46070566f22f4c5b2019"
+ },
+ {
+  "clip": "aishell-059",
+  "place": [
+   0,
+   6,
+   84
+  ],
+  "reference": "杀害女童凶手被抓指认现场上千民众喊打",
+  "seconds": 5.73,
+  "speaker": "S0765",
+  "sha256": "b048c87ab1cc6fab324f1ec4747fe835208d438e6762dca6698f1489e7366429"
+ },
+ {
+  "clip": "aishell-060",
+  "place": [
+   0,
+   6,
+   87
+  ],
+  "reference": "凶手在郫县安靖镇被抓",
+  "seconds": 3.93,
+  "speaker": "S0765",
+  "sha256": "78fbbe7a282c96f43b595dcc1dd7b13dde9851f1aa61c695200e248459646743"
+ },
+ {
+  "clip": "aishell-061",
+  "place": [
+   0,
+   6,
+   94
+  ],
+  "reference": "李克强集众智汇众力攻坚克难激发活力",
+  "seconds": 6.24,
+  "speaker": "S0765",
+  "sha256": "625757cfa25eacb5ddee499dbfe4ec9105351651276533b48f5aa7e9b61d6836"
+ },
+ {
+  "clip": "aishell-062",
+  "place": [
+   0,
+   8,
+   0
+  ],
+  "reference": "虽然已发行的城投债券的还本付息都是正常的",
+  "seconds": 5.34,
+  "speaker": "S0766",
+  "sha256": "556b125ae5c75140213389d6b97efdf33b9e46c18baf165425c8998b0ff992ae"
+ },
+ {
+  "clip": "aishell-063",
+  "place": [
+   0,
+   8,
+   10
+  ],
+  "reference": "必须符合一些基本的条件企业必须连续三年盈利",
+  "seconds": 5.3,
+  "speaker": "S0766",
+  "sha256": "0aec915f25c4e231552f731d3c6ff8031709f147af0bef0465bfb68baa36f26d"
+ },
+ {
+  "clip": "aishell-064",
+  "place": [
+   0,
+   8,
+   12
+  ],
+  "reference": "我们还控制了投融资平台公司发债的范围",
+  "seconds": 4.85,
+  "speaker": "S0766",
+  "sha256": "b8851b966c9f324dcbdff27c14a0b491eab2836709a5622268b1c32b950baf0d"
+ },
+ {
+  "clip": "aishell-065",
+  "place": [
+   0,
+   8,
+   14
+  ],
+  "reference": "就不得再通过发行城投债券新增政府性债务",
+  "seconds": 5.35,
+  "speaker": "S0766",
+  "sha256": "d08fda41aa99ce1fc28eeb3497664d27a429bfb8bce5ec69c2740e1bd35bb631"
+ },
+ {
+  "clip": "aishell-066",
+  "place": [
+   0,
+   8,
+   15
+  ],
+  "reference": "正是有了这样一些严格的规定",
+  "seconds": 3.28,
+  "speaker": "S0766",
+  "sha256": "ce633d76ea258962715c03d2f9769e7802d6eac8c601f5031ef2ba540601207c"
+ },
+ {
+  "clip": "aishell-067",
+  "place": [
+   0,
+   8,
+   16
+  ],
+  "reference": "使得很多投融资平台公司",
+  "seconds": 3.48,
+  "speaker": "S0766",
+  "sha256": "549067bcc0c19f85b4f989a81196020b7042d90682a741ae84082e23fb2afb23"
+ },
+ {
+  "clip": "aishell-068",
+  "place": [
+   0,
+   8,
+   18
+  ],
+  "reference": "这在相当程度上控制了城投债券的发行规模",
+  "seconds": 4.55,
+  "speaker": "S0766",
+  "sha256": "0465914060e799816cae6e7e204610d5ce0839b05af92c7277e0f82c80dfd89c"
+ },
+ {
+  "clip": "aishell-069",
+  "place": [
+   0,
+   8,
+   19
+  ],
+  "reference": "也降低了城投债券的风险",
+  "seconds": 3.09,
+  "speaker": "S0766",
+  "sha256": "8a7f46fa330d312da98fa1e125c266912a65a4ccfbbaf21cb9427101d30b1eb7"
+ },
+ {
+  "clip": "aishell-070",
+  "place": [
+   0,
+   8,
+   30
+  ],
+  "reference": "问题是他也想不出谁能干得更好",
+  "seconds": 3.81,
+  "speaker": "S0766",
+  "sha256": "c7b7ac2247b22c7cdfd1597bc4203f64a9906a9028ce8a5d6c23357fdb6a20ab"
+ },
+ {
+  "clip": "aishell-071",
+  "place": [
+   0,
+   8,
+   45
+  ],
+  "reference": "它已经失去了作为独立公司的存在意义",
+  "seconds": 4.35,
+  "speaker": "S0766",
+  "sha256": "d013dac86d5b5b815df3739de2de40d26f73a4889538572173148db7e171bb26"
+ },
+ {
+  "clip": "aishell-072",
+  "place": [
+   0,
+   8,
+   57
+  ],
+  "reference": "目前公司锂电池订单比较充足",
+  "seconds": 4.19,
+  "speaker": "S0766",
+  "sha256": "796cdb008179966162ccc17eb73c63370429fe737b7cf9bf0fcf019cad05ec0f"
+ },
+ {
+  "clip": "aishell-073",
+  "place": [
+   0,
+   8,
+   72
+  ],
+  "reference": "但是由于该项业务占比较小",
+  "seconds": 4.45,
+  "speaker": "S0766",
+  "sha256": "8290d2d21b1ed907013b0bdc3da1a5dea2ac7998771e663200949450b8ec0c1a"
+ },
+ {
+  "clip": "aishell-074",
+  "place": [
+   0,
+   8,
+   77
+  ],
+  "reference": "也就是去年和今年上半年营收总额都不高",
+  "seconds": 4.97,
+  "speaker": "S0766",
+  "sha256": "6d4c38e247c78f573781a788102410eea7d72e2455122208f861ce3bbba6152d"
+ },
+ {
+  "clip": "aishell-075",
+  "place": [
+   0,
+   8,
+   81
+  ],
+  "reference": "正是冰球运动员的黄金年龄",
+  "seconds": 3.32,
+  "speaker": "S0766",
+  "sha256": "c28099bebb7af036a5156702b16f443cdc9122f7c7f4fa3a88557cbce9077a6b"
+ },
+ {
+  "clip": "aishell-076",
+  "place": [
+   0,
+   8,
+   86
+  ],
+  "reference": "以宋安东为首的运动员们可以说是鲜活的冬奥名片",
+  "seconds": 5.7,
+  "speaker": "S0766",
+  "sha256": "1013b027b205abf0c7afa809ed206e1e580bc104ebebfbdab9c8d5b192676a02"
+ },
+ {
+  "clip": "aishell-077",
+  "place": [
+   0,
+   8,
+   87
+  ],
+  "reference": "让越来越多人关注并参与到其中来",
+  "seconds": 4.2,
+  "speaker": "S0766",
+  "sha256": "d056db2c3b57558034187ec4bb5cc70373502d451a5bb7eb3e34b506e84a3d2e"
+ },
+ {
+  "clip": "aishell-078",
+  "place": [
+   0,
+   8,
+   95
+  ],
+  "reference": "经过将近一年时间的漫长谈判",
+  "seconds": 3.91,
+  "speaker": "S0766",
+  "sha256": "37fa3759dbe6a2e032d328524fa4a3dc4ae20248527ff86ddfaa003103b3b56a"
+ },
+ {
+  "clip": "aishell-079",
+  "place": [
+   0,
+   10,
+   0
+  ],
+  "reference": "多了初为人母的幸福光彩",
+  "seconds": 3.33,
+  "speaker": "S0766",
+  "sha256": "bd4a8db5bc45b2b3c07cc998c258aa62099905f9a70cb9ea4ad47362c3820c7b"
+ },
+ {
+  "clip": "aishell-080",
+  "place": [
+   0,
+   10,
+   11
+  ],
+  "reference": "因此我给自己规划了八个字的退休生活",
+  "seconds": 4.49,
+  "speaker": "S0766",
+  "sha256": "6e9e390a5932f161927d79f4262266cc31801e763ba55d8e5015d819be547f23"
+ },
+ {
+  "clip": "aishell-081",
+  "place": [
+   0,
+   10,
+   21
+  ],
+  "reference": "李晨秀才遇到兵发布会后回应称",
+  "seconds": 4.38,
+  "speaker": "S0766",
+  "sha256": "adc6dd1dfa069234b51ca2d0defd98886058f4917843883d1cd1b4d289c3b40c"
+ },
+ {
+  "clip": "aishell-082",
+  "place": [
+   0,
+   10,
+   25
+  ],
+  "reference": "李玉刚新歌点击逾一亿网友李家每人只需半次",
+  "seconds": 6.76,
+  "speaker": "S0766",
+  "sha256": "878d8b0e7f5391db399bfb40aab92d3b19c8636e6446128907b3252af05b303b"
+ },
+ {
+  "clip": "aishell-083",
+  "place": [
+   0,
+   10,
+   34
+  ],
+  "reference": "今久商品房销售额首次上涨",
+  "seconds": 4.24,
+  "speaker": "S0767",
+  "sha256": "d353d58d72581fdb9c5bb99d9cdaf0fc1a9afa6beb973ddfe2e8723cbe0b4acb"
+ },
+ {
+  "clip": "aishell-084",
+  "place": [
+   0,
+   10,
+   46
+  ],
+  "reference": "住宅成为全国房地产销售金额唯一增长的板块",
+  "seconds": 5.74,
+  "speaker": "S0767",
+  "sha256": "be55739dc84bdbd6fad313410d28cb54336b8020697ff4fd12966a899822dbb1"
+ },
+ {
+  "clip": "aishell-085",
+  "place": [
+   0,
+   10,
+   48
+  ],
+  "reference": "德佑链家市场研究部总监陆骑麟表示",
+  "seconds": 5.31,
+  "speaker": "S0767",
+  "sha256": "0fc65f355b52870475a51ce26e275ba5211250ab282a43b5e3d9096b189b20f4"
+ },
+ {
+  "clip": "aishell-086",
+  "place": [
+   0,
+   10,
+   49
+  ],
+  "reference": "全国房地产开发投资增速仍然延续了增速放缓的渠势",
+  "seconds": 6.88,
+  "speaker": "S0767",
+  "sha256": "d363eea4c96c73fed0a6313ecac6e21956bb7cdc3b8e1a371e4c458ef0bf6e45"
+ },
+ {
+  "clip": "aishell-087",
+  "place": [
+   0,
+   10,
+   72
+  ],
+  "reference": "房企在一线城市拿地的热情还将提高",
+  "seconds": 5.51,
+  "speaker": "S0767",
+  "sha256": "b58f1338e2f6c2148d7e7cf051e7ca2ed8c3732c5774ce7c4ac70381905ccb73"
+ },
+ {
+  "clip": "aishell-088",
+  "place": [
+   0,
+   10,
+   80
+  ],
+  "reference": "中原地产首席分析师张大伟认为",
+  "seconds": 4.18,
+  "speaker": "S0767",
+  "sha256": "6b7107766a1b128700c3e76a977068ed2278b67b1442c15bb87a987d9d351d98"
+ },
+ {
+  "clip": "aishell-089",
+  "place": [
+   0,
+   10,
+   81
+  ],
+  "reference": "住宅市场交易明显升温",
+  "seconds": 3.6,
+  "speaker": "S0767",
+  "sha256": "194ec0962e8e58e2406e8a2170a596e6b974b6c0e19f9548eb73efafdd391326"
+ },
+ {
+  "clip": "aishell-090",
+  "place": [
+   0,
+   10,
+   82
+  ],
+  "reference": "迅速带动一线城市土地市场的整体成交",
+  "seconds": 4.7,
+  "speaker": "S0767",
+  "sha256": "89c4facd56b26ccc296e145dd234f08bff6212802dd1ee9a5d5a1c057bb88377"
+ },
+ {
+  "clip": "aishell-091",
+  "place": [
+   0,
+   10,
+   85
+  ],
+  "reference": "在整体市场供大于求区域分化严重的情况下",
+  "seconds": 6.15,
+  "speaker": "S0767",
+  "sha256": "e28339bd2f02e1063958011448015ca6f2e93d6c307dae3a2ad8385d1bedd5f9"
+ },
+ {
+  "clip": "aishell-092",
+  "place": [
+   0,
+   10,
+   90
+  ],
+  "reference": "平均溢价率较低",
+  "seconds": 2.83,
+  "speaker": "S0767",
+  "sha256": "9417a8c61d2703cefd8acaaeb743047c21b2e415bc931c0d6779c84b1687e6de"
+ },
+ {
+  "clip": "aishell-093",
+  "place": [
+   0,
+   10,
+   93
+  ],
+  "reference": "一线城市住宅用地的低价不断抬升",
+  "seconds": 4.9,
+  "speaker": "S0767",
+  "sha256": "381c204dbc225b8fe60713c784c219939b503457559e29f98cdb5d26ba91fd05"
+ },
+ {
+  "clip": "aishell-094",
+  "place": [
+   0,
+   10,
+   94
+  ],
+  "reference": "北京等城市在土地出让中",
+  "seconds": 3.82,
+  "speaker": "S0767",
+  "sha256": "c4b4d84970df8bbc805804498e7d885d68ec8b7d45e914ef63d6ced7362becd2"
+ },
+ {
+  "clip": "aishell-095",
+  "place": [
+   0,
+   10,
+   97
+  ],
+  "reference": "我们立即与云投集团进行了沟通",
+  "seconds": 5.34,
+  "speaker": "S0767",
+  "sha256": "bf01057633adb21cabc51c0b42bd21d7df882ac323c132b0f9c39b7531fee7d7"
+ },
+ {
+  "clip": "aishell-096",
+  "place": [
+   0,
+   12,
+   1
+  ],
+  "reference": "今年初也在原来厂里新增了生产线",
+  "seconds": 5.77,
+  "speaker": "S0767",
+  "sha256": "fd0188892cab16112e43a91820a374a8565556b8a8b22a751d8fe1f2a1d2d5d6"
+ },
+ {
+  "clip": "aishell-097",
+  "place": [
+   0,
+   12,
+   7
+  ],
+  "reference": "公司目前看好锂电池行业的发展渠势",
+  "seconds": 4.69,
+  "speaker": "S0767",
+  "sha256": "d460ffcee4c1050118ace7f53071b985a5a842f99138d163328ee56803d14f9a"
+ },
+ {
+  "clip": "aishell-098",
+  "place": [
+   0,
+   12,
+   11
+  ],
+  "reference": "包括管理人员等并不会因为新增生产线而增加",
+  "seconds": 6.0,
+  "speaker": "S0767",
+  "sha256": "a26ba5071ff7ab0431c2cd864fdcf3d2b0bd8a7a9dffa12514a6e5233f074aa5"
+ },
+ {
+  "clip": "aishell-099",
+  "place": [
+   0,
+   12,
+   17
+  ],
+  "reference": "上述成飞集成人士告诉记者",
+  "seconds": 3.93,
+  "speaker": "S0767",
+  "sha256": "87b7b064c575691527c03333ec064ccf0b8aa1135fe3dcfbef48678742827e8d"
+ },
+ {
+  "clip": "aishell-100",
+  "place": [
+   0,
+   12,
+   51
+  ],
+  "reference": "每人分别完成一英里即约一点六公里的路程",
+  "seconds": 5.29,
+  "speaker": "S0767",
+  "sha256": "229aabbde7004b0db47310b074e34af936c242249508c8c3b40162687d100bd4"
+ },
+ {
+  "clip": "aishell-101",
+  "place": [
+   0,
+   12,
+   57
+  ],
+  "reference": "这一项目将为神农架林区的孩子筹建开放式体育空间",
+  "seconds": 6.49,
+  "speaker": "S0767",
+  "sha256": "c81d78dee054d7949e1fe5b037b98431df3df8334cef9c1f00ff05f7521495ee"
+ },
+ {
+  "clip": "aishell-102",
+  "place": [
+   0,
+   12,
+   63
+  ],
+  "reference": "这其中一位身材高挑的女孩子颇为引人关注",
+  "seconds": 5.22,
+  "speaker": "S0767",
+  "sha256": "b9af6078f4122cad6df72583983115aefd01d8d062cab0163bf12f1c85cd651b"
+ },
+ {
+  "clip": "aishell-103",
+  "place": [
+   0,
+   12,
+   65
+  ],
+  "reference": "我觉得这冠军来之不易",
+  "seconds": 3.23,
+  "speaker": "S0767",
+  "sha256": "a9e9f09401fb5217680b9f94a0185d90b81840cf7172b9f37a09b9f8f0dfcab2"
+ },
+ {
+  "clip": "aishell-104",
+  "place": [
+   0,
+   12,
+   70
+  ],
+  "reference": "那就是姑娘们高举起惠若琪徐云丽和杨方旭的球衣",
+  "seconds": 7.62,
+  "speaker": "S0767",
+  "sha256": "ccf057d8647a8d1d552c550a1c12591241781e7d29c8aeb81125f5b60ff1279e"
+ },
+ {
+  "clip": "aishell-105",
+  "place": [
+   0,
+   12,
+   82
+  ],
+  "reference": "新一轮激战烽火即将炽烈点燃",
+  "seconds": 5.79,
+  "speaker": "S0767",
+  "sha256": "f11c3264f924f0a457755c10eea088f51a2429530377a59bc9845871f26b26b2"
+ },
+ {
+  "clip": "aishell-106",
+  "place": [
+   0,
+   12,
+   88
+  ],
+  "reference": "最终又确定为科林哈迪",
+  "seconds": 4.18,
+  "speaker": "S0767",
+  "sha256": "b8c7b439497e74993ee703645c2a5ade10c17da2cac211e39724b3bb549f4887"
+ },
+ {
+  "clip": "aishell-107",
+  "place": [
+   0,
+   12,
+   96
+  ],
+  "reference": "搜狐娱乐讯据香港明晚九月十日报道",
+  "seconds": 5.23,
+  "speaker": "S0767",
+  "sha256": "fa5dd2db56a0442b46cbf29dacd95987b103c2197d14d389b52b20760c6ffda0"
+ },
+ {
+  "clip": "aishell-108",
+  "place": [
+   0,
+   14,
+   10
+  ],
+  "reference": "龙湖即以低价五点五亿元拿地",
+  "seconds": 5.98,
+  "speaker": "S0768",
+  "sha256": "ff3e5a386fac524e5a60ec85a303d5713d620d598a55185572e0f54850d0b345"
+ },
+ {
+  "clip": "aishell-109",
+  "place": [
+   0,
+   14,
+   11
+  ],
+  "reference": "楼面价折合约一万元每平方米",
+  "seconds": 5.32,
+  "speaker": "S0768",
+  "sha256": "61385843cce5a8993d55e4cf6a7fa65daa9f539d2d6ac4afd331459424d44d6c"
+ },
+ {
+  "clip": "aishell-110",
+  "place": [
+   0,
+   14,
+   17
+  ],
+  "reference": "并不代表全年土地市场行情走低",
+  "seconds": 5.0,
+  "speaker": "S0768",
+  "sha256": "a10a01d16235d58042249539d5f4f25cb26c11c38a257d1a4ba91e2aad6eefb8"
+ },
+ {
+  "clip": "aishell-111",
+  "place": [
+   0,
+   14,
+   37
+  ],
+  "reference": "据记者从多个渠道了解",
+  "seconds": 4.0,
+  "speaker": "S0768",
+  "sha256": "68cd8a32c24810ea2adc59050d1cc8dcedd169db6cb1801b732097a083c4367c"
+ },
+ {
+  "clip": "aishell-112",
+  "place": [
+   0,
+   14,
+   41
+  ],
+  "reference": "实践技能操作和面试类考试科目",
+  "seconds": 6.43,
+  "speaker": "S0768",
+  "sha256": "018fe788e5eda74a2c5ee9128ad6578c7848fff32bfe238b0e62366450fd80f6"
+ },
+ {
+  "clip": "aishell-113",
+  "place": [
+   0,
+   14,
+   42
+  ],
+  "reference": "考试过程需要消耗相关材料或需聘请专业面试考官的",
+  "seconds": 10.14,
+  "speaker": "S0768",
+  "sha256": "cb40d6d788b3edc0796b3ffe438e13be8e80f48f79d71bd25d3f5588a0235ee3"
+ },
+ {
+  "clip": "aishell-114",
+  "place": [
+   0,
+   14,
+   49
+  ],
+  "reference": "改革将对考试单位的费用支出形成倒逼机制",
+  "seconds": 6.59,
+  "speaker": "S0768",
+  "sha256": "943efbc682e83f3706d9a8922a4d6b33285d6c8f09d99e944aa700067181b904"
+ },
+ {
+  "clip": "aishell-115",
+  "place": [
+   0,
+   14,
+   54
+  ],
+  "reference": "目前我国出现政府性债务违约可能性并不大",
+  "seconds": 7.06,
+  "speaker": "S0765",
+  "sha256": "1caf9ce2f994718981548a0cfa374d2ec55c098445f4bca34d73543484b103c6"
+ },
+ {
+  "clip": "aishell-116",
+  "place": [
+   0,
+   14,
+   77
+  ],
+  "reference": "不能简单地用寅吃卯粮来作价值判断",
+  "seconds": 6.96,
+  "speaker": "S0765",
+  "sha256": "837b1e3c4650c4d9dd9fe2b0a447b8e8e896676e70fc9650b034ae48b7644233"
+ },
+ {
+  "clip": "aishell-117",
+  "place": [
+   0,
+   14,
+   79
+  ],
+  "reference": "关键是要把投资规模和债务规模",
+  "seconds": 5.09,
+  "speaker": "S0765",
+  "sha256": "4253e741266585667cf955da0d3c002a0dcbc57bb50da78737fdd522c51277fa"
+ },
+ {
+  "clip": "aishell-118",
+  "place": [
+   0,
+   14,
+   80
+  ],
+  "reference": "控制在合理的范围内",
+  "seconds": 3.41,
+  "speaker": "S0765",
+  "sha256": "124118b630d72ecc0593b972914041ad6b9b987dd7b07aabd348317d17d0f529"
+ },
+ {
+  "clip": "aishell-119",
+  "place": [
+   0,
+   14,
+   86
+  ],
+  "reference": "审计署的审计结论表明",
+  "seconds": 5.0,
+  "speaker": "S0765",
+  "sha256": "2ae48688394dab0fdfb819654703dbb8cb6a6e698da3d55faaaf9d561be2cc66"
+ },
+ {
+  "clip": "aishell-120",
+  "place": [
+   0,
+   16,
+   11
+  ],
+  "reference": "他是否接受外卡参赛要视情况而定",
+  "seconds": 7.25,
+  "speaker": "S0768",
+  "sha256": "ed7034089987fea3a68ccd4beaa0e4fda5b3400085ce7edc62a204bda0301241"
+ },
+ {
+  "clip": "aishell-121",
+  "place": [
+   0,
+   16,
+   22
+  ],
+  "reference": "一百一十米栏马特里亚斯布赫雷尔",
+  "seconds": 6.31,
+  "speaker": "S0768",
+  "sha256": "a0ba393776bca4a47d0fa76681c602fd926f2cad08c043ad0f09e569af0c6962"
+ },
+ {
+  "clip": "aishell-122",
+  "place": [
+   0,
+   16,
+   33
+  ],
+  "reference": "五零千米竞走卡尔多赫曼",
+  "seconds": 5.3,
+  "speaker": "S0768",
+  "sha256": "b8c6f7561bcca536fec19760ed3f40199fbce48e525fac31f3d2a1f51afcc75b"
+ },
+ {
+  "clip": "aishell-123",
+  "place": [
+   0,
+   16,
+   38
+  ],
+  "reference": "一百米莱贝卡哈塞",
+  "seconds": 4.89,
+  "speaker": "S0768",
+  "sha256": "53559bc99ae7f344c382fdf2e0056bd59ad8c857d2e285e1e00426e12f2e0353"
+ },
+ {
+  "clip": "aishell-124",
+  "place": [
+   0,
+   16,
+   39
+  ],
+  "reference": "吉娜卢克肯科姆普尔",
+  "seconds": 5.34,
+  "speaker": "S0768",
+  "sha256": "3cfcf775a9fce95a9bc1fed193b5113c7d0a043a0ea789fb9df0d215e97f162d"
+ },
+ {
+  "clip": "aishell-125",
+  "place": [
+   0,
+   16,
+   41
+  ],
+  "reference": "这部命运多旭的电影",
+  "seconds": 4.93,
+  "speaker": "S0768",
+  "sha256": "9562520945963fd9d3e518f58a6ad6ddf331d2d2ccf0523195e6997800552006"
+ },
+ {
+  "clip": "aishell-126",
+  "place": [
+   0,
+   16,
+   48
+  ],
+  "reference": "称哈哈哈性感的不要不要的",
+  "seconds": 4.7,
+  "speaker": "S0768",
+  "sha256": "4454d0ceb0936d9689780af25e72c213a9b3601838661183535910299c054a47"
+ },
+ {
+  "clip": "aishell-127",
+  "place": [
+   0,
+   16,
+   49
+  ],
+  "reference": "自小卖得一脸好萌",
+  "seconds": 4.16,
+  "speaker": "S0768",
+  "sha256": "6840a266fedf537303fbec524eed2b86689c2cf7b9dfce08ae3909a758c7f147"
+ },
+ {
+  "clip": "aishell-128",
+  "place": [
+   0,
+   16,
+   68
+  ],
+  "reference": "村书记被村民驾车撞倒身亡肇事者已被刑拘",
+  "seconds": 9.25,
+  "speaker": "S0768",
+  "sha256": "e70f94b5ba0d96d7ec42f1174cc40fc91cc950a4a8147258fec8251a14d38dd3"
+ },
+ {
+  "clip": "aishell-129",
+  "place": [
+   0,
+   16,
+   74
+  ],
+  "reference": "案件正在进一步调查中",
+  "seconds": 3.67,
+  "speaker": "S0768",
+  "sha256": "55dad1f1790f693d14c751c1d8afd4d269941fa9bb2e7ffc4d9393bba57f5e4d"
+ },
+ {
+  "clip": "aishell-130",
+  "place": [
+   0,
+   16,
+   75
+  ],
+  "reference": "村书记骗补助被判一一年受审辩称不了解政策",
+  "seconds": 10.87,
+  "speaker": "S0768",
+  "sha256": "6348342ce52309f49e2629651ac6a326d5cc4800bae5863c86287ac2d53a929e"
+ },
+ {
+  "clip": "aishell-131",
+  "place": [
+   0,
+   18,
+   4
+  ],
+  "reference": "债券发行人是优质的",
+  "seconds": 2.99,
+  "speaker": "S0766",
+  "sha256": "88355b66f4c3562a3f21e4b0682faa93ebcc63f4129ecd37adf03c70c77cf9b8"
+ },
+ {
+  "clip": "aishell-132",
+  "place": [
+   0,
+   18,
+   6
+  ],
+  "reference": "投资者对城投债券风险表现出的恐慌",
+  "seconds": 5.35,
+  "speaker": "S0766",
+  "sha256": "8f9ae6c4da57130ee5f3c245b2b78e556c83cbae8cf11a2511ae9016cd829d55"
+ },
+ {
+  "clip": "aishell-133",
+  "place": [
+   0,
+   18,
+   7
+  ],
+  "reference": "加强城投债监管完善制度建设",
+  "seconds": 5.16,
+  "speaker": "S0766",
+  "sha256": "30701ba183f3f010f221aa7d2624602589c1a169f195b894b72786cd5a8966ce"
+ },
+ {
+  "clip": "aishell-134",
+  "place": [
+   0,
+   18,
+   11
+  ],
+  "reference": "地方投融资平台公司通过发行债券进行融资",
+  "seconds": 5.99,
+  "speaker": "S0766",
+  "sha256": "7e2715647b7945f3f3f85118274ee1f27513b86e54e06965e26380eb0158a238"
+ },
+ {
+  "clip": "aishell-135",
+  "place": [
+   0,
+   18,
+   15
+  ],
+  "reference": "我委核准发行的企业债券累计为七千亿元",
+  "seconds": 5.88,
+  "speaker": "S0766",
+  "sha256": "112096580646f20651fae2a2065dd5848c00cad3aabc5ef17425284cf8106d56"
+ },
+ {
+  "clip": "aishell-136",
+  "place": [
+   0,
+   18,
+   18
+  ],
+  "reference": "城投债券的发行有比较严格的条件",
+  "seconds": 4.41,
+  "speaker": "S0766",
+  "sha256": "1c1a121ca328510507272a7f3ed9f4809d1919ea6b0e5f62a95abfdbc7f788f0"
+ },
+ {
+  "clip": "aishell-137",
+  "place": [
+   0,
+   18,
+   22
+  ],
+  "reference": "地震灾后重建等领域",
+  "seconds": 3.35,
+  "speaker": "S0766",
+  "sha256": "782d0840e85343073901d33f713052ea5e1b9e5472a403954f5ce5c3e2c1b547"
+ },
+ {
+  "clip": "aishell-138",
+  "place": [
+   0,
+   18,
+   31
+  ],
+  "reference": "我看了以后很受震动",
+  "seconds": 3.34,
+  "speaker": "S0766",
+  "sha256": "e4a9011327e1886f78dfc032483d6d9449f8782b42ccbf17bf60f950e03c0c48"
+ },
+ {
+  "clip": "aishell-139",
+  "place": [
+   0,
+   18,
+   36
+  ],
+  "reference": "我们对城投债券发行人的审核一直是比较严格的",
+  "seconds": 5.7,
+  "speaker": "S0766",
+  "sha256": "995ddf8aa7493a964cbe150dd47930fec23a0efb0b5db67acdd9d9f4480fb1ca"
+ },
+ {
+  "clip": "aishell-140",
+  "place": [
+   0,
+   18,
+   41
+  ],
+  "reference": "才能申请发行城投债券",
+  "seconds": 3.45,
+  "speaker": "S0766",
+  "sha256": "f8bc5e0b3820646132fbb99429023a256c80aed1371194b7aa47d22efcc62506"
+ },
+ {
+  "clip": "aishell-141",
+  "place": [
+   0,
+   18,
+   42
+  ],
+  "reference": "就不得再通过发行城投债券新增政府性债务",
+  "seconds": 6.04,
+  "speaker": "S0766",
+  "sha256": "84406ebc13e8d6413a3c983d5d89c54d59375b9366bb61c2ebcdbabfd08b6876"
+ },
+ {
+  "clip": "aishell-142",
+  "place": [
+   0,
+   18,
+   48
+  ],
+  "reference": "为了控制地方政府本届发债下届还钱的道德风险",
+  "seconds": 6.58,
+  "speaker": "S0766",
+  "sha256": "8c245f2c540e1fe98d27c47c30c3220cf972e1f332d492db1b26de7d87a82c95"
+ },
+ {
+  "clip": "aishell-143",
+  "place": [
+   0,
+   18,
+   52
+  ],
+  "reference": "有媒体报道了云投集团等发债企业转移核心资产",
+  "seconds": 6.21,
+  "speaker": "S0766",
+  "sha256": "f0dff14baf91b01bb2f1fe48e39a7841bd4a5a23cc0185a61b4cc3544f5a9c2c"
+ },
+ {
+  "clip": "aishell-144",
+  "place": [
+   0,
+   18,
+   56
+  ],
+  "reference": "更好地保护债券投资人的利益",
+  "seconds": 4.48,
+  "speaker": "S0766",
+  "sha256": "05c12d9b4f8627033856d95d3f90a96e21aa30f58599e5129650d7d149c321dc"
+ },
+ {
+  "clip": "aishell-145",
+  "place": [
+   0,
+   18,
+   58
+  ],
+  "reference": "但吃下去的药能否真正作用到病灶就很难说了",
+  "seconds": 5.8,
+  "speaker": "S0769",
+  "sha256": "afabf1a871c1923d2ba017502a457c5b13be53e1635702f390aa25063a20495e"
+ },
+ {
+  "clip": "aishell-146",
+  "place": [
+   0,
+   18,
+   62
+  ],
+  "reference": "当它进入动物胃部时",
+  "seconds": 3.4,
+  "speaker": "S0769",
+  "sha256": "9a58f1c206bd231e1f698f44948a63e7e318befc69cfca9c30f4dbb75b6ecafe"
+ },
+ {
+  "clip": "aishell-147",
+  "place": [
+   0,
+   18,
+   63
+  ],
+  "reference": "锌就会与胃酸发生反应",
+  "seconds": 3.85,
+  "speaker": "S0769",
+  "sha256": "ae8ad81be35fc131ff511d785403548efebfcd7e2e4271ebdfa897bba793057e"
+ },
+ {
+  "clip": "aishell-148",
+  "place": [
+   0,
+   18,
+   71
+  ],
+  "reference": "苹果公司也在第一时间发布官方声明",
+  "seconds": 4.88,
+  "speaker": "S0769",
+  "sha256": "05b631c69637f6b6da83ba0c5d27e93e5adad5ef33f3facc5993605dbcebdcb6"
+ },
+ {
+  "clip": "aishell-149",
+  "place": [
+   0,
+   18,
+   75
+  ],
+  "reference": "企业用户在安装定制应用程序时",
+  "seconds": 5.26,
+  "speaker": "S0769",
+  "sha256": "b220f91e1874a8553082ffb9765145c54da7ccc6cae5225a0091ad455e159997"
+ },
+ {
+  "clip": "aishell-150",
+  "place": [
+   0,
+   18,
+   79
+  ],
+  "reference": "据新华社电印度官员透露",
+  "seconds": 3.81,
+  "speaker": "S0769",
+  "sha256": "ae391c480585d7456d8de0bc685dac862670621b32310e4dd2f0769c3122635a"
+ },
+ {
+  "clip": "aishell-151",
+  "place": [
+   0,
+   18,
+   82
+  ],
+  "reference": "印度斯坦时报二十四日援引消息人士的话报道",
+  "seconds": 5.86,
+  "speaker": "S0769",
+  "sha256": "7d09ba570c3c3fff3ada454c1c62ab1c25cb17a9beebcedbead781afb526aefd"
+ },
+ {
+  "clip": "aishell-152",
+  "place": [
+   0,
+   18,
+   92
+  ],
+  "reference": "美国航空环境公司停止生产大鸦无人机后",
+  "seconds": 5.39,
+  "speaker": "S0769",
+  "sha256": "58f99b2bc3a8658c15451beb3d4a9143d9ddb65a3cd0206de97c86c4d333013e"
+ },
+ {
+  "clip": "aishell-153",
+  "place": [
+   0,
+   18,
+   93
+  ],
+  "reference": "印方工厂将继续完成剩馀订单",
+  "seconds": 4.58,
+  "speaker": "S0769",
+  "sha256": "2d4e011fc1acdc4a5fbfaa5a511b0d24ad36123a8d37cf5a2c8019f11135c531"
+ },
+ {
+  "clip": "aishell-154",
+  "place": [
+   0,
+   20,
+   3
+  ],
+  "reference": "谢霆锋妹妹谢婷婷在微博晒出与父亲合影",
+  "seconds": 6.03,
+  "speaker": "S0769",
+  "sha256": "71d309dd5961be5a41a9436f99764de1360fe0d5aa239e4b30de918a5cda17cd"
+ },
+ {
+  "clip": "aishell-155",
+  "place": [
+   0,
+   20,
+   13
+  ],
+  "reference": "谢婷婷为服装拍摄时装宣传照",
+  "seconds": 5.03,
+  "speaker": "S0769",
+  "sha256": "f6ea2e69ad32aec4b7d467d7354824b19a97d8b91954203e6330b6afdd907390"
+ },
+ {
+  "clip": "aishell-156",
+  "place": [
+   0,
+   20,
+   27
+  ],
+  "reference": "乡间公路也就四米宽",
+  "seconds": 3.82,
+  "speaker": "S0769",
+  "sha256": "a7bb699044037bfa2f230f345f1a3a3393843fa61f28095e70ef536a379fb26b"
+ },
+ {
+  "clip": "aishell-157",
+  "place": [
+   0,
+   20,
+   33
+  ],
+  "reference": "犯罪嫌疑人刘德怀等六人被刑拘",
+  "seconds": 4.58,
+  "speaker": "S0769",
+  "sha256": "017bc69954db423f88dd55bb4028ef7e084ff308165f2f88480c22246cf8eaaf"
+ },
+ {
+  "clip": "aishell-158",
+  "place": [
+   0,
+   20,
+   37
+  ],
+  "reference": "天上掉下一块重约十几斤的冰块",
+  "seconds": 4.72,
+  "speaker": "S0769",
+  "sha256": "079fa87037aeb7885efb15cdae21dbb3e08a5f82d294ff8c9cbd9ab165052ca8"
+ },
+ {
+  "clip": "aishell-159",
+  "place": [
+   0,
+   20,
+   51
+  ],
+  "reference": "该村村民黎胜明向楚天快报求助",
+  "seconds": 5.37,
+  "speaker": "S0769",
+  "sha256": "5a0d0377748271edda57a69d9b1fdad72fda34eab59ddd7334382504fb359550"
+ },
+ {
+  "clip": "aishell-160",
+  "place": [
+   0,
+   20,
+   58
+  ],
+  "reference": "图为时上集镇派出所",
+  "seconds": 3.68,
+  "speaker": "S0769",
+  "sha256": "ded779c318c83606f27fb0ce655ef3c976bb7c6aac51b6bb2cd81c1751c0332a"
+ },
+ {
+  "clip": "aishell-161",
+  "place": [
+   0,
+   20,
+   72
+  ],
+  "reference": "强化媒体根据群众举报开展调查采访和舆论监督",
+  "seconds": 6.13,
+  "speaker": "S0769",
+  "sha256": "940b36e01e610ad9f0f1a04d9e16f1951f9e380f22ded012f1c9b467cc2ce08a"
+ },
+ {
+  "clip": "aishell-162",
+  "place": [
+   0,
+   20,
+   96
+  ],
+  "reference": "保利地产开始进军成都珠海",
+  "seconds": 6.12,
+  "speaker": "S0770",
+  "sha256": "4aae5a35df42c97f73f139d57e6243ff5bf353d7e8277da55f5c594396ebadc1"
+ },
+ {
+  "clip": "aishell-163",
+  "place": [
+   0,
+   20,
+   99
+  ],
+  "reference": "在房企扎堆一二线城市时",
+  "seconds": 5.58,
+  "speaker": "S0770",
+  "sha256": "83a9e36b50587ff63586742bf54794c2647100c78efc4158aea9a4902c4c7cea"
+ },
+ {
+  "clip": "aishell-164",
+  "place": [
+   0,
+   22,
+   2
+  ],
+  "reference": "各地要按照天然气利用优先顺序加强需求侧管理",
+  "seconds": 9.34,
+  "speaker": "S0770",
+  "sha256": "c8c347476380b42bcba87ef9812fabe31dcf45b6c090bdf0c7bb5fb19870fddf"
+ },
+ {
+  "clip": "aishell-165",
+  "place": [
+   0,
+   22,
+   16
+  ],
+  "reference": "该应用交付网络在整个榜单中位居第四",
+  "seconds": 8.64,
+  "speaker": "S0770",
+  "sha256": "ee3351bf5d973919cbfd219770c5eec2def21fb3d9d3decacc041e9533fa4d27"
+ },
+ {
+  "clip": "aishell-166",
+  "place": [
+   0,
+   22,
+   23
+  ],
+  "reference": "都是该公司的强心剂",
+  "seconds": 3.69,
+  "speaker": "S0770",
+  "sha256": "2c54f25e471e7cf87c6182231b2b6ce5fbf3f824269ac0f6fb8348174cac89c0"
+ },
+ {
+  "clip": "aishell-167",
+  "place": [
+   0,
+   22,
+   25
+  ],
+  "reference": "作为全球最大的职业社交网站",
+  "seconds": 4.85,
+  "speaker": "S0770",
+  "sha256": "ed0063d1e5765834f49dc0f48cdfbe70b4a12780ed739650768b2588871fd4e9"
+ },
+ {
+  "clip": "aishell-168",
+  "place": [
+   0,
+   22,
+   26
+  ],
+  "reference": "领英在榜单上的成绩也是相当不错的",
+  "seconds": 6.58,
+  "speaker": "S0770",
+  "sha256": "c4a15d978010e265369f1bc41c874de5d6afc8c86c1839d60549686cad85eb64"
+ },
+ {
+  "clip": "aishell-169",
+  "place": [
+   0,
+   22,
+   40
+  ],
+  "reference": "某个银行的系统采购",
+  "seconds": 3.82,
+  "speaker": "S0770",
+  "sha256": "42ca6bb906df6346400e52b829677cf878ec388df07e270458d482400116a283"
+ },
+ {
+  "clip": "aishell-170",
+  "place": [
+   0,
+   22,
+   50
+  ],
+  "reference": "在国内四大厂商浪潮华为联想曙光中",
+  "seconds": 8.4,
+  "speaker": "S0770",
+  "sha256": "7f0295946546584ba4493cd4982fafa0b89c8088b018836091c7f3db5872cf7a"
+ },
+ {
+  "clip": "aishell-171",
+  "place": [
+   0,
+   22,
+   51
+  ],
+  "reference": "浪潮的特点在于定制化策略",
+  "seconds": 4.91,
+  "speaker": "S0770",
+  "sha256": "4402cdb07809a1c5425d86cbe07d30f9703874311a2ba399bfa10734ec3314f3"
+ },
+ {
+  "clip": "aishell-172",
+  "place": [
+   0,
+   22,
+   55
+  ],
+  "reference": "其中浪潮达到了百分之六十的市场占有率",
+  "seconds": 6.59,
+  "speaker": "S0770",
+  "sha256": "360f180817e3254c1912a04dfd460dfbe51cdd1935f0fc577e96bc13181276ba"
+ },
+ {
+  "clip": "aishell-173",
+  "place": [
+   0,
+   22,
+   57
+  ],
+  "reference": "宽带和服务器的采购量也水涨船高",
+  "seconds": 5.43,
+  "speaker": "S0770",
+  "sha256": "95287fed91cf7f2daf5acd1a055cf062f8bcd9629320cb5862bb66bdaa55ac17"
+ },
+ {
+  "clip": "aishell-174",
+  "place": [
+   0,
+   22,
+   61
+  ],
+  "reference": "很多服务器厂商进入做一两年",
+  "seconds": 6.65,
+  "speaker": "S0770",
+  "sha256": "a02774cd13ef9173ccf1920bc4ca3c98904c6d2c53e5439b598716997cbe0ee3"
+ },
+ {
+  "clip": "aishell-175",
+  "place": [
+   0,
+   22,
+   67
+  ],
+  "reference": "浪潮集团与海关总署启动战略合作",
+  "seconds": 6.28,
+  "speaker": "S0770",
+  "sha256": "3d5a4dc600240bbf3f65f67864afc21998b004cb02b750cf2b1768d033098807"
+ },
+ {
+  "clip": "aishell-176",
+  "place": [
+   0,
+   22,
+   78
+  ],
+  "reference": "他在为此时刻准备着",
+  "seconds": 4.25,
+  "speaker": "S0770",
+  "sha256": "6ec769eab8fcabd3c1213e47ae4a689014601abf6b69187cefcd8cfe0e0be3e4"
+ },
+ {
+  "clip": "aishell-177",
+  "place": [
+   0,
+   22,
+   81
+  ],
+  "reference": "但现在的生活已经进入了准退役状态",
+  "seconds": 6.08,
+  "speaker": "S0770",
+  "sha256": "c1afdd360aec1f67a0650430f64223e177fb2dac5bb6dc8cac3cabe3138dd18c"
+ },
+ {
+  "clip": "aishell-178",
+  "place": [
+   0,
+   22,
+   92
+  ],
+  "reference": "一方面是他们从事花样滑冰二零多年",
+  "seconds": 6.82,
+  "speaker": "S0770",
+  "sha256": "0a39fdecc4e519d72e1be71a61359fa27c81f24926a904c1dd66220aefe4c885"
+ },
+ {
+  "clip": "aishell-179",
+  "place": [
+   1,
+   0,
+   1
+  ],
+  "reference": "这些出路也是中国运动员比较常见的退役选择",
+  "seconds": 7.25,
+  "speaker": "S0770",
+  "sha256": "8943fc7cffb304c057318a9f5cdfb73c42103d241c853ed8749d95fadbbbdf6a"
+ },
+ {
+  "clip": "aishell-180",
+  "place": [
+   1,
+   0,
+   2
+  ],
+  "reference": "但庞清和佟健并不愿意随遇而安地安排自己的后半生",
+  "seconds": 8.27,
+  "speaker": "S0770",
+  "sha256": "88fca77a67c880429cbae68fbd5bf849edbab036517564860525a67f30a4ff7e"
+ },
+ {
+  "clip": "aishell-181",
+  "place": [
+   1,
+   0,
+   3
+  ],
+  "reference": "自己和庞清曾在赛场上努力地追求优秀更优秀",
+  "seconds": 8.32,
+  "speaker": "S0770",
+  "sha256": "bf96be959aefb05453042ab5fd80c1c74a11bfd949ff08b7a6b1973af0afac0b"
+ },
+ {
+  "clip": "aishell-182",
+  "place": [
+   1,
+   0,
+   35
+  ],
+  "reference": "同场更有两个神秘嘉宾",
+  "seconds": 4.25,
+  "speaker": "S0770",
+  "sha256": "7ccce920fd5880ac643283cea32f38789cfdf80e1e7c2f6a2b6da9adbba53f48"
+ },
+ {
+  "clip": "aishell-183",
+  "place": [
+   1,
+   0,
+   39
+  ],
+  "reference": "只有他们才知道",
+  "seconds": 2.48,
+  "speaker": "S0770",
+  "sha256": "a83747380419118fabc9a35a59dc0a9c0e75b26b7fd82974cdfc2d5c8eb74dcb"
+ },
+ {
+  "clip": "aishell-184",
+  "place": [
+   1,
+   0,
+   41
+  ],
+  "reference": "节目推出至今收视很高",
+  "seconds": 3.5,
+  "speaker": "S0770",
+  "sha256": "f19584444cd568452c85a53b931427e397f55accb72a466440b4f52611383749"
+ },
+ {
+  "clip": "aishell-185",
+  "place": [
+   1,
+   0,
+   47
+  ],
+  "reference": "怎料无心说话却一语成谶",
+  "seconds": 6.75,
+  "speaker": "S0770",
+  "sha256": "db48365797c1c2b86ef56f84a29e9ff12ef44df32b41975cb6a5bf975554169f"
+ },
+ {
+  "clip": "aishell-186",
+  "place": [
+   1,
+   0,
+   48
+  ],
+  "reference": "经兴安县人大常委会许可",
+  "seconds": 4.67,
+  "speaker": "S0770",
+  "sha256": "ba1cc5528081c6f09439a04fda0de7e31f2dd08a9a37cc51e50e3f7bdebee500"
+ },
+ {
+  "clip": "aishell-187",
+  "place": [
+   1,
+   0,
+   58
+  ],
+  "reference": "当地村民孙秋英在自家门口因是否垫路与邻居产生争执",
+  "seconds": 10.36,
+  "speaker": "S0770",
+  "sha256": "cf17754699d30d04607f7a29127fbc85b82ac28add7a5f2e5ffed7d03f2d687e"
+ },
+ {
+  "clip": "aishell-188",
+  "place": [
+   1,
+   0,
+   76
+  ],
+  "reference": "地头边的一间平房也被夷为平地",
+  "seconds": 4.99,
+  "speaker": "S0770",
+  "sha256": "726cbd71cba1f5fd811c9283fa6b1e1e94a403502ee91e66cbd18781bff2aac6"
+ },
+ {
+  "clip": "aishell-189",
+  "place": [
+   1,
+   0,
+   90
+  ],
+  "reference": "村民为多拿补偿在拆迁前突击装修全用劣质建材",
+  "seconds": 11.18,
+  "speaker": "S0770",
+  "sha256": "88de6fab7604f51bc5cb49fada83392ace560b77ec75bc90678d7d7f1adfca92"
+ },
+ {
+  "clip": "aishell-190",
+  "place": [
+   1,
+   0,
+   93
+  ],
+  "reference": "为了一名坠入废井的男童",
+  "seconds": 4.67,
+  "speaker": "S0770",
+  "sha256": "96ad960a0b0ec54cc0bf0fc5c1ded9d4639c77122a30fba00266a63ebe51c42f"
+ },
+ {
+  "clip": "aishell-191",
+  "place": [
+   1,
+   0,
+   95
+  ],
+  "reference": "第一个下井救人的大叔却再也没能爬上来",
+  "seconds": 6.03,
+  "speaker": "S0770",
+  "sha256": "8a491615db48174d23926e8f48f5077779bb4ab7847a526fe682845a49018b8e"
+ },
+ {
+  "clip": "aishell-192",
+  "place": [
+   1,
+   2,
+   1
+  ],
+  "reference": "必须珍惜抓住用好难得的历史机遇",
+  "seconds": 5.64,
+  "speaker": "S0901",
+  "sha256": "363f9fd7266158c602dbbced2eefaada1967f1d37aefc9a1b028d36fa658a3e5"
+ },
+ {
+  "clip": "aishell-193",
+  "place": [
+   1,
+   2,
+   7
+  ],
+  "reference": "坚持走中国特色农业现代化道路",
+  "seconds": 4.18,
+  "speaker": "S0901",
+  "sha256": "3d8fe52c283dbb947f90203d1a0879eb52f06a190fcff6da4d85598741390b1a"
+ },
+ {
+  "clip": "aishell-194",
+  "place": [
+   1,
+   2,
+   14
+  ],
+  "reference": "实行最严格的耕地保护和节约用地制度",
+  "seconds": 4.74,
+  "speaker": "S0901",
+  "sha256": "b32a16b5c865be9be97dcac95b900359e32eeb67d4a2d67056edcfbbd20ef55f"
+ },
+ {
+  "clip": "aishell-195",
+  "place": [
+   1,
+   2,
+   19
+  ],
+  "reference": "推进农业经营体系体制创新",
+  "seconds": 6.21,
+  "speaker": "S0901",
+  "sha256": "376a0adcb5c65b4d1c168fad027167393907a7be3815bf2cee49deef72a2029d"
+ },
+ {
+  "clip": "aishell-196",
+  "place": [
+   1,
+   2,
+   23
+  ],
+  "reference": "提高农业物质技术水装备水平",
+  "seconds": 3.68,
+  "speaker": "S0901",
+  "sha256": "ad63e23a0cc046ca4815368435664cceeba0223179c8f1e21d5c7022d2d9abe2"
+ },
+ {
+  "clip": "aishell-197",
+  "place": [
+   1,
+   2,
+   24
+  ],
+  "reference": "坚持政府支持农民主体社会参与",
+  "seconds": 4.29,
+  "speaker": "S0901",
+  "sha256": "4c9f0a06e3da85c153a3ba8ff8d816221fe93f0f98dd4ed9360ad48a4403d02b"
+ },
+ {
+  "clip": "aishell-198",
+  "place": [
+   1,
+   2,
+   28
+  ],
+  "reference": "合力推进现代农业发展",
+  "seconds": 3.28,
+  "speaker": "S0901",
+  "sha256": "d6eabde1c2932040743770f6c2feb7d0b777a9c2adde849653c9a1cb78165c05"
+ },
+ {
+  "clip": "aishell-199",
+  "place": [
+   1,
+   2,
+   30
+  ],
+  "reference": "进一步优化农业生产力布局",
+  "seconds": 3.7,
+  "speaker": "S0901",
+  "sha256": "2f4c8ae888fe7340bd170921477d1c016e122b0af5e442bef6f456c61af42526"
+ },
+ {
+  "clip": "aishell-200",
+  "place": [
+   1,
+   2,
+   34
+  ],
+  "reference": "现代农业建设取得明显进展",
+  "seconds": 3.96,
+  "speaker": "S0901",
+  "sha256": "b6d4736f9dfe842094532095c456829e464cdf7ae4435ec684e458a2c0190ad0"
+ },
+ {
+  "clip": "aishell-201",
+  "place": [
+   1,
+   2,
+   48
+  ],
+  "reference": "他从来没有写过代码",
+  "seconds": 2.88,
+  "speaker": "S0901",
+  "sha256": "6be4dde970006f0006935cb3ffda620c2ed54c50d8d72a2f78a8cd2cfd416466"
+ },
+ {
+  "clip": "aishell-202",
+  "place": [
+   1,
+   2,
+   69
+  ],
+  "reference": "乔帮主在首批苹果产品的开发中",
+  "seconds": 3.95,
+  "speaker": "S0901",
+  "sha256": "81475384d4489b89cccdbc38f200ad1d703482f9852a8cdb276b8dcbc42ecb42"
+ },
+ {
+  "clip": "aishell-203",
+  "place": [
+   1,
+   2,
+   74
+  ],
+  "reference": "这也是影响股价的一大因素",
+  "seconds": 2.97,
+  "speaker": "S0901",
+  "sha256": "0e296c830aae94e40e48222dc8784a58aa6ab994fb5e09cd04cea317ea81db95"
+ },
+ {
+  "clip": "aishell-204",
+  "place": [
+   1,
+   2,
+   85
+  ],
+  "reference": "赵伟国并未透露更多内容",
+  "seconds": 4.55,
+  "speaker": "S0901",
+  "sha256": "676b6237db9bdf185ee0e2975ae79853e87d3bb9968259070deb3702c613c9cc"
+ },
+ {
+  "clip": "aishell-205",
+  "place": [
+   1,
+   2,
+   86
+  ],
+  "reference": "沈阳机床董事长关锡友认为",
+  "seconds": 3.78,
+  "speaker": "S0901",
+  "sha256": "7dc919bb112b717d155a09f178a7e96db9719789a795a30216859093f0c34e76"
+ },
+ {
+  "clip": "aishell-206",
+  "place": [
+   1,
+   2,
+   98
+  ],
+  "reference": "资产规模将达到六十五亿八百亿元",
+  "seconds": 7.66,
+  "speaker": "S0901",
+  "sha256": "5458dfeda53706df2b70daff102b647e782fec115c1c113a2445a28edf91d3ab"
+ },
+ {
+  "clip": "aishell-207",
+  "place": [
+   1,
+   2,
+   99
+  ],
+  "reference": "中国机床龙头企业沈阳机床在北京举行战略发布会",
+  "seconds": 8.23,
+  "speaker": "S0901",
+  "sha256": "2e9fc976e346f27ac7f68e72506eeb6c9aac773365f51a577cfc531a11c9892e"
+ },
+ {
+  "clip": "aishell-208",
+  "place": [
+   1,
+   4,
+   15
+  ],
+  "reference": "称当时几位学生模样的人让他帮忙配合拍照用来宣传",
+  "seconds": 6.91,
+  "speaker": "S0901",
+  "sha256": "11c8ae7a34c72c8bf688eb75796c893673b95978b032e9f5a6bfcc54642d1dc0"
+ },
+ {
+  "clip": "aishell-209",
+  "place": [
+   1,
+   4,
+   22
+  ],
+  "reference": "清华附小昨迎百年校庆校长诠释成志教育理念",
+  "seconds": 10.1,
+  "speaker": "S0901",
+  "sha256": "b174a0e9ebad0e59ff89e708f835baa67307d4e314076f5274710a95c95110a5"
+ },
+ {
+  "clip": "aishell-210",
+  "place": [
+   1,
+   4,
+   25
+  ],
+  "reference": "赵女士的公公躺在病床上",
+  "seconds": 3.32,
+  "speaker": "S0901",
+  "sha256": "93cb1fc0de6a39530b8184314610d90d4b1606ccd7917ada1a94edd06c3c45e5"
+ },
+ {
+  "clip": "aishell-211",
+  "place": [
+   1,
+   4,
+   27
+  ],
+  "reference": "记者李焜染摄十三日早晨",
+  "seconds": 5.53,
+  "speaker": "S0901",
+  "sha256": "dee5ef569431d847ad485e45c5fa279bbe48f7858451f7ec4c712ef420b7569e"
+ },
+ {
+  "clip": "aishell-212",
+  "place": [
+   1,
+   4,
+   43
+  ],
+  "reference": "就可以在网络环境下",
+  "seconds": 2.71,
+  "speaker": "S0901",
+  "sha256": "ca548cec6e7a7e54eec79ad281dad8005e4cc7b75ff4c55adc5b3ebd7725d80f"
+ },
+ {
+  "clip": "aishell-213",
+  "place": [
+   1,
+   4,
+   51
+  ],
+  "reference": "渔民南海捞出外国间谍潜航器搜集情报或已传回",
+  "seconds": 9.61,
+  "speaker": "S0901",
+  "sha256": "fdc729cda8222cc0424622cddc7fffd19521f8e1cdb7a08103a1c55ca339c1f9"
+ },
+ {
+  "clip": "aishell-214",
+  "place": [
+   1,
+   4,
+   58
+  ],
+  "reference": "经国家安全部门会同有关技术权威部门鉴定",
+  "seconds": 5.64,
+  "speaker": "S0901",
+  "sha256": "5bc1455efcc461014caa421b27fdd60989ff9ebbe707c98cf32d7269074c7a16"
+ },
+ {
+  "clip": "aishell-215",
+  "place": [
+   1,
+   4,
+   60
+  ],
+  "reference": "又能探测获取我海军舰队活动动向",
+  "seconds": 4.54,
+  "speaker": "S0901",
+  "sha256": "c260de3df93c2d1e321ed97dacb8b2f4723bd446be56be48a7b655b1b5049466"
+ },
+ {
+  "clip": "aishell-216",
+  "place": [
+   1,
+   4,
+   67
+  ],
+  "reference": "让他们很担心会不会相互传染疾病",
+  "seconds": 4.03,
+  "speaker": "S0901",
+  "sha256": "c91ef6a852ddb33cf5ca72a6d72d966731e59d214f99de5f0046212093273aa7"
+ },
+ {
+  "clip": "aishell-217",
+  "place": [
+   1,
+   4,
+   72
+  ],
+  "reference": "后续要加大公积金贷款的便利性",
+  "seconds": 4.1,
+  "speaker": "S0902",
+  "sha256": "1449bddbbbdf8b028b4be7f0855c1b079c0db99bebf0af3bd048b08f0a303577"
+ },
+ {
+  "clip": "aishell-218",
+  "place": [
+   1,
+   4,
+   87
+  ],
+  "reference": "广州调整住房公积金个人住房贷款政策",
+  "seconds": 4.99,
+  "speaker": "S0901",
+  "sha256": "3586092ba0952c9a1815a8b9e7ae83d1392a781b8c10ce97feb1696073f8f106"
+ },
+ {
+  "clip": "aishell-219",
+  "place": [
+   1,
+   4,
+   93
+  ],
+  "reference": "北京公积金贷款首付比例松绑一周后",
+  "seconds": 5.98,
+  "speaker": "S0901",
+  "sha256": "16d939223e30bd2dd985fb0eee2ba759171badfeadf41f8333fe3d61147d8448"
+ },
+ {
+  "clip": "aishell-220",
+  "place": [
+   1,
+   4,
+   94
+  ],
+  "reference": "公积金贷款及组合贷咨询量明显上涨",
+  "seconds": 5.29,
+  "speaker": "S0901",
+  "sha256": "57affe006f967bfcab6162db3ebabc4723ce245972af5a9ba3b46ef6163b3c3e"
+ },
+ {
+  "clip": "aishell-221",
+  "place": [
+   1,
+   4,
+   97
+  ],
+  "reference": "呈现购房者积入市的行情",
+  "seconds": 5.25,
+  "speaker": "S0902",
+  "sha256": "9ae252f56b842daabf314341a1b67473f1725c60b6021f438af8a69e926dacf5"
+ },
+ {
+  "clip": "aishell-222",
+  "place": [
+   1,
+   6,
+   9
+  ],
+  "reference": "以前在高端智能手机市场领域",
+  "seconds": 4.27,
+  "speaker": "S0902",
+  "sha256": "dbd918f9f6c692163c30e6ee37fa7d7e805de4ef023cfa066b74a9bb79016614"
+ },
+ {
+  "clip": "aishell-223",
+  "place": [
+   1,
+   6,
+   19
+  ],
+  "reference": "在安卓出货量中的占比减少到了百分之六",
+  "seconds": 6.07,
+  "speaker": "S0902",
+  "sha256": "b4f2f0b4163da1756e255026cfc9131293558954e953a67673d43da0498e17ce"
+ },
+ {
+  "clip": "aishell-224",
+  "place": [
+   1,
+   6,
+   23
+  ],
+  "reference": "这对苹果是一个利好",
+  "seconds": 3.0,
+  "speaker": "S0902",
+  "sha256": "8097321aac648ccda07bff1de09fb32d5b1e933ef0d0ee7d4fd3506972daf31c"
+ },
+ {
+  "clip": "aishell-225",
+  "place": [
+   1,
+   6,
+   26
+  ],
+  "reference": "因此从全球的角度来看",
+  "seconds": 3.39,
+  "speaker": "S0902",
+  "sha256": "647ddae889cd0917a424d91983de59fdecdad625a6f3f6417818c2826d39f81f"
+ },
+ {
+  "clip": "aishell-226",
+  "place": [
+   1,
+   6,
+   41
+  ],
+  "reference": "盘中有两千六百八十六万元资金净流入",
+  "seconds": 5.83,
+  "speaker": "S0902",
+  "sha256": "2ebf30a0a94e21fa8fd6e92eac2a51a55306f5a971659991b2d8432dd24e4534"
+ },
+ {
+  "clip": "aishell-227",
+  "place": [
+   1,
+   6,
+   54
+  ],
+  "reference": "儿童电话手表到底有多火",
+  "seconds": 3.63,
+  "speaker": "S0902",
+  "sha256": "17b3cf4ad9222c4741f61d4b5daeed163d40b0f8aab3f376cffe9216ce567d08"
+ },
+ {
+  "clip": "aishell-228",
+  "place": [
+   1,
+   6,
+   58
+  ],
+  "reference": "随着产品快速进入家长和孩童的视野",
+  "seconds": 4.47,
+  "speaker": "S0902",
+  "sha256": "53d466e37d576231a780727fb227e6fc86a2a68d8e716a6b2208ca7b40fc848a"
+ },
+ {
+  "clip": "aishell-229",
+  "place": [
+   1,
+   6,
+   85
+  ],
+  "reference": "就不会刻意选择位于纽约闹市区的这所大学",
+  "seconds": 5.51,
+  "speaker": "S0902",
+  "sha256": "992b7d7223ede420e72cac697c908894654daae412c190d94a72e2c53c1918a9"
+ },
+ {
+  "clip": "aishell-230",
+  "place": [
+   1,
+   6,
+   92
+  ],
+  "reference": "实际上是同性恋者的传闻一直未停过",
+  "seconds": 4.27,
+  "speaker": "S0902",
+  "sha256": "35d63c8de25f18925c301066db97f11207f02567fcb7a9e6595a9cd762feba52"
+ },
+ {
+  "clip": "aishell-231",
+  "place": [
+   1,
+   6,
+   95
+  ],
+  "reference": "身为上司而且已婚有儿女的桥本被指责涉嫌性侵",
+  "seconds": 8.85,
+  "speaker": "S0902",
+  "sha256": "7196235f273bfcb3ac57753459c507cfd78fa38c45a44ac17b6dbb287fcf2139"
+ },
+ {
+  "clip": "aishell-232",
+  "place": [
+   1,
+   8,
+   25
+  ],
+  "reference": "公积金新政加速楼市库存消化至搜狐财经",
+  "seconds": 7.48,
+  "speaker": "S0903",
+  "sha256": "87ecb1fa69d22243e7341488fdee033fa66669b325efffabc2ac724f4f8eb896"
+ },
+ {
+  "clip": "aishell-233",
+  "place": [
+   1,
+   8,
+   29
+  ],
+  "reference": "再次申请公积金贷款购买第二套房的",
+  "seconds": 4.86,
+  "speaker": "S0903",
+  "sha256": "9ee83b12653e181542cbc325080c0161d1690b12fc94e2fbee3ceb52ac648b68"
+ },
+ {
+  "clip": "aishell-234",
+  "place": [
+   1,
+   8,
+   31
+  ],
+  "reference": "也延续了公积金担当扶持楼市主力军的政策选择",
+  "seconds": 7.62,
+  "speaker": "S0903",
+  "sha256": "e0cd8aff82e376c1f6658a00ba8e0092ee9e23d84c41f6edab6ab5d01b566feb"
+ },
+ {
+  "clip": "aishell-235",
+  "place": [
+   1,
+   8,
+   39
+  ],
+  "reference": "此次公积金政策大力度调整",
+  "seconds": 4.27,
+  "speaker": "S0903",
+  "sha256": "02dd4f37d865697ff79199e961913492338218edf9b278ac3c12e7a4f08c9f48"
+ },
+ {
+  "clip": "aishell-236",
+  "place": [
+   1,
+   8,
+   48
+  ],
+  "reference": "但供应和库存却主要集中在七个三四线城市",
+  "seconds": 5.87,
+  "speaker": "S0903",
+  "sha256": "769ce0c4f5b43ec5a0e3f8ff139e6bd6a510a173e0663eafebc9701939108d1e"
+ },
+ {
+  "clip": "aishell-237",
+  "place": [
+   1,
+   8,
+   50
+  ],
+  "reference": "无论是降低二套房公积金首付比例",
+  "seconds": 5.29,
+  "speaker": "S0903",
+  "sha256": "056a5b0e74c8608fa98814d7a954305a91d0701c84327f2afd9c221b88ab5eb1"
+ },
+ {
+  "clip": "aishell-238",
+  "place": [
+   1,
+   8,
+   52
+  ],
+  "reference": "都意在有针对性地加大三四线城市楼市库存消化力度",
+  "seconds": 7.61,
+  "speaker": "S0903",
+  "sha256": "03b854dae5f802de2d196a3362995b781daaa89075e45aa94dab1de768cb40e0"
+ },
+ {
+  "clip": "aishell-239",
+  "place": [
+   1,
+   8,
+   53
+  ],
+  "reference": "只有楼市库存真正消化了",
+  "seconds": 3.53,
+  "speaker": "S0903",
+  "sha256": "c89546459f4dad5cc757d740fb619a4443074b8f9fcc4d02de8b048321ba5be0"
+ },
+ {
+  "clip": "aishell-240",
+  "place": [
+   1,
+   8,
+   56
+  ],
+  "reference": "站在金九银十即将来临的起点上",
+  "seconds": 5.42,
+  "speaker": "S0903",
+  "sha256": "5a3523466325a77edf3755ca944a35140115fa8152b38b79e5bbf88353be6e0f"
+ },
+ {
+  "clip": "aishell-241",
+  "place": [
+   1,
+   8,
+   65
+  ],
+  "reference": "五月份更是增加了七百万平方米",
+  "seconds": 4.33,
+  "speaker": "S0903",
+  "sha256": "d718d033f5d36eda93441aa4efd81d9fe9258369f0702b333431300075e05af9"
+ },
+ {
+  "clip": "aishell-242",
+  "place": [
+   1,
+   8,
+   81
+  ],
+  "reference": "着力解决一批影响现代农业发展全局的重大科技问题",
+  "seconds": 6.7,
+  "speaker": "S0903",
+  "sha256": "fd92ce670575e5eccc3e67f5859806051731627221067957428471c743c49d4d"
+ },
+ {
+  "clip": "aishell-243",
+  "place": [
+   1,
+   8,
+   82
+  ],
+  "reference": "加快农业技术引进消化吸收再创新步伐",
+  "seconds": 5.37,
+  "speaker": "S0903",
+  "sha256": "028bf4a7c9a59136d9f7917790937ac500e8033288c1079ce626c4483498c01d"
+ },
+ {
+  "clip": "aishell-244",
+  "place": [
+   1,
+   8,
+   91
+  ],
+  "reference": "大力发展现代农作物种业",
+  "seconds": 4.43,
+  "speaker": "S0903",
+  "sha256": "323b99fd03167592313f868c4dbe224292f8d6ee752ec21d93ea35c071d6eff0"
+ },
+ {
+  "clip": "aishell-245",
+  "place": [
+   1,
+   10,
+   1
+  ],
+  "reference": "对于小天才电话手表上课禁用功能",
+  "seconds": 7.4,
+  "speaker": "S0903",
+  "sha256": "8498d8002193518d4b855f3ddbd51fc91e2b1b2e876d7b765631cb5b2be8ecff"
+ },
+ {
+  "clip": "aishell-246",
+  "place": [
+   1,
+   10,
+   2
+  ],
+  "reference": "相关人员表示为了方便和孩子保持联系",
+  "seconds": 5.47,
+  "speaker": "S0903",
+  "sha256": "7ec32069922ba91bf08933f7119aad836d5291a437e63b28af49f62f68aa8b98"
+ },
+ {
+  "clip": "aishell-247",
+  "place": [
+   1,
+   10,
+   5
+  ],
+  "reference": "儿童电话手表正好解决了这两个问题",
+  "seconds": 5.11,
+  "speaker": "S0903",
+  "sha256": "cdba338a4dae154298e374b00578e4405410343555687d4237c07723d9babf70"
+ },
+ {
+  "clip": "aishell-248",
+  "place": [
+   1,
+   10,
+   7
+  ],
+  "reference": "我就给自己的孩子也买了一个呢",
+  "seconds": 3.62,
+  "speaker": "S0903",
+  "sha256": "3da44a6bc7b0efce5c974df8b928eba6f6fd892851b93c36cbedc7652a7316ac"
+ },
+ {
+  "clip": "aishell-249",
+  "place": [
+   1,
+   10,
+   11
+  ],
+  "reference": "为孩子多了一份强有力的保障",
+  "seconds": 4.06,
+  "speaker": "S0903",
+  "sha256": "48ea642f307de0aed0acbb58b29754d2d61a573e954b331ea26fd6d1afdc2b31"
+ },
+ {
+  "clip": "aishell-250",
+  "place": [
+   1,
+   10,
+   17
+  ],
+  "reference": "自今年六月电话手表行业兴起起来",
+  "seconds": 4.86,
+  "speaker": "S0903",
+  "sha256": "bfc3e8edd8d269e34917b18299b671f68781fc4e1d9ef85795d3af303ef78926"
+ },
+ {
+  "clip": "aishell-251",
+  "place": [
+   1,
+   10,
+   26
+  ],
+  "reference": "意大利选手弗菜戈也说我们在来里约之前",
+  "seconds": 7.13,
+  "speaker": "S0903",
+  "sha256": "8dc9b2a061108505f8b8aa63b29ac3dda1e954b46ff8522902be9639c86c62a1"
+ },
+ {
+  "clip": "aishell-252",
+  "place": [
+   1,
+   10,
+   44
+  ],
+  "reference": "激发广大群众对排球的热情",
+  "seconds": 3.95,
+  "speaker": "S0903",
+  "sha256": "71d37924be35e520b5743e32e107f0dedc3d6d64a40ee5b48edb713914e21548"
+ },
+ {
+  "clip": "aishell-253",
+  "place": [
+   1,
+   10,
+   53
+  ],
+  "reference": "其中国际级裁判员两名",
+  "seconds": 3.77,
+  "speaker": "S0903",
+  "sha256": "e7e09ba515fa3533c85c730f08a3cb08acf542f1b0feb464a5e4911eab7eb39d"
+ },
+ {
+  "clip": "aishell-254",
+  "place": [
+   1,
+   10,
+   58
+  ],
+  "reference": "进一步提升了比赛品质",
+  "seconds": 3.68,
+  "speaker": "S0903",
+  "sha256": "24a1ad9010d8bb5a2fa43bb902fa207d4556c62070de4547361dc1abaaae8e04"
+ },
+ {
+  "clip": "aishell-255",
+  "place": [
+   1,
+   10,
+   68
+  ],
+  "reference": "颜色则是由代表着运动精神的奥运五环色组成",
+  "seconds": 6.62,
+  "speaker": "S0903",
+  "sha256": "79b4a43b9bf220ab65209ddf6543cf78ee51ea50cf719772bdd2cd6bd76e636d"
+ },
+ {
+  "clip": "aishell-256",
+  "place": [
+   1,
+   10,
+   86
+  ],
+  "reference": "提升参赛队的积极性",
+  "seconds": 3.04,
+  "speaker": "S0903",
+  "sha256": "1e9e8149a8c620fdabb2b3078f34e3a2a5b86221a0dee66836bc3f7c7b1946e0"
+ },
+ {
+  "clip": "aishell-257",
+  "place": [
+   1,
+   12,
+   1
+  ],
+  "reference": "北京公积金贷款额度提高",
+  "seconds": 3.08,
+  "speaker": "S0904",
+  "sha256": "d497bd57af967739978936404b2fd99bb134903e3096427b6efc5d70b60c1f51"
+ },
+ {
+  "clip": "aishell-258",
+  "place": [
+   1,
+   12,
+   13
+  ],
+  "reference": "公积金政策的调整从未这么频繁",
+  "seconds": 3.26,
+  "speaker": "S0904",
+  "sha256": "6c378b7a9595a54b6f6f1bf0223d116dcbdb86456287462c845afffc67360765"
+ },
+ {
+  "clip": "aishell-259",
+  "place": [
+   1,
+   12,
+   14
+  ],
+  "reference": "从一系列公积金政策看来",
+  "seconds": 2.85,
+  "speaker": "S0904",
+  "sha256": "82e71049360edc3f6b444122a0cc5617127107c930c3c297d53f45e4b7991bec"
+ },
+ {
+  "clip": "aishell-260",
+  "place": [
+   1,
+   12,
+   37
+  ],
+  "reference": "但不少业内人士认为",
+  "seconds": 2.58,
+  "speaker": "S0904",
+  "sha256": "3f4c3f741ee948fa6ac97f3482269a61c9acd3fc076fd61cce07ee777890db41"
+ },
+ {
+  "clip": "aishell-261",
+  "place": [
+   1,
+   12,
+   43
+  ],
+  "reference": "在这一政策出台后匆忙购房",
+  "seconds": 3.33,
+  "speaker": "S0904",
+  "sha256": "22bc3547b761014744bd88e4af4739214b1bc69ebfc1e8cafbf59d4f375a1f6f"
+ },
+ {
+  "clip": "aishell-262",
+  "place": [
+   1,
+   12,
+   44
+  ],
+  "reference": "加强农产品质量安全监管",
+  "seconds": 2.7,
+  "speaker": "S0904",
+  "sha256": "cac5b9413091cfa09257fa1c2fe86732a00bfa003803c3e910b3aebb8a30e45b"
+ },
+ {
+  "clip": "aishell-263",
+  "place": [
+   1,
+   12,
+   51
+  ],
+  "reference": "启动实施农业产业化经营跨越发展行动",
+  "seconds": 4.66,
+  "speaker": "S0904",
+  "sha256": "e3a08a36d6b63c6b818d1b5d26caae68a51c28518a4cd9e37673871b915439ec"
+ },
+ {
+  "clip": "aishell-264",
+  "place": [
+   1,
+   12,
+   58
+  ],
+  "reference": "与农户建立紧密型利益联联结关系",
+  "seconds": 4.19,
+  "speaker": "S0904",
+  "sha256": "58a9e45aacc6540e04b93bf366fb68677a148092da3e96fa1c632a825241a649"
+ },
+ {
+  "clip": "aishell-265",
+  "place": [
+   1,
+   12,
+   69
+  ],
+  "reference": "发展多种形式的适度规模经营",
+  "seconds": 3.16,
+  "speaker": "S0904",
+  "sha256": "85e1cf982a0695fb868c752b1df36613fde74841a04d012f04e6bb40bd9524a7"
+ },
+ {
+  "clip": "aishell-266",
+  "place": [
+   1,
+   12,
+   74
+  ],
+  "reference": "大力培育和发展种养大户家庭农牧场",
+  "seconds": 4.21,
+  "speaker": "S0904",
+  "sha256": "7e56eafaa017527fdba61e49a4cc6e7190e33f5e74fa4a8d9e1435a7944a96ef"
+ },
+ {
+  "clip": "aishell-267",
+  "place": [
+   1,
+   12,
+   75
+  ],
+  "reference": "实施一村一品强村富民工程",
+  "seconds": 4.17,
+  "speaker": "S0904",
+  "sha256": "3d56b61fe90a28498dc5aa3ec3c4363c0c195b095695bd1cc15e15637842dce6"
+ },
+ {
+  "clip": "aishell-268",
+  "place": [
+   1,
+   12,
+   78
+  ],
+  "reference": "加快基层农技推广体系改革和建施",
+  "seconds": 3.9,
+  "speaker": "S0904",
+  "sha256": "4eb033a62c83f5942437f7d2c383592c7103c10c9ce72d0ad39736ff9cf13327"
+ },
+ {
+  "clip": "aishell-269",
+  "place": [
+   1,
+   12,
+   86
+  ],
+  "reference": "大力发展节水增效农业",
+  "seconds": 3.56,
+  "speaker": "S0904",
+  "sha256": "f1aa9d52f2661249d067a0b04e92a4d70f4c17ac55fd816c8afcfec60ef330bc"
+ },
+ {
+  "clip": "aishell-270",
+  "place": [
+   1,
+   12,
+   94
+  ],
+  "reference": "加强农业生态环境治理",
+  "seconds": 2.5,
+  "speaker": "S0904",
+  "sha256": "2b889f7eaeb25b55f8082c62ed3def854a241724c750dc69673a9102ac2665b0"
+ },
+ {
+  "clip": "aishell-271",
+  "place": [
+   1,
+   12,
+   96
+  ],
+  "reference": "回收再利用农膜和农药包装物",
+  "seconds": 3.32,
+  "speaker": "S0904",
+  "sha256": "70ceb5084f7ba78cfbcf526670627cbedcb7b2399d076b3b69f4a88c9e31413c"
+ },
+ {
+  "clip": "aishell-272",
+  "place": [
+   1,
+   12,
+   97
+  ],
+  "reference": "加快规模养殖场粪污处理利用",
+  "seconds": 4.49,
+  "speaker": "S0904",
+  "sha256": "3f4143b3d1734ee308b0bc37a09a72ed08ef0a3279aec3f344ca92e8c9d87410"
+ },
+ {
+  "clip": "aishell-273",
+  "place": [
+   1,
+   14,
+   1
+  ],
+  "reference": "回忆起当时临危受命接班队长一职的情况",
+  "seconds": 4.15,
+  "speaker": "S0904",
+  "sha256": "56065e5defc8426dff06a0c6123bbb1f9e0b165915049438f8056373fef4991b"
+ },
+ {
+  "clip": "aishell-274",
+  "place": [
+   1,
+   14,
+   5
+  ],
+  "reference": "虽然知道惠若琪的心脏不太好",
+  "seconds": 3.05,
+  "speaker": "S0904",
+  "sha256": "28e5f48358d85194bf68d75a721c0a77a192bcc77f383ecf4571672b89d0baa5"
+ },
+ {
+  "clip": "aishell-275",
+  "place": [
+   1,
+   14,
+   19
+  ],
+  "reference": "谈及当队长的责任感",
+  "seconds": 2.31,
+  "speaker": "S0904",
+  "sha256": "6feb34eeeeeb5b72dd920809937c6e7809a957d07751b11bd21e3dc543b1b03e"
+ },
+ {
+  "clip": "aishell-276",
+  "place": [
+   1,
+   14,
+   24
+  ],
+  "reference": "因此一个眼神一个动作",
+  "seconds": 2.54,
+  "speaker": "S0904",
+  "sha256": "a6c1629dff5dc1c29ba7b7c47ee107342da81dbedde44c9ce2bd0316e5fe6a45"
+ },
+ {
+  "clip": "aishell-277",
+  "place": [
+   1,
+   14,
+   60
+  ],
+  "reference": "这个程度是美的",
+  "seconds": 1.98,
+  "speaker": "S0904",
+  "sha256": "c4fd297decf7bd8046b5bed0744638b7bec75a3c9cdc7dc794528f7e11f8eeeb"
+ },
+ {
+  "clip": "aishell-278",
+  "place": [
+   1,
+   14,
+   73
+  ],
+  "reference": "图自网络温州网讯有网友爆料",
+  "seconds": 3.0,
+  "speaker": "S0904",
+  "sha256": "a3d0c2eaf26f257a3ece494809cb088728baf6b3834a3ee42e059e89a519bc4d"
+ },
+ {
+  "clip": "aishell-279",
+  "place": [
+   1,
+   14,
+   80
+  ],
+  "reference": "因在台风苏迪罗登陆期间在网络散布水库崩塌谣言",
+  "seconds": 6.6,
+  "speaker": "S0904",
+  "sha256": "4dff6f330ee0922be6d822d0a9b602d8f8e20c130ed5989274c241cf756038c5"
+ },
+ {
+  "clip": "aishell-280",
+  "place": [
+   1,
+   14,
+   86
+  ],
+  "reference": "对一块闲置地监管没有跟上",
+  "seconds": 3.65,
+  "speaker": "S0904",
+  "sha256": "2676172529993440ec790cf6735c7776312c7ff4132ab20fa1d680db2abe43da"
+ },
+ {
+  "clip": "aishell-281",
+  "place": [
+   1,
+   14,
+   94
+  ],
+  "reference": "一则长达一分五七秒的视频在网络上热传",
+  "seconds": 4.07,
+  "speaker": "S0904",
+  "sha256": "0acfbef51ca2c080ca1a4a5b465ef200f26701b0bd3a7bfe4bbef27f9a7ae3ba"
+ },
+ {
+  "clip": "aishell-282",
+  "place": [
+   1,
+   16,
+   11
+  ],
+  "reference": "引领全国现代农业加快发展",
+  "seconds": 4.01,
+  "speaker": "S0905",
+  "sha256": "5f1b7e00169aba0f983b5ee076f4605564e1be3b07820748ba5012e8510cbb99"
+ },
+ {
+  "clip": "aishell-283",
+  "place": [
+   1,
+   16,
+   13
+  ],
+  "reference": "农业生产技术较为成熟",
+  "seconds": 3.8,
+  "speaker": "S0905",
+  "sha256": "fc98bf18e829eb0c953cbd6caf292fcafc2d69e97ae2349208952a50b744202f"
+ },
+ {
+  "clip": "aishell-284",
+  "place": [
+   1,
+   16,
+   20
+  ],
+  "reference": "以建设小麦玉米水稻大豆优势产业带为重点",
+  "seconds": 7.33,
+  "speaker": "S0905",
+  "sha256": "63f5f7f38079f7d4c151aac767b6f9a77d7dd893a132bb254cd66259a0b87823"
+ },
+ {
+  "clip": "aishell-285",
+  "place": [
+   1,
+   16,
+   21
+  ],
+  "reference": "深入开展粮食稳定增产行动",
+  "seconds": 4.47,
+  "speaker": "S0905",
+  "sha256": "01e252bea8da743a2f69a57c402ca4afce0f39eebda138009bbb0ba9f4bfa9e9"
+ },
+ {
+  "clip": "aishell-286",
+  "place": [
+   1,
+   16,
+   30
+  ],
+  "reference": "其他主要农产品优势区",
+  "seconds": 3.71,
+  "speaker": "S0905",
+  "sha256": "43302d6d2307fefb4d09a43f4c73845726b6b4dcca0e0a2dbadf901283e91df9"
+ },
+ {
+  "clip": "aishell-287",
+  "place": [
+   1,
+   16,
+   36
+  ],
+  "reference": "提高现代化生产水平",
+  "seconds": 3.54,
+  "speaker": "S0905",
+  "sha256": "193cf12a32fb46108490521088e869cdb20b2a8246fcee0747ea03200230c7a3"
+ },
+ {
+  "clip": "aishell-288",
+  "place": [
+   1,
+   16,
+   39
+  ],
+  "reference": "率先实现区域",
+  "seconds": 2.96,
+  "speaker": "S0905",
+  "sha256": "6a20d92978e31ddfcb27cae32e2ce69957a043d61c7b543a83452cf6d76a562b"
+ },
+ {
+  "clip": "aishell-289",
+  "place": [
+   1,
+   16,
+   43
+  ],
+  "reference": "对于引领全国现代农业加快发展具有重要意义",
+  "seconds": 7.05,
+  "speaker": "S0905",
+  "sha256": "1ec24d9b07ca8cdd104f21cf463f3c189c757f2d8022e9656e9aff03e12c35ad"
+ },
+ {
+  "clip": "aishell-290",
+  "place": [
+   1,
+   16,
+   49
+  ],
+  "reference": "提高信息化优质化和品牌化水平",
+  "seconds": 5.5,
+  "speaker": "S0905",
+  "sha256": "d1cf826675cac3c2896313bde0462d78897e938ed9cc314cf9ce2001712b3f78"
+ },
+ {
+  "clip": "aishell-291",
+  "place": [
+   1,
+   16,
+   50
+  ],
+  "reference": "提升产品的科技含量和附加值",
+  "seconds": 4.59,
+  "speaker": "S0905",
+  "sha256": "033487b8286af4b7881895adbb3cb5229673f2cb2b2eed02d92c39f802bc86fa"
+ },
+ {
+  "clip": "aishell-292",
+  "place": [
+   1,
+   16,
+   59
+  ],
+  "reference": "着力建设国家商品粮供给重点保证区",
+  "seconds": 6.78,
+  "speaker": "S0905",
+  "sha256": "811e4a65f9bf5d6f53805fcc036f4ff958bf3c2fced1bc3414fe003b058ef6c7"
+ },
+ {
+  "clip": "aishell-293",
+  "place": [
+   1,
+   16,
+   64
+  ],
+  "reference": "这一价格也是目前华尔街给出的最高估值",
+  "seconds": 6.8,
+  "speaker": "S0905",
+  "sha256": "9ba8e5e3407d82de4ed3d1c1616c1e31eddd6818bb62bed862fd5b593a3a98bd"
+ },
+ {
+  "clip": "aishell-294",
+  "place": [
+   1,
+   16,
+   66
+  ],
+  "reference": "苹果对电动汽车表现出的浓厚兴趣",
+  "seconds": 5.62,
+  "speaker": "S0905",
+  "sha256": "18775ad8ff88693e7e77c52c813710965049b52b39774840a92d08696d41b7d4"
+ },
+ {
+  "clip": "aishell-295",
+  "place": [
+   1,
+   16,
+   72
+  ],
+  "reference": "这只是最乐观的估计",
+  "seconds": 3.18,
+  "speaker": "S0905",
+  "sha256": "d12ed1b7091ef4cbe162087ac8cfe7eb08384d6077df89b52923cdd9dee7bdf1"
+ },
+ {
+  "clip": "aishell-296",
+  "place": [
+   1,
+   16,
+   74
+  ],
+  "reference": "还有很多阻碍要解决",
+  "seconds": 3.5,
+  "speaker": "S0905",
+  "sha256": "60c820e32b435502b3fd1a96bb60735f2cba71e1a67ff49a35c71aa5309d8872"
+ },
+ {
+  "clip": "aishell-297",
+  "place": [
+   1,
+   16,
+   80
+  ],
+  "reference": "苹果作为消费数码产品的公司是否具备造车能力",
+  "seconds": 6.96,
+  "speaker": "S0905",
+  "sha256": "abf0da4912bf3bad39d19df95b867db4a6d81bbbef22bb13e7545cc5ffd1e33d"
+ },
+ {
+  "clip": "aishell-298",
+  "place": [
+   1,
+   16,
+   87
+  ],
+  "reference": "苹果晋身道指固属众望所归",
+  "seconds": 5.59,
+  "speaker": "S0905",
+  "sha256": "af12f5773e09edf228f819f6de67b15f8e420bd1392f08b337a335905094ec97"
+ },
+ {
+  "clip": "aishell-299",
+  "place": [
+   1,
+   16,
+   89
+  ],
+  "reference": "亦拜股份去年六月一拆七所赐",
+  "seconds": 4.83,
+  "speaker": "S0905",
+  "sha256": "31ec61b863453beb0d439125dc3e084cd3a8288344b80bcc28739fb107f430d4"
+ },
+ {
+  "clip": "aishell-300",
+  "place": [
+   1,
+   18,
+   22
+  ],
+  "reference": "称涉事男子为某街道协管员",
+  "seconds": 4.46,
+  "speaker": "S0905",
+  "sha256": "c67a9c4867deeee2915a7d2b598e32d8c27784a6281ff8965a4fd77d1a5e78f0"
+ },
+ {
+  "clip": "aishell-301",
+  "place": [
+   1,
+   18,
+   34
+  ],
+  "reference": "雷某一直在河北邢台衡水等地干着游走骗婚的勾当",
+  "seconds": 6.98,
+  "speaker": "S0905",
+  "sha256": "5d5af9d6ee1284dfcbdb47aa5d9fb0fcdeb85f163a63631212c8f22629a65219"
+ },
+ {
+  "clip": "aishell-302",
+  "place": [
+   1,
+   18,
+   51
+  ],
+  "reference": "经过长达四个月的搜救",
+  "seconds": 3.42,
+  "speaker": "S0905",
+  "sha256": "af03cf9ae23e007883e7fb3d928729ed7d321515fa3f60d8d5eb512f2702754a"
+ },
+ {
+  "clip": "aishell-303",
+  "place": [
+   1,
+   18,
+   60
+  ],
+  "reference": "温州市域铁路将成为全国第一条城市交通铁路",
+  "seconds": 7.78,
+  "speaker": "S0905",
+  "sha256": "76effe30d96764f9c1abe2739280633188096a8815384b4f6b2744d59574e74f"
+ },
+ {
+  "clip": "aishell-304",
+  "place": [
+   1,
+   18,
+   61
+  ],
+  "reference": "温州市治堵办的负责人表示",
+  "seconds": 4.64,
+  "speaker": "S0905",
+  "sha256": "19c0ff98b55d1b3c632c56e9f0b8da8f0472b15936d2cdbb62c07be9b646a7df"
+ },
+ {
+  "clip": "aishell-305",
+  "place": [
+   1,
+   18,
+   63
+  ],
+  "reference": "京华时报讯昨天下午",
+  "seconds": 4.14,
+  "speaker": "S0905",
+  "sha256": "c16275de871b34b6750d8b40446727f8251e07c23a873bda890b96d3d77b8a89"
+ },
+ {
+  "clip": "aishell-306",
+  "place": [
+   1,
+   18,
+   69
+  ],
+  "reference": "浙江温州市一位市民一零零元买回三只斑节虾",
+  "seconds": 7.7,
+  "speaker": "S0905",
+  "sha256": "1767f3c896eb5aade6ea94540bcc18d2774a2f553d5973fc2aceb29c1f4ce0ad"
+ },
+ {
+  "clip": "aishell-307",
+  "place": [
+   1,
+   18,
+   86
+  ],
+  "reference": "还降低了首套房公积金首付比例",
+  "seconds": 5.16,
+  "speaker": "S0906",
+  "sha256": "4ca72e9be15bf66d2c8185484ecde456f0aa1e922d40860b1f28df8939bfa11f"
+ },
+ {
+  "clip": "aishell-308",
+  "place": [
+   1,
+   20,
+   11
+  ],
+  "reference": "以二零一五年度每股八点五美元的盈利预测为准",
+  "seconds": 7.8,
+  "speaker": "S0906",
+  "sha256": "af6dd4fb621e44408fc780f89de558a21938810f6d8c8fe31d91f3225b49eb6d"
+ },
+ {
+  "clip": "aishell-309",
+  "place": [
+   1,
+   20,
+   15
+  ],
+  "reference": "苹果早晚将步之前过气股王的后尘",
+  "seconds": 5.41,
+  "speaker": "S0906",
+  "sha256": "8225a775596f930e9d1f51fa99953807e8723b72947988603287cbccff254a26"
+ },
+ {
+  "clip": "aishell-310",
+  "place": [
+   1,
+   20,
+   28
+  ],
+  "reference": "标普五百指数市值冠军宝座",
+  "seconds": 4.45,
+  "speaker": "S0906",
+  "sha256": "456341ff270ab789ca5cdcb11f3dffe86404afaea6cde571e0fa7356b0c588db"
+ },
+ {
+  "clip": "aishell-311",
+  "place": [
+   1,
+   20,
+   50
+  ],
+  "reference": "东风雪铁龙的客户数据存放在专业数据库中",
+  "seconds": 5.4,
+  "speaker": "S0906",
+  "sha256": "6b8431a00e524180765143fc43dfc284003afb0b7106b94fcdf1510d369ae6f4"
+ },
+ {
+  "clip": "aishell-312",
+  "place": [
+   1,
+   20,
+   67
+  ],
+  "reference": "而车企相对缺乏这类人才",
+  "seconds": 3.63,
+  "speaker": "S0906",
+  "sha256": "31e30e1f7ae2dd18281d1666c081219b7cc914b0c8f621d9be8bb06602f39f10"
+ },
+ {
+  "clip": "aishell-313",
+  "place": [
+   1,
+   20,
+   79
+  ],
+  "reference": "但检测结果的异常并不能就证实运动员使用违禁药物",
+  "seconds": 6.5,
+  "speaker": "S0906",
+  "sha256": "6fd16b045cf7ba95169c18b471d28dc641aea392bb9d45884cc379b512a7a796"
+ },
+ {
+  "clip": "aishell-314",
+  "place": [
+   1,
+   20,
+   85
+  ],
+  "reference": "令拳迷记忆犹新的飙血之战不计其数",
+  "seconds": 5.22,
+  "speaker": "S0906",
+  "sha256": "e7a07f76592f74191bec0b64d0ccf38c54d330fd0f993e3fcf56e98df328a386"
+ },
+ {
+  "clip": "aishell-315",
+  "place": [
+   1,
+   20,
+   90
+  ],
+  "reference": "下面小编将盘点本年度迄今为止昆仑决五大惨烈血战",
+  "seconds": 9.12,
+  "speaker": "S0906",
+  "sha256": "f2a33619c0a222052ad5393e96ce2e07fff2ec868dad1e04c4dc6ebe306cbc05"
+ },
+ {
+  "clip": "aishell-316",
+  "place": [
+   1,
+   20,
+   95
+  ],
+  "reference": "打出一道深深的血口",
+  "seconds": 2.86,
+  "speaker": "S0906",
+  "sha256": "527c59b003af3246b4a7c46fda5dcd18a799db0f9c4d8eedb87de4fe2c35e89b"
+ },
+ {
+  "clip": "aishell-317",
+  "place": [
+   1,
+   22,
+   8
+  ],
+  "reference": "白花花的大米洒了一地",
+  "seconds": 2.96,
+  "speaker": "S0906",
+  "sha256": "efbdc59a367365f6d30903df98d1228a28fa89fd0301c4fe30bcbb0fe085ed60"
+ },
+ {
+  "clip": "aishell-318",
+  "place": [
+   1,
+   22,
+   19
+  ],
+  "reference": "也不代表开发商资金面已经不再紧张",
+  "seconds": 5.36,
+  "speaker": "S0907",
+  "sha256": "fbdf7eb5589459dfa50213bc662281014da13c3f933cb8979120b981220d524e"
+ },
+ {
+  "clip": "aishell-319",
+  "place": [
+   1,
+   22,
+   26
+  ],
+  "reference": "住建部官员发表文章指出",
+  "seconds": 4.06,
+  "speaker": "S0907",
+  "sha256": "110377b212939a8a75e8a2d7c8eaacf60829432e8a243e841bd5cbc7dddf4fe5"
+ },
+ {
+  "clip": "aishell-320",
+  "place": [
+   1,
+   22,
+   30
+  ],
+  "reference": "其成立需具备哪些条件",
+  "seconds": 4.07,
+  "speaker": "S0907",
+  "sha256": "6754df6ecde7f11f8d99bafd0c82af3b7cb2686df69a998f4dc3a90d6ce4333c"
+ },
+ {
+  "clip": "aishell-321",
+  "place": [
+   1,
+   22,
+   31
+  ],
+  "reference": "以住房公积金制度为基础",
+  "seconds": 4.12,
+  "speaker": "S0907",
+  "sha256": "b1c62b76747a4eb7d8f0fb02df1cabad1ff27362e97223786f4b7351dbf3b313"
+ },
+ {
+  "clip": "aishell-322",
+  "place": [
+   1,
+   22,
+   32
+  ],
+  "reference": "设立政策性住宅金融机构",
+  "seconds": 5.0,
+  "speaker": "S0907",
+  "sha256": "4a5b96ccfad747e3d406078ed7f6426ee58b080d75d8aff15422c5e4e78fbf45"
+ },
+ {
+  "clip": "aishell-323",
+  "place": [
+   1,
+   22,
+   34
+  ],
+  "reference": "设立住房银行的条件已基本成熟",
+  "seconds": 4.68,
+  "speaker": "S0907",
+  "sha256": "70156256e26cd6b51dde95744ec194ed3e788c61387ca33455dffe4fdafb4f0c"
+ },
+ {
+  "clip": "aishell-324",
+  "place": [
+   1,
+   22,
+   38
+  ],
+  "reference": "如允许每年发行专项金融债券七万亿元",
+  "seconds": 5.79,
+  "speaker": "S0907",
+  "sha256": "9f791ed80d7fb3cc11d8e3a33c6ebf6f92aadfa1fb8a3210c6df6eed3489302d"
+ },
+ {
+  "clip": "aishell-325",
+  "place": [
+   1,
+   22,
+   43
+  ],
+  "reference": "全国共有管理中心一百个",
+  "seconds": 3.73,
+  "speaker": "S0907",
+  "sha256": "9cd6bd2daf3453ad06b0a9ddd86981880d723941e118cd42dac478969c31701a"
+ },
+ {
+  "clip": "aishell-326",
+  "place": [
+   1,
+   22,
+   49
+  ],
+  "reference": "全国住房公积金贷款风险准备金已接近一百亿元",
+  "seconds": 6.34,
+  "speaker": "S0907",
+  "sha256": "a0a35038a431ff28220ff92c9833d691b00cbde4cc60b6251308827b2bc16aaf"
+ },
+ {
+  "clip": "aishell-327",
+  "place": [
+   1,
+   22,
+   57
+  ],
+  "reference": "完善宏观调控机制",
+  "seconds": 3.16,
+  "speaker": "S0907",
+  "sha256": "68e5bd0486cabda45a8380c101a7f61f80e0d573122724647dda1afe1654e63c"
+ },
+ {
+  "clip": "aishell-328",
+  "place": [
+   1,
+   22,
+   64
+  ],
+  "reference": "后续还款用住房公积金支付",
+  "seconds": 4.95,
+  "speaker": "S0907",
+  "sha256": "e474ed62d6d7f7c12a9ca60e0976b5d0973974ef3a67e03c66bb8d575d024016"
+ },
+ {
+  "clip": "aishell-329",
+  "place": [
+   1,
+   22,
+   65
+  ],
+  "reference": "将有效缓解购房能力不足矛盾",
+  "seconds": 3.98,
+  "speaker": "S0907",
+  "sha256": "7e4c0712e514c06cd627df0d459788ca580b64b1db64de49f0a75ec417ae7dcf"
+ },
+ {
+  "clip": "aishell-330",
+  "place": [
+   1,
+   22,
+   78
+  ],
+  "reference": "北京市管国管住房公积金中心先后发布通知",
+  "seconds": 7.82,
+  "speaker": "S0907",
+  "sha256": "a2ed7be54bcc62f037ed9de245fafa6ac707656a9a3655558d91c5352850aa28"
+ },
+ {
+  "clip": "aishell-331",
+  "place": [
+   1,
+   22,
+   79
+  ],
+  "reference": "贷款最高额度由五万元升至七万元",
+  "seconds": 5.23,
+  "speaker": "S0907",
+  "sha256": "80d5ba3c33f1666b2880a1660e5c843f09aaa650a30c2375a03b23d03b7c4b90"
+ },
+ {
+  "clip": "aishell-332",
+  "place": [
+   1,
+   22,
+   82
+  ],
+  "reference": "而随着各地公积金政策的调整",
+  "seconds": 4.15,
+  "speaker": "S0907",
+  "sha256": "aa5d2659b12659dca1bd2bfd5da71da4b9d369cdf59c84acbf36c3b28a496830"
+ },
+ {
+  "clip": "aishell-333",
+  "place": [
+   1,
+   22,
+   85
+  ],
+  "reference": "建立农业投入稳定增长机制",
+  "seconds": 4.03,
+  "speaker": "S0907",
+  "sha256": "2967732316e493fc57c6fb9d6e57d8261436f349984f8bbdb97f4ebd1b785811"
+ },
+ {
+  "clip": "aishell-334",
+  "place": [
+   1,
+   22,
+   86
+  ],
+  "reference": "按照总量持续增长比例稳步提高的要求",
+  "seconds": 5.83,
+  "speaker": "S0907",
+  "sha256": "193bb21183659c3a9a91fc1a7b06362b79144a3daa91d30ea36c626d621a5e20"
+ },
+ {
+  "clip": "aishell-335",
+  "place": [
+   1,
+   22,
+   87
+  ],
+  "reference": "预算内固定资产投资要向重大农业农村建设项目倾斜",
+  "seconds": 8.61,
+  "speaker": "S0907",
+  "sha256": "be6b650c451561d2af3043cd92d7615f539af0875bb40e3d27e9f078396055c8"
+ },
+ {
+  "clip": "aishell-336",
+  "place": [
+   1,
+   22,
+   96
+  ],
+  "reference": "支持其开展信用合作",
+  "seconds": 4.41,
+  "speaker": "S0907",
+  "sha256": "439c451bc2cac78b009417ad35efcef07397e95065b838c763311cfe1c4a0bf3"
+ },
+ {
+  "clip": "aishell-337",
+  "place": [
+   1,
+   22,
+   98
+  ],
+  "reference": "扶持农业信贷担保组织发展",
+  "seconds": 4.96,
+  "speaker": "S0907",
+  "sha256": "259d168f644d05f1bb87de4e5e1c2d0a0b397156b770060c29d353f6c52150ff"
+ },
+ {
+  "clip": "aishell-338",
+  "place": [
+   1,
+   22,
+   99
+  ],
+  "reference": "扩大农村担保品范围",
+  "seconds": 3.29,
+  "speaker": "S0907",
+  "sha256": "8108c48577b23f219313c798ca758d189e7d761251fecb579697399b59968304"
+ },
+ {
+  "clip": "aishell-339",
+  "place": [
+   2,
+   0,
+   1
+  ],
+  "reference": "鼓励各种社会力量与乡村结对帮扶",
+  "seconds": 5.63,
+  "speaker": "S0907",
+  "sha256": "b0f34b533e10e2de02a2d90cb69758458ae70a2472ff7600e2cd6081c13ff70f"
+ },
+ {
+  "clip": "aishell-340",
+  "place": [
+   2,
+   0,
+   20
+  ],
+  "reference": "规范粮食主产县涉农投资项目地方资金配套",
+  "seconds": 7.82,
+  "speaker": "S0907",
+  "sha256": "2b2d00d2072047dc0b18560df699021d05c824e89c9a38eccf4eae312b44bbfb"
+ },
+ {
+  "clip": "aishell-341",
+  "place": [
+   2,
+   0,
+   21
+  ],
+  "reference": "全面取消主产区粮食风险基金地方资金配套",
+  "seconds": 6.18,
+  "speaker": "S0907",
+  "sha256": "5297ee1183d20e6414dd7469a8a4503984b80c95eaaa1db3018aa882b0e74f18"
+ },
+ {
+  "clip": "aishell-342",
+  "place": [
+   2,
+   0,
+   23
+  ],
+  "reference": "全面实施和完善草原生态保护补助奖励政策",
+  "seconds": 6.15,
+  "speaker": "S0907",
+  "sha256": "c3c9df26deec688873760de245295a1c4aed4a2948fccdd636c3798d0ae0fcf7"
+ },
+ {
+  "clip": "aishell-343",
+  "place": [
+   2,
+   0,
+   28
+  ],
+  "reference": "加大对农业科研和技术推广的支持力度",
+  "seconds": 5.69,
+  "speaker": "S0907",
+  "sha256": "60408f130d34487a9002f4e3f7a812badc53581079a72f4df48714697d771662"
+ },
+ {
+  "clip": "aishell-344",
+  "place": [
+   2,
+   0,
+   38
+  ],
+  "reference": "对大学生涉农创业按规定给予相关政策扶持",
+  "seconds": 7.67,
+  "speaker": "S0907",
+  "sha256": "32c7801ce2109a4efa5b0755cf94f9e6954a89e670042bc18ade65ac102b37f0"
+ },
+ {
+  "clip": "aishell-345",
+  "place": [
+   2,
+   0,
+   54
+  ],
+  "reference": "但是在欧洲受欢迎度较低",
+  "seconds": 4.22,
+  "speaker": "S0907",
+  "sha256": "64776299f1328fbc3224b818cacfb10575e14348450ed677536d4871d47b0258"
+ },
+ {
+  "clip": "aishell-346",
+  "place": [
+   2,
+   0,
+   64
+  ],
+  "reference": "乔斯维亚克还为苹果平板电脑业务做了辩护",
+  "seconds": 5.57,
+  "speaker": "S0907",
+  "sha256": "9235ea1fa28080512f57a7d15a4d41501af0ad8764760a7969221b43f2892b72"
+ },
+ {
+  "clip": "aishell-347",
+  "place": [
+   2,
+   0,
+   68
+  ],
+  "reference": "用户发现系统更新之后",
+  "seconds": 3.39,
+  "speaker": "S0907",
+  "sha256": "c4272903895ff3eeb4d5e822c9482241b8d05804389548c138a2f6f9c053d16a"
+ },
+ {
+  "clip": "aishell-348",
+  "place": [
+   2,
+   0,
+   70
+  ],
+  "reference": "不过苹果官方很快澄清了这个事情",
+  "seconds": 5.13,
+  "speaker": "S0907",
+  "sha256": "dc036d7fa8259ca6b166d8f07995e42ae9a1459d96a94f60400ffcef4fca1fa3"
+ },
+ {
+  "clip": "aishell-349",
+  "place": [
+   2,
+   0,
+   87
+  ],
+  "reference": "乌云上有不少因联网漏洞可导致车辆被控制",
+  "seconds": 6.59,
+  "speaker": "S0907",
+  "sha256": "6b78941784e3aeb01c2de00ed97c97d57d573c797f6dd818db19a1f88779f15b"
+ },
+ {
+  "clip": "aishell-350",
+  "place": [
+   2,
+   0,
+   91
+  ],
+  "reference": "现在汽车与网络的联系越来越紧密",
+  "seconds": 4.67,
+  "speaker": "S0907",
+  "sha256": "f944ffd53bc5bf518bec67303f4f4f3d3719d4dd0853ff34be317e33e9dd39bd"
+ },
+ {
+  "clip": "aishell-351",
+  "place": [
+   2,
+   0,
+   94
+  ],
+  "reference": "车辆可能会发生严重的交通事故",
+  "seconds": 4.2,
+  "speaker": "S0907",
+  "sha256": "18db78634512b28f4fd717ad09a0addcfa58f839f3112ceb69535e1a1c9c94e0"
+ },
+ {
+  "clip": "aishell-352",
+  "place": [
+   2,
+   0,
+   96
+  ],
+  "reference": "其中十六家回复发函",
+  "seconds": 2.99,
+  "speaker": "S0907",
+  "sha256": "9607f32cd437412f4c903dfd4b64c706a42cde6ed8a4e83f0ceb5fc6876b1059"
+ },
+ {
+  "clip": "aishell-353",
+  "place": [
+   2,
+   0,
+   97
+  ],
+  "reference": "在接受调查的这些公司中",
+  "seconds": 3.5,
+  "speaker": "S0907",
+  "sha256": "acb19187e67967115c629f9c23afe89a30827195eff370133f9f3c6eb761b678"
+ },
+ {
+  "clip": "aishell-354",
+  "place": [
+   2,
+   0,
+   98
+  ],
+  "reference": "有两家表示能够诊断或者反馈黑客入侵后的情况",
+  "seconds": 5.5,
+  "speaker": "S0907",
+  "sha256": "423b159cef7efcd5e721d83ae0540281782f85f594f96b7e48a7a976804564dc"
+ },
+ {
+  "clip": "aishell-355",
+  "place": [
+   2,
+   2,
+   9
+  ],
+  "reference": "该商店老板郑晓生红衣者涉嫌暗地里兑换外汇",
+  "seconds": 8.37,
+  "speaker": "S0907",
+  "sha256": "2df945a67cb930b2d553ebc8fa6ccf0668850c568abfa8089a2d507dda4d7c88"
+ },
+ {
+  "clip": "aishell-356",
+  "place": [
+   2,
+   2,
+   10
+  ],
+  "reference": "替人向境外转移资金",
+  "seconds": 3.62,
+  "speaker": "S0907",
+  "sha256": "03341b5a33cce770226d539fb251f44adfeb9b2a28e391b9db56ebb25eccd300"
+ },
+ {
+  "clip": "aishell-357",
+  "place": [
+   2,
+   2,
+   23
+  ],
+  "reference": "男医生为了安抚即将做手术的小女孩",
+  "seconds": 5.39,
+  "speaker": "S0907",
+  "sha256": "ba7e40178d4cb592d27dc1ed23aa65fb88b379804e311ccdebc09a6363232072"
+ },
+ {
+  "clip": "aishell-358",
+  "place": [
+   2,
+   2,
+   29
+  ],
+  "reference": "企业应该做好的投资",
+  "seconds": 4.0,
+  "speaker": "S0907",
+  "sha256": "040fec685b1faa06eaa7890567521283d3912bcf728ac3ab61e8afaef24eef95"
+ },
+ {
+  "clip": "aishell-359",
+  "place": [
+   2,
+   2,
+   38
+  ],
+  "reference": "参考消息网七月二二日报道",
+  "seconds": 4.28,
+  "speaker": "S0907",
+  "sha256": "0804c2bf649f47b6d321aaeee07ecdd0d2e0cd9b325568e299527167a0c62440"
+ },
+ {
+  "clip": "aishell-360",
+  "place": [
+   2,
+   2,
+   39
+  ],
+  "reference": "港媒称假沉香充斥内地多以化学香油制成",
+  "seconds": 6.1,
+  "speaker": "S0907",
+  "sha256": "3f6d1265c63c9db3adb999d9c05373ff0d4448cabf05d8a335a80ca3feaa9df8"
+ },
+ {
+  "clip": "aishell-361",
+  "place": [
+   2,
+   2,
+   49
+  ],
+  "reference": "将进一步提振刚需购房者入市信心",
+  "seconds": 7.74,
+  "speaker": "S0908",
+  "sha256": "7532a6c2647d16fe8b80addaeab1eb63e7769e3f691f28cdb158c6d65322bb74"
+ },
+ {
+  "clip": "aishell-362",
+  "place": [
+   2,
+   2,
+   54
+  ],
+  "reference": "均规定贷款额度不再依据个人信用等级上浮",
+  "seconds": 5.8,
+  "speaker": "S0908",
+  "sha256": "a69d0cdbf97922c611205f4e34a243bd068f91bc505429042f3b172b76200f80"
+ },
+ {
+  "clip": "aishell-363",
+  "place": [
+   2,
+   2,
+   55
+  ],
+  "reference": "并对异地缴存住房公积金等政策作出调整",
+  "seconds": 6.56,
+  "speaker": "S0908",
+  "sha256": "7654d6fcc23fb9808f9e7d0084d23024e74994204b37ec54a37652e87d388461"
+ },
+ {
+  "clip": "aishell-364",
+  "place": [
+   2,
+   2,
+   69
+  ],
+  "reference": "公积金额贷款额度升至一百万可以节省很多少利息",
+  "seconds": 8.12,
+  "speaker": "S0908",
+  "sha256": "5670995355b8ea5ae0ad1b9b82702464f2e39bd4fb6c3e422377cb02fd9de2b9"
+ },
+ {
+  "clip": "aishell-365",
+  "place": [
+   2,
+   2,
+   70
+  ],
+  "reference": "公积金贷款可少缴三十馀万",
+  "seconds": 4.53,
+  "speaker": "S0908",
+  "sha256": "aac28803870d3fe7f2e10b7dbc7bc8b633a17afa18949859e6fac62466a613a1"
+ },
+ {
+  "clip": "aishell-366",
+  "place": [
+   2,
+   2,
+   71
+  ],
+  "reference": "而额度最高一百万时",
+  "seconds": 3.7,
+  "speaker": "S0908",
+  "sha256": "4605ddaf4af26c5e497a92d2817b8b7f8b676aebea73a881c4837f82bb8b1295"
+ },
+ {
+  "clip": "aishell-367",
+  "place": [
+   2,
+   2,
+   76
+  ],
+  "reference": "公积金政策调整对于楼市成交刺激作用已初见瑞尔",
+  "seconds": 7.94,
+  "speaker": "S0908",
+  "sha256": "27618f6fdea108266aaa1109957cac8d4129be9f71c21cdb0457b3a349697eba"
+ },
+ {
+  "clip": "aishell-368",
+  "place": [
+   2,
+   2,
+   82
+  ],
+  "reference": "以北京去年纯商品房成交结构为例",
+  "seconds": 5.38,
+  "speaker": "S0908",
+  "sha256": "e2caa0186b4c6e797e7087cce5180a1bb2d1a40881a7c626276fd2181646a205"
+ },
+ {
+  "clip": "aishell-369",
+  "place": [
+   2,
+   2,
+   84
+  ],
+  "reference": "公积金贷款上限调整后",
+  "seconds": 3.36,
+  "speaker": "S0908",
+  "sha256": "257bf7e32f3d70e93004786b9374ffd23eaa65eed47183ec8cabdebd7e6acf3e"
+ },
+ {
+  "clip": "aishell-370",
+  "place": [
+   2,
+   2,
+   89
+  ],
+  "reference": "去年已有不少城市对公积金政策进行放松调整",
+  "seconds": 6.88,
+  "speaker": "S0908",
+  "sha256": "43ef47bd1595a477b1a7f6c8b9d1abdcaaccdae73b051d1de4558610a2eb4b72"
+ },
+ {
+  "clip": "aishell-371",
+  "place": [
+   2,
+   4,
+   0
+  ],
+  "reference": "给一桩近十年之久的诉讼一个定论",
+  "seconds": 4.82,
+  "speaker": "S0908",
+  "sha256": "343d180313f2853884c6e4e1ae552e927195c2bf22514d6cbb7149dafd3a70e6"
+ },
+ {
+  "clip": "aishell-372",
+  "place": [
+   2,
+   4,
+   9
+  ],
+  "reference": "白电行业将进入最惨烈的一年",
+  "seconds": 5.74,
+  "speaker": "S0908",
+  "sha256": "47f906612b3e083521ccf79a7d800576d623b4a323654fcd0ce544c4aab83b80"
+ },
+ {
+  "clip": "aishell-373",
+  "place": [
+   2,
+   4,
+   14
+  ],
+  "reference": "美的吸取了当年大跃进的教训",
+  "seconds": 4.38,
+  "speaker": "S0908",
+  "sha256": "084242ec0ff83ce84bb6233cf9c937f7064661568cf73e03b1918d952470f855"
+ },
+ {
+  "clip": "aishell-374",
+  "place": [
+   2,
+   4,
+   15
+  ],
+  "reference": "一位买家电的朋友晒出一张销量清单",
+  "seconds": 5.0,
+  "speaker": "S0908",
+  "sha256": "dfb715fe4898518d3d7593373d655735cb1fa8780ed3ae2bf532ab2081c2c5b3"
+ },
+ {
+  "clip": "aishell-375",
+  "place": [
+   2,
+   4,
+   16
+  ],
+  "reference": "他担心自己马上就要被辞退了",
+  "seconds": 4.76,
+  "speaker": "S0908",
+  "sha256": "2f31b3644d5fa83db3e3cb034f38c7558add559a017fb5a680f242d9d86fc527"
+ },
+ {
+  "clip": "aishell-376",
+  "place": [
+   2,
+   4,
+   24
+  ],
+  "reference": "是白电上市企业今年的一季报几乎全部沦陷",
+  "seconds": 7.42,
+  "speaker": "S0908",
+  "sha256": "8a4e16f9a3fc37a2f41bdd75243ee281d540ac69f52182400974e2a57cf62564"
+ },
+ {
+  "clip": "aishell-377",
+  "place": [
+   2,
+   4,
+   32
+  ],
+  "reference": "一季度营收为二十一八点七亿元",
+  "seconds": 8.06,
+  "speaker": "S0908",
+  "sha256": "2ee260c440644debd0a010acbd6825fcfdcdce1e1a4eda87dd15f2176b8bcfc4"
+ },
+ {
+  "clip": "aishell-378",
+  "place": [
+   2,
+   4,
+   34
+  ],
+  "reference": "同比增百分之十三点一一",
+  "seconds": 5.15,
+  "speaker": "S0908",
+  "sha256": "2b9b9677a5ca822d084ed5c0fa8e2a45b9d73b7ad8ce67985b014764fa9638b3"
+ },
+ {
+  "clip": "aishell-379",
+  "place": [
+   2,
+   4,
+   36
+  ],
+  "reference": "海信科龙一季报营收为六十四点三亿元",
+  "seconds": 6.97,
+  "speaker": "S0908",
+  "sha256": "ed8051b521f248334c5c3de2d14e8316e4d0d156e8f95cebc283ef4cfa2ff66f"
+ },
+ {
+  "clip": "aishell-380",
+  "place": [
+   2,
+   4,
+   52
+  ],
+  "reference": "中国最帅的竞走冠军陈定将亮相苏州吴中",
+  "seconds": 7.59,
+  "speaker": "S0908",
+  "sha256": "8c1322e68535353f51984544dd04abc9bdb44303830319744eaf55717bff9d0a"
+ },
+ {
+  "clip": "aishell-381",
+  "place": [
+   2,
+   4,
+   75
+  ],
+  "reference": "瞬间成为各国媒体的焦点",
+  "seconds": 3.81,
+  "speaker": "S0908",
+  "sha256": "af93d8be2cde506e97fe7838bddf5950f33fef4de95b345b720922e5d6cce282"
+ },
+ {
+  "clip": "aishell-382",
+  "place": [
+   2,
+   4,
+   77
+  ],
+  "reference": "莎宾娜也凭借兼具清纯和性感气质的漂亮外形走红日本",
+  "seconds": 10.08,
+  "speaker": "S0908",
+  "sha256": "e47da1a344a8fcb26ec36f0ed4ee1b9d1f7cbd65a5fbf47f5d110e1a868977c3"
+ },
+ {
+  "clip": "aishell-383",
+  "place": [
+   2,
+   4,
+   84
+  ],
+  "reference": "暂时不考虑恋爱的问题",
+  "seconds": 3.31,
+  "speaker": "S0908",
+  "sha256": "6930fc7578584ef6ebb6c9c8d2748c9c9b7091110a8f11e9fdd119761de9955d"
+ },
+ {
+  "clip": "aishell-384",
+  "place": [
+   2,
+   6,
+   3
+  ],
+  "reference": "一些地方土地出让收支核算不够规范",
+  "seconds": 5.1,
+  "speaker": "S0912",
+  "sha256": "23dc177572c418d8226e423c1d34635090b5ddd84eab89a2d455106dc45acd62"
+ },
+ {
+  "clip": "aishell-385",
+  "place": [
+   2,
+   6,
+   5
+  ],
+  "reference": "建设用地方面也暴露了不少问题",
+  "seconds": 4.37,
+  "speaker": "S0912",
+  "sha256": "1f541b8fc16124375e737d71d474325f86ed66a2e6a48b4e50d54f7c21590f01"
+ },
+ {
+  "clip": "aishell-386",
+  "place": [
+   2,
+   6,
+   15
+  ],
+  "reference": "为安居工程建设提供了资金保障",
+  "seconds": 4.94,
+  "speaker": "S0912",
+  "sha256": "bc2f8254cc9cd7cb91c5798790025272661a8d5fab5485663b745127790c2869"
+ },
+ {
+  "clip": "aishell-387",
+  "place": [
+   2,
+   6,
+   16
+  ],
+  "reference": "还有一亿元被套取或用于弥补经费不足等",
+  "seconds": 5.45,
+  "speaker": "S0912",
+  "sha256": "0780a79675917f5315ae42b8e6c562d87b5ba3eabd57fff9bf0c746633ad0c3d"
+ },
+ {
+  "clip": "aishell-388",
+  "place": [
+   2,
+   6,
+   28
+  ],
+  "reference": "羊年置业小调查的调查结果截图",
+  "seconds": 5.11,
+  "speaker": "S0912",
+  "sha256": "b833d02dfaceedf190ed0aa168ff28f4742ecab88a603465a865b71a82a65268"
+ },
+ {
+  "clip": "aishell-389",
+  "place": [
+   2,
+   6,
+   30
+  ],
+  "reference": "在多项政策的支持下",
+  "seconds": 3.17,
+  "speaker": "S0912",
+  "sha256": "05391cdeb759dcd4944d2aae1ea146cfa5aeb60b74ca542ed4917f55d0039d14"
+ },
+ {
+  "clip": "aishell-390",
+  "place": [
+   2,
+   6,
+   32
+  ],
+  "reference": "中新网房产频道推置业小调查",
+  "seconds": 5.06,
+  "speaker": "S0912",
+  "sha256": "a59eb779a48fa376062900fc7d854581bd08c491f71d20e732d7348bc3950b93"
+ },
+ {
+  "clip": "aishell-391",
+  "place": [
+   2,
+   6,
+   37
+  ],
+  "reference": "百分之五的网友认为房价将普遍上涨",
+  "seconds": 5.15,
+  "speaker": "S0912",
+  "sha256": "41b4937fe6ec93b08858816084f8a4add257550df0b2e9b7ea5fdcdc04894bc7"
+ },
+ {
+  "clip": "aishell-392",
+  "place": [
+   2,
+   6,
+   38
+  ],
+  "reference": "百分之五的网友认为房价将普遍下跌",
+  "seconds": 4.88,
+  "speaker": "S0912",
+  "sha256": "b2b5604d699ad09502add79dfb48c552622556b70dc2acee4ef5ab512159fa7a"
+ },
+ {
+  "clip": "aishell-393",
+  "place": [
+   2,
+   6,
+   48
+  ],
+  "reference": "百分之五的网友认为不会",
+  "seconds": 3.8,
+  "speaker": "S0912",
+  "sha256": "51468ddbe3cadda5ec5fe4ba4ab97f4fb57677e8ee5b83a2ba5a273effaeb0cb"
+ },
+ {
+  "clip": "aishell-394",
+  "place": [
+   2,
+   6,
+   55
+  ],
+  "reference": "彻底查明事故原因",
+  "seconds": 3.09,
+  "speaker": "S0912",
+  "sha256": "f180fcbb9629d32262335f7ec780e46555574b30572f388ef8a0eb21d43cf56f"
+ },
+ {
+  "clip": "aishell-395",
+  "place": [
+   2,
+   6,
+   61
+  ],
+  "reference": "抓紧研究完善海洋环境保护的法律法规",
+  "seconds": 6.16,
+  "speaker": "S0912",
+  "sha256": "c00168c1d0e8e24e2688ee669da1c5accfaef5e0b4343a6d9c370c1bdc09be87"
+ },
+ {
+  "clip": "aishell-396",
+  "place": [
+   2,
+   6,
+   69
+  ],
+  "reference": "坚持海陆统筹河海兼顾",
+  "seconds": 3.97,
+  "speaker": "S0912",
+  "sha256": "7053ac26409c53cb630abeba93bc52d44f5f115fe3a5869517bf224c5780e622"
+ },
+ {
+  "clip": "aishell-397",
+  "place": [
+   2,
+   6,
+   78
+  ],
+  "reference": "在海洋环境敏感区关键区等划定生态红线",
+  "seconds": 6.48,
+  "speaker": "S0912",
+  "sha256": "52a7ad8ce3619d46bc3ae9cb04bc3a167015041011083b412999fc32a3a858e1"
+ },
+ {
+  "clip": "aishell-398",
+  "place": [
+   2,
+   8,
+   2
+  ],
+  "reference": "拥有高山滑雪要求的八百米落差",
+  "seconds": 4.91,
+  "speaker": "S0912",
+  "sha256": "52bb69c913f69fab1f4ccc4b3bf074e489a2bee27417d7ca2a10d0177540a330"
+ },
+ {
+  "clip": "aishell-399",
+  "place": [
+   2,
+   8,
+   4
+  ],
+  "reference": "将依托现有山体地形修建临时场地设施",
+  "seconds": 5.76,
+  "speaker": "S0912",
+  "sha256": "4a515cde7e4855760749657451844aff59feaced8177ebdc2452370bde38a5a4"
+ },
+ {
+  "clip": "aishell-400",
+  "place": [
+   2,
+   8,
+   16
+  ],
+  "reference": "交通住宿花费大大降低",
+  "seconds": 3.49,
+  "speaker": "S0912",
+  "sha256": "70227fb71bf98a907ba00336327802df272bdb1c7212a03a8cf930a5cd3dadb6"
+ },
+ {
+  "clip": "aishell-401",
+  "place": [
+   2,
+   8,
+   21
+  ],
+  "reference": "经历过北京站和上海站两次比赛",
+  "seconds": 4.46,
+  "speaker": "S0912",
+  "sha256": "75e71f665ccab4388c5da13b1ae47f23e1659b7f04d5f06ecf876d37c9377065"
+ },
+ {
+  "clip": "aishell-402",
+  "place": [
+   2,
+   8,
+   22
+  ],
+  "reference": "本次沈阳站赛场迎来了许多熟悉的面孔",
+  "seconds": 5.16,
+  "speaker": "S0912",
+  "sha256": "8dbd0529aa4c93e85848d260b6558d0753b8f1b495ea7a645078fb68c0067643"
+ },
+ {
+  "clip": "aishell-403",
+  "place": [
+   2,
+   8,
+   28
+  ],
+  "reference": "近四千名跑步爱好者和其家人朋友齐聚于此",
+  "seconds": 6.06,
+  "speaker": "S0912",
+  "sha256": "8679f82b95628cf3abef50650c4aa6eeb0dde273a0efd8ace1e6730b0c8d3e69"
+ },
+ {
+  "clip": "aishell-404",
+  "place": [
+   2,
+   8,
+   43
+  ],
+  "reference": "现场试听无条件人生马拉松等六首歌曲",
+  "seconds": 5.24,
+  "speaker": "S0912",
+  "sha256": "1af6cb6d1eb1cabccb860ee32bb0ad215cbdd4f52f3567b64a0f7045b7cac4e6"
+ },
+ {
+  "clip": "aishell-405",
+  "place": [
+   2,
+   8,
+   60
+  ],
+  "reference": "港校两名内地生酒后街头野战当事人被起底",
+  "seconds": 7.13,
+  "speaker": "S0912",
+  "sha256": "0028fcf461f561d6785952201dbe5c2536d27fc771397862beb32c55e819ab00"
+ },
+ {
+  "clip": "aishell-406",
+  "place": [
+   2,
+   8,
+   61
+  ],
+  "reference": "南都讯记者王睦广发自香港今年四月初",
+  "seconds": 6.82,
+  "speaker": "S0912",
+  "sha256": "3a9affee7076394ab8d770a719ee512c546322685b50977d1957ba75f22d282f"
+ },
+ {
+  "clip": "aishell-407",
+  "place": [
+   2,
+   8,
+   76
+  ],
+  "reference": "虽然海滩上设置了众多垃圾桶",
+  "seconds": 4.08,
+  "speaker": "S0912",
+  "sha256": "b12e2db002f4a849cd2aa0c06c7a7973d496f87c905c8f02ccce031d88d18325"
+ },
+ {
+  "clip": "aishell-408",
+  "place": [
+   2,
+   8,
+   83
+  ],
+  "reference": "张先生在青羊法院提起诉讼",
+  "seconds": 4.67,
+  "speaker": "S0912",
+  "sha256": "9e83ee3799547d0aef1b18b3d95c69695d19f28ee110ff065254ee6b795febce"
+ },
+ {
+  "clip": "aishell-409",
+  "place": [
+   2,
+   8,
+   91
+  ],
+  "reference": "剩下了一二零零克食物",
+  "seconds": 3.89,
+  "speaker": "S0912",
+  "sha256": "66476f207893b06fd6eb68217ce16dab6e7143645826090114949944381dc113"
+ },
+ {
+  "clip": "aishell-410",
+  "place": [
+   2,
+   8,
+   96
+  ],
+  "reference": "住酒店还要交二零元马桶费",
+  "seconds": 3.88,
+  "speaker": "S0912",
+  "sha256": "f35bed7e74727a4e7e7398302f8b7ffde6171a62fab380441a6ec27a8f572122"
+ },
+ {
+  "clip": "aishell-411",
+  "place": [
+   2,
+   8,
+   99
+  ],
+  "reference": "退房结账时却被告知扣了二零元马桶使用费",
+  "seconds": 5.6,
+  "speaker": "S0912",
+  "sha256": "d50046acf5f0ec560f04fb85ab6643cf1277680ab269c68f182b8fa040d4114a"
+ },
+ {
+  "clip": "aishell-412",
+  "place": [
+   2,
+   10,
+   9
+  ],
+  "reference": "央企在境外投资面临的问题很多",
+  "seconds": 3.88,
+  "speaker": "S0913",
+  "sha256": "8a655c13a9580b563d9643543316e2158589f50e3c2004d1307102a8ea2e60a9"
+ },
+ {
+  "clip": "aishell-413",
+  "place": [
+   2,
+   10,
+   15
+  ],
+  "reference": "更好地适应了新形势的需要",
+  "seconds": 3.39,
+  "speaker": "S0913",
+  "sha256": "f9ce75c7ae4cd58234625cc1c43cea319c60e6e9efd4e6b367bbb3cf607399be"
+ },
+ {
+  "clip": "aishell-414",
+  "place": [
+   2,
+   10,
+   19
+  ],
+  "reference": "免征蔬菜流通环节增值税加强金融支持",
+  "seconds": 5.31,
+  "speaker": "S0913",
+  "sha256": "f783adb157de5168a2485f3dd86d9ef61e40ff0d7726d8a86c11d8c1c6db17ec"
+ },
+ {
+  "clip": "aishell-415",
+  "place": [
+   2,
+   10,
+   24
+  ],
+  "reference": "创新鲜活农产品的流通模式",
+  "seconds": 4.5,
+  "speaker": "S0913",
+  "sha256": "278ba711111389a2ed7966902ab00b6f4c9b024ad4633f3aadfdef1e0f0fbdfe"
+ },
+ {
+  "clip": "aishell-416",
+  "place": [
+   2,
+   10,
+   35
+  ],
+  "reference": "各城市要根据消费需求和季节变化",
+  "seconds": 4.73,
+  "speaker": "S0913",
+  "sha256": "b2e593ee23d8e540a225c5d820ff98e9416980c377f617e9a44376e1e7dfb369"
+ },
+ {
+  "clip": "aishell-417",
+  "place": [
+   2,
+   10,
+   36
+  ],
+  "reference": "合理确定耐贮蔬菜的流通动态库存数量",
+  "seconds": 8.73,
+  "speaker": "S0913",
+  "sha256": "176e8071da65a6e3d6257a269360bfa0b51558735abf6fa9b465b03de7d3d2be"
+ },
+ {
+  "clip": "aishell-418",
+  "place": [
+   2,
+   10,
+   37
+  ],
+  "reference": "加快鲜活农产品质量安全追溯体系建设",
+  "seconds": 5.0,
+  "speaker": "S0913",
+  "sha256": "45da6dcaec7bfc44629ccbb0932d5d3df824a66d43a9e99fc370b1def2077c9f"
+ },
+ {
+  "clip": "aishell-419",
+  "place": [
+   2,
+   10,
+   41
+  ],
+  "reference": "对未来的销量至关重要",
+  "seconds": 3.14,
+  "speaker": "S0913",
+  "sha256": "51fcba0b14493e812b39f568e269bf570a8f00d17476a73f5cc8a63d1dc2af1b"
+ },
+ {
+  "clip": "aishell-420",
+  "place": [
+   2,
+   10,
+   47
+  ],
+  "reference": "导致技术支持时间超过了预期分配时间",
+  "seconds": 4.84,
+  "speaker": "S0913",
+  "sha256": "12570d6b89f11cd01b4aab569abd1885155c3d009256e2a8ca09768bcc4b5149"
+ },
+ {
+  "clip": "aishell-421",
+  "place": [
+   2,
+   10,
+   57
+  ],
+  "reference": "为提高苹果零售商店的服务质量",
+  "seconds": 4.05,
+  "speaker": "S0913",
+  "sha256": "a89a8df1080443ac68baf3d4adef944529c354840855ec8c5bfb2cd65d7673fc"
+ },
+ {
+  "clip": "aishell-422",
+  "place": [
+   2,
+   10,
+   63
+  ],
+  "reference": "科技经济社会金融全都是苹果的消息",
+  "seconds": 4.49,
+  "speaker": "S0913",
+  "sha256": "2712c0b7c9290e5de443c22f37515ba2f6d3a33950a7e78d566edc5236bb30fe"
+ },
+ {
+  "clip": "aishell-423",
+  "place": [
+   2,
+   10,
+   90
+  ],
+  "reference": "负责统一管理原电机事业部的各工厂制造系统",
+  "seconds": 7.5,
+  "speaker": "S0913",
+  "sha256": "062c3f1d8ba2d5eef2835c3bc6c9a9505e50e05f497a133824e6911c8aaa9593"
+ },
+ {
+  "clip": "aishell-424",
+  "place": [
+   2,
+   12,
+   7
+  ],
+  "reference": "关于低价游旅行团因强制购物产生的纠纷事件频出",
+  "seconds": 5.39,
+  "speaker": "S0913",
+  "sha256": "1593f2a9f06b1720d4f321bcf6114ea8fa617f5fa054eb8f5ace63c12958e256"
+ },
+ {
+  "clip": "aishell-425",
+  "place": [
+   2,
+   12,
+   25
+  ],
+  "reference": "记者回访海珠湖公园发现",
+  "seconds": 3.63,
+  "speaker": "S0913",
+  "sha256": "220f30bb285777860799aa6c750382e6a5f1cd91ba38eb6fcf5c9dda41994175"
+ },
+ {
+  "clip": "aishell-426",
+  "place": [
+   2,
+   12,
+   27
+  ],
+  "reference": "一旦雷雨天游客在亭内出事",
+  "seconds": 4.0,
+  "speaker": "S0913",
+  "sha256": "71a8c9c91702fd4e58d7cab2f30f84bcdcf646d010cfbdc959326bc8c9c1ce62"
+ },
+ {
+  "clip": "aishell-427",
+  "place": [
+   2,
+   12,
+   32
+  ],
+  "reference": "父亲和孩子轮流上去躺",
+  "seconds": 3.07,
+  "speaker": "S0913",
+  "sha256": "aadf6c9bbb913b64eed367e4cfe42bdb7076a13db9194049f526eb3e40c90a82"
+ },
+ {
+  "clip": "aishell-428",
+  "place": [
+   2,
+   12,
+   49
+  ],
+  "reference": "结果被店员搓走了二零零零元",
+  "seconds": 4.22,
+  "speaker": "S0913",
+  "sha256": "3497cdb1c18aac926114f09ea91ca1c264453597efc0150604c6de95a6fa67bb"
+ },
+ {
+  "clip": "aishell-429",
+  "place": [
+   2,
+   12,
+   50
+  ],
+  "reference": "尽管在民警的协助下",
+  "seconds": 2.91,
+  "speaker": "S0913",
+  "sha256": "5615dfa542a44921be4f98b0aa9695b5aeba3ce0d0c52e3b22aad9706f3e4245"
+ },
+ {
+  "clip": "aishell-430",
+  "place": [
+   2,
+   12,
+   52
+  ],
+  "reference": "游客大铜缸刻字警察喊话故宫刻字者请自首",
+  "seconds": 7.23,
+  "speaker": "S0913",
+  "sha256": "49d63ea56cee05f122b961f46c5a41024cbed5766d851cee8bbd545893a26adf"
+ },
+ {
+  "clip": "aishell-431",
+  "place": [
+   2,
+   12,
+   60
+  ],
+  "reference": "现场有人喊有车要爆炸",
+  "seconds": 3.65,
+  "speaker": "S0913",
+  "sha256": "e1511ee2b2b70b375fdb15ceb1d9a190c497af8419ed173fab7c0ae992a9baa0"
+ },
+ {
+  "clip": "aishell-432",
+  "place": [
+   2,
+   12,
+   62
+  ],
+  "reference": "游客打车被找四张同号假钞官方疑遇克隆车",
+  "seconds": 6.89,
+  "speaker": "S0913",
+  "sha256": "2983c6f5c52702647921d67bc86a24b3c16fa9e42ab1b0a384aea53e2db48b4f"
+ },
+ {
+  "clip": "aishell-433",
+  "place": [
+   2,
+   12,
+   63
+  ],
+  "reference": "其在出行成都打车时被司机找了四张同号的二元零元假币",
+  "seconds": 9.15,
+  "speaker": "S0913",
+  "sha256": "865c52333c29b0bfa0444849eea0cb4ace0828d06b3a4c37b66caf841b10f94c"
+ },
+ {
+  "clip": "aishell-434",
+  "place": [
+   2,
+   12,
+   76
+  ],
+  "reference": "外资占国内地产投资比例有限",
+  "seconds": 5.21,
+  "speaker": "S0914",
+  "sha256": "81eca4cf3bbe4f8b815c78ce31f75b6473a548e70dc23993bc854e7265db4104"
+ },
+ {
+  "clip": "aishell-435",
+  "place": [
+   2,
+   12,
+   79
+  ],
+  "reference": "外资购房主要集中在一线城市和几个热点二线城市",
+  "seconds": 7.06,
+  "speaker": "S0914",
+  "sha256": "647ad8042230ff90431ded6e4abff51ed57049cc2cae3354188effe2af1fe2e2"
+ },
+ {
+  "clip": "aishell-436",
+  "place": [
+   2,
+   12,
+   89
+  ],
+  "reference": "因此开发还要继续坚定的开工和拿地的信心",
+  "seconds": 7.0,
+  "speaker": "S0914",
+  "sha256": "7c846f66cb4d13c12a8f0b3a5847ed1ca317f7b725739e54f07f71a3e0d6bd8e"
+ },
+ {
+  "clip": "aishell-437",
+  "place": [
+   2,
+   12,
+   94
+  ],
+  "reference": "允许机构和个人在中国购",
+  "seconds": 4.37,
+  "speaker": "S0914",
+  "sha256": "57a7b86d34bae79693b3cfebcdca16b15f19fa199174a244a94915742dc3259c"
+ },
+ {
+  "clip": "aishell-438",
+  "place": [
+   2,
+   12,
+   95
+  ],
+  "reference": "六部委调整房地产市场外资准入和管理政策",
+  "seconds": 8.52,
+  "speaker": "S0914",
+  "sha256": "ec07fbe2790addc0acc6eed8e03fcd8bd1bd3dc3618e8ad3405911c1fcedc4e9"
+ },
+ {
+  "clip": "aishell-439",
+  "place": [
+   2,
+   14,
+   2
+  ],
+  "reference": "以及是否能提升他们的历史地位",
+  "seconds": 4.2,
+  "speaker": "S0914",
+  "sha256": "ed30a815e52e4f648744fd7208ca1e940da30a3324bab230656ff3f4817a206b"
+ },
+ {
+  "clip": "aishell-440",
+  "place": [
+   2,
+   14,
+   3
+  ],
+  "reference": "他们没有必要着急回本",
+  "seconds": 3.96,
+  "speaker": "S0914",
+  "sha256": "2ece50de0da894ced173a8ff5bfff837e2b8e2ad198f9688271f61dc654b35bb"
+ },
+ {
+  "clip": "aishell-441",
+  "place": [
+   2,
+   14,
+   5
+  ],
+  "reference": "这种状态是苹果颠复现有市场格局的根基",
+  "seconds": 6.11,
+  "speaker": "S0914",
+  "sha256": "0d61a0dfa512ff4a917ef4840ba98d7a88630414a9b56759dcc926d8a4e4eae5"
+ },
+ {
+  "clip": "aishell-442",
+  "place": [
+   2,
+   14,
+   6
+  ],
+  "reference": "除却土豪式的生意属性之外",
+  "seconds": 4.06,
+  "speaker": "S0914",
+  "sha256": "efb0638fefd762dee220afd9c56911c17dd392326ff1d8f7d374b7dafa789375"
+ },
+ {
+  "clip": "aishell-443",
+  "place": [
+   2,
+   14,
+   9
+  ],
+  "reference": "这种芯片不会直接发送用户敏感信息",
+  "seconds": 5.77,
+  "speaker": "S0914",
+  "sha256": "571f8ccf9d9dec9c3cfdcc44517f419d1dae91bb7582444e73b809e7bef59a97"
+ },
+ {
+  "clip": "aishell-444",
+  "place": [
+   2,
+   14,
+   35
+  ],
+  "reference": "围绕几大智能管家平台",
+  "seconds": 4.12,
+  "speaker": "S0914",
+  "sha256": "3929a3f841b9bf2a801f93b97b99e40bb20162a867c6d0e2baf518a618298ae7"
+ },
+ {
+  "clip": "aishell-445",
+  "place": [
+   2,
+   14,
+   52
+  ],
+  "reference": "工人数量超过五万以上",
+  "seconds": 3.12,
+  "speaker": "S0914",
+  "sha256": "3ccabdba5abfee108bfde41cb390e022be9c419720ac6d93b5db8cd044ee5b48"
+ },
+ {
+  "clip": "aishell-446",
+  "place": [
+   2,
+   14,
+   54
+  ],
+  "reference": "工人数量已经缩减至二点六万人",
+  "seconds": 5.03,
+  "speaker": "S0914",
+  "sha256": "133620a3851ef837ea5b212b50a82e70e5725b71cb95733fc2c328db162f949b"
+ },
+ {
+  "clip": "aishell-447",
+  "place": [
+   2,
+   14,
+   55
+  ],
+  "reference": "除了在顺德工厂建成全自动遥控器生产线外",
+  "seconds": 9.06,
+  "speaker": "S0914",
+  "sha256": "349b32fdc6da3fa63b019588c52ef42fbc0166f1830cdca97968af9b639a3ca5"
+ },
+ {
+  "clip": "aishell-448",
+  "place": [
+   2,
+   14,
+   66
+  ],
+  "reference": "曾春蕾和张常宁均拿到十六分",
+  "seconds": 4.84,
+  "speaker": "S0914",
+  "sha256": "6821689afdbe294280c0b7a30c1635db0fbe1f68b0ccc299bc2c1f8033dccac8"
+ },
+ {
+  "clip": "aishell-449",
+  "place": [
+   2,
+   14,
+   68
+  ],
+  "reference": "此轮战罢后积分榜前四名排位没有任何变化",
+  "seconds": 5.73,
+  "speaker": "S0914",
+  "sha256": "1eb7b1a99ff456ad9e36144e491d6b3bc671defeca3048666daa56c3fac87a2e"
+ },
+ {
+  "clip": "aishell-450",
+  "place": [
+   2,
+   14,
+   76
+  ],
+  "reference": "最终中国队以三比一力战韩国队全取三分",
+  "seconds": 5.97,
+  "speaker": "S0914",
+  "sha256": "58697b05387fd94ef34c80c09606e8204be9e30955f5670763dc4eae62904168"
+ },
+ {
+  "clip": "aishell-451",
+  "place": [
+   2,
+   14,
+   79
+  ],
+  "reference": "张常宁则取代曾春蕾站在接应的位置上",
+  "seconds": 5.67,
+  "speaker": "S0914",
+  "sha256": "a6313cc0733255969d57fa9b9242ef513caff64851a5d8e337d5fcf73e897845"
+ },
+ {
+  "clip": "aishell-452",
+  "place": [
+   2,
+   14,
+   84
+  ],
+  "reference": "失去了最稳定的得分手之后",
+  "seconds": 4.59,
+  "speaker": "S0914",
+  "sha256": "7ebb7a49c13ba5ac7c6d6df9a836e5c7e46285d8986b518b67e7d6f0d4741f04"
+ },
+ {
+  "clip": "aishell-453",
+  "place": [
+   2,
+   14,
+   87
+  ],
+  "reference": "当打到一三比一四中国队落后一分时",
+  "seconds": 6.05,
+  "speaker": "S0914",
+  "sha256": "369996834e3eed4cbaa94dedb3c3a7701c1da5261abd353bc81691c0645c8e43"
+ },
+ {
+  "clip": "aishell-454",
+  "place": [
+   2,
+   14,
+   91
+  ],
+  "reference": "尽管也一度以二一比一七领先四分之多",
+  "seconds": 5.58,
+  "speaker": "S0914",
+  "sha256": "e54993941d574830c2f09ebbdf6f1548ee9f15e28061584499ab71f34f582d44"
+ },
+ {
+  "clip": "aishell-455",
+  "place": [
+   2,
+   14,
+   97
+  ],
+  "reference": "今天中国队将迎战第一阶段的最后一个对手秘鲁队",
+  "seconds": 8.1,
+  "speaker": "S0914",
+  "sha256": "97c81434edbc25f2e494c399b59af9a9550d945517fb3a0bbfa698f2880034ae"
+ },
+ {
+  "clip": "aishell-456",
+  "place": [
+   2,
+   16,
+   29
+  ],
+  "reference": "而在多时间里",
+  "seconds": 2.48,
+  "speaker": "S0915",
+  "sha256": "7def39457555863e4690c681e8cb084c5319715ffde25f404c5c7b357749346c"
+ },
+ {
+  "clip": "aishell-457",
+  "place": [
+   2,
+   16,
+   36
+  ],
+  "reference": "而在兰州市新开楼盘集中的城郊区域",
+  "seconds": 4.53,
+  "speaker": "S0915",
+  "sha256": "9c8b167b51a5831f61b35e2b6903de230cff70239258528dae82181a4ed7d2dd"
+ },
+ {
+  "clip": "aishell-458",
+  "place": [
+   2,
+   16,
+   57
+  ],
+  "reference": "而且提供各项行生的福利性服务",
+  "seconds": 5.35,
+  "speaker": "S0915",
+  "sha256": "6972dbf039ffdee776eb8f1b940c70879acaa8c1ee2569d96fc827e53d0f02b4"
+ },
+ {
+  "clip": "aishell-459",
+  "place": [
+   2,
+   16,
+   89
+  ],
+  "reference": "目前我国正在稳步开展中小企业信贷资产证券化试点",
+  "seconds": 11.87,
+  "speaker": "S0915",
+  "sha256": "1e48d503c46565e9fcbc059a6ded75a6ff4cbd7152a16b7426c6fefaa648b72b"
+ },
+ {
+  "clip": "aishell-460",
+  "place": [
+   2,
+   16,
+   93
+  ],
+  "reference": "有力地支持了中小企业的发展",
+  "seconds": 3.77,
+  "speaker": "S0915",
+  "sha256": "e9096752281e4090b364cd0be58abfb79e79003331577b1d5dceb68c8940b3d0"
+ },
+ {
+  "clip": "aishell-461",
+  "place": [
+   2,
+   16,
+   99
+  ],
+  "reference": "发挥好民间借贷在服务中小企业发展中的积极作用",
+  "seconds": 8.09,
+  "speaker": "S0915",
+  "sha256": "aacb0bc28514e4b3d50947ee297f7e2be4a10266ce7749db235f531108b497f5"
+ },
+ {
+  "clip": "aishell-462",
+  "place": [
+   2,
+   18,
+   2
+  ],
+  "reference": "机器人后期维护运行成本及技术也是一个高门槛",
+  "seconds": 6.84,
+  "speaker": "S0915",
+  "sha256": "540e1c91752720c6392574795565d513917da71b3c8235f9dcaa557d8ec9935a"
+ },
+ {
+  "clip": "aishell-463",
+  "place": [
+   2,
+   18,
+   6
+  ],
+  "reference": "但伴随一定的投资风险",
+  "seconds": 3.22,
+  "speaker": "S0915",
+  "sha256": "52dcdcde14f7e7abb8e62cde1ae36305f5015ab55bdef4e1fc5ff1ffbc6608a9"
+ },
+ {
+  "clip": "aishell-464",
+  "place": [
+   2,
+   18,
+   9
+  ],
+  "reference": "自动化生产线的柔性改造也是其面临的一大难题",
+  "seconds": 7.5,
+  "speaker": "S0915",
+  "sha256": "95c049e4b180fec2ec7df40a6d13e6ce918410656595db00dce3d5d73a2118c9"
+ },
+ {
+  "clip": "aishell-465",
+  "place": [
+   2,
+   18,
+   15
+  ],
+  "reference": "在张常宁一度进行进攻受阻",
+  "seconds": 4.47,
+  "speaker": "S0915",
+  "sha256": "e34b71bbdfdf5130ee509c8cebcff1d0853e715c01e4a225651f4834592660a8"
+ },
+ {
+  "clip": "aishell-466",
+  "place": [
+   2,
+   18,
+   27
+  ],
+  "reference": "让朱婷最佳球员的身份和价值再度彰显",
+  "seconds": 6.0,
+  "speaker": "S0915",
+  "sha256": "81041f78a5079c0586c430baad24eff6c9b4dc5333a2443565f20f56076c1c52"
+ },
+ {
+  "clip": "aishell-467",
+  "place": [
+   2,
+   18,
+   29
+  ],
+  "reference": "徐建德统领的中国青年队八战全胜夺得冠军",
+  "seconds": 6.76,
+  "speaker": "S0915",
+  "sha256": "d216b3ca81043cebc7bcee783efcb0afc6a6a6c16e074da29d6812ece85917ae"
+ },
+ {
+  "clip": "aishell-468",
+  "place": [
+   2,
+   18,
+   30
+  ],
+  "reference": "作为主力主攻的朱婷",
+  "seconds": 2.91,
+  "speaker": "S0915",
+  "sha256": "18a1993e3a32ef68941215b8267dd10a82173130efc9e4041ae71c3243109652"
+ },
+ {
+  "clip": "aishell-469",
+  "place": [
+   2,
+   18,
+   39
+  ],
+  "reference": "中国队虽然如愿夺冠",
+  "seconds": 3.25,
+  "speaker": "S0915",
+  "sha256": "1b7333f8fdfa71639664997a5d7bae5facfcd431150128aecb188ba00943dad9"
+ },
+ {
+  "clip": "aishell-470",
+  "place": [
+   2,
+   18,
+   43
+  ],
+  "reference": "朱婷两场比赛担任首发",
+  "seconds": 3.37,
+  "speaker": "S0915",
+  "sha256": "e1d3ff8194a069d0ef89b9308c4f3a4369d2d27892e0ae0fb6a00ea14e6cceca"
+ },
+ {
+  "clip": "aishell-471",
+  "place": [
+   2,
+   18,
+   48
+  ],
+  "reference": "三场比赛朱婷均有出色表现",
+  "seconds": 4.18,
+  "speaker": "S0915",
+  "sha256": "470b1468dd692e87b8185389eb44c6cbeae50395af3b489a1bc79cd9ac5ab4d0"
+ },
+ {
+  "clip": "aishell-472",
+  "place": [
+   2,
+   18,
+   69
+  ],
+  "reference": "视频中国三一大胜俄罗斯独占女排世界杯榜首",
+  "seconds": 7.88,
+  "speaker": "S0915",
+  "sha256": "188a1eb4cd009000e518d61912d80af7443a9af3ac95b7504ac75bf17ced77ba"
+ },
+ {
+  "clip": "aishell-473",
+  "place": [
+   2,
+   18,
+   76
+  ],
+  "reference": "将自导自演一部名为睡魔的科幻大片",
+  "seconds": 5.35,
+  "speaker": "S0915",
+  "sha256": "fe9902bd6de7167c6d19f11e09babfe55038d1687f6403127648378c7755bee2"
+ },
+ {
+  "clip": "aishell-474",
+  "place": [
+   2,
+   18,
+   82
+  ],
+  "reference": "甚至出现忧郁症状况",
+  "seconds": 3.76,
+  "speaker": "S0915",
+  "sha256": "819ed3e26f20b52db9d0827ee2f55c159955a36ec8fca87279840fbf4376b2e3"
+ },
+ {
+  "clip": "aishell-475",
+  "place": [
+   2,
+   18,
+   86
+  ],
+  "reference": "外传她可能已经怀孕",
+  "seconds": 2.79,
+  "speaker": "S0915",
+  "sha256": "aa67f131bd75ca59e2d86c638ebc36b63c46cd63b82ad18d049007e6280f592b"
+ },
+ {
+  "clip": "aishell-476",
+  "place": [
+   2,
+   20,
+   22
+  ],
+  "reference": "不如做一款实实在在的好产品",
+  "seconds": 3.59,
+  "speaker": "S0916",
+  "sha256": "a02eb562f375238c5727268f01df0e43649baad63f2765eb38f4e7f5c1d3a5d0"
+ },
+ {
+  "clip": "aishell-477",
+  "place": [
+   2,
+   20,
+   34
+  ],
+  "reference": "就国家方案我省还会进行再研究",
+  "seconds": 4.39,
+  "speaker": "S0916",
+  "sha256": "c5dd3f529ea61059773c228f85bcab17e07b23afad00e3cc576d8b4bffc90992"
+ },
+ {
+  "clip": "aishell-478",
+  "place": [
+   2,
+   20,
+   39
+  ],
+  "reference": "在国务院下发的文件中提及",
+  "seconds": 3.46,
+  "speaker": "S0916",
+  "sha256": "4747bf996694d6e92e045876a2d6f8fbfa63e6b4a10ae08ce71f5b0119c62ec7"
+ },
+ {
+  "clip": "aishell-479",
+  "place": [
+   2,
+   20,
+   46
+  ],
+  "reference": "估计未来系统可能会改造",
+  "seconds": 3.2,
+  "speaker": "S0916",
+  "sha256": "f746feb4cd1961ac09aad20b9a410e3a6d976a0583d79dc4bc829c799bd1c8f6"
+ },
+ {
+  "clip": "aishell-480",
+  "place": [
+   2,
+   20,
+   52
+  ],
+  "reference": "看看山东之前是怎么做的记者了解到",
+  "seconds": 4.34,
+  "speaker": "S0916",
+  "sha256": "fd2d29d4d479a01dd8e522c962578159c18b37b48d299d49b77f3e45b3674c95"
+ },
+ {
+  "clip": "aishell-481",
+  "place": [
+   2,
+   20,
+   54
+  ],
+  "reference": "免费期间收费员还是按照正常放行的",
+  "seconds": 4.55,
+  "speaker": "S0916",
+  "sha256": "7917acae37111dcc8e115429d99b045a3e95d86b22bd073d7c863159ca5dc748"
+ },
+ {
+  "clip": "aishell-482",
+  "place": [
+   2,
+   20,
+   55
+  ],
+  "reference": "山东潍坊的一位李先生告诉记者",
+  "seconds": 3.63,
+  "speaker": "S0916",
+  "sha256": "45061931b38d37005f6c3b1ab14f66192b0ab19551b47c01c1ba458a6d02b381"
+ },
+ {
+  "clip": "aishell-483",
+  "place": [
+   2,
+   20,
+   61
+  ],
+  "reference": "所以倒也没产生收费站排队的现象",
+  "seconds": 3.56,
+  "speaker": "S0916",
+  "sha256": "c38cab134e51350751e8a161c6d3e958cb6e4af86dc928179dfd3e0099c6ae3a"
+ },
+ {
+  "clip": "aishell-484",
+  "place": [
+   2,
+   20,
+   65
+  ],
+  "reference": "公募基金管理业务有关工作",
+  "seconds": 3.46,
+  "speaker": "S0916",
+  "sha256": "2b324dc9563089a78fb20f6dd360b14f9fc0af213f64e09f2da69212d0e6bfe1"
+ },
+ {
+  "clip": "aishell-485",
+  "place": [
+   2,
+   20,
+   69
+  ],
+  "reference": "试点基金管理公司发展态势良好",
+  "seconds": 4.12,
+  "speaker": "S0916",
+  "sha256": "226e39febc9ddcaae91b1bd568773c70fb91724f9e071261dbc221c42c9f8bcc"
+ },
+ {
+  "clip": "aishell-486",
+  "place": [
+   2,
+   20,
+   73
+  ],
+  "reference": "为商业银行探索跨业经营运作积累经验",
+  "seconds": 5.28,
+  "speaker": "S0916",
+  "sha256": "7ecad854a580d2488c2c56a105e916d054dcbae9af4f606f2938e295c9344ea9"
+ },
+ {
+  "clip": "aishell-487",
+  "place": [
+   2,
+   20,
+   90
+  ],
+  "reference": "这估计很难让掉进钱眼儿的四大银行接受",
+  "seconds": 4.59,
+  "speaker": "S0916",
+  "sha256": "239c5ddac93a515c83e8b379fd6c2b26263e61ca6ced9622d1164f212492510e"
+ },
+ {
+  "clip": "aishell-488",
+  "place": [
+   2,
+   22,
+   0
+  ],
+  "reference": "中国队连续三位主力因伤缺战",
+  "seconds": 4.53,
+  "speaker": "S0916",
+  "sha256": "c5695cb7d6306bd66cca430786848e731cb4478d0ec4d3719cc6b87d3794060b"
+ },
+ {
+  "clip": "aishell-489",
+  "place": [
+   2,
+   22,
+   8
+  ],
+  "reference": "朱婷崴脚之后带伤率队取胜",
+  "seconds": 4.06,
+  "speaker": "S0916",
+  "sha256": "0bcef6dc4453149f6e217241fb60a4e2656e823b15fba55c734456169fa49d8a"
+ },
+ {
+  "clip": "aishell-490",
+  "place": [
+   2,
+   22,
+   31
+  ],
+  "reference": "搜狐娱乐讯名为娱乐圈八卦的自媒体",
+  "seconds": 5.59,
+  "speaker": "S0916",
+  "sha256": "bf4d18689bc27cff53c2eb24525048c395aad5155d9e5bee8ef3289731a9964e"
+ },
+ {
+  "clip": "aishell-491",
+  "place": [
+   2,
+   22,
+   39
+  ],
+  "reference": "中新网六月十六日电六月十六日是容祖儿的生日",
+  "seconds": 6.29,
+  "speaker": "S0916",
+  "sha256": "357ccfa98b2796cc88a1895f6fa4d85dadff6130501f56946fabffd26e4a7767"
+ },
+ {
+  "clip": "aishell-492",
+  "place": [
+   2,
+   22,
+   41
+  ],
+  "reference": "并送上真挚祝福",
+  "seconds": 2.58,
+  "speaker": "S0916",
+  "sha256": "86b6800559da8f8fae78c5ed54c7fef33347a142ad504e17f3661596e526cc29"
+ },
+ {
+  "clip": "aishell-493",
+  "place": [
+   2,
+   22,
+   45
+  ],
+  "reference": "陈晓与陈妍希承认恋情",
+  "seconds": 3.53,
+  "speaker": "S0916",
+  "sha256": "15c69cec4290dd7a08a63d14340f8a9997b3b51c281ddd3245cf5ef3ef591607"
+ },
+ {
+  "clip": "aishell-494",
+  "place": [
+   2,
+   22,
+   58
+  ],
+  "reference": "湖北卷人电梯设计不合理同型号已售四六四八部",
+  "seconds": 6.42,
+  "speaker": "S0916",
+  "sha256": "ec9ccc36d9e1d60df3f21d891f0ff61d6ac33ea08f9c7620b99f9926a453bdb3"
+ },
+ {
+  "clip": "aishell-495",
+  "place": [
+   2,
+   22,
+   62
+  ],
+  "reference": "安良百货商场正常营业",
+  "seconds": 3.9,
+  "speaker": "S0916",
+  "sha256": "8c559c8b3274ed97a81edd393a3589beef906d77c60a53e86ce7c88cb8166376"
+ },
+ {
+  "clip": "aishell-496",
+  "place": [
+   2,
+   22,
+   65
+  ],
+  "reference": "湖北吞人电梯三月份刚检测合格",
+  "seconds": 4.63,
+  "speaker": "S0916",
+  "sha256": "e0bff89e45ed4f27d8640b2bfd911e1d006021a17f54c259b867a3767727e0f1"
+ },
+ {
+  "clip": "aishell-497",
+  "place": [
+   2,
+   22,
+   69
+  ],
+  "reference": "目前湖北省质监局已要求全省暂停使用涉事厂家电梯",
+  "seconds": 7.35,
+  "speaker": "S0916",
+  "sha256": "5caefd15b8e9ef0b8fcd6d1079b2d9afd31712531836ca672647ad948234fadb"
+ },
+ {
+  "clip": "aishell-498",
+  "place": [
+   2,
+   22,
+   70
+  ],
+  "reference": "湖北咬人电梯厂家曾为盖板支架申请专利",
+  "seconds": 6.27,
+  "speaker": "S0916",
+  "sha256": "88bc1604578d10fc05b28138b5a33536f34429935021f1dd12731956a28d018d"
+ },
+ {
+  "clip": "aishell-499",
+  "place": [
+   2,
+   22,
+   98
+  ],
+  "reference": "湖北一骗取群众资金数亿元的传销头目近日归国投案",
+  "seconds": 6.73,
+  "speaker": "S0916",
+  "sha256": "43509251069b41105ee01bc912e2258a535b9e412bfb663b63af0f41a44ee460"
+ }
+]

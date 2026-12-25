@@ -23,6 +23,7 @@ PLACES = ("TBUS", "TCAR", "PSTATION", "SPSQUARE", "PCAFETER")
 MICROPHONES = ("ch01", "ch06", "ch11", "ch16")  # the same five minutes heard by four of the 16 microphones
 WIND_SESSIONS_FOR_TUNING = 6
 LEVELS = {"street": {"mild": 5, "strong": -5}, "metro": {"mild": 5, "strong": -5}, "wind": {"mild": -5, "strong": -15}}
+METRO_SECONDS = {"tuning": (0, 60), "test": (60, 300)}  # the same recording, split in time
 CONDITIONS = ("quiet", *(f"{noise}_{level}" for noise in LEVELS for level in LEVELS[noise]))
 STRONG = ("street_strong", "metro_strong", "wind_strong")
 AUDIO = RUNS / "audio"
@@ -94,11 +95,11 @@ def prepare() -> None:
 
 def tracks(split: str) -> dict[str, list[tuple[str, np.ndarray]]]:
     """The noise recordings a set may use. Tuning and test never share a recording or a part of one."""
+    low, high = (RATE * s for s in METRO_SECONDS[split])
+    metro = [(f"TMETRO {low // RATE}-{high // RATE} s", noise_track("TMETRO")[low:high])]
     if split == "tuning":
-        first = 60 * RATE
         wind = [np.concatenate([a] * int(np.ceil(31 * RATE / len(a)))) for a in phone_wind_clips(tuning=True)]
-        return {"street": [("STRAFFIC 0-60 s", noise_track("STRAFFIC")[:first])],
-                "metro": [("TMETRO 0-60 s", noise_track("TMETRO")[:first])],
+        return {"street": [("STRAFFIC 0-60 s", noise_track("STRAFFIC")[:60 * RATE])], "metro": metro,
                 "wind": [(f"phone session {s}", a) for s, a in zip(tuning_sessions(), wind)]}
     street = []
     for path in sorted((DATA / "chime3").glob("*.wav")):
@@ -108,7 +109,7 @@ def tracks(split: str) -> dict[str, list[tuple[str, np.ndarray]]]:
     assert len(street) == 4, "expected the four CHiME-3 street recordings"
     with zipfile.ZipFile(DATA / "rwth" / "wind_noise_database.zip") as z:
         wind = [(n, as_float(*wavfile.read(io.BytesIO(z.read(f"outdoors/{n}.wav")))[::-1])) for n in ("wind_normal", "wind_strong")]
-    return {"street": street, "metro": [("TMETRO 60-300 s", noise_track("TMETRO")[60 * RATE:300 * RATE])], "wind": wind}
+    return {"street": street, "metro": metro, "wind": wind}
 
 
 def speech(split: str) -> dict[str, np.ndarray]:
