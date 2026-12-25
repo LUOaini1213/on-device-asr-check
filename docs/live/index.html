@@ -10,6 +10,7 @@
 :root{color-scheme:light;--surface:#fff;--page:#f4f5f6;--ink:#191919;--soft:#5c5c5c;--grid:#e4e4e4;--edge:#cfd3d6;--pick:#17324f;--pick-ink:#fff;--before:#7a5cc4;--after:#0a7d67;--bad:#b3261e;--bad-bg:#fbe9e7;--note:#eaf1f8}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--page:#101112;--ink:#efefef;--soft:#a6a6a6;--grid:#333;--edge:#484b4d;--pick:#cfe3f8;--pick-ink:#10233a;--before:#b09aec;--after:#3cc0a4;--bad:#ff9d94;--bad-bg:#42201d;--note:#1b2733}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
 main{max-width:960px;margin:0 auto;padding:28px 16px 56px}
 h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 12px;text-wrap:balance}
@@ -43,7 +44,7 @@ a{color:inherit;text-underline-offset:3px}
 <body>
 <main>
 <h1>One speech model before and after training on noise, both running in this page</h1>
-<p>Play a sentence and watch two small models write it down while the sound goes on. The left one is the model as other people published it. The right one
+<p>Play a sentence and watch two small models write it down while the sound goes on. The left one is the model as other people published it, only made smaller here. The right one
 is the same model after it was trained in this project on speech with street, transport and wind noise.</p>
 <p><strong>Everything happens inside your browser.</strong> There is no server that listens. Sound from the microphone is not sent and not stored. You can check it: once the models
 are loaded, switch off your network and go on.</p>

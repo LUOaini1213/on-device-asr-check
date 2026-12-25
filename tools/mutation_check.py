@@ -49,6 +49,24 @@ CHANGES = [
      "the table shows an interval for the wrong count"),
     ("report.py", "points(total['added'])} points", "points(-total['added'])} points",
      "the sign of the compression cost flips"),
+    ("tune/lists.py", 'assert not known & {r["text"] for r in train}', 'assert True or {r["text"] for r in train}', "a test sentence may be trained on"),
+    ("tune/lists.py", "assert not readers & {r[\"reader\"] for r in hold} and", "assert", "a tuning reader may be trained on"),
+    ("tune/lists.py", 'if re.search(r"(?<![\\d.])2(?![\\d.%])', 'if re.search(r"(?<![\\d.])7(?![\\d.%])', "labels say 二 where the reader said 两"),
+    ("tune/data.py", "speech_power(voice) / 10 ** (strength / 10)", "speech_power(voice) / 10 ** (strength / 20)", "the noise is not as strong as asked for"),
+    ("tune/data.py", 'RANGES = {"places": (-10.0, 15.0)', 'RANGES = {"places": (-30.0, 15.0)', "noise far outside the stated range"),
+    ("tune/data.py", "voice = speech.read(i) * 10 ** (same.uniform", "voice = speech.read(i) * 10 ** ((same if noise is None else extra).uniform", "the control run hears another loudness"),
+    ("tune/data.py", "for number in range(first, len(batches)):", "for number in range(0, len(batches)):", "a restarted run begins the pass again"),
+    ("tune/data.py", "rng = np.random.default_rng([SEED, epoch])", "rng = np.random.default_rng([SEED, 0])", "every pass has the same order"),
+    ("tune/noises.py", '"test": (60, 300)}', '"test": (0, 300)}', "the metro test reuses noise from tuning"),
+    ("tune/export.py", "return table - table.mean(axis=1, keepdims=True)", "return table - table.mean(axis=0, keepdims=True)", "the repair changes the model"),
+    ("tune/denoise.py", "(1 - share) * original + share * filtered", "share * original + (1 - share) * filtered", "the share of the filter is turned around"),
+    ("tune/score.py", 'cer(e, u), "low"', 'cer(u, e), "low"', "the rate is upside down"),
+    ("tune/score.py", "1 - a.sum() / b.sum()", "(b.sum() - a.sum()) / self.units.sum()", "points are sold as a share"),
+    ("tune/score.py", 'fewer["share"] >= LIMITS["A"] and s.gap(MAIN, BASE, STRONG)["high"] < 0', 'fewer["share"] >= LIMITS["A"]', "the main mark ignores its interval"),
+    ("tune/score.py", 'noise = s.fewer(MAIN, BASE, STRONG), s.gap(MAIN, "control-int8", STRONG)', 'noise = s.fewer(MAIN, BASE, STRONG), s.gap(MAIN, BASE, STRONG)', "the control run is not used"),
+    ("tune/score.py", '"passed": errors_ok and size_ok}', '"passed": errors_ok or size_ok}', "one half of a mark is enough"),
+    ("tune/score.py", 'gain["points"] <= -LIMITS["G"][0]', 'gain["points"] <= LIMITS["G"][0]', "a filter that makes things worse passes"),
+    ("tune/report.py", 'return "passed" if passed else "**missed**"', 'return "passed"', "the README hides a missed mark"),
 ]
 
 
@@ -58,21 +76,25 @@ def main() -> None:
         copy = Path(folder) / "repo"
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
 
+        def where(file: str) -> Path:
+            return copy / file if file.startswith("tune/") else copy / "asrcheck" / file
+
         def tests_pass(file: str = "") -> tuple[bool, str]:
             # The comparison with the saved results would catch nearly everything. It is left out for the
             # basic modules, so that a small test with a clear name has to do the work.
-            skip = [] if file in ("", "summary.py", "report.py") else ["--ignore=tests/test_report.py"]
+            saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py"]
+            skip = [] if file in ("", "summary.py", "report.py", "tune/report.py") else saved
             run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy,
                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             failed = [line.split(" ")[1].split(" - ")[0] for line in run.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]
             return run.returncode == 0, failed[0] if failed else ""
 
         for file, find, _, _ in CHANGES:
-            found = (copy / "asrcheck" / file).read_text(encoding="utf-8").count(find)
+            found = where(file).read_text(encoding="utf-8").count(find)
             assert found == 1, f"{file}: found {found} times: {find}"
         assert tests_pass()[0], "the tests must pass before anything is broken"
         for file, find, put, meaning in CHANGES:
-            path = copy / "asrcheck" / file
+            path = where(file)
             original = path.read_text(encoding="utf-8")
             path.write_text(original.replace(find, put), encoding="utf-8", newline="\n")
             passed, first = tests_pass(file)

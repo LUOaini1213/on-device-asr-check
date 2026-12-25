@@ -95,6 +95,20 @@ def files() -> None:
     note("files", {**found, "step_chosen": 320 if fast - slow <= STEP_LIMIT else 640, "strong_noise_320_minus_640": round(fast - slow, 5),
                    "conditions": list(CONDITIONS)})
     print({k: v["eight_bits"] for k, v in found.items()}, "step", read_json(CHOICES)["files"]["step_chosen"])
+    finish()
+
+
+def finish() -> None:
+    """The control run and the published weights in the same form, and the size of every file that is scored."""
+    from tune.denoise import FILES
+    from tune.listen import SYSTEMS, files as files_of
+    from tune.model import PUBLISHED, START
+
+    export(RUNS / "runs" / "clean" / "chosen.pt", "clean", 32, small=True)
+    for chunk in (32, 16):
+        export(PUBLISHED[START], "published", chunk, small=True)
+    sizes = {name: sum(p.stat().st_size for p in files_of(name)) for name in SYSTEMS}
+    write_json(RESULTS / "sizes.json", {"bytes": {**sizes, **{k: p.stat().st_size for k, p in FILES.items()}}})
 
 
 if __name__ == "__main__":

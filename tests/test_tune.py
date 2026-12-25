@@ -76,6 +76,15 @@ def test_noise_lands_at_a_strength_inside_the_range_of_its_kind(tables, monkeypa
         assert low - 0.1 <= min(found) < low + 6 and high - 6 < max(found) <= high + 0.1
 
 
+def test_shares_and_ranges_are_the_ones_of_the_design():
+    text = (lists.ROOT / "docs" / "design.md").read_text(encoding="utf-8")
+    for kind, name in (("places", "Places"), ("points", "Single sounds"), ("wind", "Wind")):
+        row = next(line for line in text.splitlines() if line.startswith(f"| {name} |") and "Voice" not in line)
+        low, high = data.RANGES[kind]
+        assert f"| {100 * data.KINDS[kind]:.0f}% |" in row and row.endswith(f"| {low:.0f} to +{high:.0f} dB |")
+    assert f"noise is added to {100 * data.NOISY_SHARE:.0f}% of the sentences" in text
+
+
 def test_both_runs_see_the_same_sentences_in_the_same_order_at_the_same_loudness(tables, monkeypatch):
     rows = [0, 3, 5, 7]
     clean = data.make_batch(tables.speech, None, rows, 2, 9)

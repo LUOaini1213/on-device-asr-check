@@ -12,5 +12,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements-ci.txt
       - run: python -m asrcheck.sampling --check
+      - run: python -m tune.lists --check
       - run: python -m pytest -q
       - run: python -m asrcheck.summary --check
+      - run: python -m tune.score --check

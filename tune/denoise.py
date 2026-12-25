@@ -2,7 +2,7 @@
 
     python -m tune.denoise clean tuning gtcrn dpdfnet2      # keep the filtered sound, with the time it took
     python -m tune.denoise listen tuning trained-int8       # every filter and share, results/v2/filter_choice.json
-    python -m tune.denoise clean test CHOSEN && python -m tune.denoise listen test trained-int8    # once
+    python -m tune.denoise clean test && python -m tune.denoise listen test trained-int8    # once
 
 A filter takes away noise and a bit of the voice. Mixing the original back in hides that damage from the recogniser.
 """
@@ -102,6 +102,6 @@ def listen(split: str, system: str) -> None:
 
 if __name__ == "__main__":
     if sys.argv[1] == "clean":
-        clean(sys.argv[2], sys.argv[3:])
+        clean(sys.argv[2], sys.argv[3:] or [read_json(CHOICE)["best"].rsplit("-", 1)[0]])
     else:
         listen(sys.argv[2], sys.argv[3])
