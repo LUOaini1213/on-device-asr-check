@@ -1,0 +1,1382 @@
+[
+ {
+  "clip": "test-000",
+  "split": "test",
+  "sentence": "1982",
+  "file": "11844924614009214850.wav",
+  "reference": "女性：建议无论实际婚姻状况如何，所有女性游客都应说自己已婚。",
+  "seconds": 12.0,
+  "reader": "male",
+  "sha256": "3e2788c1c1fa8de4c0f1a2b913e4281e03ef1e8f1a940e735e138d77cfcb9266"
+ },
+ {
+  "clip": "test-001",
+  "split": "test",
+  "sentence": "1682",
+  "file": "6417504991114206780.wav",
+  "reference": "虽然没有人能确定作者是谁，但这个大型羊皮纸文档（尺寸为 29¾ 英寸乘以 24½ 英寸）据称在刚写成的时候是卷起来存放的。",
+  "seconds": 16.8,
+  "reader": "male",
+  "sha256": "82568bc6df63268d88bf5aa147e8cddf2bbfa15bb0f4e4f6310ce6022353e413"
+ },
+ {
+  "clip": "test-002",
+  "split": "test",
+  "sentence": "1718",
+  "file": "12348721204219299169.wav",
+  "reference": "对于哪些加工物品是古董，没有统一的定义。一些税务机构将 100 年以上的物品定义为古董。",
+  "seconds": 16.92,
+  "reader": "male",
+  "sha256": "94cb41c689e0d021955e1cde6ed8cfa6edea33fc4b96121c458c49b0bf19d7ea"
+ },
+ {
+  "clip": "test-003",
+  "split": "test",
+  "sentence": "1789",
+  "file": "12033397112670692604.wav",
+  "reference": "其他提名包括最佳影片、最佳导演、最佳摄影、最佳服装设计、最佳电影剪辑、最佳原创配乐、最佳艺术指导、最佳音效剪辑、最佳混音和最佳原创剧本。",
+  "seconds": 20.12,
+  "reader": "male",
+  "sha256": "60967287bf29f38c61cc792b6190843affb902783d944bf1aa76519af646570e"
+ },
+ {
+  "clip": "test-004",
+  "split": "test",
+  "sentence": "2007",
+  "file": "6904953527599225264.wav",
+  "reference": "美国陆军工兵部队估计，6 英寸的降雨量就可能冲垮之前损坏的堤坝。",
+  "seconds": 10.32,
+  "reader": "male",
+  "sha256": "74fb2f851e7baffd56a4d94b40129c6e0d6f727a35cd92bc0d4e7aac6a32126c"
+ },
+ {
+  "clip": "test-005",
+  "split": "test",
+  "sentence": "1717",
+  "file": "2608215672368482563.wav",
+  "reference": "水下的地形造成回流集中于几处较深的区域，那里可能会形成流向深水的急流。",
+  "seconds": 16.46,
+  "reader": "male",
+  "sha256": "1de81c21ee917485b5d568fb7b553134221a0c1121a4c368796681d2e6ffb935"
+ },
+ {
+  "clip": "test-006",
+  "split": "test",
+  "sentence": "1879",
+  "file": "16828055845902718528.wav",
+  "reference": "人们只能猜测，当更新的产品出现时，键盘的结局会是怎样。",
+  "seconds": 11.78,
+  "reader": "male",
+  "sha256": "a0d5c62ae02d6d4268287a906f1fbfb7b1012fda8b6692dd77ffbcd3f574eeff"
+ },
+ {
+  "clip": "test-007",
+  "split": "test",
+  "sentence": "1752",
+  "file": "17392666514929246193.wav",
+  "reference": "结果，两种鱼类灭绝，另外两种鱼类濒临灭绝，其中包括弓背鲑。",
+  "seconds": 6.72,
+  "reader": "female",
+  "sha256": "a3632c68d4de67c9a2e49f9805d54b291687883ea87f44e8b63953d2e5f1e221"
+ },
+ {
+  "clip": "test-008",
+  "split": "test",
+  "sentence": "1665",
+  "file": "15043446466465078722.wav",
+  "reference": "据透露，这份文件将提及边界争端，巴勒斯坦希望以1967年中东战争前的边界为基础。",
+  "seconds": 13.64,
+  "reader": "male",
+  "sha256": "8cc94468016dc59f840717ec0af45edb9ae49d976a336c8ecf9cb24baf45a48a"
+ },
+ {
+  "clip": "test-009",
+  "split": "test",
+  "sentence": "1895",
+  "file": "4311928890660363024.wav",
+  "reference": "随着希腊知识的衰落，西方脱离了其希腊哲学和科学根源。",
+  "seconds": 6.3,
+  "reader": "female",
+  "sha256": "06649cceb6f4f752c6e3d668e92296a38e386247382998e0eb1a0605c5bc7c82"
+ },
+ {
+  "clip": "test-010",
+  "split": "test",
+  "sentence": "1827",
+  "file": "474628238482097702.wav",
+  "reference": "地壳近侧厚约 70 公里，远侧厚约 100 公里。",
+  "seconds": 7.68,
+  "reader": "male",
+  "sha256": "be391d53d0b8aa775c80f8b55e29aefe80d93dbc87763a885e794ee1a4db1bd2"
+ },
+ {
+  "clip": "test-011",
+  "split": "test",
+  "sentence": "1874",
+  "file": "1017060882143751441.wav",
+  "reference": "有些人认为他是对的，但也有很多人持相反意见；他们认为太阳系是围绕着地球运转的，太阳也是（甚至其他恒星也是）。",
+  "seconds": 18.44,
+  "reader": "male",
+  "sha256": "3396a3e3612d2451f4a1acb0f3ce9170a7b0db64ceb1e4aed149b4bc5f8e3b0d"
+ },
+ {
+  "clip": "test-012",
+  "split": "test",
+  "sentence": "1831",
+  "file": "13146698771660253766.wav",
+  "reference": "普利特维茨湖国家公园森林茂密，主要树种有山毛榉、云杉和冷杉，并以高山和地中海植被混合为特色。",
+  "seconds": 15.78,
+  "reader": "male",
+  "sha256": "55736f5bea8fc7f4aefbca9a584984d31c05d6b804245fb74139b79ee35be8fc"
+ },
+ {
+  "clip": "test-013",
+  "split": "test",
+  "sentence": "1999",
+  "file": "5779838812442101259.wav",
+  "reference": "20 世纪 60 年代，布热津斯基先是为约翰·福特·肯尼迪效力，担任他的顾问，后来又为林登·贝恩斯·约翰逊政府工作。",
+  "seconds": 15.24,
+  "reader": "male",
+  "sha256": "bccc66324edfb9db6c8926a3ee0e2761927c4d83e075720fc24c19533cf9c653"
+ },
+ {
+  "clip": "test-014",
+  "split": "test",
+  "sentence": "1772",
+  "file": "7110502387721136579.wav",
+  "reference": "因此，很可能这个符号只是作为一个标签添加的。",
+  "seconds": 6.24,
+  "reader": "male",
+  "sha256": "376768899aff682e9e7e0aa00643cc4c7a4f425b999ec2715c8128e6ed4c1168"
+ },
+ {
+  "clip": "test-015",
+  "split": "test",
+  "sentence": "1942",
+  "file": "6624289270206205561.wav",
+  "reference": "我们用植物做房子，用植物做衣服。我们吃的大部分食物都是植物。没有植物，动物就不能生存。",
+  "seconds": 14.38,
+  "reader": "male",
+  "sha256": "75ffe6dc662a399a6809d9ddcc6c2affcc5c1f0f291ec55c0e2b2bb8783ed721"
+ },
+ {
+  "clip": "test-016",
+  "split": "test",
+  "sentence": "1734",
+  "file": "9437541650035361628.wav",
+  "reference": "科学家们可以得出结论，暗物质对其他暗物质的影响方式与普通物质相同。",
+  "seconds": 10.7,
+  "reader": "male",
+  "sha256": "29e060f387c4f2be228fcd0a9d0b3184ee3bf82c3e6a42ac99b8bd2b4610370c"
+ },
+ {
+  "clip": "test-017",
+  "split": "test",
+  "sentence": "1725",
+  "file": "10558410879827163654.wav",
+  "reference": "早先于全球发布的华硕 Eee PC 个人笔记本，因成本节约及功能性因素，成为 2007 年台北 IT 资讯月备受瞩目的话题。",
+  "seconds": 12.12,
+  "reader": "male",
+  "sha256": "8dd8d4bc2caa032ce793c228a70d4b1333c41f293abe0c2b38b180ba47a11c31"
+ },
+ {
+  "clip": "test-018",
+  "split": "test",
+  "sentence": "1793",
+  "file": "7307792880988283491.wav",
+  "reference": "如果你不习惯在乡村道路上开车，那可要保持头脑清醒：这里到处都是陡坡、窄车道和急转弯。",
+  "seconds": 17.74,
+  "reader": "male",
+  "sha256": "1bd095660bd7b2e8dbe69f530d20258cd36c43371d2a086b6469945d0844d3fb"
+ },
+ {
+  "clip": "test-019",
+  "split": "test",
+  "sentence": "1912",
+  "file": "12856136325121435625.wav",
+  "reference": "较小的岛屿大多是独立国家，或所属于法国，它们以豪华海滩度假胜地而闻名。",
+  "seconds": 10.26,
+  "reader": "male",
+  "sha256": "b7008bcb66c2e4150f4f7108b24b15f7c910a3cc56453aa80c04032d56f3949d"
+ },
+ {
+  "clip": "test-020",
+  "split": "test",
+  "sentence": "1988",
+  "file": "7675792284677459297.wav",
+  "reference": "在 20 世纪 20 年代，大多市民的主流态度是和平主义的、分离主义的。",
+  "seconds": 9.02,
+  "reader": "male",
+  "sha256": "97e4a839dc336772fadd5b7ca865968ef8f62d3114329cbda656c78779fa1a96"
+ },
+ {
+  "clip": "test-021",
+  "split": "test",
+  "sentence": "1743",
+  "file": "15462612773581040714.wav",
+  "reference": "大多数对技术决定论的解释都包括这两个总体思路：一是技术本身的发展在很大程度上超越了文化或政治影响，二是技术反过来会对社会产生不受社会条件制约的内在“影响”。",
+  "seconds": 17.7,
+  "reader": "male",
+  "sha256": "5424e40db7c3fea0c9483c809c77abd5611516f0255412c749f507895b082571"
+ },
+ {
+  "clip": "test-022",
+  "split": "test",
+  "sentence": "1944",
+  "file": "16705490958141751403.wav",
+  "reference": "这些海滩有时挤满了度假的家庭，沿岸排列着各种各样的商店。 游泳很安全。",
+  "seconds": 15.0,
+  "reader": "male",
+  "sha256": "fe6e7cba0c9cb6fa99652c0d9ca4fab486e8ed57cc3069d45abb84301fb96b4b"
+ },
+ {
+  "clip": "test-023",
+  "split": "test",
+  "sentence": "1756",
+  "file": "14277226726001496901.wav",
+  "reference": "周日晚些时候，美国总统唐纳德·特朗普通过新闻秘书发表声明，宣布美军将撤离叙利亚。",
+  "seconds": 8.46,
+  "reader": "female",
+  "sha256": "605e96838a72734364782847d67afde1a1b28f8af712791490f560ae693079e9"
+ },
+ {
+  "clip": "test-024",
+  "split": "test",
+  "sentence": "1990",
+  "file": "4190733140658283235.wav",
+  "reference": "博客还能帮助学生提高写作能力。尽管学生们开始写博客时，用的语法和拼写往往都很马虎，读者的出现通常会改变这一状况。",
+  "seconds": 12.3,
+  "reader": "male",
+  "sha256": "f69b633f56f9c58e693845361299f2d7c404cce4a42ec5403d7386a10e72d3d4"
+ },
+ {
+  "clip": "test-025",
+  "split": "test",
+  "sentence": "1987",
+  "file": "5473826726739727303.wav",
+  "reference": "坠机发生在高海拔山区，据称是敌方火力所致。",
+  "seconds": 4.8,
+  "reader": "female",
+  "sha256": "5f0dd3e52d95a02d151ca9c9c4a9fb664bf10d01dacdf671673d3ff18f302880"
+ },
+ {
+  "clip": "test-026",
+  "split": "test",
+  "sentence": "1759",
+  "file": "4719524538529342597.wav",
+  "reference": "29 岁的 Malar Balasubramanian 医生在俄亥俄州辛辛那提市以北约 15 英里的郊区布鲁艾施被发现，她被找到时身穿 T 恤衫和内裤，躺在路边的地上，看上去服用了大量药物。",
+  "seconds": 16.68,
+  "reader": "female",
+  "sha256": "d9df08b11c056a423a77525a1cd199f24d2f243e28102772c7f52b2b063c19b4"
+ },
+ {
+  "clip": "test-027",
+  "split": "test",
+  "sentence": "1900",
+  "file": "16445264553186067497.wav",
+  "reference": "事实上，即使知道它的存在，也不容易找到。一旦进入洞穴，就完全与世隔绝了。",
+  "seconds": 15.02,
+  "reader": "male",
+  "sha256": "db6922f0fd74da733589a1860a672255fbf679e403c91fa6a00bf8659cbb02fa"
+ },
+ {
+  "clip": "test-028",
+  "split": "test",
+  "sentence": "1675",
+  "file": "5292075632880947876.wav",
+  "reference": "除去表示您的“Sie”之外的所有名词都应以大写字母开头，即使在句子中间也应如此。",
+  "seconds": 16.58,
+  "reader": "male",
+  "sha256": "2dc2c5789c45e0c88424c56244c4df45e3cd43612ba230344913cbfc692bc59c"
+ },
+ {
+  "clip": "test-029",
+  "split": "test",
+  "sentence": "1868",
+  "file": "10730178299232374639.wav",
+  "reference": "在另一种极端情况下，这个人会变成一个与之前迥然不同的个体，觉得他/她必须改变团队所做的一切，并把成果据为己有。",
+  "seconds": 18.88,
+  "reader": "male",
+  "sha256": "8a49f77d04b1e234eb049b1461f4ea55f357d8ba6c2a42d599ea3d765992d945"
+ },
+ {
+  "clip": "test-030",
+  "split": "test",
+  "sentence": "2006",
+  "file": "10040380210557600780.wav",
+  "reference": "钙、钾等元素属于金属，银和金等元素当然也是金属。",
+  "seconds": 8.28,
+  "reader": "male",
+  "sha256": "b39d2c84aefada280b73a9ab439726d370d45e5a75bd05f0a90153288ea4561b"
+ },
+ {
+  "clip": "test-031",
+  "split": "test",
+  "sentence": "1829",
+  "file": "4826929088238693494.wav",
+  "reference": "前往课征重税的国家/地区的旅客有时可以省下一大笔钱，在这些地方购买酒水和烟草等产品特别划算。",
+  "seconds": 8.76,
+  "reader": "female",
+  "sha256": "fedbfbb8eb6467bf1e6b717d6b3c0c361d573f76209c2b743e92358ddc469f87"
+ },
+ {
+  "clip": "test-032",
+  "split": "test",
+  "sentence": "1943",
+  "file": "1651820524132841258.wav",
+  "reference": "压力越小，生命力就表现得越积极。每个人都有可能找到绝对的平静和满足。",
+  "seconds": 6.84,
+  "reader": "female",
+  "sha256": "10d3eb9eb5453a54e24471151459882a5bab76877da4eadf7125c07c6d80adc8"
+ },
+ {
+  "clip": "test-033",
+  "split": "test",
+  "sentence": "1787",
+  "file": "619576706763969760.wav",
+  "reference": "写博客是一种能够激发合作的工具，还能鼓励学生把学习延伸到传统的学校授课之外。",
+  "seconds": 8.22,
+  "reader": "female",
+  "sha256": "41ef4b25174025a0000241d980288a305dff4c75f71342f0f6454fb8acf34652"
+ },
+ {
+  "clip": "test-034",
+  "split": "test",
+  "sentence": "1846",
+  "file": "4257103846657058014.wav",
+  "reference": "因此，这种格式的宽高比（除以 12 得到最简单的整数比）便是 3:2。",
+  "seconds": 8.7,
+  "reader": "male",
+  "sha256": "abce20b0cd3759336bb4e2e151a653655ea010c4565339b48a3971f1cf6873cc"
+ },
+ {
+  "clip": "test-035",
+  "split": "test",
+  "sentence": "1960",
+  "file": "6588643969081307790.wav",
+  "reference": "报道称他年仅 20 多岁。比伯发表声明表示：“虽然我当时并不在场，也没有直接经历这起悲惨事故，但我仍为死者家属感到悲伤，为他们祈祷。”",
+  "seconds": 15.36,
+  "reader": "male",
+  "sha256": "ad323c942975e002463b4d3605c8d1781b92e319f6d96ed2c23fcc5c71cc7939"
+ },
+ {
+  "clip": "test-036",
+  "split": "test",
+  "sentence": "1745",
+  "file": "7485992766206519433.wav",
+  "reference": "植物在自然环境中状态最好。因此要抵住诱惑，不去摘掉植物，哪怕“只是一株”。",
+  "seconds": 14.62,
+  "reader": "male",
+  "sha256": "627e4949e86329cfb58962e1c667eb99efe0a6712546d1dc9dcccffaab75f5e6"
+ },
+ {
+  "clip": "test-037",
+  "split": "test",
+  "sentence": "1991",
+  "file": "5743230626485424345.wav",
+  "reference": "在欧洲历史上的这段时期，已然富有而强大起来的天主教会受到了密切监督。",
+  "seconds": 7.44,
+  "reader": "female",
+  "sha256": "6cf09dc0e5161353d2be6f824e777aecc1e7e0d9cf7ed0689217ce9196e7fe36"
+ },
+ {
+  "clip": "test-038",
+  "split": "test",
+  "sentence": "1979",
+  "file": "5239108803333345497.wav",
+  "reference": "福克兰群岛的官方货币是福克兰英镑，与英镑等值。",
+  "seconds": 11.86,
+  "reader": "male",
+  "sha256": "7f46f17eddaa4c91bf4ea0ac93c9e9be3e4ee6310974426fed03e88b07f64b0b"
+ },
+ {
+  "clip": "test-039",
+  "split": "test",
+  "sentence": "1989",
+  "file": "3253774935195728309.wav",
+  "reference": "他还参与了许多国家的纸币雕版制作，近期作品包括加拿大新版 5 元和 100 元纸币正面的总理肖像。",
+  "seconds": 14.96,
+  "reader": "male",
+  "sha256": "f1689f2735a0dc3adece90fed636b102fa4b6c5ac598a38a223cb3f833772c4f"
+ },
+ {
+  "clip": "test-040",
+  "split": "test",
+  "sentence": "1797",
+  "file": "10892793653125285181.wav",
+  "reference": "每个人都是社会的一份子，都会使用交通系统。而几乎每个人都对交通系统有怨言。",
+  "seconds": 8.94,
+  "reader": "male",
+  "sha256": "eb4f0493f8ce3e4ac2d0b920fe49e511972e6b37ee5bc1bcd6b1f27d27d11ce5"
+ },
+ {
+  "clip": "test-041",
+  "split": "test",
+  "sentence": "1766",
+  "file": "16358088028520791764.wav",
+  "reference": "有些原子含有不稳定的原子核，这意味着它们很可能会在很少或没有刺激的情况下发生分裂。",
+  "seconds": 9.48,
+  "reader": "male",
+  "sha256": "c350561fd3414b876a8de2bc9eb808bd602cbc6fc9b80df05f0993480f1961f9"
+ },
+ {
+  "clip": "test-042",
+  "split": "test",
+  "sentence": "1811",
+  "file": "3533352580375308050.wav",
+  "reference": "802.11n 标准在 2.4Ghz 和 5.0Ghz 频率上都可运行。",
+  "seconds": 14.4,
+  "reader": "male",
+  "sha256": "c87672f051bfe142121de46a79926d0387a6856f022ccac6a31282923ef69f02"
+ },
+ {
+  "clip": "test-043",
+  "split": "test",
+  "sentence": "1802",
+  "file": "5479411876618006152.wav",
+  "reference": "互联网结合了大众传播和人际传播的要素。",
+  "seconds": 4.8,
+  "reader": "female",
+  "sha256": "a69707bbb2557b59a1c47e1696128cd91761612125796d5a318c4ff1a529e344"
+ },
+ {
+  "clip": "test-044",
+  "split": "test",
+  "sentence": "1709",
+  "file": "8386178783748510855.wav",
+  "reference": "该报告对行政当局目前对伊拉克政策的几乎每一个方面都提出了严厉批评，并敦促立即改变方向。",
+  "seconds": 11.7,
+  "reader": "male",
+  "sha256": "95b4565ecc07407d861ce5ff500542968c04cdc14552b7b2fb085eba0cd7ca09"
+ },
+ {
+  "clip": "test-045",
+  "split": "test",
+  "sentence": "1785",
+  "file": "5834861906248187654.wav",
+  "reference": "支架式教学不是一种学习方法，而是一种辅助刚学习使用新电脑程序或启动新项目的人的手段。",
+  "seconds": 16.88,
+  "reader": "male",
+  "sha256": "0fb6b0f9c673358f287433cca966100cd117fddd3dd150a9077b72141e134bb8"
+ },
+ {
+  "clip": "test-046",
+  "split": "test",
+  "sentence": "1957",
+  "file": "454772499289221744.wav",
+  "reference": "他把谣言称为“政治碎碎念和愚蠢行为”。",
+  "seconds": 4.5,
+  "reader": "female",
+  "sha256": "351ec8b65d0da717a3c9f502fbc0a9937e7354b92bb2bba68cd00ccb8fd0de4b"
+ },
+ {
+  "clip": "test-047",
+  "split": "test",
+  "sentence": "1998",
+  "file": "2131574129003004633.wav",
+  "reference": "它们脚上有鳞片和爪子，会产卵，还像霸王龙一样用两条后腿走路。",
+  "seconds": 8.76,
+  "reader": "male",
+  "sha256": "41595be8b3d2ed3df1c32aa7299817d36d2713fe365bc05a7c4e4c590879f700"
+ },
+ {
+  "clip": "test-048",
+  "split": "test",
+  "sentence": "1783",
+  "file": "1589338390833103167.wav",
+  "reference": "区域性和季节性的恶劣天气现象包括暴风雪、雪暴、冰暴和沙尘暴等。",
+  "seconds": 10.02,
+  "reader": "male",
+  "sha256": "342346f42684a0a3e5c8b7f3ddedf5c84c48f29e0af6a4534e29eefca3cd0f2c"
+ },
+ {
+  "clip": "test-049",
+  "split": "test",
+  "sentence": "1866",
+  "file": "5015535883847905629.wav",
+  "reference": "首先，大多数骑马人会穿带跟马靴，而且鞋底光滑及相当狭窄。",
+  "seconds": 8.28,
+  "reader": "female",
+  "sha256": "e73101970f3de19ab7232141ad94dc1d5e7cd942dd4a841f7fcdf724b0c8b412"
+ },
+ {
+  "clip": "test-050",
+  "split": "test",
+  "sentence": "1951",
+  "file": "1065812790870009684.wav",
+  "reference": "2002 年，戈马被尼拉贡戈火山的熔岩所摧毁。火山熔岩掩埋了该镇的大部分街道，尤其是镇中心。",
+  "seconds": 16.86,
+  "reader": "male",
+  "sha256": "ec16c66924ba9efbe929bc2e4d0e47906abde41596b73be0e9b08bf432fcf945"
+ },
+ {
+  "clip": "test-051",
+  "split": "test",
+  "sentence": "1937",
+  "file": "11278675788774853859.wav",
+  "reference": "然而，这些计划几乎在一夜之间被弃如敝履，在违反《里加和平条约》、《苏联波兰互不侵犯条约》及其他双边及多边国际条约，入侵波兰的东部地区之后，超过 80 万名苏联红军入境，并在白俄罗斯和乌克兰筑起阵地。",
+  "seconds": 21.12,
+  "reader": "female",
+  "sha256": "06ad435587de722afbf18bc0ec467e22bfa6ebdfdfafe7ead43943c5d7d14f99"
+ },
+ {
+  "clip": "test-052",
+  "split": "test",
+  "sentence": "1907",
+  "file": "2085951887838771948.wav",
+  "reference": "敌对行动爆发后不久，英国开始对德国实施海上封锁。",
+  "seconds": 11.54,
+  "reader": "male",
+  "sha256": "3a41da47c50740fdab9a169b9ec4999abdade5adffa0f0a32abcca4e9eb2a257"
+ },
+ {
+  "clip": "test-053",
+  "split": "test",
+  "sentence": "1968",
+  "file": "6226414565761909244.wav",
+  "reference": "有些邮轮在宣传手册上以德国柏林为亮点。正如从上面地图中看到的那样，柏林并没有靠近大海的地方，而且游船价格并不包括游览这座城市的费用。",
+  "seconds": 15.72,
+  "reader": "male",
+  "sha256": "8fd7f8b24e97ba08b4e3fade9c6c80ec59a2a68dd9003e56015159bce834ffdb"
+ },
+ {
+  "clip": "test-054",
+  "split": "test",
+  "sentence": "2004",
+  "file": "3267220554427715405.wav",
+  "reference": "同一个月，又有一架客机冲出马什哈德的跑道，撞上一堵墙，造成 17 人死亡。",
+  "seconds": 10.2,
+  "reader": "male",
+  "sha256": "10e8e48d2cf432a8f7db5ebf73781389c32b0fa60d93fe72d145d7673f56686e"
+ },
+ {
+  "clip": "test-055",
+  "split": "test",
+  "sentence": "1932",
+  "file": "13037894084917440449.wav",
+  "reference": "表演开始五分钟后，刮起了风，约一分钟后，风速达到了 70 公里/小时……紧接着又下起了雨，雨势如此之大，像针扎一样拍打在皮肤上，随后天上下起了冰雹，惊慌失措的人群尖叫着四散奔逃。",
+  "seconds": 19.68,
+  "reader": "male",
+  "sha256": "d51f638180323544c691fd5a01f114f0c47bd5a3af3694e033c68dc245f59672"
+ },
+ {
+  "clip": "test-056",
+  "split": "test",
+  "sentence": "1970",
+  "file": "13113379443988764216.wav",
+  "reference": "它的舌头有可能是分叉的，对此我们尚不确定。它的食物包括海龟、大型鱼类、其他沧龙，甚至会吃人。",
+  "seconds": 9.36,
+  "reader": "female",
+  "sha256": "1fc3b7d02394219f1cfa34eeb596731659378631e9d618aef5e327de3a82f93e"
+ },
+ {
+  "clip": "test-057",
+  "split": "test",
+  "sentence": "1975",
+  "file": "15577986460582751240.wav",
+  "reference": "梵蒂冈城的人口大约有 800 人。它是世界上最小的独立国家，也是人口最少的国家。",
+  "seconds": 8.7,
+  "reader": "male",
+  "sha256": "7d062958375d97880a4a1be51b2ca9a738131c1ecb9185598a5149193c926f2f"
+ },
+ {
+  "clip": "test-058",
+  "split": "test",
+  "sentence": "1855",
+  "file": "608809329260395375.wav",
+  "reference": "狮群的行为与狼群或狗群非常类似。这些动物与狮子的行为惊人地相似（但与其他大型猫科动物不同），而且这些行为对它们的猎物来说也是非常致命的。",
+  "seconds": 22.38,
+  "reader": "male",
+  "sha256": "c7ad584f7635070dc3edac5a7e502e212a5441db174bb3bd3771ab6b5e82558d"
+ },
+ {
+  "clip": "test-059",
+  "split": "test",
+  "sentence": "1938",
+  "file": "13802531128842061050.wav",
+  "reference": "医院遵循了感染控制规定，包括把患者与他人隔离，以防感染到其他人。",
+  "seconds": 8.58,
+  "reader": "male",
+  "sha256": "e85eaa232dfd68c5d2fda0e945e81b0414b9a20fa915e77b7429c974c8328bb2"
+ },
+ {
+  "clip": "test-060",
+  "split": "test",
+  "sentence": "1916",
+  "file": "7973352938134656115.wav",
+  "reference": "许多德国烘焙食品也以杏仁、榛子和其他坚果为特色。受欢迎的蛋糕与浓咖啡往往是绝配。",
+  "seconds": 10.32,
+  "reader": "male",
+  "sha256": "f510188933125f9c5925f60929bee07a23bc1ab60f7d0383c86e696e595330e2"
+ },
+ {
+  "clip": "test-061",
+  "split": "test",
+  "sentence": "1688",
+  "file": "14341578705184191215.wav",
+  "reference": "从传统意义上讲，海军的任务是确保国家保持运输人员和货物的能力，同时，干扰敌人运输其人员和货物的能力。",
+  "seconds": 12.54,
+  "reader": "female",
+  "sha256": "cbef6f9d0cc2db7f640434a5618fcac9843d503cd2b3888ad84163b0007ba11f"
+ },
+ {
+  "clip": "test-062",
+  "split": "test",
+  "sentence": "1890",
+  "file": "8844279899288508677.wav",
+  "reference": "大多数现代科研望远镜都是巨型设施，位于大气条件优良的偏远地区。",
+  "seconds": 9.72,
+  "reader": "male",
+  "sha256": "d669a3cb31ebf3023a87e13168a4b722bdc5550dc687b66d74a23bc82246d532"
+ },
+ {
+  "clip": "test-063",
+  "split": "test",
+  "sentence": "1925",
+  "file": "3968524272588286820.wav",
+  "reference": "完成的工作大多是理论性的，但编写程序的目的，是为了模拟对人马座星系的观测。",
+  "seconds": 8.94,
+  "reader": "male",
+  "sha256": "075358c16b4bee406a054e26e717274267bb2668adb123e0cf8480411cd2b0dc"
+ },
+ {
+  "clip": "test-064",
+  "split": "test",
+  "sentence": "1724",
+  "file": "6268497158786378126.wav",
+  "reference": "它作为奢侈品中心的声誉始于公元 400 年左右，一直延续到公元 1100 年左右。",
+  "seconds": 12.84,
+  "reader": "male",
+  "sha256": "0d112efb0c1ca3471ccb5d0b49e3cf59d5968aa9e32b8b2af6e5ac7daf000022"
+ },
+ {
+  "clip": "test-065",
+  "split": "test",
+  "sentence": "1690",
+  "file": "489778078127797908.wav",
+  "reference": "我们同意美国奥委会的声明，与其吊销执照，不如在我们组织内部继续推进有意义的变革，可能更有利于维护运动员和俱乐部的利益及其运动。",
+  "seconds": 15.84,
+  "reader": "male",
+  "sha256": "721e3e9414af12664cd17cbd37be9bf343e90456d522d99449ae72f662cb445d"
+ },
+ {
+  "clip": "test-066",
+  "split": "test",
+  "sentence": "1809",
+  "file": "17739918928868205471.wav",
+  "reference": "很早的时候就引进了轨枕，用于固定铁轨。但是，人们逐渐意识到，如果在铁轨上放上铁片，铁轨会更稳固有效。",
+  "seconds": 13.5,
+  "reader": "male",
+  "sha256": "4bcd7054f9b7178ef481197d663fe2e43d6d9196a8a3ee11c75461fe94da8a33"
+ },
+ {
+  "clip": "test-067",
+  "split": "test",
+  "sentence": "1860",
+  "file": "7237570981628024762.wav",
+  "reference": "州长办公室表示，伤者中有十九人是警察。",
+  "seconds": 5.88,
+  "reader": "female",
+  "sha256": "5daf3fe4645ce423a1d845ee225282feb89b99985b2d739da8dcd42ebcf962a7"
+ },
+ {
+  "clip": "test-068",
+  "split": "test",
+  "sentence": "1914",
+  "file": "3121319265579551478.wav",
+  "reference": "二十世纪的研究表明，基因变异有两种库：显性和隐性。",
+  "seconds": 5.82,
+  "reader": "female",
+  "sha256": "b64428f3b7b7ca6b5df414cf340061893ddcce894562c967bafe027a9323cfe7"
+ },
+ {
+  "clip": "test-069",
+  "split": "test",
+  "sentence": "1825",
+  "file": "18123910082460022295.wav",
+  "reference": "如果想近距离观看演出，你得早点到，在靠近舞台的地方占好营地。",
+  "seconds": 6.36,
+  "reader": "female",
+  "sha256": "b4d7a9f31aa486553585f073731fd9ccdb2d168f3405c063904c044f9c90457b"
+ },
+ {
+  "clip": "test-070",
+  "split": "test",
+  "sentence": "2002",
+  "file": "5263419464881767602.wav",
+  "reference": "它让玩家可以通过在空中移动设备来控制电子游戏中的运动和操作。",
+  "seconds": 14.14,
+  "reader": "male",
+  "sha256": "05dd8c2ca49b90782b30d860d0771846e438a5f5ae7fd628a804e098c256af04"
+ },
+ {
+  "clip": "test-071",
+  "split": "test",
+  "sentence": "1884",
+  "file": "4113524872506500170.wav",
+  "reference": "具体说来，据说可以通过正确解读微表情来判断一个人是否在撒谎。",
+  "seconds": 6.48,
+  "reader": "female",
+  "sha256": "5883079fea4bef9759c4ccbe672e8e92176b0fe08d9871e2e5a9792233966c24"
+ },
+ {
+  "clip": "test-072",
+  "split": "test",
+  "sentence": "1959",
+  "file": "17791339699136008364.wav",
+  "reference": "尽管如此，还是要听从有关部门的建议，遵守所有的标志并密切注意安全警告。",
+  "seconds": 8.7,
+  "reader": "male",
+  "sha256": "018a13f390a0308b76a6180cf4681df7dfd112079c15ba3f8ebdab2a0a76712a"
+ },
+ {
+  "clip": "test-073",
+  "split": "test",
+  "sentence": "1899",
+  "file": "15945841707755600355.wav",
+  "reference": "穆罕默德对尘世生活之外的事十分感兴趣。他以前经常到“努尔”（光明）山上一个叫做”希拉“的山洞里去冥想。",
+  "seconds": 14.7,
+  "reader": "male",
+  "sha256": "f39eb5a34554652c12bcbe1348c3c2e9a2e5df2df5c7531d3efc25267928ea6d"
+ },
+ {
+  "clip": "test-074",
+  "split": "test",
+  "sentence": "1746",
+  "file": "7438538423723416883.wav",
+  "reference": "植物通过光合作用从阳光中获取养分。它们还能提供荫凉。",
+  "seconds": 6.42,
+  "reader": "female",
+  "sha256": "82ee781efb0ea635ead3ad44d58cb0902a9cdd5a683f9539baf77eeb16b641f2"
+ },
+ {
+  "clip": "test-075",
+  "split": "test",
+  "sentence": "1711",
+  "file": "11332085919094392943.wav",
+  "reference": "这些理论研究为什么某些人想要做他们所做的事情，以及他们所处的环境中哪些事情会让他们做或不做某些事情。",
+  "seconds": 11.7,
+  "reader": "male",
+  "sha256": "96a1e7c8c88d1e1753b26d651a1faec15e72f825ae246adb39943d5aef384213"
+ },
+ {
+  "clip": "test-076",
+  "split": "test",
+  "sentence": "1775",
+  "file": "4934253062441574144.wav",
+  "reference": "录像的使用为阐释微表情（持续几毫秒的面部运动）带来了重大发现。",
+  "seconds": 8.22,
+  "reader": "female",
+  "sha256": "0b7dbaa3d2f0517f16e5c32212df1edf2b8d71733e3c82d44298d4ee031a1ff8"
+ },
+ {
+  "clip": "test-077",
+  "split": "test",
+  "sentence": "1661",
+  "file": "1061358881165519725.wav",
+  "reference": "他没有设定削减数额，只是表示将根据中国的经济产出来决定数额。",
+  "seconds": 7.74,
+  "reader": "male",
+  "sha256": "35bda8450990ea1636e5bfbaea0a1c302042caaa87475919c8288ac1ebb0a05c"
+ },
+ {
+  "clip": "test-078",
+  "split": "test",
+  "sentence": "1660",
+  "file": "14745184445569516164.wav",
+  "reference": "浪漫主义具有很强的文化决定论色彩。这源于歌德、费希特和施莱格尔等作家。",
+  "seconds": 17.36,
+  "reader": "male",
+  "sha256": "4d5d3ba37d60505ed8be739a939ffa7cf265f65cee0ded82e3bfb96c7bea646a"
+ },
+ {
+  "clip": "test-079",
+  "split": "test",
+  "sentence": "1905",
+  "file": "10279011772105822622.wav",
+  "reference": "摩尔多瓦的首都是基希讷乌。当地语言是罗马尼亚语，但俄语也被广泛使用。",
+  "seconds": 7.56,
+  "reader": "female",
+  "sha256": "aa3163b32efca0893a63d3e706738380e8de8d1e8a521445ad06456658c9edc3"
+ },
+ {
+  "clip": "test-080",
+  "split": "test",
+  "sentence": "1882",
+  "file": "13148753915679283819.wav",
+  "reference": "科学家希望了解自从彗星很久以前与地球相撞以来，行星是如何形成的，尤其是地球的形成方式。",
+  "seconds": 12.78,
+  "reader": "male",
+  "sha256": "075ce96e1b6f42ee75cce2142012011eda7041258df3e652bf0fb9c400e9ec7c"
+ },
+ {
+  "clip": "test-081",
+  "split": "test",
+  "sentence": "1833",
+  "file": "13319165352419507810.wav",
+  "reference": "哲学家亚里士多德提出一种理论，即任何事物都是由土、水、空气和火四种元素中的一种或多种组成的。",
+  "seconds": 15.92,
+  "reader": "male",
+  "sha256": "b890d9833f06ae210b04c97b2a8d16522806dc50502701e29c5663dbda263f1e"
+ },
+ {
+  "clip": "test-082",
+  "split": "test",
+  "sentence": "1886",
+  "file": "11225166879396446481.wav",
+  "reference": "古代文明和部落开始驯养它们，食用和使用它们的奶、肉、毛和皮。",
+  "seconds": 10.22,
+  "reader": "male",
+  "sha256": "0d7d955272540ea0fcc2560ec147d7e99840fc866f24ef06fc3d90cb6d41d6bd"
+ },
+ {
+  "clip": "test-083",
+  "split": "test",
+  "sentence": "1851",
+  "file": "15571290079410417664.wav",
+  "reference": "离岸流是海浪从海滩快速回流到海中的回流，通常发生在暗礁或类似的地方。",
+  "seconds": 13.12,
+  "reader": "male",
+  "sha256": "0c478e5afacf9ef1f66bdd438090062c17bb11ccdc3fd1ea1776c12c705cf6b8"
+ },
+ {
+  "clip": "test-084",
+  "split": "test",
+  "sentence": "2001",
+  "file": "14421904810944330125.wav",
+  "reference": "强烈建议旅客注意所在地的恶劣天气风险，它们可能会影响旅行计划。",
+  "seconds": 7.74,
+  "reader": "female",
+  "sha256": "e70298cb9d1a8e03a885447334d1b1ec8f31fe8d51ca29e4f74055dd311fbb4a"
+ },
+ {
+  "clip": "test-085",
+  "split": "test",
+  "sentence": "2005",
+  "file": "18406252259550691536.wav",
+  "reference": "但鸟类还是有很多地方跟恐龙相似。",
+  "seconds": 8.7,
+  "reader": "male",
+  "sha256": "f0cd180301a4d9c6302ad7aea5cd87abc877f032e24d26d6206ca382d356f0b9"
+ },
+ {
+  "clip": "test-086",
+  "split": "test",
+  "sentence": "1908",
+  "file": "18110902749850944451.wav",
+  "reference": "这是区分某些动词和宾语的一个重要方法。",
+  "seconds": 4.26,
+  "reader": "female",
+  "sha256": "ddc0219058e2b0a8ef88ce7e7e59ff9859fa048ddfb54438ea779f69cd5866ed"
+ },
+ {
+  "clip": "test-087",
+  "split": "test",
+  "sentence": "1701",
+  "file": "16741635656747751013.wav",
+  "reference": "山羊似乎是 1 万年前左右在伊朗的扎格罗斯山脉首次被驯养的。",
+  "seconds": 12.38,
+  "reader": "male",
+  "sha256": "5370e2090c120248139b0fc8663ec43ba5a5baf365c9a92a733bca05d24007e3"
+ },
+ {
+  "clip": "test-088",
+  "split": "test",
+  "sentence": "1674",
+  "file": "15619666715819820695.wav",
+  "reference": "在某些地区，水煮一分钟就足够了，在其他地区则需要几分钟的时间。",
+  "seconds": 8.88,
+  "reader": "male",
+  "sha256": "75ab88f7bfc76e18bb8355139d72f02f4ba87ec3b08d1b14d581822c1576925e"
+ },
+ {
+  "clip": "test-089",
+  "split": "test",
+  "sentence": "1934",
+  "file": "15800442312905448333.wav",
+  "reference": "平时你总能在这里听到游客和小摊贩的声音。声光交织，就像在讲述一个动人的故事。",
+  "seconds": 14.56,
+  "reader": "male",
+  "sha256": "7eddcb4d26ff7a08ad7446d388d069533e6d7c1251a01303c725f7bd45a027d4"
+ },
+ {
+  "clip": "test-090",
+  "split": "test",
+  "sentence": "1863",
+  "file": "16806523488937027240.wav",
+  "reference": "西藏冥想的核心活动是天瑜伽。通过把不同的神形象化，净化能量通道，激活轮穴，从而达到顿悟的境界。",
+  "seconds": 9.54,
+  "reader": "female",
+  "sha256": "03b9a85a164b03b81f964d144bac7b8758b229e897b4d4779528b48c0f892a5d"
+ },
+ {
+  "clip": "test-091",
+  "split": "test",
+  "sentence": "1994",
+  "file": "5323502856288307832.wav",
+  "reference": "毋庸置疑的是，如果你会讲一门罗曼语，那么学习葡萄牙语会更加容易。",
+  "seconds": 11.62,
+  "reader": "male",
+  "sha256": "17a8a46af733169f105f79c2a6d49257739ff54d2c5712cced15f50947f4d4e6"
+ },
+ {
+  "clip": "test-092",
+  "split": "test",
+  "sentence": "1828",
+  "file": "4080536192958837333.wav",
+  "reference": "在互联网上搜索“应对敌对环境课程”，也许能找到提供培训的当地公司的地址。",
+  "seconds": 13.62,
+  "reader": "male",
+  "sha256": "b332e2972d9c92627af7ce1d329a31a8d011fe8e8825822d8243bd95b49d0c71"
+ },
+ {
+  "clip": "test-093",
+  "split": "test",
+  "sentence": "1715",
+  "file": "6389647066374133474.wav",
+  "reference": "地铁里的定期广播只有加泰罗尼亚语，但自动系统会用多种语言进行临时广播，包括西班牙语、英语、法语、阿拉伯语和日语。",
+  "seconds": 11.34,
+  "reader": "female",
+  "sha256": "b75feb3ffd0338e168288d452d778b3540462582ece3c07daede2a0685e0c830"
+ },
+ {
+  "clip": "test-094",
+  "split": "test",
+  "sentence": "1910",
+  "file": "508195660983363004.wav",
+  "reference": "巴黎人是出了名的以自我中心、粗鲁和傲慢。",
+  "seconds": 10.02,
+  "reader": "male",
+  "sha256": "37b096ebab33c3ac65cbcd86a5b1b26ed6297ad4151d5fc9cffa7523bc9a18c7"
+ },
+ {
+  "clip": "test-095",
+  "split": "test",
+  "sentence": "1702",
+  "file": "8171071251740175059.wav",
+  "reference": "仅仅两个星期，美国和自由法国的军队就解放了法国南部，并转向德国。",
+  "seconds": 16.9,
+  "reader": "male",
+  "sha256": "aaf36ba21e0a3cbc662b616fcd45d8ba96e67a346bf8688988208dbba38fa65d"
+ },
+ {
+  "clip": "test-096",
+  "split": "test",
+  "sentence": "2008",
+  "file": "6411322251569488676.wav",
+  "reference": "巴厘岛会议议程中的其他议题还包括拯救世界上现存的森林，分享技术以帮助发展中国家以污染较少的方式发展。",
+  "seconds": 9.78,
+  "reader": "female",
+  "sha256": "64bee3501e03fe1386086c78c98ed6e293812dc01c5e61ad3c97b309ef1dbbb0"
+ },
+ {
+  "clip": "test-097",
+  "split": "test",
+  "sentence": "1985",
+  "file": "1215560656800460606.wav",
+  "reference": "这项活动与阿尔卑斯式滑雪旅行或登山运动相关，但通常不会进行这两项活动。这两项活动要在陡峭的地形上进行，而且需要更硬的滑雪板和靴子。",
+  "seconds": 13.26,
+  "reader": "female",
+  "sha256": "3906e11bdd736cc254022608614e34da03cad540a6345e826cf438d084f2bc6c"
+ },
+ {
+  "clip": "test-098",
+  "split": "test",
+  "sentence": "1676",
+  "file": "1153780427490892865.wav",
+  "reference": "与所有南非国家公园一样，该公园每天都收取养护费和门票费。",
+  "seconds": 9.18,
+  "reader": "male",
+  "sha256": "b28ffcf7fbb8978db09ad0007aca48f93506084f379db7a1081f618a96494605"
+ },
+ {
+  "clip": "test-099",
+  "split": "test",
+  "sentence": "1740",
+  "file": "15325045899443293993.wav",
+  "reference": "对儿童来说，金字塔的声光表演是该地区最有趣的活动之一。",
+  "seconds": 11.92,
+  "reader": "male",
+  "sha256": "e048ee16b2774965d7fdfb61dbeb620832bee79378be21887931e81d560d7af9"
+ },
+ {
+  "clip": "threshold-000",
+  "split": "threshold",
+  "sentence": "1615",
+  "file": "4975330064419819637.wav",
+  "reference": "几千年前，一个叫阿里斯塔克斯的人曾说，太阳系围绕着太阳旋转。",
+  "seconds": 6.12,
+  "reader": "female",
+  "sha256": "5625a8d5017c9227b53ec6b6a8592d3f4301ee8ad9fe167f5086c9050568374d"
+ },
+ {
+  "clip": "threshold-001",
+  "split": "threshold",
+  "sentence": "1626",
+  "file": "11588356629622749646.wav",
+  "reference": "这位奥运会金牌得主本应参加 100 米和 200 米自由泳和英联邦运动会的三项接力赛，但由于他的抱怨，他的健康状况一直受到质疑。",
+  "seconds": 19.34,
+  "reader": "male",
+  "sha256": "e8e4a1645bf2d5a3de03fa25406c9bfa548c77cd93f4f0bc0cb4860c1d8e3d4a"
+ },
+ {
+  "clip": "threshold-002",
+  "split": "threshold",
+  "sentence": "1648",
+  "file": "12669688310041695222.wav",
+  "reference": "迦南没有大森林，所以木材非常昂贵。",
+  "seconds": 4.14,
+  "reader": "female",
+  "sha256": "3a16288e653540601c7a54eb285f0625da7e9ca0c5dbba48f29818746ffe3e3d"
+ },
+ {
+  "clip": "threshold-003",
+  "split": "threshold",
+  "sentence": "1554",
+  "file": "15022450660532469109.wav",
+  "reference": "他称，他制作了一个 WiFi 门铃。",
+  "seconds": 11.9,
+  "reader": "male",
+  "sha256": "72719646319852725835f87f93e243d851bad8b93e2ffce8f6cbda036f6d99a1"
+ },
+ {
+  "clip": "threshold-004",
+  "split": "threshold",
+  "sentence": "1512",
+  "file": "4814622125977804708.wav",
+  "reference": "这个新的环境有不同的资源和不同的竞争对手，所以新的种群将需要不同的特征或适应能力来成为一个强有力的竞争对手，而不是它们之前所需要的那些。",
+  "seconds": 12.9,
+  "reader": "female",
+  "sha256": "c223df61e38f45146184ffec6a0e59e7fbc5b49a73fede5b6ae9a13c788503ca"
+ },
+ {
+  "clip": "threshold-005",
+  "split": "threshold",
+  "sentence": "1541",
+  "file": "1207204669962564637.wav",
+  "reference": "快递公司可因快速交付货物而获取高酬劳。很多时候，时间对于商务文件、商品或用于紧急维修的零部件而言非常重要。",
+  "seconds": 12.06,
+  "reader": "male",
+  "sha256": "be31cc8ef9f6b2ecdd5cbe1fac9a8b5a729ea118387c17d6ee6eb64857299261"
+ },
+ {
+  "clip": "threshold-006",
+  "split": "threshold",
+  "sentence": "1552",
+  "file": "11904617084281258136.wav",
+  "reference": "绘图分析的结果将发布在公网上。",
+  "seconds": 8.1,
+  "reader": "male",
+  "sha256": "e9626bc08ba41f7fa9ddae779ca13ebb0b3769db0715f56334016d78a609bff5"
+ },
+ {
+  "clip": "threshold-007",
+  "split": "threshold",
+  "sentence": "1635",
+  "file": "1414652039016208614.wav",
+  "reference": "我们可以开始更环保地生活，加入环保运动，甚至可以成为环保积极分子，在一定程度上减少将来的灾难。",
+  "seconds": 9.66,
+  "reader": "female",
+  "sha256": "b6f7d32873245bc16e70b3db843f127259821274f12a5cdf09c4bb6db5933126"
+ },
+ {
+  "clip": "threshold-008",
+  "split": "threshold",
+  "sentence": "1539",
+  "file": "8662420895121463803.wav",
+  "reference": "亚文化群体的成员，常常会象征性地利用独特的行事风格来表明他们的成员身份，包括时尚服装、举止和黑话。",
+  "seconds": 11.58,
+  "reader": "female",
+  "sha256": "e971c021932356d4f3d304e64d1b4268f1f18ddf7b8df1e758fa113c2dde32fe"
+ },
+ {
+  "clip": "threshold-009",
+  "split": "threshold",
+  "sentence": "1592",
+  "file": "3907963604980165372.wav",
+  "reference": "当你刚出国时，人们可能会很有耐心，很体谅你，因为他们知道旅行者来到新国家需要适应。",
+  "seconds": 14.1,
+  "reader": "male",
+  "sha256": "d0b2941ce8b387322a6d713248d21c421140ea7ddb616d2b6cf019995f8c473d"
+ },
+ {
+  "clip": "threshold-010",
+  "split": "threshold",
+  "sentence": "1634",
+  "file": "14801843330103007312.wav",
+  "reference": "日本拥有近 7000 个岛屿（最大的是本州岛），这让日本成为了世界第七大岛国！",
+  "seconds": 14.28,
+  "reader": "male",
+  "sha256": "d8c5ff653d79f50a97979cec0798c3642b6b701253164404625287a00a255077"
+ },
+ {
+  "clip": "threshold-011",
+  "split": "threshold",
+  "sentence": "1559",
+  "file": "10364886378944165104.wav",
+  "reference": "意大利语的发音相对容易，因为大多数单词的发音与拼写完全相同",
+  "seconds": 14.28,
+  "reader": "male",
+  "sha256": "f1933401087636c74f7c14730eeca34476ecb93da7c973ce53746a50103e22da"
+ },
+ {
+  "clip": "threshold-012",
+  "split": "threshold",
+  "sentence": "1645",
+  "file": "12592273636388083444.wav",
+  "reference": "从国王到平民，它遍布十方的力量影响着每一个人。",
+  "seconds": 4.74,
+  "reader": "female",
+  "sha256": "f8bdfe60956a229473b0f4ae6fccfd3e945c3cdb6753921b5d74ef5e873445a9"
+ },
+ {
+  "clip": "threshold-013",
+  "split": "threshold",
+  "sentence": "1526",
+  "file": "4755285737997333214.wav",
+  "reference": "如果冬季去北极或南极地区旅游，你就能体验到极夜，即一段时间内太阳不会从地平线上升起。",
+  "seconds": 8.58,
+  "reader": "female",
+  "sha256": "f2de5a22c2040172bb44379c660428904faa27ff826e405356d05376264e06a9"
+ },
+ {
+  "clip": "threshold-014",
+  "split": "threshold",
+  "sentence": "1535",
+  "file": "14619734265803775469.wav",
+  "reference": "它使用卫星技术，而不是老旧的地面雷达技术，使空中交通管制员能够更精确地定位飞机，并向飞行员提供更准确的信息。",
+  "seconds": 19.46,
+  "reader": "male",
+  "sha256": "bfd82df9523b416dc5a876d3d103ddf8856d2784643d03dde0bfe7bf083990da"
+ },
+ {
+  "clip": "threshold-015",
+  "split": "threshold",
+  "sentence": "1620",
+  "file": "3342122492383264423.wav",
+  "reference": "现在，群岛上到处都能吃到爪哇菜，其中有多款调味方法简单的菜品，而爪哇人喜欢的主要调味料有花生、辣椒、糖（尤其是爪哇椰子糖）和各种香辛料。",
+  "seconds": 15.3,
+  "reader": "female",
+  "sha256": "c26fc1ee3550b1f848d090d8767ff519949a287dea2666289a642a8a9c9b7eb0"
+ },
+ {
+  "clip": "threshold-016",
+  "split": "threshold",
+  "sentence": "1594",
+  "file": "7128458104793333957.wav",
+  "reference": "一些动物（例如大象和长颈鹿）往往喜欢挨近汽车，而标准的设备可以让人更好地欣赏。",
+  "seconds": 11.28,
+  "reader": "male",
+  "sha256": "1b6177f95c205c1c352be2f4864602f37404f27ca71774ac5f0f302a473b7969"
+ },
+ {
+  "clip": "threshold-017",
+  "split": "threshold",
+  "sentence": "1622",
+  "file": "12971704344046648183.wav",
+  "reference": "美国总统乔治·沃克·布什对这一公告表示支持。",
+  "seconds": 11.6,
+  "reader": "male",
+  "sha256": "7752a416782c7b7103420e2eb80b38dd178042e817baea0af3a296c7895d54fc"
+ },
+ {
+  "clip": "threshold-018",
+  "split": "threshold",
+  "sentence": "1536",
+  "file": "12720876761211996171.wav",
+  "reference": "当地政府警告核电站附近的居民，要待在室内，关掉空调，不要喝自来水。",
+  "seconds": 5.94,
+  "reader": "female",
+  "sha256": "903b9baa2d91ca850df0e097fea89d58d96badeb7dd171a6cd8d6a82ae6d8f5d"
+ },
+ {
+  "clip": "threshold-019",
+  "split": "threshold",
+  "sentence": "1582",
+  "file": "552168923751802251.wav",
+  "reference": "希伯来家庭的生活大多是在户外度过的。",
+  "seconds": 5.22,
+  "reader": "female",
+  "sha256": "ef96f9f9fe9f92210d17f4f7b46ca1f718c7906ef2a69dfd6eba494786e7fcc1"
+ },
+ {
+  "clip": "threshold-020",
+  "split": "threshold",
+  "sentence": "1513",
+  "file": "2723122016499385250.wav",
+  "reference": "阿根廷以拥有世界顶尖的马球队和球员而闻名。",
+  "seconds": 5.1,
+  "reader": "female",
+  "sha256": "f72bcd77b14692462888c2edc7649f761a9f4a44459e746436bf8f23e22bb696"
+ },
+ {
+  "clip": "threshold-021",
+  "split": "threshold",
+  "sentence": "1569",
+  "file": "15085431015358350856.wav",
+  "reference": "该报告开篇呼吁美国就中东政策展开公开辩论并形成共识。",
+  "seconds": 9.58,
+  "reader": "male",
+  "sha256": "1b8e414523c6e43e6ae9717c43875d9111c8851745dfdfdb5477167cf468351d"
+ },
+ {
+  "clip": "threshold-022",
+  "split": "threshold",
+  "sentence": "1581",
+  "file": "5921116203226261740.wav",
+  "reference": "亚马逊河也是地球上最宽的河流，有些河段的宽度可达6英里。",
+  "seconds": 11.56,
+  "reader": "male",
+  "sha256": "eb0a6184ddd9ae748141c91152ec4254739925e6058e4952a99f14a243346284"
+ },
+ {
+  "clip": "threshold-023",
+  "split": "threshold",
+  "sentence": "1522",
+  "file": "3802121691135715433.wav",
+  "reference": "虚拟实地考察是高科技的解决方案。学生可以在课堂上观看博物馆的人工制品，参观水族馆，或者欣赏精美的艺术品。",
+  "seconds": 13.8,
+  "reader": "male",
+  "sha256": "4bcdcf8a8a067ca89b955d16b1e919dca78b3522926ebcec8af203c52f70d28b"
+ },
+ {
+  "clip": "threshold-024",
+  "split": "threshold",
+  "sentence": "1587",
+  "file": "14914093536536976090.wav",
+  "reference": "7 月下旬报告了本季节的第一批病例。",
+  "seconds": 5.82,
+  "reader": "male",
+  "sha256": "d42ae141a998566dbd2473036928263182b27d4ce770ff1e271d49fa838c116c"
+ },
+ {
+  "clip": "threshold-025",
+  "split": "threshold",
+  "sentence": "1619",
+  "file": "1482242077859638441.wav",
+  "reference": "然而，大多数指示牌都只使用加泰罗尼亚语，因为这是法律规定的第一官方语言。",
+  "seconds": 9.12,
+  "reader": "male",
+  "sha256": "f12367cda2a3600e85ccc0d80f6c63850301517509fee6336ac787041c9cdb4f"
+ },
+ {
+  "clip": "threshold-026",
+  "split": "threshold",
+  "sentence": "1574",
+  "file": "2052877105571174924.wav",
+  "reference": "冬天可能会比看上去显得更冷：温度很少低于零度，但当风和湿度结合在一起，会让人感觉比温度计显示的温度要冷。",
+  "seconds": 18.16,
+  "reader": "male",
+  "sha256": "69c05d861bc231cc79c256c316d3102cea4365e5517f41094037c25ee0a02488"
+ },
+ {
+  "clip": "threshold-027",
+  "split": "threshold",
+  "sentence": "1573",
+  "file": "17893256153209566792.wav",
+  "reference": "一般来说，卫星电话不能取代移动电话，因为只有在卫星信号畅通的室外，才能进行通话。",
+  "seconds": 7.74,
+  "reader": "female",
+  "sha256": "3f74d58b727fcd1abf5894478cf3a41f648052cc5c7bad41f4c07cf5fc89c23e"
+ },
+ {
+  "clip": "threshold-028",
+  "split": "threshold",
+  "sentence": "1631",
+  "file": "10878784572167100857.wav",
+  "reference": "新王国时期的古埃及人惊叹于其前辈的已有一千多年历史的纪念碑。",
+  "seconds": 7.68,
+  "reader": "female",
+  "sha256": "730e744d3c19f935003323fa93f01059c03cc835c16a0dda0243ddef6a8ec5e1"
+ },
+ {
+  "clip": "threshold-029",
+  "split": "threshold",
+  "sentence": "1625",
+  "file": "7247488086924370115.wav",
+  "reference": "全国各地的著名歌手都唱祈祷歌献给 Shri Shyam。",
+  "seconds": 8.88,
+  "reader": "male",
+  "sha256": "e780377815a64db20c9794cc659b41ff013e0edd95ace70524a8ea0145ac56c7"
+ },
+ {
+  "clip": "pilot-000",
+  "split": "pilot",
+  "sentence": "1644",
+  "file": "13092781268631895562.wav",
+  "reference": "当被要求发表看法时，米勒说：“迈克在听证会上说了很多……我当时正在做准备，所以没听清他在说什么。”",
+  "seconds": 10.08,
+  "reader": "female",
+  "sha256": "311e140acaca137581e336a0adc89714a6b0ef0fb138f6963280b39f1c7b2143"
+ },
+ {
+  "clip": "pilot-001",
+  "split": "pilot",
+  "sentence": "1511",
+  "file": "477393708737461701.wav",
+  "reference": "很快，配备了防暴装备的警察进入了院子，并用催泪瓦斯把囚犯逼得走投无路。",
+  "seconds": 6.96,
+  "reader": "female",
+  "sha256": "49f4ed5692fcd21c43b2f22decda467fc85ef65391450e5aa5bf39ddfa8d533a"
+ },
+ {
+  "clip": "pilot-002",
+  "split": "pilot",
+  "sentence": "1549",
+  "file": "14240066074227624623.wav",
+  "reference": "这些理论表明，当人们成熟到一定程度进入成年时，某些需求和/或欲望就被内化了。",
+  "seconds": 15.94,
+  "reader": "male",
+  "sha256": "4b3265577c51127e6df9c4feaff967d2e1ae4c83b9c1c413f2d34183a73da69c"
+ },
+ {
+  "clip": "pilot-003",
+  "split": "pilot",
+  "sentence": "1586",
+  "file": "15229817998350938339.wav",
+  "reference": "她的第一个项目是障碍滑雪，并在第一回合以“未完成”的成绩结束比赛。该比赛 116 名参赛者中有 36 人取得了相同的成绩。",
+  "seconds": 12.78,
+  "reader": "male",
+  "sha256": "8add41366ada7c59ddb738e43c81aa1e87463d0e3d5a8e210ca4f7a9c01f2077"
+ },
+ {
+  "clip": "pilot-004",
+  "split": "pilot",
+  "sentence": "1657",
+  "file": "16524712851845185281.wav",
+  "reference": "如果需要进行任何修改或有任何要求，应该首先通过旅行代理商进行办理，而不是直接与酒店接洽。",
+  "seconds": 9.66,
+  "reader": "female",
+  "sha256": "40bf7193c0f36b9568669c6142f6f3975e896a8da0fcb679f3ef56e49d8c0f3c"
+ },
+ {
+  "clip": "pilot-005",
+  "split": "pilot",
+  "sentence": "1602",
+  "file": "13630134228757034767.wav",
+  "reference": "马略卡岛的菜肴和地中海相似地区的菜肴一样，主要以面包、蔬菜和肉类（尤其是猪肉）为基础，而且完全使用橄榄油。",
+  "seconds": 19.34,
+  "reader": "male",
+  "sha256": "08b7196967cca3ea1fd2229abedddb0087056915d9faf0fc63345c8d626346ee"
+ },
+ {
+  "clip": "pilot-006",
+  "split": "pilot",
+  "sentence": "1599",
+  "file": "15335676567828833343.wav",
+  "reference": "原来的种群根本没有改变，它们仍需要和以前一样适应环境。",
+  "seconds": 5.7,
+  "reader": "female",
+  "sha256": "8fe745f83dd3ed74673b54fde79d7305fd683e2070696929f0d56d191404f137"
+ },
+ {
+  "clip": "pilot-007",
+  "split": "pilot",
+  "sentence": "1618",
+  "file": "6495808913981910498.wav",
+  "reference": "北部，或者说森蒂纳尔岭，拥有南极洲最高的山脉文森山脉，最高峰是 4892 米的文森峰。",
+  "seconds": 18.08,
+  "reader": "male",
+  "sha256": "d839ac65020b14bd25d068c89b9988524ca33ef042fa2d49675ca84b762b6ae5"
+ }
+]

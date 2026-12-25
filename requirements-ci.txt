@@ -1,0 +1,6 @@
+# Enough to run the tests and score the saved outputs again; no speech model is loaded.
+numpy==2.4.6
+opencc-python-reimplemented==0.1.7
+psutil==7.2.2
+pytest==9.2.0
+scipy==1.17.1
