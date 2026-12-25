@@ -1,0 +1,10 @@
+{
+ "recordings": 186,
+ "torch_equals_onnx": 186,
+ "ours_equals_sherpa": 186,
+ "largest_difference_of_a_probability": 0.00023245811462402344,
+ "error_rate_step_by_step": 0.211877756773787,
+ "error_rate_training_path": 0.211877756773787,
+ "different": [],
+ "passed": true
+}

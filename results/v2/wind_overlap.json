@@ -1,0 +1,31 @@
+{
+ "clips": 378,
+ "highest_match": 0.271,
+ "median_match": 0.148,
+ "highest": [
+  [
+   "normal_wind/007_020.wav",
+   0.271
+  ],
+  [
+   "normal_wind/007_021.wav",
+   0.253
+  ],
+  [
+   "normal_wind/006_003.wav",
+   0.25
+  ],
+  [
+   "normal_wind/003_005.wav",
+   0.241
+  ],
+  [
+   "normal_wind/015_067.wav",
+   0.233
+  ]
+ ],
+ "match_of_a_disturbed_copy": [
+  0.895,
+  0.894
+ ]
+}

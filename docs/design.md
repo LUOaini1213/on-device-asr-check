@@ -334,4 +334,30 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
 
 ## 21. Changes after this part was first committed
 
-None yet.
+**Before any training** (25 December 2026, evening)
+
+1. **The 2026 model is trained.** By the rule of section 13: 26.2% wrong characters in strong noise on the tuning set, against
+   30.1% for the 2025 model ([`results/v2/start_choice.json`](../results/v2/start_choice.json)). It has 25.3 million weights, not
+   22.6, so its compressed files are about 3 MB larger. The size limits in marks E and F were set with the smaller model in
+   mind. They stay as they are and will probably be missed.
+2. **The weights come out of the ONNX file.** The publisher's PyTorch file holds another state of the training than the ONNX
+   files beside it: not one weight is the same, and only 54 of 186 texts are
+   ([`start_check_model_pt.json`](../results/v2/start_check_model_pt.json)). By the rule that would have been the end of the training. But
+   the ONNX file contains every weight that is used. `tune/recover.py` reads them out and gives them their names back.
+   With these weights the check passes: 186 of 186 texts equal, for the ONNX file and for sherpa-onnx
+   ([`start_check.json`](../results/v2/start_check.json)).
+3. **The published 8-bit file of this model is damaged by its compression.** On the tuning set it makes 21.3% errors in quiet, the
+   32-bit file 8.1%. Beating it would be easy and would say nothing about training. Cause: in the last table, which turns
+   sound into characters, all 11,661 characters share a large common part. It has no effect on the result, since only
+   differences between characters count, but it uses up the 256 steps of an 8-bit number. The repair: subtract the common part, which changes
+   nothing in 32 bits, and store this one table in 8-bit blocks of 32 weights, each with its own scale.
+   - The same repaired compression is used for every model made here, the published weights included.
+   - **New baseline: the published weights, 8-bit, compressed here.** Marks A, C and D are judged against it. The published 8-bit
+     file is scored too and shown beside it.
+   - The repaired version joins the candidates for the 8-bit file; the 4-bit file gets the same last table.
+4. **Steps of the 2026 model** remember 2.6 s of sound at 640 ms and 1.3 s at 320 ms, as in the published files.
+5. **Phone wind:** the collection has 32 sessions, not 34. Six are kept for tuning, 26 are used in training.
+6. **AISHELL-1:** the copy on Hugging Face holds only 100 of the 340 training readers; the 22 were drawn from those. The
+   500 test sentences were drawn from every second block of 100 sentences of the test copy, to save half of the download.
+7. **Small things:** four training sentences hold a character the model does not know and are left out. PyTorch may use
+   three quarters of the graphics memory, because beyond that Windows swaps and halves the speed.

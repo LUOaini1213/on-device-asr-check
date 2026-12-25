@@ -56,6 +56,38 @@
   "use": "starting model B"
  },
  {
+  "path": "models/small2026/model.pt",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/model.pt",
+  "bytes": 186999002,
+  "hash": "sha256:a7694dae3f1d39c3886d6d945b48cf427e70bd9dd325a9313c0d7fef3e826576",
+  "licence": "Apache-2.0",
+  "use": "weights of model B for training"
+ },
+ {
+  "path": "models/small2026/jit_model-chunk-32-left-128.pt",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/jit_model-chunk-32-left-128.pt",
+  "bytes": 189620997,
+  "hash": "sha256:a4b6bb79c1268aca4d2a58533da0cd66c6a95fccb3439f93711d4ac0b08e9585",
+  "licence": "Apache-2.0",
+  "use": "the same model B in a second format; its weights are the ones inside the ONNX file"
+ },
+ {
+  "path": "models/small2026/zh-en-yue-11661.vocab",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/data/zh-en-yue-11661.vocab",
+  "bytes": 158066,
+  "hash": "git-sha1:165ad59ea15719a1f252cb808505c8c0e952aeca",
+  "licence": "Apache-2.0",
+  "use": "vocabulary of model B"
+ },
+ {
+  "path": "models/small2026/ctc-chunk-32-left-128.onnx",
+  "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/ctc-chunk-32-left-128.onnx",
+  "bytes": 102477679,
+  "hash": "sha256:a81b774a4807d84d044b2abbe6ef8d64e85708d71235f9666c899fb989851c0b",
+  "licence": "Apache-2.0",
+  "use": "starting model B"
+ },
+ {
   "path": "models/small2026/ctc-chunk-32-left-128.int8.onnx",
   "url": "https://huggingface.co/pkufool/zipformer-small-streaming/resolve/bd3eaf0a8d400d869fab7b600bc4c626a6bebf56/ctc-chunk-32-left-128.int8.onnx",
   "bytes": 29144714,
