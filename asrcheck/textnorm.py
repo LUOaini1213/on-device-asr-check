@@ -12,6 +12,9 @@ HAN = r"\u3400-\u4dbf\u4e00-\u9fff"
 DIGITS = "零一二三四五六七八九"
 # Two characters for one spoken number: "两" and "二" for 2, "〇" for 0, "幺" for 1.
 FOLD = str.maketrans({"〇": "零", "两": "二", "幺": "一"})
+# Traditional forms that OpenCC leaves alone: 緊接著 is 紧接着, but 著名 stays.
+LEFT_OVER = str.maketrans({"牠": "它", "妳": "你"})
+ZHE = re.compile("(?<![名显原巨编专论土遗合])著(?![名作称者书述])")
 
 
 @lru_cache(maxsize=1)
@@ -91,7 +94,7 @@ def normalise(text: str) -> list[str]:
     text = re.sub(r"(?<=\d)(?=[¼-¾⅐-⅞])", " ", text)
     text = unicodedata.normalize("NFKC", text).lower()
     text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
-    text = _converter().convert(text).replace("'", "").replace("’", "")
+    text = ZHE.sub("着", _converter().convert(text).translate(LEFT_OVER)).replace("'", "").replace("’", "")
     text = re.sub(r"(?:(\d+) )?(\d+)\u2044(\d+)", _fraction, text)
     text = re.sub(r"(?<=[\u4e00-\u9fffa-z])\s*/\s*(?=小时|分钟|秒|天|年|人)", "每", text)  # 公里/小时 is said 公里每小时
     text = _numbers(text).translate(FOLD)

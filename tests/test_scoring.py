@@ -53,3 +53,8 @@ def test_extra_words_outside_the_sentence():
     assert extra_outside(ref, list("今天天气很好再见")) == 2
     assert extra_outside(ref, list("今天天天气很好")) == 0  # inside the sentence
     assert extra_outside(ref, []) == 0
+
+
+def test_interval_uses_the_same_weighting_as_the_rate():
+    always_both = np.array([[0, 1]] * 50)
+    assert scoring.interval([10, 0], [10, 90], always_both) == (0.1, 0.1)  # not (0.5, 0.5)

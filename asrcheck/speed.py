@@ -61,7 +61,8 @@ def measure(model: str) -> dict:
         wall, own = time.perf_counter() - wall, sum(me.cpu_times()[:2]) - own
         others = max(0.0, psutil.cpu_percent() - 100 * own / wall / cores)
         spent = [o["compute_s"] for o in outputs]
-        row = {"time_per_audio_second": round(sum(spent) / seconds, 4), "load_before_pct": idle_load,
+        row = {"time_per_audio_second": round(sum(spent) / seconds, 4), "processor_time_per_audio_second": round(own / seconds, 4),
+               "load_before_pct": idle_load,
                "load_by_others_pct": round(others, 1), "compute_s": [round(s, 3) for s in spent]}
         if engine.streaming:
             gaps = [np.subtract(visible_times(o["steps"]), heard_times(o["steps"])) for o in outputs]

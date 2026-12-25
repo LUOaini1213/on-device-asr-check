@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin speech recognition on the device, in street and metro noise</title>
+<meta name="description" content="Listen to eight recordings with and without noise, and see what three speech models wrote.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h1M5 5v6M8 2v12M11 5v6M14 7v2' stroke='%23257de0' stroke-width='1.6' stroke-linecap='round'/></svg>">
+<style>
+:root{color-scheme:light;--surface:#fff;--page:#f4f5f6;--ink:#191919;--soft:#5c5c5c;--grid:#e4e4e4;--edge:#cfd3d6;--pick:#17324f;--pick-ink:#fff;
+--zipformer:#257de0;--conformer:#00b894;--whisper:#f47230;--bad:#b3261e;--bad-bg:#fbe9e7;--warn-bg:#fff3d6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--page:#101112;--ink:#efefef;--soft:#a6a6a6;--grid:#333;--edge:#484b4d;--pick:#cfe3f8;--pick-ink:#10233a;
+--zipformer:#338ced;--conformer:#00a888;--whisper:#e76624;--bad:#ff9d94;--bad-bg:#42201d;--warn-bg:#3d3216}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.25rem;margin:44px 0 8px}
+p,ul{max-width:68ch;margin:0 0 12px}
+section.bench{background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:16px;margin-top:22px}
+.bench h2{margin-top:0}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-size:.875rem;color:var(--soft);padding:0;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;min-height:44px;min-width:44px;padding:6px 13px;border:1px solid var(--edge);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--pick);color:var(--pick-ink);border-color:var(--pick)}
+:focus-visible{outline:3px solid var(--zipformer);outline-offset:2px}
+audio{width:100%;display:block;margin:4px 0 14px}
+.said{font-size:1.1rem;margin-bottom:14px}
+.label{font-size:.875rem;color:var(--soft);display:block}
+.wrote{border-top:1px solid var(--grid);padding:12px 0 10px}
+.wrote h3{font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
+.wrote h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--dot)}
+.wrote p{font-size:1.1rem;line-height:2.3;margin:2px 0;overflow-wrap:anywhere}
+.facts{font-size:.875rem;color:var(--soft)}
+.ask{background:var(--warn-bg);color:var(--ink);border-radius:4px;padding:2px 7px}
+ruby.sub{color:var(--bad);background:var(--bad-bg);border-bottom:2px solid var(--bad)}
+ruby.sub rt{color:var(--ink);font-size:.62em}
+.del{color:var(--bad);border:1px dashed var(--bad);border-radius:3px;padding:0 2px;margin:0 1px}
+.ins{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+details{margin:10px 0}summary{cursor:pointer;min-height:32px}
+.key{font-size:.875rem;color:var(--soft);line-height:2.2;margin:6px 0 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:12px}
+.charts svg{width:100%;height:auto;font-family:inherit}
+.mark{cursor:default}.mark:hover circle{stroke:var(--ink)}
+.names{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.875rem;margin:8px 0}
+.names span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);margin-right:6px}
+#tip{position:fixed;max-width:250px;background:var(--ink);color:var(--surface);font-size:.8125rem;line-height:1.4;padding:6px 9px;border-radius:6px;pointer-events:none;display:none;z-index:2}
+.wide{overflow-x:auto;background:var(--surface);border:1px solid var(--edge);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;font-size:.875rem;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--grid);vertical-align:top;min-width:92px}
+thead th{color:var(--soft);font-weight:500}tbody th{font-weight:600;min-width:120px}tbody tr:last-child>*{border-bottom:0}
+.wait{background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:14px 16px}
+.wait div{margin:0 0 12px}.wait div:last-child{margin:0}
+.track{display:block;height:16px;background:var(--grid);border-radius:4px;margin-top:4px}
+.track i{display:block;height:100%;border-radius:4px;background:var(--dot);min-width:4px}
+footer{font-size:.875rem;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Does Mandarin speech recognition on the device still hear well in the street and on the metro?</h1>
+<p>Five versions of speech models that run on the device itself, on 100 real recordings of people reading Mandarin sentences. The compressed
+streaming model gets 6.6% of the characters wrong as recorded and 25.7% in strong street noise.</p>
+<p>The noise was added by calculation. This is not a test of people talking in a real street.</p>
+
+<section class="bench" aria-label="Listen and compare">
+<h2>Listen, then read what each model wrote</h2>
+<fieldset><legend>Sentence (the first eight test recordings under 12 seconds, not picked by hand)</legend><div class="row" id="clips"></div></fieldset>
+<fieldset><legend>Noise added</legend><div class="row" id="noises"></div></fieldset>
+<audio id="sound" controls preload="none"></audio>
+<p class="said" lang="zh"><span class="label" lang="en">The reader was given</span><span id="said"></span></p>
+<div id="wrote" aria-live="polite"></div>
+<div class="row"><button id="more" aria-pressed="false">Also show the original, uncompressed versions</button></div>
+<p class="key">How to read it: <span lang="zh"><ruby class="sub">合<rt>和</rt></ruby></span> wrong character, the right one above.
+<span class="del" lang="zh">的</span> missing. <span class="ins" lang="zh">啊</span> extra. Digits and punctuation are written out the same way for every model before comparing.</p>
+</section>
+
+<h2>Mild noise costs little, strong noise costs a lot</h2>
+<p>Share of wrong characters, compressed versions, 100 sentences each. The thin bars show the 95% interval. "Mild" is speech 5 dB louder than
+the noise, "strong" is noise 5 dB louder than the speech.</p>
+<div class="names"><span style="--dot:var(--whisper)">Whisper small</span><span style="--dot:var(--zipformer)">Zipformer, streaming</span><span style="--dot:var(--conformer)">Conformer</span></div>
+<div class="charts"><svg viewBox="0 0 380 300" role="img" aria-label="street noise chart"><text x="44" y="20" font-size="15" font-weight="600" fill="var(--ink)">Street noise</text><line x1="44" x2="360" y1="266.0" y2="266.0" stroke="var(--grid)"/><text x="36" y="270.0" font-size="12" text-anchor="end" fill="var(--soft)">0%</text><line x1="44" x2="360" y1="220.8" y2="220.8" stroke="var(--grid)"/><text x="36" y="224.8" font-size="12" text-anchor="end" fill="var(--soft)">10%</text><line x1="44" x2="360" y1="175.6" y2="175.6" stroke="var(--grid)"/><text x="36" y="179.6" font-size="12" text-anchor="end" fill="var(--soft)">20%</text><line x1="44" x2="360" y1="130.4" y2="130.4" stroke="var(--grid)"/><text x="36" y="134.4" font-size="12" text-anchor="end" fill="var(--soft)">30%</text><line x1="44" x2="360" y1="85.2" y2="85.2" stroke="var(--grid)"/><text x="36" y="89.2" font-size="12" text-anchor="end" fill="var(--soft)">40%</text><line x1="44" x2="360" y1="40.0" y2="40.0" stroke="var(--grid)"/><text x="36" y="44.0" font-size="12" text-anchor="end" fill="var(--soft)">50%</text><text x="78" y="288" font-size="12" text-anchor="middle" fill="var(--soft)">no noise added</text><text x="202" y="288" font-size="12" text-anchor="middle" fill="var(--soft)">mild, +5 dB</text><text x="326" y="288" font-size="12" text-anchor="middle" fill="var(--soft)">strong, -5 dB</text><polyline points="69.0,228.8 193.0,214.3 317.0,125.7" fill="none" stroke="var(--whisper)" stroke-width="2" stroke-linejoin="round"/><polyline points="78.0,236.3 202.0,224.3 326.0,150.0" fill="none" stroke="var(--zipformer)" stroke-width="2" stroke-linejoin="round"/><polyline points="87.0,240.7 211.0,235.0 335.0,178.0" fill="none" stroke="var(--conformer)" stroke-width="2" stroke-linejoin="round"/><g class="mark" data-tip="Whisper small, no noise added: 8.2% wrong (95% interval 6.8% to 9.7%)"><title>Whisper small, no noise added: 8.2% wrong (95% interval 6.8% to 9.7%)</title><rect x="64.0" y="40" width="10" height="226" fill="transparent"/><line x1="69.0" x2="69.0" y1="235.1" y2="222.3" stroke="var(--whisper)" stroke-width="1.5"/><circle cx="69.0" cy="228.8" r="4.5" fill="var(--whisper)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Whisper small, mild, +5 dB: 11.4% wrong (95% interval 9.4% to 13.6%)"><title>Whisper small, mild, +5 dB: 11.4% wrong (95% interval 9.4% to 13.6%)</title><rect x="188.0" y="40" width="10" height="226" fill="transparent"/><line x1="193.0" x2="193.0" y1="223.3" y2="204.6" stroke="var(--whisper)" stroke-width="1.5"/><circle cx="193.0" cy="214.3" r="4.5" fill="var(--whisper)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Whisper small, strong, -5 dB: 31.1% wrong (95% interval 27.1% to 35.4%)"><title>Whisper small, strong, -5 dB: 31.1% wrong (95% interval 27.1% to 35.4%)</title><rect x="312.0" y="40" width="10" height="226" fill="transparent"/><line x1="317.0" x2="317.0" y1="143.5" y2="105.8" stroke="var(--whisper)" stroke-width="1.5"/><circle cx="317.0" cy="125.7" r="4.5" fill="var(--whisper)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Zipformer, streaming, no noise added: 6.6% wrong (95% interval 5.1% to 8.1%)"><title>Zipformer, streaming, no noise added: 6.6% wrong (95% interval 5.1% to 8.1%)</title><rect x="73.0" y="40" width="10" height="226" fill="transparent"/><line x1="78.0" x2="78.0" y1="242.8" y2="229.3" stroke="var(--zipformer)" stroke-width="1.5"/><circle cx="78.0" cy="236.3" r="4.5" fill="var(--zipformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Zipformer, streaming, mild, +5 dB: 9.2% wrong (95% interval 7.6% to 11.1%)"><title>Zipformer, streaming, mild, +5 dB: 9.2% wrong (95% interval 7.6% to 11.1%)</title><rect x="197.0" y="40" width="10" height="226" fill="transparent"/><line x1="202.0" x2="202.0" y1="231.8" y2="216.0" stroke="var(--zipformer)" stroke-width="1.5"/><circle cx="202.0" cy="224.3" r="4.5" fill="var(--zipformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Zipformer, streaming, strong, -5 dB: 25.7% wrong (95% interval 22.2% to 29.5%)"><title>Zipformer, streaming, strong, -5 dB: 25.7% wrong (95% interval 22.2% to 29.5%)</title><rect x="321.0" y="40" width="10" height="226" fill="transparent"/><line x1="326.0" x2="326.0" y1="165.6" y2="132.8" stroke="var(--zipformer)" stroke-width="1.5"/><circle cx="326.0" cy="150.0" r="4.5" fill="var(--zipformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Conformer, no noise added: 5.6% wrong (95% interval 4.3% to 7.0%)"><title>Conformer, no noise added: 5.6% wrong (95% interval 4.3% to 7.0%)</title><rect x="82.0" y="40" width="10" height="226" fill="transparent"/><line x1="87.0" x2="87.0" y1="246.6" y2="234.2" stroke="var(--conformer)" stroke-width="1.5"/><circle cx="87.0" cy="240.7" r="4.5" fill="var(--conformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Conformer, mild, +5 dB: 6.9% wrong (95% interval 5.4% to 8.5%)"><title>Conformer, mild, +5 dB: 6.9% wrong (95% interval 5.4% to 8.5%)</title><rect x="206.0" y="40" width="10" height="226" fill="transparent"/><line x1="211.0" x2="211.0" y1="241.5" y2="227.8" stroke="var(--conformer)" stroke-width="1.5"/><circle cx="211.0" cy="235.0" r="4.5" fill="var(--conformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Conformer, strong, -5 dB: 19.5% wrong (95% interval 16.6% to 22.8%)"><title>Conformer, strong, -5 dB: 19.5% wrong (95% interval 16.6% to 22.8%)</title><rect x="330.0" y="40" width="10" height="226" fill="transparent"/><line x1="335.0" x2="335.0" y1="191.1" y2="163.2" stroke="var(--conformer)" stroke-width="1.5"/><circle cx="335.0" cy="178.0" r="4.5" fill="var(--conformer)" stroke="var(--surface)" stroke-width="2"/></g></svg><svg viewBox="0 0 380 300" role="img" aria-label="metro noise chart"><text x="44" y="20" font-size="15" font-weight="600" fill="var(--ink)">Metro noise</text><line x1="44" x2="360" y1="266.0" y2="266.0" stroke="var(--grid)"/><text x="36" y="270.0" font-size="12" text-anchor="end" fill="var(--soft)">0%</text><line x1="44" x2="360" y1="220.8" y2="220.8" stroke="var(--grid)"/><text x="36" y="224.8" font-size="12" text-anchor="end" fill="var(--soft)">10%</text><line x1="44" x2="360" y1="175.6" y2="175.6" stroke="var(--grid)"/><text x="36" y="179.6" font-size="12" text-anchor="end" fill="var(--soft)">20%</text><line x1="44" x2="360" y1="130.4" y2="130.4" stroke="var(--grid)"/><text x="36" y="134.4" font-size="12" text-anchor="end" fill="var(--soft)">30%</text><line x1="44" x2="360" y1="85.2" y2="85.2" stroke="var(--grid)"/><text x="36" y="89.2" font-size="12" text-anchor="end" fill="var(--soft)">40%</text><line x1="44" x2="360" y1="40.0" y2="40.0" stroke="var(--grid)"/><text x="36" y="44.0" font-size="12" text-anchor="end" fill="var(--soft)">50%</text><text x="78" y="288" font-size="12" text-anchor="middle" fill="var(--soft)">no noise added</text><text x="202" y="288" font-size="12" text-anchor="middle" fill="var(--soft)">mild, +5 dB</text><text x="326" y="288" font-size="12" text-anchor="middle" fill="var(--soft)">strong, -5 dB</text><polyline points="69.0,228.8 193.0,213.0 317.0,113.9" fill="none" stroke="var(--whisper)" stroke-width="2" stroke-linejoin="round"/><polyline points="78.0,236.3 202.0,224.3 326.0,142.3" fill="none" stroke="var(--zipformer)" stroke-width="2" stroke-linejoin="round"/><polyline points="87.0,240.7 211.0,221.8 335.0,155.9" fill="none" stroke="var(--conformer)" stroke-width="2" stroke-linejoin="round"/><g class="mark" data-tip="Whisper small, no noise added: 8.2% wrong (95% interval 6.8% to 9.7%)"><title>Whisper small, no noise added: 8.2% wrong (95% interval 6.8% to 9.7%)</title><rect x="64.0" y="40" width="10" height="226" fill="transparent"/><line x1="69.0" x2="69.0" y1="235.1" y2="222.3" stroke="var(--whisper)" stroke-width="1.5"/><circle cx="69.0" cy="228.8" r="4.5" fill="var(--whisper)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Whisper small, mild, +5 dB: 11.7% wrong (95% interval 10.0% to 13.7%)"><title>Whisper small, mild, +5 dB: 11.7% wrong (95% interval 10.0% to 13.7%)</title><rect x="188.0" y="40" width="10" height="226" fill="transparent"/><line x1="193.0" x2="193.0" y1="220.8" y2="204.2" stroke="var(--whisper)" stroke-width="1.5"/><circle cx="193.0" cy="213.0" r="4.5" fill="var(--whisper)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Whisper small, strong, -5 dB: 33.6% wrong (95% interval 27.6% to 41.5%)"><title>Whisper small, strong, -5 dB: 33.6% wrong (95% interval 27.6% to 41.5%)</title><rect x="312.0" y="40" width="10" height="226" fill="transparent"/><line x1="317.0" x2="317.0" y1="141.5" y2="78.6" stroke="var(--whisper)" stroke-width="1.5"/><circle cx="317.0" cy="113.9" r="4.5" fill="var(--whisper)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Zipformer, streaming, no noise added: 6.6% wrong (95% interval 5.1% to 8.1%)"><title>Zipformer, streaming, no noise added: 6.6% wrong (95% interval 5.1% to 8.1%)</title><rect x="73.0" y="40" width="10" height="226" fill="transparent"/><line x1="78.0" x2="78.0" y1="242.8" y2="229.3" stroke="var(--zipformer)" stroke-width="1.5"/><circle cx="78.0" cy="236.3" r="4.5" fill="var(--zipformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Zipformer, streaming, mild, +5 dB: 9.2% wrong (95% interval 7.5% to 11.1%)"><title>Zipformer, streaming, mild, +5 dB: 9.2% wrong (95% interval 7.5% to 11.1%)</title><rect x="197.0" y="40" width="10" height="226" fill="transparent"/><line x1="202.0" x2="202.0" y1="232.1" y2="215.8" stroke="var(--zipformer)" stroke-width="1.5"/><circle cx="202.0" cy="224.3" r="4.5" fill="var(--zipformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Zipformer, streaming, strong, -5 dB: 27.4% wrong (95% interval 23.2% to 32.0%)"><title>Zipformer, streaming, strong, -5 dB: 27.4% wrong (95% interval 23.2% to 32.0%)</title><rect x="321.0" y="40" width="10" height="226" fill="transparent"/><line x1="326.0" x2="326.0" y1="161.2" y2="121.5" stroke="var(--zipformer)" stroke-width="1.5"/><circle cx="326.0" cy="142.3" r="4.5" fill="var(--zipformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Conformer, no noise added: 5.6% wrong (95% interval 4.3% to 7.0%)"><title>Conformer, no noise added: 5.6% wrong (95% interval 4.3% to 7.0%)</title><rect x="82.0" y="40" width="10" height="226" fill="transparent"/><line x1="87.0" x2="87.0" y1="246.6" y2="234.2" stroke="var(--conformer)" stroke-width="1.5"/><circle cx="87.0" cy="240.7" r="4.5" fill="var(--conformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Conformer, mild, +5 dB: 9.8% wrong (95% interval 8.0% to 11.8%)"><title>Conformer, mild, +5 dB: 9.8% wrong (95% interval 8.0% to 11.8%)</title><rect x="206.0" y="40" width="10" height="226" fill="transparent"/><line x1="211.0" x2="211.0" y1="229.8" y2="212.5" stroke="var(--conformer)" stroke-width="1.5"/><circle cx="211.0" cy="221.8" r="4.5" fill="var(--conformer)" stroke="var(--surface)" stroke-width="2"/></g><g class="mark" data-tip="Conformer, strong, -5 dB: 24.4% wrong (95% interval 21.0% to 28.0%)"><title>Conformer, strong, -5 dB: 24.4% wrong (95% interval 21.0% to 28.0%)</title><rect x="330.0" y="40" width="10" height="226" fill="transparent"/><line x1="335.0" x2="335.0" y1="171.0" y2="139.5" stroke="var(--conformer)" stroke-width="1.5"/><circle cx="335.0" cy="155.9" r="4.5" fill="var(--conformer)" stroke="var(--surface)" stroke-width="2"/></g></svg></div>
+<details><summary>All 25 results as a table</summary>
+
+<div class="wide" tabindex="0"><table><thead><tr><th scope="col">Wrong characters (95% interval)</th><th scope="col">No noise added</th><th scope="col">Street, mild</th><th scope="col">Street, strong</th><th scope="col">Metro, mild</th><th scope="col">Metro, strong</th></tr></thead><tbody><tr><th scope="row">Streaming Zipformer, original</th><td>6.6% (5.1 to 8.1)</td><td>9.2% (7.4 to 11.1)</td><td>25.7% (22.1 to 29.6)</td><td>9.4% (7.7 to 11.1)</td><td>27.4% (23.1 to 32.1)</td></tr><tr><th scope="row">Streaming Zipformer, compressed</th><td>6.6% (5.1 to 8.1)</td><td>9.2% (7.6 to 11.1)</td><td>25.7% (22.2 to 29.5)</td><td>9.2% (7.5 to 11.1)</td><td>27.4% (23.2 to 32.0)</td></tr><tr><th scope="row">Conformer, original</th><td>5.4% (4.1 to 6.9)</td><td>6.8% (5.3 to 8.5)</td><td>18.9% (16.2 to 22.1)</td><td>9.2% (7.5 to 11.2)</td><td>23.8% (20.4 to 27.5)</td></tr><tr><th scope="row">Conformer, compressed</th><td>5.6% (4.3 to 7.0)</td><td>6.9% (5.4 to 8.5)</td><td>19.5% (16.6 to 22.8)</td><td>9.8% (8.0 to 11.8)</td><td>24.4% (21.0 to 28.0)</td></tr><tr><th scope="row">Whisper small, compressed</th><td>8.2% (6.8 to 9.7)</td><td>11.4% (9.4 to 13.6)</td><td>31.1% (27.1 to 35.4)</td><td>11.7% (10.0 to 13.7)</td><td>33.6% (27.6 to 41.5)</td></tr><tr><th scope="row">Whisper small as first planned, without second tries</th><td>15.6% (7.6 to 30.9)</td><td>12.9% (10.8 to 15.0)</td><td>39.4% (30.4 to 54.4)</td><td>13.2% (11.1 to 15.5)</td><td>54.3% (37.5 to 74.6)</td></tr></tbody></table></div>
+
+</details>
+
+<h2>The streaming model writes while you talk</h2>
+<p>Time from the start of the voice to the first character on the screen, on a laptop processor. The median sentence lasts 7.0 s.</p>
+<div class="wait">
+<div>Streaming Zipformer: 0.6 s, most of it waiting for enough sound<span class="track" aria-hidden="true"><i style="width:6%;--dot:var(--zipformer)"></i></span></div>
+<div>Conformer: 7.3 s, after the whole sentence<span class="track" aria-hidden="true"><i style="width:71%;--dot:var(--conformer)"></i></span></div>
+<div>Whisper small: 10.3 s, after the whole sentence<span class="track" aria-hidden="true"><i style="width:100%;--dot:var(--whisper)"></i></span></div>
+</div>
+<p style="margin-top:12px">For the two whole-sentence models this is the best case: the device notices at once that the sentence is over. The timings are
+provisional: other programs were using the processor.</p>
+<details><summary>Size, memory and speed of all five versions</summary>
+
+<div class="wide" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Files</th><th scope="col">Added memory</th><th scope="col">Time for one second of audio (three passes)</th><th scope="col">First character after the voice starts</th><th scope="col">Text complete after the voice ends</th></tr></thead><tbody><tr><th scope="row">Streaming Zipformer, original</th><td>357 MB</td><td>447 MB</td><td>0.10 s (0.10, 0.09, 0.10) *</td><td>0.6 s *</td><td>0.2 s *</td></tr><tr><th scope="row">Streaming Zipformer, compressed</th><td>199 MB</td><td>275 MB</td><td>0.07 s (0.07, 0.07, 0.07) *</td><td>0.6 s *</td><td>0.2 s *</td></tr><tr><th scope="row">Conformer, original</th><td>354 MB</td><td>524 MB</td><td>0.05 s (0.05, 0.05, 0.05) *</td><td>7.6 s *</td><td>0.6 s *</td></tr><tr><th scope="row">Conformer, compressed</th><td>143 MB</td><td>312 MB</td><td>0.03 s (0.03, 0.03, 0.03) *</td><td>7.3 s *</td><td>0.3 s *</td></tr><tr><th scope="row">Whisper small, compressed</th><td>484 MB</td><td>696 MB</td><td>0.26 s (0.27, 0.26, 0.25) *</td><td>10.3 s *</td><td>3.3 s *</td></tr></tbody></table></div>
+
+<p class="key">* Provisional: other programs were using the processor during the measurement.</p>
+</details>
+
+<h2>Compression makes the files smaller and costs next to nothing</h2>
+<p>Only the large multiplication tables become 8-bit numbers, so the files shrink by 44% and 60%. The
+error rate of the streaming model moves by 0.0 points, too little to tell from chance. The Conformer makes 0.4 points more errors.</p>
+
+<div class="wide" tabindex="0"><table><thead><tr><th scope="col">Compressed minus original</th><th scope="col">File size</th><th scope="col">Errors, all five conditions</th><th scope="col">No noise added</th><th scope="col">Street, mild</th><th scope="col">Street, strong</th><th scope="col">Metro, mild</th><th scope="col">Metro, strong</th></tr></thead><tbody><tr><th scope="row">Streaming Zipformer</th><td>357 to 199 MB</td><td>15.6% to 15.6%: 0.0 points (-0.4 to 0.3)</td><td>0.0 (-0.4 to 0.4)</td><td>0.0 (-0.4 to 0.5)</td><td>0.0 (-1.0 to 1.0)</td><td>-0.1 (-0.7 to 0.4)</td><td>0.0 (-1.2 to 1.1)</td></tr><tr><th scope="row">Conformer</th><td>354 to 143 MB</td><td>12.8% to 13.2%: +0.4 points (0.1 to 0.6)</td><td>+0.2 (-0.2 to 0.5)</td><td>0.0 (-0.3 to 0.3)</td><td>+0.5 (0.0 to 1.1)</td><td>+0.6 (0.0 to 1.2)</td><td>+0.6 (-0.2 to 1.4)</td></tr></tbody></table></div>
+
+
+<h2>"Please say it again"</h2>
+<p>The device asks again when the model is unsure of what it wrote. The threshold was set on 30 other recordings. On the 500 test recordings the
+compressed streaming model got 84 badly wrong (more than 30% of the characters). The rule stopped 64 of them, and
+19 good ones by mistake. Measuring only how far the voice stands above the noise caught 17% of the bad ones.</p>
+
+<div class="wide" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Badly recognised, of 500</th><th scope="col">Stopped</th><th scope="col">of these really bad</th><th scope="col">Good ones stopped by mistake</th><th scope="col">Bad ones caught (95% interval)</th><th scope="col">Caught by loudness alone</th><th scope="col">Caught by chance</th></tr></thead><tbody><tr><th scope="row">Streaming Zipformer, original</th><td>84</td><td>87</td><td>61 (70%)</td><td>26 of 416 (6%)</td><td>73% (61 to 85)</td><td>18%, with 7% of good ones stopped</td><td>17%</td></tr><tr><th scope="row">Streaming Zipformer, compressed</th><td>84</td><td>83</td><td>64 (77%)</td><td>19 of 416 (5%)</td><td>76% (65 to 87)</td><td>17%, with 8% of good ones stopped</td><td>17%</td></tr><tr><th scope="row">Conformer, original</th><td>61</td><td>71</td><td>49 (69%)</td><td>22 of 439 (5%)</td><td>80% (70 to 90)</td><td>18%, with 8% of good ones stopped</td><td>14%</td></tr><tr><th scope="row">Conformer, compressed</th><td>62</td><td>80</td><td>52 (65%)</td><td>28 of 438 (6%)</td><td>84% (75 to 93)</td><td>15%, with 8% of good ones stopped</td><td>16%</td></tr><tr><th scope="row">Whisper small, compressed</th><td>97</td><td>111</td><td>81 (73%)</td><td>30 of 403 (7%)</td><td>84% (73 to 93)</td><td>21%, with 6% of good ones stopped</td><td>22%</td></tr></tbody></table></div>
+
+
+<h2>What this does not show</h2>
+<ul>
+<li>That one design is better than another. The models differ in training data, size and year.</li>
+<li>How well free talk, accents or other places work. There is one noise recording of each kind, and the readers read aloud.</li>
+<li>Speed on a phone or another small device. All timings come from one laptop.</li>
+</ul>
+
+<h2>中文摘要</h2>
+<p lang="zh">比较三种普通话语音识别模型在本机上的表现：100 条真人朗读，叠加街道和地铁噪声。压缩后的流式模型错字率在不加噪声时为 6.6%，
+街道强噪声下为 25.7%；开口后约 0.6 秒出第一个字。「听不准就请重说」的规则拦下了 84 条严重听错里的
+64 条。噪声是计算叠加的，不等于真实街头的效果。</p>
+
+<footer>
+<h2>Sources</h2>
+<p>Speech: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS, Mandarin</a>, Conneau et al., Google, 2022,
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Noise: <a href="https://zenodo.org/records/1227121">DEMAND</a>, STRAFFIC and TMETRO,
+Thiemann, Ito and Vincent, 2013, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: noise added by calculation, stored as MP3. The sound files
+are passed on under the same licence.</p>
+<p>Models: <a href="https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20">Zipformer</a> and
+<a href="https://huggingface.co/csukuangfj/sherpa-onnx-conformer-zh-stateless2-2023-05-23">Conformer</a> (Apache 2.0),
+<a href="https://huggingface.co/Systran/faster-whisper-small">Whisper small</a> (MIT). Page and code: Wenjie Luo, MIT licence.</p>
+</footer>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script>
+const NOISES={quiet:"None",street_mild:"Street, mild",street_strong:"Street, strong",metro_mild:"Metro, mild",metro_strong:"Metro, strong"};
+const MODELS=[["zipformer-int8","Streaming Zipformer","--zipformer"],["conformer-int8","Conformer","--conformer"],["whisper-small-int8","Whisper small","--whisper"],
+["zipformer-fp32","Streaming Zipformer, original","--zipformer"],["conformer-fp32","Conformer, original","--conformer"]];
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const $=id=>document.getElementById(id);
+let clip=0,noise="quiet",more=false;
+function piece([kind,ref,hyp]){
+  const gap=/^[a-z]/.test(ref||hyp)?" ":"";
+  if(kind==="ok")return gap+hyp+gap;
+  if(kind==="sub")return el("ruby",{className:"sub"},hyp,el("rt",{textContent:ref}));
+  return el("span",{className:kind,textContent:(ref||hyp)});
+}
+function show(){
+  const c=DATA.clips[clip];
+  for(const [id,now] of [["clips",String(clip)],["noises",noise]])for(const b of $(id).children)b.setAttribute("aria-pressed",b.value===now);
+  const sound=$("sound"),playing=!sound.paused&&!sound.ended,file=`audio/${c.clip}_${noise}.mp3`;
+  if(!sound.src.endsWith(file)){sound.src=file;if(playing)sound.play()}
+  $("said").textContent=c.text;
+  $("wrote").replaceChildren(...MODELS.slice(0,more?5:3).map(([key,name,dot])=>{
+    const w=c.written[noise][key],box=el("div",{className:"wrote"},el("h3",{textContent:name}),el("p",{lang:"zh"},...(w.pieces.length?w.pieces.map(piece):["(nothing)"])),
+      el("span",{className:"facts",textContent:`${w.errors} errors in ${w.units} characters. Confidence ${w.confidence.toFixed(2)}. `}));
+    box.style.setProperty("--dot",`var(${dot})`);
+    if(w.ask)box.append(el("span",{className:"facts ask",textContent:"Would ask: please say it again"}));
+    return box}));
+}
+DATA.clips.forEach((c,i)=>$("clips").append(el("button",{value:String(i),textContent:String(i+1),title:c.text,onclick(){clip=i;show()}})));
+Object.entries(NOISES).forEach(([k,n])=>$("noises").append(el("button",{value:k,textContent:n,onclick(){noise=k;show()}})));
+$("more").onclick=()=>{more=!more;$("more").setAttribute("aria-pressed",more);show()};
+show();
+const tip=$("tip");
+document.querySelectorAll(".mark").forEach(m=>{
+  m.querySelector("title")?.remove();
+  m.addEventListener("pointermove",e=>{tip.textContent=m.dataset.tip;tip.style.display="block";
+    tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-262))+"px";tip.style.top=Math.max(8,e.clientY-58)+"px"});
+  m.addEventListener("pointerleave",()=>tip.style.display="none")});
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+ "changes": 23,
+ "caught": 23,
+ "details": [
+  {
+   "file": "textnorm.py",
+   "broken": "200 and 两百 no longer match",
+   "caught": true,
+   "by": "tests/test_textnorm.py::test_two_ways_to_write_the_same_spoken_number_are_one"
+  },
+  {
+   "file": "textnorm.py",
+   "broken": "years are read as quantities",
+   "caught": true,
+   "by": "tests/test_textnorm.py::test_numbers_match_the_way_they_are_said[1978"
+  },
+  {
+   "file": "textnorm.py",
+   "broken": "105 becomes 一百五",
+   "caught": true,
+   "by": "tests/test_textnorm.py::test_quantities_are_read_aloud[105-\\u4e00\\u767e\\u96f6\\u4e94]"
+  },
+  {
+   "file": "textnorm.py",
+   "broken": "traditional characters count as errors",
+   "caught": true,
+   "by": "tests/test_textnorm.py::test_traditional_characters_punctuation_and_spaces_do_not_count"
+  },
+  {
+   "file": "textnorm.py",
+   "broken": "緊接著 counts as a wrong character",
+   "caught": true,
+   "by": "tests/test_textnorm.py::test_traditional_characters_punctuation_and_spaces_do_not_count"
+  },
+  {
+   "file": "textnorm.py",
+   "broken": "the percent sign is lost",
+   "caught": true,
+   "by": "tests/test_textnorm.py::test_numbers_match_the_way_they_are_said[\\u589e\\u957f\\u4e86"
+  },
+  {
+   "file": "scoring.py",
+   "broken": "a wrong character costs two",
+   "caught": true,
+   "by": "tests/test_scoring.py::test_counts_each_kind_of_error"
+  },
+  {
+   "file": "scoring.py",
+   "broken": "the interval belongs to another figure",
+   "caught": true,
+   "by": "tests/test_scoring.py::test_interval_uses_the_same_weighting_as_the_rate"
+  },
+  {
+   "file": "scoring.py",
+   "broken": "short clips weigh too much",
+   "caught": true,
+   "by": "tests/test_scoring.py::test_rate_weighs_long_sentences_more"
+  },
+  {
+   "file": "mixing.py",
+   "broken": "mild and strong noise swap",
+   "caught": true,
+   "by": "tests/test_audio.py::test_noise_is_added_at_the_stated_level[5]"
+  },
+  {
+   "file": "mixing.py",
+   "broken": "pauses count as speech",
+   "caught": true,
+   "by": "tests/test_audio.py::test_pauses_do_not_change_the_speech_level"
+  },
+  {
+   "file": "mixing.py",
+   "broken": "test clips reuse the threshold noise",
+   "caught": true,
+   "by": "tests/test_audio.py::test_test_and_threshold_clips_take_noise_from_different_minutes"
+  },
+  {
+   "file": "loudness.py",
+   "broken": "a click counts as the start of speech",
+   "caught": true,
+   "by": "tests/test_audio.py::test_a_short_click_is_not_the_start_of_speech"
+  },
+  {
+   "file": "gate.py",
+   "broken": "no limit on stopping good sentences",
+   "caught": true,
+   "by": "tests/test_gate.py::test_threshold_keeps_to_the_limit_on_good_sentences"
+  },
+  {
+   "file": "gate.py",
+   "broken": "caught share is mixed up with right share",
+   "caught": true,
+   "by": "tests/test_gate.py::test_outcome_counts"
+  },
+  {
+   "file": "gate.py",
+   "broken": "the ranking is upside down",
+   "caught": true,
+   "by": "tests/test_gate.py::test_ranking"
+  },
+  {
+   "file": "gate.py",
+   "broken": "conditions of one clip are treated as separate clips",
+   "caught": true,
+   "by": "tests/test_gate.py::test_share_interval_draws_whole_clips"
+  },
+  {
+   "file": "speed.py",
+   "broken": "a late chunk does not delay the next",
+   "caught": true,
+   "by": "tests/test_speed.py::test_a_slow_chunk_holds_up_the_next_one"
+  },
+  {
+   "file": "speed.py",
+   "broken": "an empty text counts as the first character",
+   "caught": true,
+   "by": "tests/test_speed.py::test_first_text_waits_for_sound_and_for_computing"
+  },
+  {
+   "file": "sampling.py",
+   "broken": "a sentence shared by both sets goes unnoticed",
+   "caught": true,
+   "by": "tests/test_sampling.py::test_an_overlap_is_caught[sentence]"
+  },
+  {
+   "file": "sampling.py",
+   "broken": "names in brackets are drawn",
+   "caught": true,
+   "by": "tests/test_sampling.py::test_names_in_brackets_and_long_recordings_are_left_out"
+  },
+  {
+   "file": "summary.py",
+   "broken": "the table shows an interval for the wrong count",
+   "caught": true,
+   "by": "tests/test_report.py::test_summary_is_what_the_saved_outputs_give"
+  },
+  {
+   "file": "report.py",
+   "broken": "the sign of the compression cost flips",
+   "caught": true,
+   "by": "tests/test_report.py::test_readme_numbers_come_from_the_summary"
+  }
+ ]
+}

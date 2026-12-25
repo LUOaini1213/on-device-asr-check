@@ -93,6 +93,19 @@ def extra_words(clips: list[dict], outputs: dict) -> dict:
                 for cond in CONDITIONS} for m in MODELS}
 
 
+def gaps(scores: dict, draws: np.ndarray) -> dict:
+    """The three compressed models against each other, on the same recordings."""
+    out = {}
+    for name, first, second in (("streaming_minus_conformer", MAIN, "conformer-int8"),
+                                ("whisper_minus_streaming", "whisper-small-int8", MAIN)):
+        out[name] = {}
+        for c in CONDITIONS:
+            gap, low, high = paired_difference(scores[first][c]["errors"], scores[second][c]["errors"],
+                                               scores[first][c]["units"], draws)
+            out[name][c] = {"points": gap, "low": low, "high": high}
+    return out
+
+
 def compression(scores: dict, sizes: dict, draws: np.ndarray) -> dict:
     out = {}
     for family in FAMILIES:
@@ -207,6 +220,7 @@ def build() -> dict:
                       "voice_band_snr_db": sound["voice_band_snr_db"][c]} for c in CONDITIONS if c != "quiet"},
         "error_rates": table,
         "order": order(table, "cer"), "order_without_digits_or_latin": order(table, "cer_without_digits_or_latin"),
+        "gaps": gaps(scores, draws),
         "compression": compression(scores, sizes, draws), "model_mb": sizes,
         "extra_outside_the_sentence": extra_words(test, outputs),
         "whisper_as_planned": error_rates(planned, test, draws)[PLANNED_WHISPER], "repeat_rule": rules,

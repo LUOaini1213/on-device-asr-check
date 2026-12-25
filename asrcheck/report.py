@@ -129,18 +129,27 @@ def figures(s: dict) -> dict[str, str]:
             "rule.threshold_bad": str(rule["threshold_bad"]),
             "rule.loudness_caught": pct(rule["loudness"]["caught_share"], 0),
             "rule.loudness_false": pct(rule["loudness"]["false_stop_share"], 0),
-            "rule.gap": points(rule["caught_more_than_loudness"]["difference"]).lstrip("+").split(".")[0],
+            "rule.rank": pct(c["ranking"], 0), "rule.loudness_rank": pct(rule["loudness"]["ranking"], 0),
+            "rule.gap": f"{100 * rule['caught_more_than_loudness']['difference']:.0f}",
             "rule.gap_interval": span(rule["caught_more_than_loudness"]["low"], rule["caught_more_than_loudness"]["high"], 0),
             "rule.chance": pct(rule["random_same_share"]["caught_share"], 0),
             "sentence.median": f"{first['sentence_s']['median']:.1f}",
+            "zipformer.wait_range": "{p10:.1f} to {p90:.1f}".format(**first[MAIN]["waiting_for_sound_s"]),
+            "speed.load": "{:.0f} to {:.0f}%".format(*(pick(x for v in s["speed"].values() for x in v["load_by_others_pct"])
+                                                       for pick in (min, max))),
             "zipformer.wait": f"{first[MAIN]['waiting_for_sound_s']['median']:.1f}",
-            "run.minutes": f"{sum(s['scoring_run_minutes'].values()):.0f}",
+            "run.minutes": f"{sum(s['scoring_run_minutes'][m] for m in NAMES):.0f}",
+            "run.extra": f"{sum(s['scoring_run_minutes'].values()) - sum(s['scoring_run_minutes'][m] for m in NAMES):.0f}",
+            "digits": str(s["recordings"]["with_digits_or_latin"]),
             "units": f"{s['recordings']['test_units']:,}"}
     for name, noise in s["noise"].items():
         out[f"band.{name}"] = f"{noise['voice_band_snr_db']:+.0f}"
     for model, extra in s["extra_outside_the_sentence"].items():
         for condition, number in extra.items():
             out[f"extra.{model}.{condition}"] = str(number)
+    for name, cells in s["gaps"].items():
+        for condition, gap in cells.items():
+            out[f"{name}.{condition}"] = f"{100 * gap['points']:.1f} points, {span(gap['low'], gap['high'])}"
     for limit, r in s["repeat_rule_other_limits"].items():
         for key, value in (("bad", r["confidence"]["bad"]), ("caught", pct(r["confidence"]["caught_share"], 0)),
                            ("false", pct(r["confidence"]["false_stop_share"], 0)),

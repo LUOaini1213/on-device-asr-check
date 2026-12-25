@@ -147,7 +147,7 @@ sentences that contain digits or Latin letters, to show whether these rules driv
 
 1. **"公里/小时" is now read as 公里每小时.** Found while checking the first model's quiet outputs for faults in
    the text rules. Without it, a model that writes the words out loses a point that a model writing the slash
-   does not. One of the 100 test sentences is affected. The other rules stay as committed, also where they
+   does not. One of the 100 test sentences is affected, which makes 3,588 test units. The other rules stay as committed, also where they
    are harsh: "公元 1100 年" is compared as 一一零零年, although some people say 一千一百年.
 2. **Whisper now runs with the default settings of its library; the planned run is kept as a separate row.**
    The plan switched off Whisper's second try, to give every model the same search effort. In the first
@@ -157,3 +157,8 @@ sentences that contain digits or Latin letters, to show whether these rules driv
    row, the chart, the page, the timing and the repeat rule use the defaults (beam of 5, second tries, fixed
    random seed), and the planned run is printed below it for all five conditions. The separate beam-of-5
    check on two conditions is no longer needed.
+3. **著 written for 着, and 牠 for 它, are now treated as traditional spelling.** The ten printed pairs showed that
+   OpenCC leaves these two alone. Only Whisper writes traditional characters, so only Whisper was charged for
+   them: 13 characters in its 650 outputs. 著名 and similar words keep 著.
+4. **Added after scoring, as explanation only:** the count of extra characters before the first or after the last
+   correct one, and the processor time in the speed files.

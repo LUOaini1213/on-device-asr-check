@@ -20,9 +20,9 @@ def test_threshold_keeps_to_the_limit_on_good_sentences():
 
 
 def test_outcome_counts():
-    out = gate.outcome([1, 1, 0, 0, 1], [1, 0, 1, 0, 1])
-    assert (out["stopped"], out["stopped_bad"], out["stopped_good"], out["bad"]) == (3, 2, 1, 3)
-    assert out["caught_share"] == 2 / 3 and out["right_share"] == 2 / 3 and out["false_stop_share"] == 0.5
+    out = gate.outcome([1, 1, 0, 0, 1, 1], [1, 0, 1, 0, 1, 0])
+    assert (out["stopped"], out["stopped_bad"], out["stopped_good"], out["bad"]) == (4, 2, 2, 3)
+    assert out["caught_share"] == 2 / 3 and out["right_share"] == 1 / 2 and out["false_stop_share"] == 2 / 3
 
 
 def test_ranking():

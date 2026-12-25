@@ -33,10 +33,28 @@ def test_all_25_cells_have_a_rate_inside_its_interval(fresh):
 def test_compression_cost_has_the_right_sign(fresh):
     row = report.compression_table(fresh)[1]
     total = fresh["compression"]["zipformer"]["conditions"]["all five"]
-    assert total["added"] == pytest.approx(total["cer_compressed"] - total["cer_original"], abs=1e-4)
+    assert total["added"] == pytest.approx(total["cer_compressed"] - total["cer_original"], abs=2.1e-4)  # three rounded figures
     assert report.points(total["added"]) + " points" in row[2]
 
 
 def test_ten_pairs_are_current():
     clips, outputs = summary.load()
     assert (ROOT / "results" / "ten_pairs.md").read_text(encoding="utf-8") == summary.ten_pairs(clips, outputs)
+
+
+def test_statements_in_the_text_still_hold(fresh):
+    """Sentences in the README that carry no figure of their own."""
+    small = ("zipformer-int8", "conformer-int8", "whisper-small-int8")
+    for condition in summary.CONDITIONS:
+        everything = [m for m in fresh["order"][condition] if m in small]
+        assert everything == [m for m in fresh["order_without_digits_or_latin"][condition] if m in small]
+        assert everything[-1] == "whisper-small-int8"  # most errors in every condition
+    rates = [fresh["error_rates"][m][c]["cer"] for m in small for c in ("street_strong", "metro_strong")]
+    assert 0.19 < min(rates) and max(rates) < 0.35  # "a fifth to a third"
+    total = fresh["compression"]["zipformer"]["conditions"]["all five"]
+    assert total["low"] < 0 < total["high"]  # "no measurable difference"
+    assert fresh["compression"]["conformer"]["conditions"]["all five"]["low"] > 0
+    gap = fresh["gaps"]["streaming_minus_conformer"]
+    assert gap["quiet"]["low"] > 0 and gap["street_strong"]["low"] > 0 and gap["street_mild"]["low"] > 0
+    assert gap["metro_strong"]["low"] < 0 and gap["metro_mild"]["low"] < 0  # "may be chance"
+    assert all(r["caught_more_than_loudness"]["low"] > 0 for r in fresh["repeat_rule"].values())

@@ -15,7 +15,9 @@ CHANGES = [
     ("textnorm.py", '"两": "二", ', "", "200 and 两百 no longer match"),
     ("textnorm.py", r'rf"(?<!\d){year}(?=\s*年)"', r'rf"(?<!\d){year}(?=\s*岁)"', "years are read as quantities"),
     ("textnorm.py", 'if gap and not text.endswith("零"):', "if False:", "105 becomes 一百五"),
-    ("textnorm.py", "_converter().convert(text)", "text", "traditional characters count as errors"),
+    ("textnorm.py", "_converter().convert(text).translate", "text.translate", "traditional characters count as errors"),
+    ("textnorm.py", 'ZHE.sub("着", _converter().convert(text).translate(LEFT_OVER))', "_converter().convert(text)",
+     "緊接著 counts as a wrong character"),
     ("textnorm.py", 'r"百分之\\1"', 'r"\\1"', "the percent sign is lost"),
     ("scoring.py", "+ (ref[i - 1] != hyp[j - 1]),\n                             cost[i - 1][j] + 1",
      "+ 2 * (ref[i - 1] != hyp[j - 1]),\n                             cost[i - 1][j] + 1", "a wrong character costs two"),
@@ -40,7 +42,7 @@ CHANGES = [
     ("sampling.py", "and not BRACKETED_LATIN.search(r[\"reference\"])", "", "names in brackets are drawn"),
     ("summary.py", 'interval(s["errors"], s["units"], draws)', 'interval(s["sub"], s["units"], draws)',
      "the table shows an interval for the wrong count"),
-    ("report.py", 'points(total["added"])} points', 'points(-total["added"])} points',
+    ("report.py", "points(total['added'])} points", "points(-total['added'])} points",
      "the sign of the compression cost flips"),
 ]
 
@@ -51,19 +53,24 @@ def main() -> None:
         copy = Path(folder) / "repo"
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
 
-        def tests_pass() -> tuple[bool, str]:
-            run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider"], cwd=copy,
+        def tests_pass(file: str = "") -> tuple[bool, str]:
+            # The comparison with the saved results would catch nearly everything. It is left out for the
+            # basic modules, so that a small test with a clear name has to do the work.
+            skip = [] if file in ("", "summary.py", "report.py") else ["--ignore=tests/test_report.py"]
+            run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy,
                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             failed = [line.split(" ")[1].split(" - ")[0] for line in run.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]
             return run.returncode == 0, failed[0] if failed else ""
 
+        for file, find, _, _ in CHANGES:
+            found = (copy / "asrcheck" / file).read_text(encoding="utf-8").count(find)
+            assert found == 1, f"{file}: found {found} times: {find}"
         assert tests_pass()[0], "the tests must pass before anything is broken"
         for file, find, put, meaning in CHANGES:
             path = copy / "asrcheck" / file
             original = path.read_text(encoding="utf-8")
-            assert original.count(find) == 1, f"{file}: found {original.count(find)} times: {find}"
             path.write_text(original.replace(find, put), encoding="utf-8", newline="\n")
-            passed, first = tests_pass()
+            passed, first = tests_pass(file)
             path.write_text(original, encoding="utf-8", newline="\n")
             results.append({"file": file, "broken": meaning, "caught": not passed, "by": first})
             print("caught" if not passed else "MISSED", "-", meaning, "-", first, flush=True)
