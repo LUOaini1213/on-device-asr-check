@@ -36,10 +36,12 @@ def panel(rates: dict, noise: str, shift: float, tens: int, first: bool) -> str:
     for k, (model, (label, colour)) in enumerate(SERIES.items()):
         cells = [rates[model][c] for c in ("quiet", f"{noise}_mild", f"{noise}_strong")]
         places = [x + (k - 1) * 10 for x in xs]
-        lines.append(f'<polyline points="{" ".join(f"{x:.1f},{y(c["cer"]):.1f}" for x, c in zip(places, cells))}" fill="none" stroke="{colour}" stroke-width="2" stroke-linejoin="round"/>')
+        path = " ".join(f"{x:.1f},{y(c['cer']):.1f}" for x, c in zip(places, cells))
+        lines.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="2" stroke-linejoin="round"/>')
         for x, c in zip(places, cells):
-            dots.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y(c["low"]):.1f}" y2="{y(c["high"]):.1f}" stroke="{colour}" stroke-width="1.5"/>'
-                        f'<circle cx="{x:.1f}" cy="{y(c["cer"]):.1f}" r="4.5" fill="{colour}" stroke="{SURFACE}" stroke-width="2"><title>{label}: {c["cer"]:.1%}</title></circle>')
+            low, middle, high = y(c["low"]), y(c["cer"]), y(c["high"])
+            dots.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{low:.1f}" y2="{high:.1f}" stroke="{colour}" stroke-width="1.5"/>'
+                        f'<circle cx="{x:.1f}" cy="{middle:.1f}" r="4.5" fill="{colour}" stroke="{SURFACE}" stroke-width="2"><title>{label}: {c["cer"]:.1%}</title></circle>')
     return "".join(parts + lines + dots)
 
 

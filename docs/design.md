@@ -384,3 +384,10 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
     mean of the last pass is written. Noticed when the first noisy run had ended, before anything trained was scored. The rate is at a tenth of its
     start by then, so final weights and mean should be close. The same is done for every run, so the comparison between them is not touched. "Average of the
     last 2 passes" is now the mean of the final weights and the mean of the pass before, and so on.
+
+**After the choices**
+
+13. **The long run was measured on the tuning set and not chosen:** 16.3% wrong characters over the seven conditions against 15.9% for the 8-pass run. The
+    diagnosis in `tune/diagnose.py` was made on training and tuning recordings before the new test was scored.
+14. **The new test was scored once**, on 26 December 2026, after all choices had been committed. Nothing was changed because of the result. Marks A, C, E and F were missed.
+15. **One of the short trials (rate 0.0005) stopped with an error of the graphics card** and went on from its last saved state. The two full runs did not stop.

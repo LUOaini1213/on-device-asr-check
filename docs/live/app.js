@@ -160,6 +160,7 @@ $("load").onclick = () => {
 };
 
 for (const c of CLIPS.clips) $("clips").append(el("button", {value: c.file, textContent: `${c.number}. ${KIND[c.condition]}`, onclick() { choose(c); }}));
+$("fewer").textContent = CLIPS.fewer_errors_percent;
 $("size").textContent = (CLIPS.bytes / 1e6).toFixed(0);
 state("Below is what both models wrote in the scoring run. Load the models to hear and see it live.");
 choose(CLIPS.clips[0]);

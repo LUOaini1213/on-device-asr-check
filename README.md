@@ -1,257 +1,225 @@
-# On-device Mandarin speech recognition in street and metro noise
+# On-device Mandarin speech recognition in street, metro and wind noise
 
-This project tests five versions of speech recognition models that run on the device itself. The test sound is 100 real
-recordings of people reading Mandarin sentences aloud, from the public collection FLEURS, once as recorded and once
-with street or metro noise mixed in by computer. The compressed streaming model got <!-- =zipformer-int8.quiet -->6.6%<!-- / --> of the characters
-wrong without added noise and <!-- =zipformer-int8.street_strong -->25.7%<!-- / --> in strong street noise, and without added noise it showed its first character about
-<!-- =zipformer-int8.first -->0.6<!-- / --> seconds after the voice started. Nobody spoke in a real street for this test.
+A small speech model that writes while you talk was trained further on noisy speech, on the graphics card of one laptop, compressed, and put into a web page
+that runs without a server. In strong street, metro and wind noise it makes <!-- =v2.trained_than_published -->6%<!-- / --> fewer errors than the model it started from (95% interval
+<!-- =v2.trained_than_published.interval -->4 to 8<!-- / -->%), measured once on 199 sentences that nothing was tuned on. <!-- =v2.goal -->The goal set before was 15%, so it was missed.<!-- / --> The noise was mixed in by computer: nobody spoke in a real
+street for this test.
 
-- **Mild noise costs little, strong noise costs a lot.** When the voice has about three times the power of the noise,
-  errors rise by a few points. When the noise has three times the power of the voice, a fifth to a third of the
-  characters are wrong.
-- **The streaming model is not the one with the fewest errors.** The compressed Conformer is a smaller file (<!-- =conformer-int8.mb -->143<!-- / --> against
-  <!-- =zipformer-int8.mb -->199<!-- / --> MB), needed less computing (provisional timing) and made fewer errors in four of the five conditions, but it shows nothing until the
-  sentence ends. The strength of the streaming model is that text shows early.
-- **Compression cost next to nothing here.** Storing most weights as 8-bit numbers cuts the streaming model from <!-- =zipformer-fp32.mb -->357<!-- / --> to
-  <!-- =zipformer-int8.mb -->199<!-- / --> MB; its error rate moves by <!-- =zipformer.added -->0.0<!-- / --> points (95% interval <!-- =zipformer.added_interval -->-0.4 to 0.3<!-- / -->), which is no measurable difference.
-  The Conformer goes from <!-- =conformer-fp32.mb -->354<!-- / --> to <!-- =conformer-int8.mb -->143<!-- / --> MB for <!-- =conformer.added -->0.4<!-- / --> points more errors (<!-- =conformer.added_interval -->0.1 to 0.6<!-- / -->). A 95% interval is
-  the range the figure would mostly stay in with other, similar sentences.
-- **The model knows quite well when it has misheard.** A rule that asks the person to say it again when confidence is
-  low caught <!-- =rule.stopped_bad -->64<!-- / --> of <!-- =rule.bad -->84<!-- / --> badly recognised recordings (<!-- =rule.caught -->76%<!-- / -->) and stopped <!-- =rule.stopped_good -->19<!-- / --> of <!-- =rule.good -->416<!-- / --> good ones by mistake. A rule that only
-  looks at loudness catches <!-- =rule.equal_loudness -->44%<!-- / --> when it stops the same number of recordings; stopping that many at random catches <!-- =rule.chance -->17%<!-- / -->.
+- **It helps in the street and on the metro, not in wind.** Against the published model: street <!-- =v2.trained_minus_published.street_strong -->-4.6 points (-5.8 to -3.5)<!-- / -->, metro
+  <!-- =v2.trained_minus_published.metro_strong -->-1.5 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
+- **The noise did it, not the practice.** The same training without noise ends at <!-- =v2.control-int8.strong -->31.7%<!-- / --> wrong characters in strong noise, with noise at
+  <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->. The published model has <!-- =v2.published-int8.strong -->31.4%<!-- / -->.
+- **The model learned its training sentences by heart.** That is why the gain is small. A second run, twice as long, was not better (<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->).
+- **The publisher's compressed file was broken.** It gets <!-- =v2.publisher-int8.quiet -->23.1%<!-- / --> wrong without any added noise. The cause was found in one table; repaired, the same weights get
+  <!-- =v2.published-int8.quiet -->9.1%<!-- / --> wrong at the same size. This gain is larger than the one from the training.
+- **Larger models are still better.** X-ASR, <!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB against <!-- =v2.trained-int8.mb -->29<!-- / --> MB here, gets <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / --> wrong in strong noise and <!-- =v2.xasr-480-int8.quiet -->4.2%<!-- / --> without.
 
-![Share of wrong characters without noise, with mild and with strong noise](docs/noise.svg)
+![Share of wrong characters for the published model, the control and the trained model](docs/trained.svg)
 
-A page where you can listen to the recordings and read what each model wrote is in [`docs/index.html`](docs/index.html).
+**Try it:** [`docs/live`](docs/live/index.html) plays noisy test recordings and lets both models write at the same time, in your browser, also from your
+microphone. Sound never leaves the page. See [how to open it](#the-page).
 
-## What was compared
+**Two versions.** Version 1 compared five published models in noise and trained nothing; it has [its own page](docs/first_version.md) and a
+[summary below](#version-1-in-short). Version 2, the rest of this page, takes one small model and tries to improve it. Its plan and pass marks were committed
+before the training ([`docs/design.md`](docs/design.md), from section 11).
 
-| | Streaming Zipformer | Conformer | Whisper small |
-|---|---|---|---|
-| Writes | while the person talks | after the sentence ends | after the sentence ends |
-| Way of writing | RNN-T: sound step by step | RNN-T: sound step by step | looks at the whole recording again for every piece of text |
-| Trained on | an unnamed internal set, Chinese and English | WenetSpeech, about 10,000 hours of Chinese speech from the web | 99 languages |
-| Published | early 2023 | 2022, converted in 2023 | 2022 |
+## Results
 
-RNN-T (recurrent neural network transducer) goes through the sound in small steps and at each step writes a character or
-nothing. "Compressed" means that most of the big weight tables are stored as 8-bit numbers (INT8) and not as 32-bit
-numbers. All five versions ran on a laptop processor, without a graphics card.
+The score is the character error rate: wrong, missing and extra characters divided by the characters that were read. Each noise column covers the same
+199 sentences (<!-- =v2.units -->7,184<!-- / --> characters), the last column 500 sentences from another collection. A 95% interval is the range the figure would mostly stay
+in with other, similar sentences.
 
-**The three models differ in training data, size and age as well as in design.** The table says which released
-file made fewer mistakes on these recordings. It does not say that one design is better than another. Only
-"original against compressed" changes one thing at a time.
+<!-- v2-errors -->
+| Wrong characters, 95% interval in brackets | File | Mean of the three strong noises | No noise added | Street, mild | Street, strong | Metro, mild | Metro, strong | Wind, mild | Wind, strong | AISHELL-1, other quiet speech |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Trained here on noise, 16 passes, 8-bit | 29 MB | 30.0% (28.1 to 32.0) | 10.0% (8.9 to 11.1) | 15.8% (14.5 to 17.3) | 42.8% (39.8 to 45.9) | 13.3% (12.0 to 14.6) | 29.5% (27.0 to 32.2) | 12.3% (11.1 to 13.6) | 17.7% (16.0 to 19.5) | 8.1% (7.0 to 9.2) |
+| **Trained here on noise, 8 passes, 8-bit** (chosen) | 29 MB | 29.4% (27.6 to 31.4) | 9.7% (8.6 to 10.7) | 15.6% (14.2 to 17.0) | 42.6% (39.6 to 45.8) | 12.8% (11.5 to 14.2) | 28.8% (26.2 to 31.5) | 11.8% (10.7 to 13.0) | 16.9% (15.2 to 18.7) | 7.6% (6.5 to 8.7) |
+| Control: the same 8 passes without noise, 8-bit | 29 MB | 31.7% (29.8 to 33.8) | 9.6% (8.5 to 10.6) | 16.1% (14.8 to 17.6) | 46.0% (42.8 to 49.2) | 13.3% (12.0 to 14.7) | 31.2% (28.6 to 34.0) | 12.0% (10.8 to 13.3) | 17.9% (16.2 to 19.7) | 7.7% (6.6 to 8.8) |
+| Same model as published, 8-bit (compressed here) | 29 MB | 31.4% (29.4 to 33.6) | 9.1% (8.2 to 10.2) | 15.7% (14.3 to 17.2) | 47.2% (43.7 to 50.8) | 12.4% (11.1 to 13.9) | 30.3% (27.5 to 33.2) | 11.7% (10.5 to 13.0) | 16.8% (15.2 to 18.6) | 6.9% (5.9 to 8.0) |
+| X-ASR 480 ms, 8-bit | 169 MB | 22.6% (20.5 to 24.8) | 4.2% (3.5 to 5.0) | 7.1% (6.0 to 8.2) | 36.3% (32.7 to 40.1) | 6.3% (5.2 to 7.4) | 21.6% (18.4 to 25.1) | 5.2% (4.5 to 6.2) | 9.9% (8.5 to 11.4) | 5.5% (4.6 to 6.6) |
+| Streaming Zipformer of the first version, 8-bit | 199 MB | 30.5% (28.2 to 32.9) | 7.0% (6.1 to 7.9) | 12.6% (11.2 to 14.1) | 48.0% (44.3 to 51.8) | 10.2% (9.0 to 11.7) | 28.3% (25.1 to 31.6) | 9.4% (8.3 to 10.7) | 15.2% (13.4 to 17.1) | 5.0% (4.0 to 6.1) |
+| Conformer, 8-bit, waits for the end of the sentence | 143 MB | 24.6% (22.6 to 26.8) | 6.2% (5.3 to 7.3) | 10.0% (8.8 to 11.3) | 36.1% (32.9 to 39.4) | 9.4% (8.2 to 10.8) | 25.3% (22.4 to 28.5) | 7.9% (6.7 to 9.1) | 12.5% (10.9 to 14.3) | 5.3% (4.3 to 6.4) |
+| The chosen model with a noise filter in front (DPDFNet2, 50% filtered sound) | 39 MB | 28.1% (26.2 to 30.0) | 9.7% (8.6 to 10.7) | 15.5% (14.1 to 16.9) | 40.6% (37.6 to 43.7) | 12.6% (11.3 to 13.9) | 27.1% (24.7 to 29.7) | 11.5% (10.3 to 12.6) | 16.5% (14.8 to 18.2) | 7.6% (6.6 to 8.8) |
+<!-- /v2-errors -->
 
-## Errors
+"Strong" street and metro noise has three times the power of the voice (-5 dB, decibel), "mild" a third (+5 dB). Wind is given at -15 and -5 dB, because it is mostly a deep
+rumble below the voice. All models except the Conformer write while the person talks.
 
-The score is the character error rate: wrong, missing and extra characters divided by the characters that were
-read. Each cell covers the same 100 sentences (<!-- =units -->3,588<!-- / --> characters).
+**Noise or practice?** The training sentences are of the same kind as the test sentences, so any training on them might help. The control run answers this: same start,
+same sentences, same order and settings, only no noise. In strong noise the noisy run makes <!-- =v2.noisy_than_control -->7%<!-- / --> fewer errors than the control
+(<!-- =v2.noisy_minus_control.strong -->-2.3 points (-2.8 to -1.8)<!-- / -->). The control itself differs from the published model by <!-- =v2.control_minus_published.strong -->+0.3 points (-0.4 to 0.9)<!-- / -->.
 
-<!-- errors -->
-| Wrong characters (95% interval) | No noise added | Street, mild | Street, strong | Metro, mild | Metro, strong |
-|---|---|---|---|---|---|
-| Streaming Zipformer, original | 6.6% (5.1 to 8.1) | 9.2% (7.4 to 11.1) | 25.7% (22.1 to 29.6) | 9.4% (7.7 to 11.1) | 27.4% (23.1 to 32.1) |
-| Streaming Zipformer, compressed | 6.6% (5.1 to 8.1) | 9.2% (7.6 to 11.1) | 25.7% (22.2 to 29.5) | 9.2% (7.5 to 11.1) | 27.4% (23.2 to 32.0) |
-| Conformer, original | 5.4% (4.1 to 6.9) | 6.8% (5.3 to 8.5) | 18.9% (16.2 to 22.1) | 9.2% (7.5 to 11.2) | 23.8% (20.4 to 27.5) |
-| Conformer, compressed | 5.6% (4.3 to 7.0) | 6.9% (5.4 to 8.5) | 19.5% (16.6 to 22.8) | 9.8% (8.0 to 11.8) | 24.4% (21.0 to 28.0) |
-| Whisper small, compressed | 8.2% (6.8 to 9.6) | 11.4% (9.4 to 13.6) | 31.1% (27.1 to 35.4) | 11.7% (10.0 to 13.7) | 33.6% (27.5 to 41.4) |
-| Whisper small as first planned, without second tries | 15.6% (7.5 to 30.8) | 12.8% (10.8 to 14.8) | 39.4% (30.4 to 54.4) | 13.2% (11.1 to 15.5) | 54.3% (37.5 to 74.6) |
-<!-- /errors -->
+## The marks set before training
 
-Decibel (dB) compares two loudness levels. "Mild" is +5 dB: the voice has about three times the power of the noise.
-"Strong" is -5 dB: the noise has three times the power of the voice.
-
-- **The strong noise is less hard than its number.** Both noises are mostly low rumble. If only the tones between 300 and
-  3400 Hz are counted, where most of a word is, the voice still stands above the strong noise: by <!-- =band.street_strong -->6<!-- / --> dB in the
-  street and by <!-- =band.metro_strong -->2<!-- / --> dB on the metro. In mild noise it stands <!-- =band.street_mild -->16<!-- / --> and <!-- =band.metro_mild -->12<!-- / --> dB above.
-- **Extra words.** In strong metro noise the compressed Conformer wrote <!-- =extra.conformer-int8.metro_strong -->166<!-- / --> extra characters before the first or
-  after the last correct one, in <!-- =extra.conformer-int8.metro_strong.recordings -->41<!-- / --> of the 100 recordings. The streaming model wrote <!-- =extra.zipformer-int8.metro_strong -->2<!-- / -->. The Conformer turns noise into words while
-  the reader is silent: with the silence before and after the voice cut off, its extra characters fell from
-  <!-- =cut.metro_strong.extra -->166 to 9<!-- / --> and its error rate from <!-- =cut.metro_strong.cer -->24.4% to 18.8%<!-- / --> (<!-- =cut.metro_strong.gap -->-5.6 points, -7.5 to -3.9<!-- / -->). Without added noise the cut made no
-  measurable difference (<!-- =cut.quiet.gap -->0.0 points, -0.4 to 0.4<!-- / -->). This was tested after scoring, and the voice times came from the recording
-  without noise, so a real device would probably gain less. Whisper wrote <!-- =extra.whisper-small-int8.metro_strong -->66<!-- / --> extra characters, but <!-- =extra.whisper-small-int8.metro_strong.most -->56<!-- / --> of them in one recording, where it made up another text.
-- **Which file made fewer errors?** The compressed Conformer made fewer than the compressed streaming model without
-  noise (<!-- =streaming_minus_conformer.quiet -->1.0 points, 0.1 to 1.8<!-- / -->) and in the street (strong: <!-- =streaming_minus_conformer.street_strong -->6.2 points, 4.2 to 8.4<!-- / -->). On the metro the
-  difference may be chance (strong: <!-- =streaming_minus_conformer.metro_strong -->3.0 points, -0.1 to 6.1<!-- / -->). Whisper small made the most errors in every condition.
-- **Do the text rules decide the order?** No. <!-- =digits -->21<!-- / --> of the 100 sentences contain digits or Latin letters. Without them all
-  rates are lower, and the order of the three compressed models stays the same in all five conditions.
-- **Whisper and its second tries.** Whisper sometimes gets stuck and writes the same words again and again. Its
-  library notices that and tries again. The first plan switched this off, because the other models get no second try,
-  and one stuck sentence then added <!-- =planned.worst_recording -->7<!-- / --> points without any added noise. The last row shows that run. The main row uses the
-  library's defaults: second tries, and five candidate texts kept while writing where the other models keep one
-  ([`docs/design.md`](docs/design.md), section 10).
-
-## What compression costs and saves
-
-<!-- compression -->
-| Compressed minus original | File size | Errors, all five conditions | No noise added | Street, mild | Street, strong | Metro, mild | Metro, strong |
-|---|---|---|---|---|---|---|---|
-| Streaming Zipformer | 357 to 199 MB | 15.6% to 15.6%: 0.0 points (-0.4 to 0.3) | 0.0 (-0.4 to 0.4) | 0.0 (-0.4 to 0.5) | 0.0 (-1.0 to 1.0) | -0.1 (-0.7 to 0.4) | 0.0 (-1.2 to 1.1) |
-| Conformer | 354 to 143 MB | 12.8% to 13.2%: +0.4 points (0.1 to 0.6) | +0.2 (-0.2 to 0.5) | 0.0 (-0.3 to 0.3) | +0.5 (0.0 to 1.1) | +0.6 (0.0 to 1.2) | +0.6 (-0.2 to 1.4) |
-<!-- /compression -->
-
-Positive points mean that the compressed version makes more errors. The intervals compare the two versions on the
-same recordings.
-
-The files shrink by <!-- =zipformer.smaller -->44%<!-- / --> and <!-- =conformer.smaller -->60%<!-- / -->, not by three quarters, because only the large multiplication tables become
-8-bit. Two other parts of the encoder, the part of the model that listens, stay in 32 bits: the convolution weights
-(<!-- =zipformer.convolution_mb -->55<!-- / --> MB in the Zipformer, <!-- =conformer.convolution_mb -->39<!-- / --> MB in the Conformer) and fixed tables that mark the place in the sentence (<!-- =zipformer.positions_mb -->77<!-- / --> and <!-- =conformer.positions_mb -->20<!-- / --> MB).
-These tables hold plain sine and cosine values and were never trained. The small decoder, which remembers the last characters
-written, is not compressed at all.
-Whisper has no row here: its public file is stored in 16-bit numbers (<!-- =whisper-small-int8.mb -->484<!-- / --> MB) and is
-turned into 8-bit numbers when it is loaded, and no 32-bit version was run.
-
-## Speed and the first character
-
-<!-- speed -->
-| Model | Files | Added memory | Time for one second of audio (three passes) | Processor used by other programs | First character after the voice starts | Text complete after the voice ends |
-|---|---|---|---|---|---|---|
-| Streaming Zipformer, original | 357 MB | 447 MB | 0.08 s (0.08, 0.08, 0.08) * | 17 to 28% | 0.6 s * | 0.2 s * |
-| Streaming Zipformer, compressed | 199 MB | 277 MB | 0.05 s (0.05, 0.05, 0.06) * | 17 to 19% | 0.6 s * | 0.2 s * |
-| Conformer, original | 354 MB | 524 MB | 0.04 s (0.04, 0.04, 0.04) * | 16 to 25% | 7.5 s * | 0.5 s * |
-| Conformer, compressed | 143 MB | 314 MB | 0.02 s (0.02, 0.02, 0.02) * | 16% | 7.2 s * | 0.2 s * |
-| Whisper small, compressed | 484 MB | 696 MB | 0.25 s (0.24, 0.25, 0.29) * | 42 to 58% | 10.3 s * | 3.3 s * |
-<!-- /speed -->
-
-\* Provisional: other programs were using <!-- =speed.load -->16 to 58%<!-- / --> of the processor, so an idle machine would be faster. The share is
-written beside every pass in [`results/speed`](results/speed), and `python -m asrcheck.speed` measures again.
-
-These times are for recordings without added noise. "First character" is time on the speaker's clock, not file
-processing time: sound is handed over in 20 ms packets at the speed of speech. The streaming model works in steps of
-320 ms and sees 390 ms of sound in each. At the median it waits <!-- =zipformer.wait -->0.6<!-- / --> s for sound (<!-- =zipformer.wait_range -->0.3 to 0.9<!-- / --> s for the middle 80% of the
-recordings); computing adds a few hundredths of a second. A faster machine would not shorten the wait, because the
-model needs that much sound before it can write. In strong noise the median wait is <!-- =wait.street_strong -->0.6<!-- / --> s in the street and <!-- =wait.metro_strong -->0.7<!-- / --> s on
-the metro, and one recording in ten waits longer than <!-- =wait.street_strong.slow -->1.2<!-- / --> s and <!-- =wait.metro_strong.slow -->1.3<!-- / --> s. In strong metro noise it wrote something before
-the reader had started in <!-- =wait.metro_strong.early -->3<!-- / --> of the 100 recordings.
-
-The other models start only when the sentence has ended: the median sentence lasts <!-- =sentence.median -->7.0<!-- / --> s. Their figure assumes that
-the device notices the end at once, which is the best case. Memory is what the running model adds, at its highest.
-
-## "Please say it again"
-
-A device should not act on a sentence it misheard. The rule: if the average probability of the characters the model
-wrote is under a threshold, ask the person to say it again. "Badly recognised" means more than 30% of the characters
-wrong. The threshold was chosen on 30 other recordings, in the same five conditions, so that at most 10% of the good
-ones there are stopped. Then it was used unchanged on the 500 test recordings.
-
-<!-- rule -->
-| Model | Badly recognised, of 500 | Stopped | of these really bad | Good ones stopped by mistake | Bad ones caught (95% interval) |
-|---|---|---|---|---|---|
-| Streaming Zipformer, original | 84 | 87 | 61 (70%) | 26 of 416 (6%) | 73% (61 to 85) |
-| Streaming Zipformer, compressed | 84 | 83 | 64 (77%) | 19 of 416 (5%) | 76% (65 to 87) |
-| Conformer, original | 61 | 71 | 49 (69%) | 22 of 439 (5%) | 80% (70 to 90) |
-| Conformer, compressed | 62 | 80 | 52 (65%) | 28 of 438 (6%) | 84% (75 to 93) |
-| Whisper small, compressed | 97 | 111 | 81 (73%) | 30 of 403 (7%) | 84% (73 to 93) |
-<!-- /rule -->
-
-For the compressed streaming model the rule stops <!-- =rule.stopped -->83<!-- / --> recordings, <!-- =rule.stopped_bad -->64<!-- / --> of them really bad. It lets <!-- =rule.missed -->20<!-- / --> bad ones
-through.
-
-Is that better than something simpler? The loudness rule stops a recording when the voice does not stand far enough
-above the background. Its threshold was chosen in the same way, but it stops fewer recordings. The last column therefore
-lets it stop as many as the confidence rule does. "At random" is what stopping that many recordings blindly would catch.
-
-<!-- rule-compare -->
-| Bad ones caught by | Confidence rule | At random, as many stops | Loudness rule | At random, as many stops | Loudness, as many stops as the confidence rule |
-|---|---|---|---|---|---|
-| Streaming Zipformer, original | 73% (87 stops) | 17% | 18% (46 stops) | 9% | 44% (87 stops) |
-| Streaming Zipformer, compressed | 76% (83 stops) | 17% | 17% (46 stops) | 9% | 44% (83 stops) |
-| Conformer, original | 80% (71 stops) | 14% | 18% (46 stops) | 9% | 33% (71 stops) |
-| Conformer, compressed | 84% (80 stops) | 16% | 15% (46 stops) | 9% | 32% (80 stops) |
-| Whisper small, compressed | 84% (111 stops) | 22% | 21% (46 stops) | 9% | 55% (111 stops) |
-<!-- /rule-compare -->
-
-Confidence caught more than loudness for every model. For the compressed streaming model the gap is <!-- =rule.gap -->60<!-- / --> points with each
-rule's own threshold (95% interval <!-- =rule.gap_interval -->45 to 72<!-- / -->) and <!-- =rule.equal_gap -->32<!-- / --> points when both stop <!-- =rule.stopped -->83<!-- / --> recordings (<!-- =rule.equal_gap_interval -->19 to 45<!-- / -->). The comparison with
-equal numbers was added after scoring.
-
-A stricter or looser meaning of "bad" changes little. The threshold is chosen again for each:
-
-<!-- rule-limits -->
-| Compressed streaming model | Badly recognised, of 500 | Bad ones caught | Good ones stopped by mistake |
-|---|---|---|---|
-| "Bad" means over 20% wrong | 147 | 77% | 8% |
-| "Bad" means over 30% wrong | 84 | 76% | 5% |
-| "Bad" means over 50% wrong | 24 | 83% | 7% |
-<!-- /rule-limits -->
-
-Most of the bad recordings come from strong noise, and so do the stops:
-
-<!-- rule-by-condition -->
-| Compressed streaming model | Badly recognised, of 100 | Stopped | Really bad | Stopped by mistake |
+<!-- v2-marks -->
+|  | Question, fixed before training | Needed | Measured |  |
 |---|---|---|---|---|
-| No noise added | 1 | 0 | 0 | 0 |
-| Street, mild | 5 | 2 | 1 | 1 |
-| Street, strong | 38 | 39 | 31 | 8 |
-| Metro, mild | 3 | 3 | 1 | 2 |
-| Metro, strong | 37 | 39 | 31 | 8 |
-<!-- /rule-by-condition -->
+| A | Trained against published model, strong noise | 15% fewer errors, interval without zero | 6.3% fewer (4.3 to 8.2); -2.0 points (-2.6 to -1.3) | **missed** |
+| B | Is it the noise? 8 passes with against 8 passes without | fewer errors, interval without zero | -2.3 points (-2.8 to -1.8) | passed |
+| C | No harm without noise | at most +0.5 points | +0.52 points (-0.22 to 1.24) | **missed** |
+| D | No forgetting: 500 AISHELL-1 sentences | at most +1.0 points | +0.65 points (0.19 to 1.10) | passed |
+| E | 8-bit against 32-bit | at most +0.5 points and 27 MB | +0.15 points (0.00 to 0.30), passed; 29.2 MB, **missed** | **missed** |
+| F | 4-bit against 32-bit | at most +1.0 points and 19 MB | +0.65 points (0.42 to 0.88), passed; 20.8 MB, **missed** | **missed** |
+| G | Noise filter in front | at least 1 point fewer in strong noise, quiet at most +0.5 | -1.4 points (-1.8 to -1.0); quiet 0.0 (-0.1 to 0.2) | passed |
+| H | Against the 199 MB file, strong noise | at most +1.0 points | -1.0 points (-2.0 to -0.1) | passed |
+<!-- /v2-marks -->
+
+Points are percentage points of wrong characters. <!-- =v2.marks.sentence -->4 of 8 marks were passed; missed: A, C, E, F.<!-- / --> "Published model" means the published weights compressed here, which is the harder
+opponent: the publisher's own compressed file makes far more errors. The size limits were written for a model with 22.6 million weights; the one that won the choice has
+25.3 million.
+
+## Why the gain is not larger
+
+Mark A was missed. The cause was looked for in development recordings, never in the test ([`results/v2/diagnosis.json`](results/v2/diagnosis.json)). The table shows how many fewer errors the noisy run makes
+than the published model in strong noise:
+
+<!-- v2-diagnosis -->
+|  | No noise added | Noise recordings from the training | Noise recordings the model never heard |
+|---|---|---|---|
+| 93 training sentences | 72% fewer: 7.6% to 2.1% | 40% fewer: 23.2% to 13.9% | 45% fewer: 18.8% to 10.3% |
+| 93 new sentences | 4% fewer: 8.1% to 7.8% | 13% fewer: 30.3% to 26.5% | 10% fewer: 26.6% to 23.9% |
+<!-- /v2-diagnosis -->
+
+On sentences from the training the gain is several times larger, also in noise the model had never heard. New noise costs little, new sentences cost nearly
+everything. So the model did not run out of noises. It had <!-- =v2.train.hours -->16<!-- / --> hours of speech with only <!-- =v2.train.sentences -->1,195<!-- / --> different FLEURS sentences, and learned them by heart.
+The other runs point the same way: one pass already gave <!-- =v2.dev.one_pass -->24.0%<!-- / --> errors in strong noise on the tuning set, eight passes
+<!-- =v2.dev.eight -->24.0%<!-- / -->, sixteen <!-- =v2.dev.sixteen -->24.4%<!-- / -->.
+
+The control run fits this. It learned the same sentences without noise, and in strong noise it beats the published model only in the street; on the metro, in wind and on AISHELL-1
+it is slightly worse. So the practice itself costs a little, and the noise has to win that back first.
+
+**Next step:** more different sentences and fewer passes. The full training part of [AISHELL-1](https://www.openslr.org/33/) (Apache 2.0) holds about 150 hours with
+<!-- =v2.next.sentences -->113,737<!-- / --> different sentences; this run used <!-- =v2.next.used -->6,831<!-- / --> of them. One pass over it and the FLEURS sentences is somewhat more computing than the eight passes here: about
+<!-- =v2.next.t4 -->68<!-- / --> minutes on a free T4 at the speed measured there, about <!-- =v2.next.laptop -->111<!-- / --> on this laptop. It would need new test recordings, because these have now been looked at.
+
+## Making it small
+
+"8-bit" means that each number in the big tables of the model has 256 possible values and does not take 32 bits. "4-bit" leaves 16 values.
+
+<!-- v2-files -->
+| File | Size | Mean of all seven conditions | No noise added | Mean of the three strong noises |
+|---|---|---|---|---|
+| The publisher's own 8-bit file | 29.1 MB | 33.9% (32.4 to 35.4) | 23.1% (21.8 to 24.4) | 44.1% (42.1 to 46.2) |
+| Published weights, 8-bit, repaired here | 29.2 MB | 20.5% (19.1 to 21.9) | 9.1% (8.2 to 10.2) | 31.4% (29.4 to 33.6) |
+| Trained here, 32-bit | 102.2 MB | 19.6% (18.2 to 20.9) | 9.6% (8.6 to 10.7) | 29.2% (27.3 to 31.1) |
+| Trained here, 8-bit | 29.2 MB | 19.7% (18.4 to 21.1) | 9.7% (8.6 to 10.7) | 29.4% (27.6 to 31.4) |
+| Trained here, 4-bit | 20.8 MB | 20.2% (18.9 to 21.6) | 10.0% (8.8 to 11.1) | 30.2% (28.3 to 32.1) |
+| Trained here, 8-bit, 320 ms steps | 29.2 MB | 21.4% (20.0 to 22.8) | 10.2% (9.2 to 11.3) | 31.8% (29.9 to 33.8) |
+| Published weights, 8-bit, repaired here, 320 ms steps | 29.2 MB | 22.5% (21.0 to 24.0) | 10.2% (9.1 to 11.2) | 34.1% (32.0 to 36.3) |
+<!-- /v2-files -->
+
+**What was wrong with the published 8-bit file.** The last table turns sound into one of 11,661 characters and pieces. All of them share a large common part. It
+has no effect, because only the differences between characters count, but it uses up most of the 256 values. Taking the common part away changes nothing in the
+32-bit model. After that, and with a scale of its own for every 32 weights of this table, the 8-bit file works.
+
+**Other choices**, all made on 93 tuning sentences. <!-- =v2.choice.step -->Steps of 320 ms show text earlier and cost +2.0 points in strong noise. The limit was 1.0, so the setting for a device is 640 ms.<!-- / -->
+<!-- =v2.choice.filter -->Of two noise filters in front of the model, DPDFNet2 was best there, with 50% filtered and the rest original sound: 1.1 points fewer errors in strong noise.<!-- / --> On the test it takes away <!-- =v2.filter_minus_none.strong.size -->1.4<!-- / --> points in strong noise. Model and filter
+together make <!-- =v2.filter.fewer -->11%<!-- / --> fewer errors there than the published model alone, but the filter needs <!-- =v2.filter.cost -->6<!-- / --> times the computing of the recogniser and 10 MB more.
+
+<!-- v2-speed -->
+| Laptop processor, two threads | Computing for one second of sound | First character after |
+|---|---|---|
+| Trained here, 8-bit | 0.023 s | 0.9 s |
+| Trained here, 4-bit | 0.026 s | 0.9 s |
+| Trained here, 8-bit, 320 ms steps | 0.032 s | 0.8 s |
+| Streaming Zipformer of the first version | 0.044 s | 0.6 s |
+| Conformer | 0.017 s | the whole sentence |
+| X-ASR 480 ms | 0.055 s | 1.0 s |
+| Noise filter GTCRN alone | 0.048 s |  |
+| Noise filter DPDFNet2 alone | 0.130 s |  |
+<!-- /v2-speed -->
+
+Other programs used at most a few percent of the processor. "First character" is counted from the start of the voice, at the speed of speech, without added noise.
+
+## How it was trained
+
+- Start: [zipformer-small-streaming](https://huggingface.co/pkufool/zipformer-small-streaming), 25.3 million weights, trained by others on about 200,000 hours of Chinese and
+  English. Of two small published models it made fewer errors in noise. Its PyTorch file is another state than its ONNX file, so the weights were read out of
+  the ONNX file; the result wrote the same text for <!-- =v2.start.same -->186<!-- / --> of <!-- =v2.start.all -->186<!-- / --> recordings.
+- Speech: <!-- =v2.train.fleurs -->2,564<!-- / --> FLEURS recordings and <!-- =v2.train.aishell -->6,951<!-- / --> from AISHELL-1, <!-- =v2.train.hours -->16<!-- / --> hours. Eight passes took <!-- =v2.minutes.noisy -->89<!-- / --> minutes with noise and <!-- =v2.minutes.clean -->76<!-- / --> without on a GTX 1650 with 4 GB. The
+  run with 16 passes took <!-- =v2.minutes.noisy-long -->109<!-- / --> minutes on a T4 in the free tier of Google Colab.
+- Noise in 80% of the sentences: places and vehicles (DEMAND), single sounds (SLR28) and wind recorded on phones, at a new strength every time. The test noises come from other
+  recordings.
+- The learning rate, the average over the last passes, the files and the filter were chosen on tuning recordings. The test was scored once.
+
+## The page
+
+[`docs/live`](docs/live/index.html) runs both 8-bit models inside the browser, in one thread and without a server: noisy test recordings to listen to,
+the published and the trained model side by side with their text and computing time, and a microphone button. The engine is sherpa-onnx, compiled to WebAssembly here
+([`tools/build_engine.sh`](tools/build_engine.sh)). On the laptop used here each model needed <!-- =v2.browser -->0.07<!-- / --> seconds of computing for a second of sound in the browser.
+
+The two model files (about 58 MB together) are not in this repository. Without them the page shows what both models wrote in the scoring run. To see it live on
+your own computer after the training or with the files at hand:
+
+```
+python tools/build_live.py --models          # copies both models to docs/live/models
+python -m http.server 8000 --directory docs  # then open http://localhost:8000/live/
+```
 
 ## Limits
 
-- People read written sentences. Free talk, accents, children, and commands to a device are not covered.
-- The noise is mixed in by computer. A person in a real street speaks louder, and the microphone of a phone filters the
-  sound first. None of that is here.
-- The noise levels count only the parts where a voice is heard. With the pauses averaged in, the voice would stand
-  about <!-- =pauses.median -->3<!-- / --> dB lower at the median and up to <!-- =pauses.most -->5<!-- / --> dB lower.
-- There is one noise recording of each kind. The intervals cover the choice of sentences and readers, not other
-  streets, other trains or other microphones.
-- <!-- =sentences.left_out -->50<!-- / --> of the <!-- =sentences.all -->349<!-- / --> test sentences in FLEURS were left out before drawing, because they hold a foreign name in brackets and
-  the text does not say whether it was read aloud.
-- FLEURS does not name its readers, so the same person may be in the threshold set and in the test set.
-- 100 sentences are enough to see large differences. Where intervals overlap, do not read an order into them.
-- The rule was tested on whether it stops the right recordings, not on whether the second try goes better.
-- The timings come from one laptop processor (Intel Core i7-11370H), not from a phone or another small device.
-- Years are compared digit by digit, so "公元 1100 年" read as 一千一百年 counts as errors, for every model alike.
+- People read written sentences, and the noise was added by computer. A person in a real street speaks louder, and a phone filters the sound first.
+- One metro recording, four street recordings and two wind recordings were used for the test. The intervals cover other sentences, not other places.
+- The metro test recording comes from the same collection as some of the training noise, recorded with the same microphones in another place. The gain
+  on the metro may be flattered. Both noise filters were trained by others on data that contain this collection, too. Street and wind in the test come from other collections.
+- Wind was recorded on phones, not on earphones or watches.
+- Each kind of training was run once. Another random start would give somewhat other numbers, and the intervals do not contain that.
+- The training labels hold no punctuation. The published model writes commas now and then; the trained one never does.
+- All timings come from one laptop (Intel Core i7-11370H). Nothing was measured on a phone.
+- FLEURS does not name its readers, so a reader of the tuning sentences may also be in the test.
+
+## Version 1 in short
+
+Five published models heard 100 other sentences, as recorded and with street and metro noise. The compressed streaming Zipformer (<!-- =zipformer-int8.mb -->199<!-- / --> MB) got
+<!-- =zipformer-int8.quiet -->6.6%<!-- / --> of the characters wrong without added noise and <!-- =zipformer-int8.street_strong -->25.7%<!-- / --> in strong street noise. The Conformer made fewer errors
+(<!-- =conformer-int8.quiet -->5.6%<!-- / --> and <!-- =conformer-int8.street_strong -->19.5%<!-- / -->) but writes nothing until the sentence ends. A rule that asks "please say it again" when the model is unsure caught
+<!-- =rule.stopped_bad -->64<!-- / --> of <!-- =rule.bad -->84<!-- / --> badly recognised recordings and stopped <!-- =rule.stopped_good -->19<!-- / --> of <!-- =rule.good -->416<!-- / --> good ones by mistake. Everything else is in
+[`docs/first_version.md`](docs/first_version.md), with a [page to listen to](docs/index.html).
+
+The 100 sentences of version 1 are not used for version 2, and the street noise is another recording. So the figures of the two versions cannot be set side by side.
 
 ## Run it again
 
 ```
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt     # .venv/bin/python on Linux and macOS
-.venv/Scripts/python scripts/run_all.py --score             # only the scores, from the saved outputs: a minute
-.venv/Scripts/python scripts/run_all.py                     # everything: download, listen again, compare, score
-.venv/Scripts/python -m asrcheck.speed                      # only the timings, best on a quiet machine
+.venv/Scripts/python -m pip install -r requirements.txt    # .venv/bin/python on Linux and macOS
+.venv/Scripts/python scripts/run_v2.py --score             # the figures of version 2 from the saved outputs: a minute
+.venv/Scripts/python scripts/run_all.py --score            # the same for version 1
 .venv/Scripts/python -m pytest -q
-.venv/Scripts/python tools/mutation_check.py                # breaks the code on purpose; every break must be caught
+.venv/Scripts/python tools/mutation_check.py               # breaks the code on purpose; every break must be caught
 ```
 
-What every model wrote is saved in this repository, so the scores need no speech model and no download. The full run
-lets the models listen again, writes the new texts to `work/fresh` and counts how many equal the saved ones
-([`results/rerun.json`](results/rerun.json)). A first check of this kind, on the same laptop, gave the same text for
-<!-- =rerun.zipformer-int8 -->100 of 100<!-- / --> recordings with the compressed Zipformer and <!-- =rerun.conformer-int8 -->142 of 142<!-- / --> with the compressed Conformer. The other versions were
-not repeated here. Whisper's second tries use chance, so some of its texts may differ. For a check of some minutes, run
-`python -m asrcheck.recognise --out work/fresh --clips 20 zipformer-int8` and then `python -m asrcheck.compare work/fresh`.
-
-Recognising 130 recordings in five conditions with five versions took <!-- =run.minutes -->146<!-- / --> minutes of processing on a laptop that was
-busy with other work; the extra Whisper run took <!-- =run.extra -->46<!-- / --> more. The downloads are about <!-- =download.gb -->2.5<!-- / --> GB. Every file is checked against
-a hash, except Whisper, which is fixed by its version number on Hugging Face. [ffmpeg](https://ffmpeg.org) is needed only to make the
-sound files of the page again; without it the saved ones stay.
+What every model wrote is saved in this repository, so the scores need no model and no download. To train again, `scripts/run_v2.py` without `--score` goes
+through all steps. It needs a second environment ([`requirements-train.txt`](requirements-train.txt)), an NVIDIA card with 4 GB, about <!-- =v2.download.gb -->5.7<!-- / --> GB of
+downloads and 20 GB of disk.
 
 | Where | What |
 |---|---|
-| [`docs/design.md`](docs/design.md) | questions, rules and limits, committed before scoring; later changes in section 10 |
-| [`results/outputs`](results/outputs) | what every model wrote for every recording |
-| [`results/ten_pairs.md`](results/ten_pairs.md) | ten sentences before and after the text rules |
-| [`results/summary.json`](results/summary.json) | every measured number on this page |
+| [`docs/design.md`](docs/design.md) | questions, rules and pass marks, committed before the results; every later change is listed with its reason |
+| [`docs/sources_v2.md`](docs/sources_v2.md) | every download of version 2 with licence, size and hash |
+| [`tune`](tune) | version 2: lists, noise, training, export, compression, scoring |
+| [`asrcheck`](asrcheck) | version 1, and the text rules and scores both versions use |
+| [`results/v2`](results/v2) | lists, choices on the tuning set, what every model wrote, all figures |
 
 ## Sources and licences
 
-- Recordings and sentences: Google FLEURS, Mandarin (Conneau et al., 2022), <https://huggingface.co/datasets/google/fleurs>, CC BY 4.0.
-  The reference sentences in `results/clips.json`, `results/ten_pairs.md` and `docs/data.js` come from FLEURS and stay under
-  CC BY 4.0. They are unchanged; beside them, the last two files also show the form used for comparing.
-- Noise: DEMAND, `STRAFFIC` and `TMETRO` (Thiemann, Ito and Vincent, 2013), <https://zenodo.org/records/1227121>, CC BY 4.0.
-- The sound files in `docs/audio` are made from these two: noise mixed in by computer, stored as MP3. They are
-  passed on under CC BY 4.0; see [`docs/audio/ATTRIBUTION.md`](docs/audio/ATTRIBUTION.md).
-- Models, not included here: [streaming Zipformer](https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20)
-  and [Conformer](https://huggingface.co/csukuangfj/sherpa-onnx-conformer-zh-stateless2-2023-05-23), Apache 2.0, run with
-  sherpa-onnx; [Whisper small](https://huggingface.co/Systran/faster-whisper-small), MIT, run with faster-whisper.
-- The [MIT licence](LICENSE), Wenjie Luo, covers only the code and the text written for this project. Written with the help
-  of an AI assistant.
+- **Speech:** Google FLEURS, Mandarin (Conneau et al., 2022), [CC BY 4.0](https://huggingface.co/datasets/google/fleurs); AISHELL-1 (Bu et al., 2017),
+  [Apache 2.0](https://www.openslr.org/33/), "free for academic use" by its description. The sentences in `results` and `docs` come from them and keep their licences.
+- **Noise:** [DEMAND](https://zenodo.org/records/1227121) (Thiemann, Ito and Vincent, 2013), [CHiME-3 background noise](https://zenodo.org/records/23571516) (Barker et al.,
+  2015) and [phone wind](https://zenodo.org/records/6687982) (Yang, 2022), CC BY 4.0; [SLR28 point noises](https://www.openslr.org/28/), Apache 2.0;
+  [Wind Noise Database](https://www.iks.rwth-aachen.de/forschung/tools-downloads/databases/wind-noise-database/) (RWTH Aachen University, Nelke, 2014), MIT.
+- **Models**, not included: [zipformer-small-streaming](https://huggingface.co/pkufool/zipformer-small-streaming), the start of the training, and
+  [X-ASR](https://huggingface.co/GilgameshWind/X-ASR-zh-en), Apache 2.0; [DPDFNet2](https://github.com/ceva-ip/DPDFNet), Apache 2.0;
+  [GTCRN](https://github.com/Xiaobin-Rong/gtcrn), MIT; those of version 1 are named on [its page](docs/first_version.md#sources-and-licences).
+- **Code:** [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [zipformer](https://github.com/pkufool/zipformer), Apache 2.0; ONNX Runtime, MIT; the parts inside
+  the browser engine are listed in [`docs/live/SOURCES.md`](docs/live/SOURCES.md), those of the sound files of version 1 in
+  [`docs/audio/ATTRIBUTION.md`](docs/audio/ATTRIBUTION.md).
+- The [MIT licence](LICENSE), Wenjie Luo, covers only the code and the text written for this project. Written with the help of an AI assistant.
 
 ## 中文摘要
 
-这个项目在笔记本电脑的处理器上比较三种普通话语音识别模型，其中两种各跑原版和压缩版；录音是公开数据 FLEURS 里的 100 条真人朗读，再用电脑混入街道和地铁噪声，不等于在真实街上说话。
-压缩后的流式模型在不加噪声时错字率 <!-- =zipformer-int8.quiet -->6.6%<!-- / -->，街道强噪声下 <!-- =zipformer-int8.street_strong -->25.7%<!-- / -->；不加噪声时，开口后约 <!-- =zipformer-int8.first -->0.6<!-- / --> 秒出第一个字。
-压缩版 Conformer 文件更小、计算更少，五种条件里有四种错得更少，但要等整句说完才出字；三种模型的训练数据和年份不同，不能据此说哪种结构更好。
-压缩把流式模型从 <!-- =zipformer-fp32.mb -->357<!-- / --> MB 减到 <!-- =zipformer-int8.mb -->199<!-- / --> MB，错字率测不出差别；Conformer 从 <!-- =conformer-fp32.mb -->354<!-- / --> MB 减到 <!-- =conformer-int8.mb -->143<!-- / --> MB，错字率多 <!-- =conformer.added -->0.4<!-- / --> 个百分点。
-「听不准就请用户重说」的规则拦下了 <!-- =rule.bad -->84<!-- / --> 条严重听错里的 <!-- =rule.stopped_bad -->64<!-- / --> 条，误拦 <!-- =rule.good -->416<!-- / --> 条正常录音里的 <!-- =rule.stopped_good -->19<!-- / --> 条；拦同样多条时，只看响度的规则能拦下 <!-- =rule.equal_loudness -->44%<!-- / -->。
+在一台笔记本的显卡上，拿别人公开的一个小型流式语音识别模型，用带噪声的语音接着训练，再压缩，放进不需要服务器的网页；噪声是用电脑混进真人朗读里的，不是在真实街头录的。
+在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval -->4 to 8<!-- / -->%）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。
+同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因是模型把训练句子背下来了，缺的是更多不同的句子。
+原发布者的 8 位压缩文件有问题，不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；找到并修好其中一张表以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
+网页能播放带噪录音，让原模型和训练后的模型同时出字，也能用麦克风，声音不离开浏览器；更大的模型仍然更准，X-ASR（<!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB）强噪声下错 <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / -->。

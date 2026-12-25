@@ -30,6 +30,7 @@ STEPS = [
     (TRAIN, "-m", "tune.choose", "passes", "clean"), (TRAIN, "-m", "tune.choose", "passes", "noisy"),
     (TRAIN, "-m", "tune.choose", "run"), (TRAIN, "-m", "tune.choose", "files"),
     (HERE, "-m", "tune.denoise", "clean", "tuning", "gtcrn", "dpdfnet2"), (HERE, "-m", "tune.denoise", "listen", "tuning", "trained-int8"),
+    (HERE, "-m", "tune.denoise", "choose", "trained-int8"),
     (HERE, "-m", "tune.listen", "test", "all"), (HERE, "-m", "tune.denoise", "clean", "test"), (HERE, "-m", "tune.denoise", "listen", "test", "trained-int8"),
     (HERE, "-m", "tune.speed"), (HERE, "tools/build_live.py"), (HERE, "tools/build_live.py", "--models")]
 

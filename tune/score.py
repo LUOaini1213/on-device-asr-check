@@ -144,6 +144,10 @@ def build() -> dict:
         "speed": {p.stem: {"median": float(np.median([r["time_per_audio_second"] for r in m["passes"]])), **{k: m[k] for k in ("provisional", "memory_added_mb")},
                            **({"first_character_s": m["first_character_s"]} if "first_character_s" in m else {})}
                   for p in sorted((RESULTS / "speed").glob("*.json")) for m in [read_json(p)]},
+        "next_step": {**read_json(RESULTS / "next_step.json"),
+                      **{f"{who}_sound_per_second": json.loads((RESULTS / "training" / f"{run}.jsonl").read_text(encoding="utf-8").splitlines()[-1])["sound_per_second"]
+                         for who, run in (("t4", "noisy-long"), ("laptop", "noisy"))}},
+        "browser_s_per_s": sum(read_json(RESULTS / "browser.json")["computing_s"]) / sum(read_json(RESULTS / "browser.json")["sound_s"]),
         "training_speech": {"fleurs": len(read_json(LISTS / "train_fleurs.json")), "aishell": len(read_json(LISTS / "train_aishell.json")),
                             "fleurs_sentences": len({r["text"] for r in read_json(LISTS / "train_fleurs.json")}),
                             "hours": sum(r["seconds"] for n in ("fleurs", "aishell") for r in read_json(LISTS / f"train_{n}.json")) / 3600},

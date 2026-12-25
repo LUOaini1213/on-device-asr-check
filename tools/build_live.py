@@ -41,7 +41,8 @@ def written(system: str) -> dict:
 def data() -> dict:
     texts = {side: written(system) for side, system in MODELS_SHOWN.items()}
     sizes = read_json(ROOT / "results" / "v2" / "sizes.json")["bytes"]
-    return {"bytes": sum(sizes[s] for s in MODELS_SHOWN.values()), "clips": [
+    fewer = read_json(ROOT / "results" / "v2" / "summary.json")["fewer"]["trained_than_published"]["share"]
+    return {"fewer_errors_percent": round(100 * fewer), "bytes": sum(sizes[s] for s in MODELS_SHOWN.values()), "clips": [
         {"number": k, "file": f"{c['clip']}_{c['condition']}.wav", "condition": c["condition"], "text": c["reference"].strip(), "units": normalise(c["reference"]),
          "written": {side: table[c["condition"], c["clip"]] for side, table in texts.items()}} for k, c in enumerate(shown(), 1)]}
 

@@ -13,6 +13,7 @@ NAMES = {"noisy-16-int8": "Trained here on noise, 16 passes, 8-bit", "noisy-8-in
          "zipformer-int8": "Streaming Zipformer of the first version, 8-bit", "conformer-int8": "Conformer, 8-bit, waits for the end of the sentence"}
 CONDITIONS = {"quiet": "No noise added", "street_mild": "Street, mild", "street_strong": "Street, strong", "metro_mild": "Metro, mild",
               "metro_strong": "Metro, strong", "wind_mild": "Wind, mild", "wind_strong": "Wind, strong"}
+FILTERS = {"gtcrn": "GTCRN", "dpdfnet2": "DPDFNet2"}
 OTHERS = {"publisher-int8": "The publisher's own 8-bit file", "published-int8": "Published weights, 8-bit, repaired here", "trained-fp32": "Trained here, 32-bit",
           "trained-int8": "Trained here, 8-bit", "trained-4bit": "Trained here, 4-bit", "trained-int8-320": "Trained here, 8-bit, 320 ms steps",
           "published-int8-320": "Published weights, 8-bit, repaired here, 320 ms steps"}
@@ -31,9 +32,14 @@ def passes(s: dict) -> int:
     return {"noisy": 8, "noisy-long": 16}[s["choices"]["run"]["chosen"]]
 
 
+def fine(found: dict) -> str:
+    """Two decimals, for differences that lie close to a limit."""
+    return f"{100 * found['points']:+.2f} points ({span(found['low'], found['high'], 2)})"
+
+
 def error_table(s: dict) -> list[list[str]]:
     rows = [["Wrong characters, 95% interval in brackets", "File", "Mean of the three strong noises", *CONDITIONS.values(), "AISHELL-1, other quiet speech"]]
-    for name, label in {**NAMES, s["filter"]["name"]: f"Trained here, with the noise filter in front ({s['filter']['chosen'].replace('-', ', ')}%)"}.items():
+    for name, label in {**NAMES, s["filter"]["name"]: f"The chosen model with a noise filter in front ({FILTERS[s['filter']['chosen'].rsplit('-', 1)[0]]}, {s['filter']['chosen'].rsplit('-', 1)[1]}% filtered sound)"}.items():
         if name not in s["error_rates"]:
             continue
         r = s["error_rates"][name]
@@ -60,17 +66,17 @@ def verdict(passed: bool) -> str:
 def mark_table(s: dict) -> list[list[str]]:
     m = s["marks"]
 
-    def half(mark: dict, limit: str, size: str) -> str:
-        return f"{gap(mark)}, {verdict(mark['errors_passed'])}; {mark['megabytes']:.1f} MB, {verdict(mark['size_passed'])}"
+    def half(mark: dict) -> str:
+        return f"{fine(mark)}, {verdict(mark['errors_passed'])}; {mark['megabytes']:.1f} MB, {verdict(mark['size_passed'])}"
 
     return [["", "Question, fixed before training", "Needed", "Measured", ""],
             ["A", "Trained against published model, strong noise", "15% fewer errors, interval without zero",
              f"{pct(m['A']['share'])} fewer ({span(m['A']['low'], m['A']['high'])}); {points(m['A']['gap_points'])} points ({span(m['A']['gap_low'], m['A']['gap_high'])})", verdict(m["A"]["passed"])],
             ["B", "Is it the noise? 8 passes with against 8 passes without", "fewer errors, interval without zero", gap(m["B"]), verdict(m["B"]["passed"])],
-            ["C", "No harm without noise", "at most +0.5 points", gap(m["C"]), verdict(m["C"]["passed"])],
-            ["D", "No forgetting: 500 AISHELL-1 sentences", "at most +1.0 points", gap(m["D"]), verdict(m["D"]["passed"])],
-            ["E", "8-bit against 32-bit", "at most +0.5 points and 27 MB", half(m["E"], "", ""), verdict(m["E"]["passed"])],
-            ["F", "4-bit against 32-bit", "at most +1.0 points and 19 MB", half(m["F"], "", ""), verdict(m["F"]["passed"])],
+            ["C", "No harm without noise", "at most +0.5 points", fine(m["C"]), verdict(m["C"]["passed"])],
+            ["D", "No forgetting: 500 AISHELL-1 sentences", "at most +1.0 points", fine(m["D"]), verdict(m["D"]["passed"])],
+            ["E", "8-bit against 32-bit", "at most +0.5 points and 27 MB", half(m["E"]), verdict(m["E"]["passed"])],
+            ["F", "4-bit against 32-bit", "at most +1.0 points and 19 MB", half(m["F"]), verdict(m["F"]["passed"])],
             ["G", "Noise filter in front", "at least 1 point fewer in strong noise, quiet at most +0.5",
              f"{gap(m['G'])}; quiet {points(m['G']['quiet_points'])} ({span(m['G']['quiet_low'], m['G']['quiet_high'])})", verdict(m["G"]["passed"])],
             ["H", "Against the 199 MB file, strong noise", "at most +1.0 points", gap(m["H"]), verdict(m["H"]["passed"])]]
@@ -136,12 +142,16 @@ def figures(s: dict) -> dict[str, str]:
         out[f"minutes.{name}"] = f"{minutes:.0f}"
     t = s["training_speech"]
     out |= {"train.fleurs": f"{t['fleurs']:,}", "train.aishell": f"{t['aishell']:,}", "train.sentences": f"{t['fleurs_sentences']:,}", "train.hours": f"{t['hours']:.0f}"}
+    out |= {"browser": f"{s['browser_s_per_s']:.2f}", "filter.cost": f"{s['speed']['filter-' + s['filter']['chosen'].rsplit('-', 1)[0]]['median'] / s['speed']['trained-int8']['median']:.0f}",
+            "filter.fewer": pct(1 - s["error_rates"][s["filter"]["name"]]["strong"]["cer"] / s["error_rates"]["published-int8"]["strong"]["cer"], 0)}
+    n = s["next_step"]
+    out |= {"next.sentences": f"{n['sentences']:,}", "next.used": f"{n['used']:,}",
+            "next.t4": f"{n['hours'] * 3600 / n['t4_sound_per_second'] / 60:.0f}", "next.laptop": f"{n['hours'] * 3600 / n['laptop_sound_per_second'] / 60:.0f}"}
     step = dev["files"]["step_chosen"]
     cost = points(dev["files"]["strong_noise_320_minus_640"])
-    out["choice.step"] = (f"Steps of 320 ms show text earlier and cost {cost} points in strong noise; the limit was 1.0, so the setting for a device is {step} ms.")
+    out["choice.step"] = (f"Steps of 320 ms show text earlier and cost {cost} points in strong noise. The limit was 1.0, so the setting for a device is {step} ms.")
     gain, best = 100 * s["filter"]["gain_on_tuning"], s["filter"]["chosen"].rsplit("-", 1)
-    names = {"gtcrn": "GTCRN", "dpdfnet2": "DPDFNet2"}
-    out["choice.filter"] = (f"Of two noise filters in front of the model, {names[best[0]]} mixed to {best[1]}% with the original sound was best there: {abs(gain):.1f} points "
+    out["choice.filter"] = (f"Of two noise filters in front of the model, {FILTERS[best[0]]} was best there, with {best[1]}% filtered and the rest original sound: {abs(gain):.1f} points "
                             f"{'fewer' if gain > 0 else 'more'} errors in strong noise.")
     return {f"v2.{k}": v for k, v in out.items()}
 

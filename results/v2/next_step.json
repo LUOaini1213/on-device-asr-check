@@ -1,0 +1,9 @@
+{
+ "data": "AISHELL-1, training part, from its transcript file",
+ "recordings": 120098,
+ "sentences": 113737,
+ "used": 6831,
+ "aishell_hours_estimated": 152.0,
+ "estimated_from": "mean length of the 6,951 recordings used here",
+ "hours": 159.3
+}

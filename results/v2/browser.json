@@ -1,0 +1,23 @@
+{
+ "how": "docs/live with both 8-bit models in one thread, eight recordings, button 'Run without waiting for the sound'; figures shown by the page itself, laptop, Chromium 26 December 2026",
+ "computing_s": [
+  0.34,
+  0.5,
+  0.45,
+  0.55,
+  0.38,
+  0.49,
+  0.57,
+  0.41
+ ],
+ "sound_s": [
+  4.7,
+  6.8,
+  6.3,
+  7.6,
+  5.0,
+  7.2,
+  8.2,
+  5.9
+ ]
+}
