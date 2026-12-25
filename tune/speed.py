@@ -17,6 +17,7 @@ from asrcheck.loudness import voice_span
 from asrcheck.mixing import RATE, read
 from asrcheck.speed import BUSY, PASSES, heard_times, visible_times
 from tune.denoise import make
+from tune import listen
 from tune.listen import SYSTEMS, load
 from tune.noises import AUDIO
 from tune.paths import LISTS, RESULTS, read_json, write_json
@@ -26,6 +27,7 @@ NAMES = [n for n in SYSTEMS if n not in ("publisher-int8", "control-int8")]
 
 
 def measure(name: str) -> dict:
+    listen.THREADS = 2
     clips = [c["clip"] for c in read_json(LISTS / "test.json")][:CLIPS]
     sounds = [read(AUDIO / "test" / "quiet" / f"{c}.wav") for c in clips]
     seconds = sum(map(len, sounds)) / RATE

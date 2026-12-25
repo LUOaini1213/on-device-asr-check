@@ -86,7 +86,7 @@ def report() -> None:
                 if m != "published":
                     gap, low, high = paired_difference(v, mean["published"], units, draws)
                     cell[f"{m} minus published"] = [round(x, 4) for x in (gap, low, high)]
-                    cell[f"{m}, share fewer"] = round(1 - v.sum() / mean["published"].sum(), 3)
+                    cell[f"{m}, share fewer"] = round(float(1 - v.sum() / mean["published"].sum()), 3)
             out[f"{sentences} sentences, {label}"] = cell
     write_json(RESULTS / "diagnosis.json", out)
     for k, v in out.items():

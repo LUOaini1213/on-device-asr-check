@@ -8,6 +8,7 @@ Finished recordings are skipped, so an interrupted run goes on where it stopped.
 """
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from tune.noises import AUDIO, CONDITIONS, STRONG
 from tune.paths import DATA, LISTS, MODELS, RESULTS, RUNS, read_json
 
 RATE = 16000
-THREADS = 2
+THREADS = int(os.environ.get("LISTEN_THREADS", 2))  # the texts do not depend on it; tune.speed always uses two
 TAIL = RATE  # one second of silence after the end, so that every streaming model can finish its last step
 OWN = MODELS / "own"
 XASR = MODELS / "xasr" / "sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05"

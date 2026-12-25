@@ -13,6 +13,7 @@ first, this program runs in the second. Results go to results/v2/choices.json.
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tune.listen import rates
@@ -43,8 +44,11 @@ def export(weights: Path, name: str, chunk: int = 32, small: bool = False) -> No
 
 def listen(files: dict[str, Path], only=()) -> dict[str, dict[str, float]]:
     """Error rates of files on the tuning set."""
-    given = [part for name, path in files.items() for part in ("--file", f"{name}={path}")]
-    run_python(os.environ.get("LISTEN_PYTHON", sys.executable), "tune.listen", "tuning", *given, *(["--only", *only] if only else []))
+    def one(item):
+        run_python(os.environ.get("LISTEN_PYTHON", sys.executable), "tune.listen", "tuning", "--file", f"{item[0]}={item[1]}", *(["--only", *only] if only else []))
+
+    with ThreadPoolExecutor(int(os.environ.get("LISTEN_PROCESSES", 1))) as pool:  # several programs of one thread are quicker than one of two
+        list(pool.map(one, files.items()))
     return {name: {k: round(v, 5) for k, v in rates(name, "tuning").items()} for name in files}
 
 
