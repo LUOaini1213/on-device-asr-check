@@ -380,3 +380,7 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
     made.
 11. **If a mark is missed**, the cause is looked for in the tuning set and in new development data, never in the new test, and the next step is
     named. Trying it would need new test data.
+12. **The last pass is represented by its final weights, not by its mean.** A mistake in the training program: it stops on its last step, before the
+    mean of the last pass is written. Noticed when the first noisy run had ended, before anything trained was scored. The rate is at a tenth of its
+    start by then, so final weights and mean should be close. The same is done for every run, so the comparison between them is not touched. "Average of the
+    last 2 passes" is now the mean of the final weights and the mean of the pass before, and so on.

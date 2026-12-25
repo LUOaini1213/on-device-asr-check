@@ -159,7 +159,12 @@ def main() -> None:
             keep(done=epoch == PASSES)
             print(f"pass {epoch} of {PASSES} finished", flush=True)
     if not args.no_save:
-        torch.save({"model": {k: v.cpu() for k, v in model.state_dict().items()}}, folder / "last.pt")
+        final = {"model": {k: v.cpu() for k, v in model.state_dict().items()}}
+        torch.save(final, folder / "last.pt")
+        if not args.steps and not (folder / f"pass-{PASSES}.pt").exists():
+            # The run ends on its last step, before the mean of the last pass is written. By then the rate is at a tenth and the
+            # weights hardly move, so the final weights stand for the last pass (docs/design.md, section 21).
+            torch.save(final, folder / f"pass-{PASSES}.pt")
     print("finished after", round((spent + time.time() - began) / 60, 1), "minutes", flush=True)
 
 
