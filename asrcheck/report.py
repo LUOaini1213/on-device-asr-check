@@ -205,7 +205,8 @@ def _replace(text: str, s: dict, table) -> str:
 
     text = re.sub(r"<!-- ([a-z-]+) -->.*?<!-- /\1 -->", block, text, flags=re.S)
     values = figures(s)
-    return re.sub(r"<!-- =([\w.-]+) -->.*?<!-- / -->", lambda m: f"<!-- ={m[1]} -->{values[m[1]]}<!-- / -->", text, flags=re.S)
+    # Names that begin with "v2." belong to the second version and are filled by tune/report.py.
+    return re.sub(r"<!-- =(?!v2\.)([\w.-]+) -->.*?<!-- / -->", lambda m: f"<!-- ={m[1]} -->{values[m[1]]}<!-- / -->", text, flags=re.S)
 
 
 def fill(readme: str, s: dict) -> str:

@@ -1,6 +1,7 @@
 """Turn the saved outputs into every number used in the README and on the page.
 
-    python -m asrcheck.summary           # writes results/summary.json, results/ten_pairs.md, README tables
+    python -m asrcheck.summary           # writes results/summary.json, results/ten_pairs.md, the figures of
+                                         # docs/first_version.md and those of the first version in the README
     python -m asrcheck.summary --check   # fails if the committed files differ from a fresh calculation
 
 No speech model is needed: the outputs in results/outputs are scored again from the text.
@@ -317,9 +318,9 @@ def main() -> None:
 
     fresh = json.loads(json.dumps(build()))
     clips, outputs = load()
-    readme = ROOT / "README.md"
+    pages = [ROOT / "docs" / "first_version.md", ROOT / "README.md"]
     files = {RESULTS / "summary.json": json.dumps(fresh, indent=1) + "\n", RESULTS / "ten_pairs.md": ten_pairs(clips, outputs),
-             readme: fill(readme.read_text(encoding="utf-8"), fresh)}
+             **{page: fill(page.read_text(encoding="utf-8"), fresh) for page in pages}}
     for path, text in files.items():
         if "--check" in sys.argv:
             assert path.read_text(encoding="utf-8") == text, f"{path.name} does not match a fresh calculation"

@@ -1,4 +1,4 @@
-"""The README and the committed summary must equal a fresh calculation from the saved outputs."""
+"""The pages and the committed summary must equal a fresh calculation from the saved outputs."""
 import json
 import re
 
@@ -17,10 +17,11 @@ def test_summary_is_what_the_saved_outputs_give(fresh):
     assert json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8")) == fresh
 
 
-def test_readme_numbers_come_from_the_summary(fresh):
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+@pytest.mark.parametrize("page,figures", [("docs/first_version.md", 60), ("README.md", 5)])
+def test_numbers_of_the_first_version_come_from_the_summary(fresh, page, figures):
+    text = (ROOT / page).read_text(encoding="utf-8")
     assert report.fill(text, fresh) == text
-    assert len(re.findall(r"<!-- =", text)) >= 10
+    assert len(re.findall(r"<!-- =(?!v2\.)", text)) >= figures
 
 
 def test_all_25_cells_have_a_rate_inside_its_interval(fresh):
@@ -57,7 +58,7 @@ def test_ten_pairs_are_current():
 
 
 def test_statements_in_the_text_still_hold(fresh):
-    """Sentences in the README that carry no figure of their own."""
+    """Sentences in docs/first_version.md that carry no figure of their own."""
     small = ("zipformer-int8", "conformer-int8", "whisper-small-int8")
     for condition in summary.CONDITIONS:
         everything = [m for m in fresh["order"][condition] if m in small]
