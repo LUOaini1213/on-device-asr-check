@@ -363,3 +363,20 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
    three quarters of the graphics memory, because beyond that Windows swaps and halves the speed.
 8. **A third learning rate, 0.0005, joins the short trial.** At 0.0045 the training error went up before it came down again (from 1.6 to
    2.3 for each character), so the better value may lie below both planned ones. Added before any trial was scored.
+9. **A third run exists: "noisy-long".** It repeats the noisy run exactly (same starting weights, lists, noise, seed and learning rate) with 16 passes
+   instead of 8 and the fall of the rate stretched over them. It is trained on a rented graphics card in a notebook service at
+   the same time as the two runs here. The question is whether longer training helps. Fixed while the first noisy run was still
+   training and before any trained model was scored on anything:
+   - Its own weights are the average of its last 1, 2 or 4 passes, by the rule of section 12.
+   - The model that is exported, compressed and called "trained" is **chosen between the two noisy runs on the tuning set only**, by the
+     same rule: fewer errors, mean of all seven conditions.
+   - The clean control stays the 8-pass run. So it answers "is it the noise?" **only for the 8-pass noisy run**, and mark B compares
+     those two, whichever run is chosen. The other marks judge the chosen model.
+   - Both noisy runs are scored on the new test and both are reported.
+   - If the files of the long run are not there about 90 minutes after the two runs here have ended, the work goes on without them, and this
+     list says so.
+10. **Order of listening.** The four models that nothing here can change (the publisher's 8-bit file, the two models of the first version, X-ASR)
+    listen to the new test recordings while the training runs. Their texts are stored and their error rates are not looked at before all choices are
+    made.
+11. **If a mark is missed**, the cause is looked for in the tuning set and in new development data, never in the new test, and the next step is
+    named. Trying it would need new test data.
