@@ -1,0 +1,19 @@
+{
+ "bytes": {
+  "publisher-int8": 29144714,
+  "published-int8": 29161103,
+  "control-int8": 29161103,
+  "noisy-8-int8": 29161103,
+  "noisy-16-int8": 29161103,
+  "trained-int8": 29161103,
+  "trained-fp32": 102236177,
+  "trained-4bit": 20781498,
+  "published-int8-320": 29160714,
+  "trained-int8-320": 29160714,
+  "zipformer-int8": 198999888,
+  "conformer-int8": 142686777,
+  "xasr-480-int8": 169169147,
+  "gtcrn": 535638,
+  "dpdfnet2": 10249356
+ }
+}

@@ -62,6 +62,18 @@
     "aishell": 0.08191,
     "strong": 0.24018,
     "seven": 0.15888
+   },
+   "noisy-long": {
+    "quiet": 0.08223,
+    "street_mild": 0.11783,
+    "street_strong": 0.31411,
+    "metro_mild": 0.0983,
+    "metro_strong": 0.20132,
+    "wind_mild": 0.1109,
+    "wind_strong": 0.21802,
+    "aishell": 0.08328,
+    "strong": 0.24449,
+    "seven": 0.16325
    }
   }
  },
@@ -146,5 +158,164 @@
     "seven": 0.16383
    }
   }
+ },
+ "files": {
+  "640": {
+   "rates": {
+    "noisy-640": {
+     "quiet": 0.07782,
+     "street_mild": 0.11374,
+     "street_strong": 0.30435,
+     "metro_mild": 0.09389,
+     "metro_strong": 0.19786,
+     "wind_mild": 0.10618,
+     "wind_strong": 0.21834,
+     "aishell": 0.08191,
+     "strong": 0.24018,
+     "seven": 0.15888
+    },
+    "noisy-640.int8": {
+     "quiet": 0.11941,
+     "street_mild": 0.15974,
+     "street_strong": 0.3557,
+     "metro_mild": 0.13642,
+     "metro_strong": 0.24764,
+     "wind_mild": 0.14524,
+     "wind_strong": 0.25772,
+     "aishell": 0.10922,
+     "strong": 0.28702,
+     "seven": 0.20312
+    },
+    "noisy-640.int8-channel": {
+     "quiet": 0.08696,
+     "street_mild": 0.12854,
+     "street_strong": 0.3179,
+     "metro_mild": 0.10933,
+     "metro_strong": 0.21582,
+     "wind_mild": 0.11752,
+     "wind_strong": 0.22905,
+     "aishell": 0.09215,
+     "strong": 0.25425,
+     "seven": 0.17216
+    },
+    "noisy-640.int8-repaired": {
+     "quiet": 0.08192,
+     "street_mild": 0.11815,
+     "street_strong": 0.31033,
+     "metro_mild": 0.09767,
+     "metro_strong": 0.20227,
+     "wind_mild": 0.10996,
+     "wind_strong": 0.22401,
+     "aishell": 0.08396,
+     "strong": 0.24554,
+     "seven": 0.16347
+    },
+    "noisy-640.4bit": {
+     "quiet": 0.08223,
+     "street_mild": 0.11815,
+     "street_strong": 0.31884,
+     "metro_mild": 0.09987,
+     "metro_strong": 0.20888,
+     "wind_mild": 0.11374,
+     "wind_strong": 0.23094,
+     "aishell": 0.08464,
+     "strong": 0.25289,
+     "seven": 0.16752
+    }
+   },
+   "bytes": {
+    "noisy-640": 102236177,
+    "noisy-640.int8": 28788779,
+    "noisy-640.int8-channel": 29216176,
+    "noisy-640.int8-repaired": 29161103,
+    "noisy-640.4bit": 20781498
+   },
+   "eight_bits": "noisy-640.int8-repaired",
+   "four_bits_are_kept": true
+  },
+  "320": {
+   "rates": {
+    "noisy-320": {
+     "quiet": 0.08948,
+     "street_mild": 0.1235,
+     "street_strong": 0.32231,
+     "metro_mild": 0.10744,
+     "metro_strong": 0.21613,
+     "wind_mild": 0.12413,
+     "wind_strong": 0.23882,
+     "aishell": 0.08396,
+     "strong": 0.25908,
+     "seven": 0.17454
+    },
+    "noisy-320.int8": {
+     "quiet": 0.12287,
+     "street_mild": 0.16982,
+     "street_strong": 0.37744,
+     "metro_mild": 0.14965,
+     "metro_strong": 0.26875,
+     "wind_mild": 0.16257,
+     "wind_strong": 0.28198,
+     "aishell": 0.12082,
+     "strong": 0.30939,
+     "seven": 0.21901
+    },
+    "noisy-320.int8-channel": {
+     "quiet": 0.0983,
+     "street_mild": 0.13579,
+     "street_strong": 0.33774,
+     "metro_mild": 0.1213,
+     "metro_strong": 0.23188,
+     "wind_mild": 0.13264,
+     "wind_strong": 0.24953,
+     "aishell": 0.09693,
+     "strong": 0.27305,
+     "seven": 0.18674
+    },
+    "noisy-320.int8-repaired": {
+     "quiet": 0.092,
+     "street_mild": 0.12665,
+     "street_strong": 0.3305,
+     "metro_mild": 0.10901,
+     "metro_strong": 0.22149,
+     "wind_mild": 0.12634,
+     "wind_strong": 0.24354,
+     "aishell": 0.08737,
+     "strong": 0.26518,
+     "seven": 0.1785
+    },
+    "noisy-320.4bit": {
+     "quiet": 0.09326,
+     "street_mild": 0.12602,
+     "street_strong": 0.34058,
+     "metro_mild": 0.11311,
+     "metro_strong": 0.22653,
+     "wind_mild": 0.12886,
+     "wind_strong": 0.2511,
+     "aishell": 0.09215,
+     "strong": 0.27274,
+     "seven": 0.18278
+    }
+   },
+   "bytes": {
+    "noisy-320": 102235907,
+    "noisy-320.int8": 28788390,
+    "noisy-320.int8-channel": 29215787,
+    "noisy-320.int8-repaired": 29160714,
+    "noisy-320.4bit": 20781240
+   },
+   "eight_bits": "noisy-320.int8-repaired",
+   "four_bits_are_kept": true
+  },
+  "step_chosen": 640,
+  "strong_noise_320_minus_640": 0.01964,
+  "conditions": [
+   "quiet",
+   "street_mild",
+   "street_strong",
+   "metro_mild",
+   "metro_strong",
+   "wind_mild",
+   "wind_strong"
+  ]
  }
 }
