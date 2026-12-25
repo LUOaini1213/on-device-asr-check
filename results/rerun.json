@@ -1,0 +1,14 @@
+{
+ "conformer-int8": {
+  "compared": 62,
+  "of": 650,
+  "same_text": 62,
+  "largest_confidence_difference": 0.0
+ },
+ "zipformer-int8": {
+  "compared": 3,
+  "of": 650,
+  "same_text": 3,
+  "largest_confidence_difference": 0.0
+ }
+}

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from asrcheck import loudness, mixing
+from asrcheck import loudness, mixing, sound
 
 RNG = np.random.default_rng(0)
 
@@ -23,6 +23,20 @@ def test_noise_is_added_at_the_stated_level(snr):
 
 def test_pauses_do_not_change_the_speech_level():
     assert mixing.speech_power(talk(4, 1, 3)) == pytest.approx(mixing.speech_power(talk(12, 1, 3)), rel=0.02)
+
+
+def test_pauses_counted_in_make_the_speech_quieter():
+    # Two of four seconds hold a voice, so the mean over all four is half as strong: 3 dB.
+    assert sound.pauses_lower_level_by(talk(4, 1, 3)) == pytest.approx(3.01, abs=0.05)
+
+
+def test_a_position_table_is_told_from_trained_weights():
+    place, speed = np.arange(2000)[:, None], 10000 ** (-np.arange(8) / 8)
+    table = np.empty((1, 2000, 16))
+    table[0, :, 0::2], table[0, :, 1::2] = np.sin(place * speed), np.cos(place * speed)
+    assert sound.is_position_table(table)
+    assert not sound.is_position_table(RNG.normal(0, 0.7, table.shape))
+    assert not sound.is_position_table(table[:, :50])  # too short for a whole sentence
 
 
 def test_a_mix_that_is_too_loud_is_turned_down_as_a_whole():

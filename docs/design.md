@@ -73,7 +73,6 @@ The 8-bit transducers use the published set: 8-bit encoder and joiner, 32-bit de
 
   (7.0% without added noise; `scripts/pilot.py`.)
 
-
   At +5 dB errors hardly move, at -5 dB the models struggle but are not lost. Together with the recording
   as it is, that makes five conditions.
 
@@ -82,6 +81,8 @@ The 8-bit transducers use the published set: 8-bit encoder and joiner, 32-bit de
 The same function (`asrcheck/textnorm.py`) is applied to the reference and to every model.
 
 - Full-width to half-width, lower case, accents dropped, traditional characters to simplified (OpenCC).
+- Single Latin letters with dots or spaces between them are one abbreviation: "U.S.A.", "U S A" and "usa" are the
+  same one unit.
 - Digits to the spoken words: years digit by digit (1978年 to 一九七八年), all else as a quantity; %, decimals,
   clock times, scores (3:2), ranges and fractions have rules with tests.
 - 两/二, 〇/零 and 幺/一 count as the same, because one spoken number has two spellings.
@@ -133,8 +134,8 @@ sentences that contain digits or Latin letters, to show whether these rules driv
 - **Simple rules to beat**: (a) loudness only: stop when the voice does not stand far enough above the
   background (95th minus 10th percentile of frame level), threshold chosen the same way on the same
   recordings; (b) stopping the same share of recordings at random.
-- The main result is the compressed streaming model, because it is the one that suits a small device. The
-  rule is worth having if it catches more bad recordings than rule (a) with a 95% interval for the
+- The main result is the compressed streaming model, because it is the one that writes while the person talks
+  *(reason corrected: section 10, point 8)*. The rule is worth having if it catches more bad recordings than rule (a) with a 95% interval for the
   difference above zero.
 
 ## 9. What would count as failure
@@ -159,6 +160,21 @@ sentences that contain digits or Latin letters, to show whether these rules driv
    check on two conditions is no longer needed.
 3. **著 written for 着, and 牠 for 它, are now treated as traditional spelling.** The ten printed pairs showed that
    OpenCC leaves these two alone. Only Whisper writes traditional characters, so only Whisper was charged for
-   them: 13 characters in its 650 outputs. 著名 and similar words keep 著.
+   them: 13 characters in its 650 outputs. 著名 and similar words keep 著. 妳 for 你 was added at the same time, and
+   吋 for 寸 after a later review: 2 characters in the main Whisper row and 4 in the planned one.
 4. **Added after scoring, as explanation only:** the count of extra characters before the first or after the last
    correct one, and the processor time in the speed files.
+5. **The rule against loudness with equal numbers of stops.** The two thresholds were chosen in the same way, but the
+   loudness rule stops 46 test recordings and the confidence rule 71 to 111. Set side by side, a rule that stops more
+   also catches more. So a second comparison lets loudness stop as many recordings as confidence does, and "at random"
+   is now given for each rule's own number of stops. The first comparison, planned in section 8, is still reported.
+6. **The silence cut** (`scripts/silence_cut.py`). The first README guessed that the Conformer's extra words in metro
+   noise come from the silence around the sentence. This run tests that: the compressed Conformer hears the same
+   recordings without the silence, in strong metro noise and without added noise. It cuts at the voice times found on
+   the recording without added noise, plus 0.2 s on each side, which is the best case.
+7. **Where the compressed files keep 32-bit numbers** is now read from the model files (`asrcheck/sound.py`). The first
+   README named only the convolution weights. More than half of what it counted as such in the Zipformer is fixed
+   tables of sines and cosines that mark the place in the sentence.
+8. **Section 8 first said that the streaming model "suits a small device".** The results do not support that: the
+   compressed Conformer is the smaller file and needs less computing. The streaming model stays the main result
+   because it writes while the person talks.

@@ -24,6 +24,7 @@ MODELS = {"zipformer-fp32": ("zipformer", "fp32"), "zipformer-int8": ("zipformer
           "whisper-small-int8": ("whisper", "int8")}
 PLANNED_WHISPER = "whisper-small-int8-greedy"
 ALL = {**MODELS, PLANNED_WHISPER: ("whisper-greedy", "int8")}
+WHISPER_FILE = "model.bin"
 WHISPER_REVISION = "536b0662742c02347bc0e980a01041f333bce120"
 
 
@@ -39,7 +40,7 @@ def whisper_folder():
 def file_sizes(name: str) -> dict[str, int]:
     family, precision = ALL[name]
     if family.startswith("whisper"):
-        return {"model.bin": os.path.getsize(os.path.join(whisper_folder(), "model.bin"))}
+        return {WHISPER_FILE: os.path.getsize(os.path.join(whisper_folder(), WHISPER_FILE))}
     return {f: os.path.getsize(ROOT / "models" / family / f) for f in FILES[precision]}
 
 

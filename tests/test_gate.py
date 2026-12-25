@@ -31,6 +31,11 @@ def test_ranking():
     assert gate.ranking([1, 1, 1, 1], [1, 0, 1, 0]) == 0.5
 
 
+def test_lowest_stops_exactly_the_number_asked_for():
+    assert gate.lowest([5, 1, 3, 1, 1], 2).tolist() == [False, True, False, True, False]  # a tie: the earlier ones
+    assert gate.lowest(np.arange(5), 0).sum() == 0
+
+
 def test_share_interval_draws_whole_clips():
     # 20 clips, 5 conditions each, all five alike: the interval must be as wide as for 20 values.
     groups = np.repeat(np.arange(20), 5)

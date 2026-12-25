@@ -27,6 +27,11 @@ def span(low: float, high: float, digits: int = 1) -> str:
     return f"{100 * low:.{digits}f} to {100 * high:.{digits}f}"
 
 
+def percent_range(values) -> str:
+    low, high = (f"{pick(values):.0f}" for pick in (min, max))
+    return f"{low}%" if low == high else f"{low} to {high}%"
+
+
 def error_table(s: dict) -> list[list[str]]:
     rows = [["Wrong characters (95% interval)", *CONDITIONS.values()]]
     for model, name in NAMES.items():
@@ -59,22 +64,42 @@ def speed_table(s: dict) -> list[list[str]]:
         mark = " *" if v["provisional"] else ""
         rows.append([name, f"{s['model_mb'][model]:.0f} MB", f"{v['memory_added_mb']} MB",
                      f"{v['median']:.2f} s ({', '.join(f'{p:.2f}' for p in v['passes'])}){mark}",
-                     "{:.0f} to {:.0f}%".format(min(v["load_by_others_pct"]), max(v["load_by_others_pct"])),
+                     percent_range(v["load_by_others_pct"]),
                      f"{f['first_character_s']:.1f} s{mark}", f"{f['text_complete_after_end_s']:.1f} s{mark}"])
     return rows
 
 
 def rule_table(s: dict) -> list[list[str]]:
     rows = [["Model", "Badly recognised, of 500", "Stopped", "of these really bad", "Good ones stopped by mistake",
-             "Bad ones caught (95% interval)", "Caught by loudness alone", "Caught by chance"]]
+             "Bad ones caught (95% interval)"]]
     for model, name in NAMES.items():
         r = s["repeat_rule"][model]
-        c, loud = r["confidence"], r["loudness"]
+        c = r["confidence"]
         rows.append([name, str(c["bad"]), str(c["stopped"]), f"{c['stopped_bad']} ({pct(c['right_share'], 0)})",
                      f"{c['stopped_good']} of {c['recordings'] - c['bad']} ({pct(c['false_stop_share'], 0)})",
-                     f"{pct(c['caught_share'], 0)} ({span(*c['caught_interval'], 0)})",
-                     f"{pct(loud['caught_share'], 0)}, with {pct(loud['false_stop_share'], 0)} of good ones stopped",
-                     pct(r["random_same_share"]["caught_share"], 0)])
+                     f"{pct(c['caught_share'], 0)} ({span(*c['caught_interval'], 0)})"])
+    return rows
+
+
+def compare_table(s: dict) -> list[list[str]]:
+    """Both rules next to what the same number of stops at random would catch, then with equal numbers of stops."""
+    rows = [["Bad ones caught by", "Confidence rule", "At random, as many stops", "Loudness rule", "At random, as many stops",
+             "Loudness, as many stops as the confidence rule"]]
+    for model, name in NAMES.items():
+        r = s["repeat_rule"][model]
+        confidence, loud, chance = r["confidence"], r["loudness"], r["random_same_share"]
+        rows.append([name, f"{pct(confidence['caught_share'], 0)} ({confidence['stopped']} stops)", pct(chance["caught_share"], 0),
+                     f"{pct(loud['caught_share'], 0)} ({loud['stopped']} stops)", pct(chance["caught_share_for_loudness_stops"], 0),
+                     f"{pct(r['loudness_same_number_of_stops']['caught_share'], 0)} ({confidence['stopped']} stops)"])
+    return rows
+
+
+def limit_table(s: dict) -> list[list[str]]:
+    rows = [["Compressed streaming model", "Badly recognised, of 500", "Bad ones caught", "Good ones stopped by mistake"]]
+    for limit, r in sorted({**s["repeat_rule_other_limits"], "0.3": s["repeat_rule"][MAIN]}.items()):
+        c = r["confidence"]
+        rows.append([f'"Bad" means over {pct(float(limit), 0)} wrong', str(c["bad"]), pct(c["caught_share"], 0),
+                     pct(c["false_stop_share"], 0)])
     return rows
 
 
@@ -87,7 +112,7 @@ def rule_by_condition(s: dict) -> list[list[str]]:
 
 
 TABLES = {"errors": error_table, "compression": compression_table, "speed": speed_table, "rule": rule_table,
-          "rule-by-condition": rule_by_condition}
+          "rule-compare": compare_table, "rule-limits": limit_table, "rule-by-condition": rule_by_condition}
 
 
 def markdown(rows: list[list[str]]) -> str:
@@ -121,41 +146,53 @@ def figures(s: dict) -> dict[str, str]:
         out[f"{family}.smaller"] = pct(c["smaller_by"], 0)
         out[f"{family}.added"] = points(total["added"]).lstrip("+")
         out[f"{family}.added_interval"] = span(total["low"], total["high"])
-    c = rule["confidence"]
+        kinds = s["encoder_tables_mb"][family]
+        out |= {f"{family}.convolution_mb": f"{kinds['convolution']:.0f}", f"{family}.positions_mb": f"{kinds['positions']:.0f}"}
+    c, equal = rule["confidence"], rule["loudness_same_number_of_stops"]
     out |= {"rule.stopped": str(c["stopped"]), "rule.bad": str(c["bad"]), "rule.stopped_bad": str(c["stopped_bad"]),
             "rule.stopped_good": str(c["stopped_good"]), "rule.good": str(c["recordings"] - c["bad"]),
-            "rule.caught": pct(c["caught_share"], 0), "rule.caught_interval": span(*c["caught_interval"], 0),
-            "rule.right": pct(c["right_share"], 0), "rule.false": pct(c["false_stop_share"], 0),
-            "rule.missed": str(c["bad"] - c["stopped_bad"]), "rule.threshold": f"{c['threshold']:.2f}",
-            "rule.threshold_bad": str(rule["threshold_bad"]),
-            "rule.loudness_caught": pct(rule["loudness"]["caught_share"], 0),
-            "rule.loudness_false": pct(rule["loudness"]["false_stop_share"], 0),
-            "rule.rank": pct(c["ranking"], 0), "rule.loudness_rank": pct(rule["loudness"]["ranking"], 0),
+            "rule.caught": pct(c["caught_share"], 0),
+            "rule.missed": str(c["bad"] - c["stopped_bad"]),
             "rule.gap": f"{100 * rule['caught_more_than_loudness']['difference']:.0f}",
             "rule.gap_interval": span(rule["caught_more_than_loudness"]["low"], rule["caught_more_than_loudness"]["high"], 0),
             "rule.chance": pct(rule["random_same_share"]["caught_share"], 0),
+            "rule.equal_loudness": pct(equal["caught_share"], 0),
+            "rule.equal_gap": f"{100 * equal['confidence_caught_more']:.0f}",
+            "rule.equal_gap_interval": span(equal["low"], equal["high"], 0),
             "sentence.median": f"{first['sentence_s']['median']:.1f}",
             "zipformer.wait_range": "{p10:.1f} to {p90:.1f}".format(**first[MAIN]["waiting_for_sound_s"]),
-            "speed.load": "{:.0f} to {:.0f}%".format(*(pick(x for v in s["speed"].values() for x in v["load_by_others_pct"])
-                                                       for pick in (min, max))),
+            "speed.load": percent_range([x for v in s["speed"].values() for x in v["load_by_others_pct"]]),
             "zipformer.wait": f"{first[MAIN]['waiting_for_sound_s']['median']:.1f}",
             "run.minutes": f"{sum(s['scoring_run_minutes'][m] for m in NAMES):.0f}",
             "run.extra": f"{sum(s['scoring_run_minutes'].values()) - sum(s['scoring_run_minutes'][m] for m in NAMES):.0f}",
+            "pauses.median": f"{s['pauses_lower_level_by_db']['median']:.0f}",
+            "pauses.most": f"{s['pauses_lower_level_by_db']['most']:.0f}",
+            "sentences.all": str(s["recordings"]["in_fleurs"]),
+            "sentences.left_out": str(s["recordings"]["in_fleurs"] - s["recordings"]["drawn_from"]),
+            "download.gb": f"{s['download_gb']:.1f}",
+            "planned.worst_recording": f"{100 * s['worst_planned_recording_points']:.0f}",
             "digits": str(s["recordings"]["with_digits_or_latin"]),
             "units": f"{s['recordings']['test_units']:,}"}
     for name, noise in s["noise"].items():
-        out[f"band.{name}"] = f"{noise['voice_band_snr_db']:+.0f}"
+        out[f"band.{name}"] = f"{noise['voice_band_snr_db']:.0f}"
     for model, extra in s["extra_outside_the_sentence"].items():
-        for condition, number in extra.items():
-            out[f"extra.{model}.{condition}"] = str(number)
+        for condition, cell in extra.items():
+            out[f"extra.{model}.{condition}"] = str(cell["characters"])
+            out[f"extra.{model}.{condition}.recordings"] = str(cell["recordings"])
+            out[f"extra.{model}.{condition}.most"] = str(cell["most_in_one"])
+    for condition, cell in s["silence_cut"].items():
+        out |= {f"cut.{condition}.extra": f"{cell['extra_whole']} to {cell['extra_cut']}",
+                f"cut.{condition}.cer": f"{pct(cell['cer_whole'])} to {pct(cell['cer_cut'])}",
+                f"cut.{condition}.gap": f"{points(cell['added'])} points, {span(cell['low'], cell['high'])}"}
+    for condition, wait in s["waiting_for_sound"].items():
+        out[f"wait.{condition}"] = f"{wait['median']:.1f}"
+        out[f"wait.{condition}.slow"] = f"{wait['p90']:.1f}"
+        out[f"wait.{condition}.early"] = str(wait["written_before_the_voice"])
+    for model, again in s["rerun"].items():
+        out[f"rerun.{model}"] = f"{again['same_text']} of {again['compared']}"
     for name, cells in s["gaps"].items():
         for condition, gap in cells.items():
             out[f"{name}.{condition}"] = f"{100 * gap['points']:.1f} points, {span(gap['low'], gap['high'])}"
-    for limit, r in s["repeat_rule_other_limits"].items():
-        for key, value in (("bad", r["confidence"]["bad"]), ("caught", pct(r["confidence"]["caught_share"], 0)),
-                           ("false", pct(r["confidence"]["false_stop_share"], 0)),
-                           ("loudness", pct(r["loudness"]["caught_share"], 0))):
-            out[f"limit{limit}.{key}"] = str(value)
     for condition, cell in s["whisper_as_planned"].items():
         out[f"planned.{condition}"] = pct(cell["cer"])
         out[f"planned.{condition}.over"] = str(cell["more_wrong_than_right"])

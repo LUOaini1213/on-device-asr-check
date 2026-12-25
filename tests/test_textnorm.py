@@ -41,6 +41,7 @@ def test_traditional_characters_punctuation_and_spaces_do_not_count():
     assert normalise("這些 理論，表明！") == normalise("这些理论表明")
     assert normalise("緊接著，牠跑了") == normalise("紧接着它跑了")
     assert "".join(normalise("著名的名著")) == "著名的名著"
+    assert normalise("三英吋") == normalise("三英寸") and normalise("妳好") == normalise("你好")
 
 
 def test_a_latin_word_is_one_unit_and_case_or_accents_do_not_count():

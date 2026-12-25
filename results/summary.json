@@ -3,6 +3,8 @@
   "test": 100,
   "test_s": 1171.54,
   "threshold": 30,
+  "in_fleurs": 349,
+  "drawn_from": 299,
   "test_units": 3588,
   "with_digits_or_latin": 21
  },
@@ -24,6 +26,11 @@
    "voice_band_snr_db": 2.35
   }
  },
+ "pauses_lower_level_by_db": {
+  "median": 2.785,
+  "most": 4.62
+ },
+ "download_gb": 2.4983,
  "error_rates": {
   "zipformer-fp32": {
    "quiet": {
@@ -295,17 +302,17 @@
   },
   "whisper-small-int8": {
    "quiet": {
-    "cer": 0.0822,
-    "low": 0.0684,
-    "high": 0.0966,
-    "errors": 295,
+    "cer": 0.0819,
+    "low": 0.0682,
+    "high": 0.0963,
+    "errors": 294,
     "units": 3588,
     "more_wrong_than_right": 0,
-    "wrong": 248,
+    "wrong": 247,
     "missing": 15,
     "extra": 32,
     "cer_without_digits_or_latin": 0.0757,
-    "cer_chinese_only": 0.0819
+    "cer_chinese_only": 0.0816
    },
    "street_mild": {
     "cer": 0.1143,
@@ -347,17 +354,17 @@
     "cer_chinese_only": 0.1171
    },
    "metro_strong": {
-    "cer": 0.3364,
-    "low": 0.2755,
-    "high": 0.4147,
-    "errors": 1207,
+    "cer": 0.3361,
+    "low": 0.2753,
+    "high": 0.4144,
+    "errors": 1206,
     "units": 3588,
     "more_wrong_than_right": 1,
-    "wrong": 766,
+    "wrong": 765,
     "missing": 307,
     "extra": 134,
     "cer_without_digits_or_latin": 0.2787,
-    "cer_chinese_only": 0.3373
+    "cer_chinese_only": 0.3371
    }
   }
  },
@@ -465,9 +472,9 @@
   },
   "whisper_minus_streaming": {
    "quiet": {
-    "points": 0.0164,
-    "low": 0.0051,
-    "high": 0.0283
+    "points": 0.0162,
+    "low": 0.0049,
+    "high": 0.0278
    },
    "street_mild": {
     "points": 0.022,
@@ -485,8 +492,8 @@
     "high": 0.0387
    },
    "metro_strong": {
-    "points": 0.0627,
-    "low": 0.0194,
+    "points": 0.0624,
+    "low": 0.0191,
     "high": 0.1259
    }
   }
@@ -578,69 +585,203 @@
   "conformer-int8": 142.6868,
   "whisper-small-int8": 483.5469
  },
+ "encoder_tables_mb": {
+  "zipformer": {
+   "eight_bit": 49.4314,
+   "convolution": 54.8695,
+   "positions": 76.7924,
+   "other": 0.4512
+  },
+  "conformer": {
+   "eight_bit": 67.5719,
+   "convolution": 38.7719,
+   "positions": 20.478,
+   "other": 0.4447
+  }
+ },
  "extra_outside_the_sentence": {
   "zipformer-fp32": {
-   "quiet": 0,
-   "street_mild": 1,
-   "street_strong": 2,
-   "metro_mild": 5,
-   "metro_strong": 8
+   "quiet": {
+    "characters": 0,
+    "recordings": 0,
+    "most_in_one": 0
+   },
+   "street_mild": {
+    "characters": 1,
+    "recordings": 1,
+    "most_in_one": 1
+   },
+   "street_strong": {
+    "characters": 2,
+    "recordings": 1,
+    "most_in_one": 2
+   },
+   "metro_mild": {
+    "characters": 5,
+    "recordings": 2,
+    "most_in_one": 4
+   },
+   "metro_strong": {
+    "characters": 8,
+    "recordings": 3,
+    "most_in_one": 6
+   }
   },
   "zipformer-int8": {
-   "quiet": 0,
-   "street_mild": 1,
-   "street_strong": 3,
-   "metro_mild": 9,
-   "metro_strong": 2
+   "quiet": {
+    "characters": 0,
+    "recordings": 0,
+    "most_in_one": 0
+   },
+   "street_mild": {
+    "characters": 1,
+    "recordings": 1,
+    "most_in_one": 1
+   },
+   "street_strong": {
+    "characters": 3,
+    "recordings": 2,
+    "most_in_one": 2
+   },
+   "metro_mild": {
+    "characters": 9,
+    "recordings": 3,
+    "most_in_one": 5
+   },
+   "metro_strong": {
+    "characters": 2,
+    "recordings": 2,
+    "most_in_one": 1
+   }
   },
   "conformer-fp32": {
-   "quiet": 5,
-   "street_mild": 4,
-   "street_strong": 15,
-   "metro_mild": 73,
-   "metro_strong": 142
+   "quiet": {
+    "characters": 5,
+    "recordings": 3,
+    "most_in_one": 2
+   },
+   "street_mild": {
+    "characters": 4,
+    "recordings": 4,
+    "most_in_one": 1
+   },
+   "street_strong": {
+    "characters": 15,
+    "recordings": 11,
+    "most_in_one": 3
+   },
+   "metro_mild": {
+    "characters": 73,
+    "recordings": 25,
+    "most_in_one": 12
+   },
+   "metro_strong": {
+    "characters": 142,
+    "recordings": 37,
+    "most_in_one": 14
+   }
   },
   "conformer-int8": {
-   "quiet": 5,
-   "street_mild": 4,
-   "street_strong": 11,
-   "metro_mild": 79,
-   "metro_strong": 166
+   "quiet": {
+    "characters": 5,
+    "recordings": 3,
+    "most_in_one": 2
+   },
+   "street_mild": {
+    "characters": 4,
+    "recordings": 4,
+    "most_in_one": 1
+   },
+   "street_strong": {
+    "characters": 11,
+    "recordings": 9,
+    "most_in_one": 2
+   },
+   "metro_mild": {
+    "characters": 79,
+    "recordings": 27,
+    "most_in_one": 12
+   },
+   "metro_strong": {
+    "characters": 166,
+    "recordings": 41,
+    "most_in_one": 15
+   }
   },
   "whisper-small-int8": {
-   "quiet": 1,
-   "street_mild": 2,
-   "street_strong": 48,
-   "metro_mild": 1,
-   "metro_strong": 66
+   "quiet": {
+    "characters": 1,
+    "recordings": 1,
+    "most_in_one": 1
+   },
+   "street_mild": {
+    "characters": 2,
+    "recordings": 2,
+    "most_in_one": 1
+   },
+   "street_strong": {
+    "characters": 48,
+    "recordings": 11,
+    "most_in_one": 37
+   },
+   "metro_mild": {
+    "characters": 1,
+    "recordings": 1,
+    "most_in_one": 1
+   },
+   "metro_strong": {
+    "characters": 66,
+    "recordings": 8,
+    "most_in_one": 56
+   }
+  }
+ },
+ "silence_cut": {
+  "quiet": {
+   "cer_whole": 0.056,
+   "cer_cut": 0.0563,
+   "added": 0.0003,
+   "low": -0.0035,
+   "high": 0.0038,
+   "extra_whole": 5,
+   "extra_cut": 1
+  },
+  "metro_strong": {
+   "cer_whole": 0.2436,
+   "cer_cut": 0.1878,
+   "added": -0.0557,
+   "low": -0.0747,
+   "high": -0.0389,
+   "extra_whole": 166,
+   "extra_cut": 9
   }
  },
  "whisper_as_planned": {
   "quiet": {
-   "cer": 0.1558,
-   "low": 0.0756,
-   "high": 0.3086,
-   "errors": 559,
+   "cer": 0.1555,
+   "low": 0.0755,
+   "high": 0.3081,
+   "errors": 558,
    "units": 3588,
    "more_wrong_than_right": 1,
-   "wrong": 279,
+   "wrong": 278,
    "missing": 17,
    "extra": 263,
    "cer_without_digits_or_latin": 0.1711,
-   "cer_chinese_only": 0.1557
+   "cer_chinese_only": 0.1554
   },
   "street_mild": {
-   "cer": 0.1288,
-   "low": 0.1082,
-   "high": 0.1502,
-   "errors": 462,
+   "cer": 0.1279,
+   "low": 0.1078,
+   "high": 0.1484,
+   "errors": 459,
    "units": 3588,
    "more_wrong_than_right": 0,
-   "wrong": 380,
+   "wrong": 377,
    "missing": 41,
    "extra": 41,
    "cer_without_digits_or_latin": 0.1158,
-   "cer_chinese_only": 0.1286
+   "cer_chinese_only": 0.1277
   },
   "street_strong": {
    "cer": 0.3941,
@@ -682,6 +823,7 @@
    "cer_chinese_only": 0.5442
   }
  },
+ "worst_planned_recording_points": 0.0697,
  "repeat_rule": {
   "zipformer-fp32": {
    "bad_means_cer_over": 0.3,
@@ -741,12 +883,26 @@
     "stopped": 87,
     "caught_share": 0.174,
     "right_share": 0.168,
-    "false_stop_share": 0.174
+    "false_stop_share": 0.174,
+    "caught_share_for_loudness_stops": 0.092
    },
    "caught_more_than_loudness": {
     "difference": 0.5476,
     "low": 0.4017,
     "high": 0.6941
+   },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 84,
+    "stopped": 87,
+    "stopped_bad": 37,
+    "stopped_good": 50,
+    "caught_share": 0.4405,
+    "right_share": 0.4253,
+    "false_stop_share": 0.1202,
+    "confidence_caught_more": 0.2857,
+    "low": 0.1458,
+    "high": 0.4321
    },
    "mean_clip_cer": {
     "all": 0.1541,
@@ -863,12 +1019,26 @@
     "stopped": 83,
     "caught_share": 0.166,
     "right_share": 0.168,
-    "false_stop_share": 0.166
+    "false_stop_share": 0.166,
+    "caught_share_for_loudness_stops": 0.092
    },
    "caught_more_than_loudness": {
     "difference": 0.5952,
     "low": 0.4535,
     "high": 0.7234
+   },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 84,
+    "stopped": 83,
+    "stopped_bad": 37,
+    "stopped_good": 46,
+    "caught_share": 0.4405,
+    "right_share": 0.4458,
+    "false_stop_share": 0.1106,
+    "confidence_caught_more": 0.3214,
+    "low": 0.1892,
+    "high": 0.4522
    },
    "mean_clip_cer": {
     "all": 0.154,
@@ -985,12 +1155,26 @@
     "stopped": 71,
     "caught_share": 0.142,
     "right_share": 0.122,
-    "false_stop_share": 0.142
+    "false_stop_share": 0.142,
+    "caught_share_for_loudness_stops": 0.092
    },
    "caught_more_than_loudness": {
     "difference": 0.623,
     "low": 0.4657,
     "high": 0.7679
+   },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 61,
+    "stopped": 71,
+    "stopped_bad": 20,
+    "stopped_good": 51,
+    "caught_share": 0.3279,
+    "right_share": 0.2817,
+    "false_stop_share": 0.1162,
+    "confidence_caught_more": 0.4754,
+    "low": 0.3286,
+    "high": 0.6182
    },
    "mean_clip_cer": {
     "all": 0.1295,
@@ -1107,12 +1291,26 @@
     "stopped": 80,
     "caught_share": 0.16,
     "right_share": 0.124,
-    "false_stop_share": 0.16
+    "false_stop_share": 0.16,
+    "caught_share_for_loudness_stops": 0.092
    },
    "caught_more_than_loudness": {
     "difference": 0.6935,
     "low": 0.5593,
     "high": 0.8182
+   },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 62,
+    "stopped": 80,
+    "stopped_bad": 20,
+    "stopped_good": 60,
+    "caught_share": 0.3226,
+    "right_share": 0.25,
+    "false_stop_share": 0.137,
+    "confidence_caught_more": 0.5161,
+    "low": 0.3913,
+    "high": 0.638
    },
    "mean_clip_cer": {
     "all": 0.1333,
@@ -1229,16 +1427,30 @@
     "stopped": 111,
     "caught_share": 0.222,
     "right_share": 0.194,
-    "false_stop_share": 0.222
+    "false_stop_share": 0.222,
+    "caught_share_for_loudness_stops": 0.092
    },
    "caught_more_than_loudness": {
     "difference": 0.6289,
     "low": 0.4999,
     "high": 0.75
    },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 97,
+    "stopped": 111,
+    "stopped_bad": 53,
+    "stopped_good": 58,
+    "caught_share": 0.5464,
+    "right_share": 0.4775,
+    "false_stop_share": 0.1439,
+    "confidence_caught_more": 0.2887,
+    "low": 0.17,
+    "high": 0.4066
+   },
    "mean_clip_cer": {
-    "all": 0.1939,
-    "let_through": 0.1165
+    "all": 0.1938,
+    "let_through": 0.1164
    },
    "by_condition": {
     "quiet": {
@@ -1353,12 +1565,26 @@
     "stopped": 142,
     "caught_share": 0.284,
     "right_share": 0.294,
-    "false_stop_share": 0.284
+    "false_stop_share": 0.284,
+    "caught_share_for_loudness_stops": 0.092
    },
    "caught_more_than_loudness": {
     "difference": 0.6395,
     "low": 0.5473,
     "high": 0.7391
+   },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 147,
+    "stopped": 142,
+    "stopped_bad": 79,
+    "stopped_good": 63,
+    "caught_share": 0.5374,
+    "right_share": 0.5563,
+    "false_stop_share": 0.1785,
+    "confidence_caught_more": 0.2313,
+    "low": 0.1484,
+    "high": 0.3179
    },
    "mean_clip_cer": {
     "all": 0.154,
@@ -1475,12 +1701,26 @@
     "stopped": 54,
     "caught_share": 0.108,
     "right_share": 0.048,
-    "false_stop_share": 0.108
+    "false_stop_share": 0.108,
+    "caught_share_for_loudness_stops": 0.08
    },
    "caught_more_than_loudness": {
     "difference": 0.6667,
     "low": 0.381,
     "high": 0.9048
+   },
+   "loudness_same_number_of_stops": {
+    "recordings": 500,
+    "bad": 24,
+    "stopped": 54,
+    "stopped_bad": 7,
+    "stopped_good": 47,
+    "caught_share": 0.2917,
+    "right_share": 0.1296,
+    "false_stop_share": 0.0987,
+    "confidence_caught_more": 0.5417,
+    "low": 0.2609,
+    "high": 0.7917
    },
    "mean_clip_cer": {
     "all": 0.154,
@@ -1599,6 +1839,38 @@
    "text_complete_after_end_s": 3.2785
   }
  },
+ "waiting_for_sound": {
+  "quiet": {
+   "median": 0.6,
+   "p10": 0.338,
+   "p90": 0.924,
+   "written_before_the_voice": 0
+  },
+  "street_mild": {
+   "median": 0.62,
+   "p10": 0.34,
+   "p90": 1.0,
+   "written_before_the_voice": 0
+  },
+  "street_strong": {
+   "median": 0.64,
+   "p10": 0.38,
+   "p90": 1.188,
+   "written_before_the_voice": 0
+  },
+  "metro_mild": {
+   "median": 0.62,
+   "p10": 0.318,
+   "p90": 1.0,
+   "written_before_the_voice": 3
+  },
+  "metro_strong": {
+   "median": 0.66,
+   "p10": 0.3,
+   "p90": 1.262,
+   "written_before_the_voice": 3
+  }
+ },
  "speed": {
   "zipformer-fp32": {
    "passes": [
@@ -1683,5 +1955,19 @@
   "conformer-int8": 10.1656,
   "whisper-small-int8": 66.8261,
   "whisper-small-int8-greedy": 45.6199
+ },
+ "rerun": {
+  "conformer-int8": {
+   "compared": 62,
+   "of": 650,
+   "same_text": 62,
+   "largest_confidence_difference": 0.0
+  },
+  "zipformer-int8": {
+   "compared": 3,
+   "of": 650,
+   "same_text": 3,
+   "largest_confidence_difference": 0.0
+  }
  }
 }

@@ -13,7 +13,7 @@ DIGITS = "零一二三四五六七八九"
 # Two characters for one spoken number: "两" and "二" for 2, "〇" for 0, "幺" for 1.
 FOLD = str.maketrans({"〇": "零", "两": "二", "幺": "一"})
 # Traditional forms that OpenCC leaves alone: 緊接著 is 紧接着, but 著名 stays.
-LEFT_OVER = str.maketrans({"牠": "它", "妳": "你"})
+LEFT_OVER = str.maketrans({"牠": "它", "妳": "你", "吋": "寸"})
 ZHE = re.compile("(?<![名显原巨编专论土遗合])著(?![名作称者书述])")
 
 

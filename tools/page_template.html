@@ -62,9 +62,10 @@ a{color:inherit;text-underline-offset:3px}
 <body>
 <main>
 <h1>Does Mandarin speech recognition on the device still hear well in the street and on the metro?</h1>
-<p>Five versions of speech models that run on the device itself, on 100 real recordings of people reading Mandarin sentences. The compressed
-streaming model gets <!-- =zipformer-int8.quiet --><!-- / --> of the characters wrong as recorded and <!-- =zipformer-int8.street_strong --><!-- / --> in strong street noise.</p>
-<p>The noise was added by calculation. This is not a test of people talking in a real street.</p>
+<p>Five versions of speech models that run on the device itself, on 100 real recordings of people reading Mandarin sentences aloud. The compressed
+streaming model gets <!-- =zipformer-int8.quiet --><!-- / --> of the characters wrong as recorded and <!-- =zipformer-int8.street_strong --><!-- / --> in strong street noise. The compressed
+Conformer is smaller and made fewer errors in four of the five conditions, but it shows nothing until the sentence ends.</p>
+<p>The noise was mixed in by computer. This is not a test of people talking in a real street.</p>
 
 <section class="bench" aria-label="Listen and compare">
 <h2>Listen, then read what each model wrote</h2>
@@ -79,8 +80,9 @@ streaming model gets <!-- =zipformer-int8.quiet --><!-- / --> of the characters 
 </section>
 
 <h2>Mild noise costs little, strong noise costs a lot</h2>
-<p>Share of wrong characters, compressed versions, 100 sentences each. The thin bars show the 95% interval. "Mild" is speech 5 dB louder than
-the noise, "strong" is noise 5 dB louder than the speech.</p>
+<p>Share of wrong characters, compressed versions, 100 sentences each. The thin bars show the 95% interval: the range the figure would mostly
+stay in with other, similar sentences. "Mild" is +5 dB (decibel): the voice has about three times the power of the noise. "Strong" is -5 dB: the noise
+has three times the power of the voice.</p>
 <div class="names"><span style="--dot:var(--whisper)">Whisper small</span><span style="--dot:var(--zipformer)">Zipformer, streaming</span><span style="--dot:var(--conformer)">Conformer</span></div>
 <div class="charts"><!--CHART--></div>
 <details><summary>All 25 results as a table</summary>
@@ -89,7 +91,7 @@ the noise, "strong" is noise 5 dB louder than the speech.</p>
 </details>
 
 <h2>The streaming model writes while you talk</h2>
-<p>Time from the start of the voice to the first character on the screen, on a laptop processor. The median sentence lasts <!-- =sentence.median --><!-- / --> s.</p>
+<p>Time from the start of the voice to the first character on the screen, on a laptop processor, without added noise. The median sentence lasts <!-- =sentence.median --><!-- / --> s.</p>
 <div class="wait">
 <div>Streaming Zipformer: <!-- =zipformer-int8.first --><!-- / --> s, most of it waiting for enough sound<span class="track" aria-hidden="true"><i style="width:<!-- =zipformer-int8.bar --><!-- / -->;--dot:var(--zipformer)"></i></span></div>
 <div>Conformer: <!-- =conformer-int8.first --><!-- / --> s, after the whole sentence<span class="track" aria-hidden="true"><i style="width:<!-- =conformer-int8.bar --><!-- / -->;--dot:var(--conformer)"></i></span></div>
@@ -104,7 +106,7 @@ provisional: other programs were using the processor.</p>
 </details>
 
 <h2>Compression makes the files smaller and costs next to nothing</h2>
-<p>Only the large multiplication tables become 8-bit numbers, so the files shrink by <!-- =zipformer.smaller --><!-- / --> and <!-- =conformer.smaller --><!-- / -->. The
+<p>Only the large multiplication tables become 8-bit numbers, so the files shrink by <!-- =zipformer.smaller --><!-- / --> and <!-- =conformer.smaller --><!-- / -->, not by three quarters. The
 error rate of the streaming model moves by <!-- =zipformer.added --><!-- / --> points, too little to tell from chance. The Conformer makes <!-- =conformer.added --><!-- / --> points more errors.</p>
 <!-- compression -->
 <!-- /compression -->
@@ -112,9 +114,14 @@ error rate of the streaming model moves by <!-- =zipformer.added --><!-- / --> p
 <h2>"Please say it again"</h2>
 <p>The device asks again when the model is unsure of what it wrote. The threshold was set on 30 other recordings. On the 500 test recordings the
 compressed streaming model got <!-- =rule.bad --><!-- / --> badly wrong (more than 30% of the characters). The rule stopped <!-- =rule.stopped_bad --><!-- / --> of them, and
-<!-- =rule.stopped_good --><!-- / --> good ones by mistake. Measuring only how far the voice stands above the noise caught <!-- =rule.loudness_caught --><!-- / --> of the bad ones.</p>
+<!-- =rule.stopped_good --><!-- / --> good ones by mistake.</p>
 <!-- rule -->
 <!-- /rule -->
+<p>Two simple rules to compare with: stop when the voice does not stand far enough above the noise, or stop at random. With its own threshold the
+loudness rule stops fewer recordings, so the last column lets it stop as many as the confidence rule. It then catches <!-- =rule.equal_loudness --><!-- / --> of the bad
+ones, against <!-- =rule.caught --><!-- / --> for confidence.</p>
+<!-- rule-compare -->
+<!-- /rule-compare -->
 
 <h2>What this does not show</h2>
 <ul>
@@ -126,17 +133,18 @@ compressed streaming model got <!-- =rule.bad --><!-- / --> badly wrong (more th
 <h2>中文摘要</h2>
 <p lang="zh">比较三种普通话语音识别模型在本机上的表现：100 条真人朗读，叠加街道和地铁噪声。压缩后的流式模型错字率在不加噪声时为 <!-- =zipformer-int8.quiet --><!-- / -->，
 街道强噪声下为 <!-- =zipformer-int8.street_strong --><!-- / -->；开口后约 <!-- =zipformer-int8.first --><!-- / --> 秒出第一个字。「听不准就请重说」的规则拦下了 <!-- =rule.bad --><!-- / --> 条严重听错里的
-<!-- =rule.stopped_bad --><!-- / --> 条。噪声是计算叠加的，不等于真实街头的效果。</p>
+<!-- =rule.stopped_bad --><!-- / --> 条。压缩版 Conformer 文件更小，五种条件里有四种错得更少，但要等整句说完才出字。
+噪声是用电脑混入的，不等于真实街头的效果。</p>
 
 <footer>
 <h2>Sources</h2>
 <p>Speech: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS, Mandarin</a>, Conneau et al., Google, 2022,
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Noise: <a href="https://zenodo.org/records/1227121">DEMAND</a>, STRAFFIC and TMETRO,
-Thiemann, Ito and Vincent, 2013, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: noise added by calculation, stored as MP3. The sound files
-are passed on under the same licence.</p>
+Thiemann, Ito and Vincent, 2013, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: noise mixed in by computer, stored as MP3. The sentences are
+unchanged; the coloured texts are written out for comparing. Sound files and sentences are passed on under the same licence.</p>
 <p>Models: <a href="https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20">Zipformer</a> and
 <a href="https://huggingface.co/csukuangfj/sherpa-onnx-conformer-zh-stateless2-2023-05-23">Conformer</a> (Apache 2.0),
-<a href="https://huggingface.co/Systran/faster-whisper-small">Whisper small</a> (MIT). Page and code: Wenjie Luo, MIT licence.</p>
+<a href="https://huggingface.co/Systran/faster-whisper-small">Whisper small</a> (MIT). Page text and code: Wenjie Luo, MIT licence.</p>
 </footer>
 </main>
 <div id="tip" role="status"></div>

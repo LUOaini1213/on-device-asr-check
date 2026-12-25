@@ -37,6 +37,20 @@ def test_compression_cost_has_the_right_sign(fresh):
     assert report.points(total["added"]) + " points" in row[2]
 
 
+def test_equal_stops_compares_like_with_like(fresh):
+    for r in fresh["repeat_rule"].values():
+        equal = r["loudness_same_number_of_stops"]
+        assert equal["stopped"] == r["confidence"]["stopped"]
+        assert r["random_same_share"]["caught_share_for_loudness_stops"] == pytest.approx(r["loudness"]["stopped"] / 500)
+
+
+def test_table_kinds_add_up_to_the_compressed_encoder(fresh):
+    files = json.loads(summary.SOUND.read_text(encoding="utf-8"))["model_files"]
+    for family, kinds in fresh["encoder_tables_mb"].items():
+        encoder = next(size for name, size in files[f"{family}-int8"].items() if name.startswith("encoder")) / 1e6
+        assert 0.98 * encoder < sum(kinds.values()) < encoder
+
+
 def test_ten_pairs_are_current():
     clips, outputs = summary.load()
     assert (ROOT / "results" / "ten_pairs.md").read_text(encoding="utf-8") == summary.ten_pairs(clips, outputs)
@@ -58,3 +72,15 @@ def test_statements_in_the_text_still_hold(fresh):
     assert gap["quiet"]["low"] > 0 and gap["street_strong"]["low"] > 0 and gap["street_mild"]["low"] > 0
     assert gap["metro_strong"]["low"] < 0 and gap["metro_mild"]["low"] < 0  # "may be chance"
     assert all(r["caught_more_than_loudness"]["low"] > 0 for r in fresh["repeat_rule"].values())
+    # "also when both stop the same number"
+    assert all(r["loudness_same_number_of_stops"]["low"] > 0 for r in fresh["repeat_rule"].values())
+    assert all(r["loudness"]["stopped"] < r["confidence"]["stopped"] for r in fresh["repeat_rule"].values())  # "stops fewer"
+    cut = fresh["silence_cut"]
+    assert cut["metro_strong"]["high"] < 0 and cut["metro_strong"]["extra_cut"] < 0.2 * cut["metro_strong"]["extra_whole"]
+    assert cut["quiet"]["low"] < 0 < cut["quiet"]["high"]  # "changed little"
+    made_up = fresh["extra_outside_the_sentence"]["whisper-small-int8"]["metro_strong"]
+    assert made_up["most_in_one"] > 0.5 * made_up["characters"]
+    streaming, whole = (fresh["error_rates"][m] for m in small[:2])
+    assert [c for c in summary.CONDITIONS if whole[c]["cer"] > streaming[c]["cer"]] == ["metro_mild"]  # "four of the five"
+    assert fresh["model_mb"]["conformer-int8"] < fresh["model_mb"]["zipformer-int8"]
+    assert fresh["speed"]["conformer-int8"]["median"] < 0.6 * fresh["speed"]["zipformer-int8"]["median"]  # "about half"

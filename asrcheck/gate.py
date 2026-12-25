@@ -42,6 +42,13 @@ def ranking(score: np.ndarray, bad: np.ndarray) -> float:
     return float(((low[:, None] < high).sum() + 0.5 * (low[:, None] == high).sum()) / (len(low) * len(high)))
 
 
+def lowest(score: np.ndarray, number: int) -> np.ndarray:
+    """Stop exactly `number` recordings, those with the lowest score. On a tie the earlier one is stopped."""
+    stopped = np.zeros(len(score), bool)
+    stopped[np.argsort(score, kind="stable")[:number]] = True
+    return stopped
+
+
 def share_interval(flag: np.ndarray, base: np.ndarray, groups: np.ndarray, draws: np.ndarray) -> tuple[float, float]:
     """95% interval of sum(flag and base) / sum(base), drawing whole clips with all their conditions."""
     flag, base, groups = np.asarray(flag, bool), np.asarray(base, bool), np.asarray(groups)

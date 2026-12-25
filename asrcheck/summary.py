@@ -12,7 +12,7 @@ import sys
 import numpy as np
 
 from asrcheck import gate
-from asrcheck.engines import ALL, MODELS, PLANNED_WHISPER
+from asrcheck.engines import ALL, MODELS, PLANNED_WHISPER, WHISPER_FILE
 from asrcheck.mixing import CONDITIONS, LEVELS
 from asrcheck.recognise import rows_of
 from asrcheck.sampling import CLIPS, ROOT
@@ -23,6 +23,9 @@ ROUNDS, SEED = 5000, 20261227
 MAIN = "zipformer-int8"
 RESULTS = ROOT / "results"
 SOUND = RESULTS / "sound.json"
+CUT, CUT_CONDITIONS = "conformer-int8-silence-cut", ("quiet", "metro_strong")
+RERUN = RESULTS / "rerun.json"
+EARLY = 0.2  # seconds; text this much before the found start of the voice cannot come from the voice
 FAMILIES = ("zipformer", "conformer")
 
 
@@ -89,8 +92,31 @@ def extra_outside(ref: list[str], hyp: list[str]) -> int:
 def extra_words(clips: list[dict], outputs: dict) -> dict:
     """Added after scoring, to explain the many extra characters in the metro noise."""
     refs = {c["clip"]: normalise(c["reference"]) for c in clips}
-    return {m: {cond: sum(extra_outside(ref, normalise(outputs[m][cond, clip]["text"])) for clip, ref in refs.items())
-                for cond in CONDITIONS} for m in MODELS}
+    out = {}
+    for model in MODELS:
+        for condition in CONDITIONS:
+            extra = [extra_outside(ref, normalise(outputs[model][condition, clip]["text"])) for clip, ref in refs.items()]
+            out.setdefault(model, {})[condition] = {
+                "characters": sum(extra), "recordings": sum(e > 0 for e in extra), "most_in_one": max(extra)}
+    return out
+
+
+def silence_cut(clips: list[dict], outputs: dict, draws: np.ndarray) -> dict:
+    """The compressed Conformer with the silence around the voice cut away (scripts/silence_cut.py)."""
+    texts = {(r["condition"], r["clip"]): r["text"] for r in rows_of(CUT)}
+    refs = {c["clip"]: normalise(c["reference"]) for c in clips}
+    units, out = [len(ref) for ref in refs.values()], {}
+    for condition in CUT_CONDITIONS:
+        cut = {clip: normalise(texts[condition, clip]) for clip in refs}
+        whole = {clip: normalise(outputs["conformer-int8"][condition, clip]["text"]) for clip in refs}
+        errors = {name: np.array([count(ref, hyps[clip])["errors"] for clip, ref in refs.items()])
+                  for name, hyps in (("cut", cut), ("whole", whole))}
+        gap, low, high = paired_difference(errors["cut"], errors["whole"], units, draws)
+        out[condition] = {"cer_whole": cer(errors["whole"], units), "cer_cut": cer(errors["cut"], units),
+                          "added": gap, "low": low, "high": high,
+                          "extra_whole": sum(extra_outside(ref, whole[clip]) for clip, ref in refs.items()),
+                          "extra_cut": sum(extra_outside(ref, cut[clip]) for clip, ref in refs.items())}
+    return out
 
 
 def gaps(scores: dict, draws: np.ndarray) -> dict:
@@ -148,10 +174,17 @@ def repeat_rule(test: dict, threshold: dict, draws: np.ndarray, limit: float = g
                      "right_interval": gate.share_interval(bad, stops[name], test["groups"], draws)}
     share = out["confidence"]["stopped"] / len(bad)
     out["random_same_share"] = {"stopped": out["confidence"]["stopped"], "caught_share": share,
-                                "right_share": float(bad.mean()), "false_stop_share": share}
+                                "right_share": float(bad.mean()), "false_stop_share": share,
+                                "caught_share_for_loudness_stops": out["loudness"]["stopped"] / len(bad)}
     low, high = gate.share_difference_interval(stops["confidence"], stops["loudness"], bad, test["groups"], draws)
     out["caught_more_than_loudness"] = {
         "difference": out["confidence"]["caught_share"] - out["loudness"]["caught_share"], "low": low, "high": high}
+    # The two thresholds stop different numbers of recordings. Here loudness stops as many as confidence does.
+    equal = gate.lowest(test["loudness"], out["confidence"]["stopped"])
+    low, high = gate.share_difference_interval(stops["confidence"], equal, bad, test["groups"], draws)
+    out["loudness_same_number_of_stops"] = {
+        **gate.outcome(equal, bad), "confidence_caught_more": out["confidence"]["caught_share"] - float(equal[bad].mean()),
+        "low": low, "high": high}
     before, after = float(test["rate"].mean()), float(test["rate"][~stops["confidence"]].mean())
     out["mean_clip_cer"] = {"all": before, "let_through": after}
     out["by_condition"] = {c: gate.outcome(stops["confidence"][test["condition"] == c], bad[test["condition"] == c])
@@ -185,6 +218,17 @@ def first_text(clips: list[dict], outputs: dict, sound: dict, speed: dict) -> di
     return out
 
 
+def waiting_in_noise(clips: list[dict], outputs: dict, sound: dict) -> dict:
+    """How long the main model waits for sound in each condition; below zero it wrote before the voice started."""
+    start = np.array([sound["voice_start_s"][c["clip"]] for c in clips])
+    out = {}
+    for condition in CONDITIONS:
+        first = [outputs[MAIN][condition, c["clip"]]["first_heard_s"] for c in clips]
+        assert None not in first, f"{condition}: a recording without any text needs a rule of its own"
+        out[condition] = {**spread(np.array(first) - start), "written_before_the_voice": int((np.array(first) < start - EARLY).sum())}
+    return out
+
+
 def spread(values: np.ndarray) -> dict:
     low, middle, high = np.percentile(values, [10, 50, 90])
     return {"median": float(middle), "p10": float(low), "p90": float(high)}
@@ -212,25 +256,33 @@ def build() -> dict:
     sizes = {m: sound["model_bytes"][m] / 1e6 for m in MODELS}
     rules = {m: repeat_rule(flat(scores, m, sound, test), flat(scores_t, m, sound, held), draws) for m in MODELS}
     main_test, main_held = flat(scores, MAIN, sound, test), flat(scores_t, MAIN, sound, held)
+    pauses = np.array([sound["pauses_lower_level_by_db"][c["clip"]] for c in test])
+    stuck = planned[PLANNED_WHISPER]["quiet"]
+    fetched = json.loads((ROOT / "scripts" / "downloads.json").read_text(encoding="utf-8"))
     return rounded({
-        "recordings": {"test": len(test), "test_s": sum(c["seconds"] for c in test), "threshold": len(held),
+        "recordings": {"test": len(test), "test_s": sum(c["seconds"] for c in test), "threshold": len(held), **sound["test_sentences"],
                        "test_units": table[MAIN]["quiet"]["units"],
                        "with_digits_or_latin": sum(bool(re.search(r"[0-9A-Za-z¼-¾]", c["reference"])) for c in test)},
         "noise": {c: {"snr_db": LEVELS[c.split("_")[1]],
                       "voice_band_snr_db": sound["voice_band_snr_db"][c]} for c in CONDITIONS if c != "quiet"},
+        "pauses_lower_level_by_db": {"median": float(np.median(pauses)), "most": float(pauses.max())},
+        "download_gb": (sum(f["bytes"] for f in fetched) + sound["model_files"]["whisper-small-int8"][WHISPER_FILE]) / 1e9,
         "error_rates": table,
         "order": order(table, "cer"), "order_without_digits_or_latin": order(table, "cer_without_digits_or_latin"),
         "gaps": gaps(scores, draws),
         "compression": compression(scores, sizes, draws), "model_mb": sizes,
-        "extra_outside_the_sentence": extra_words(test, outputs),
-        "whisper_as_planned": error_rates(planned, test, draws)[PLANNED_WHISPER], "repeat_rule": rules,
+        "encoder_tables_mb": {f: {k: v / 1e6 for k, v in kinds.items()} for f, kinds in sound["encoder_tables_bytes"].items()},
+        "extra_outside_the_sentence": extra_words(test, outputs), "silence_cut": silence_cut(test, outputs, draws),
+        "whisper_as_planned": error_rates(planned, test, draws)[PLANNED_WHISPER],
+        "worst_planned_recording_points": float(stuck["errors"].max() / stuck["units"].sum()), "repeat_rule": rules,
         "repeat_rule_other_limits": {str(x): repeat_rule(main_test, main_held, draws, x) for x in (0.2, 0.5)},
-        "first_text": first_text(test, outputs, sound, speed),
+        "first_text": first_text(test, outputs, sound, speed), "waiting_for_sound": waiting_in_noise(test, outputs, sound),
         "speed": {m: {"passes": [p["time_per_audio_second"] for p in s["passes"]],
                       "median": float(np.median([p["time_per_audio_second"] for p in s["passes"]])),
                       "load_by_others_pct": [p["load_by_others_pct"] for p in s["passes"]],
                       "memory_added_mb": s["memory_added_mb"], "provisional": s["provisional"]} for m, s in speed.items()},
         "scoring_run_minutes": {m: sum(r["compute_s"] for r in outputs[m].values()) / 60 for m in ALL},
+        "rerun": json.loads(RERUN.read_text(encoding="utf-8")),
     })
 
 
