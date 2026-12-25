@@ -6,5 +6,46 @@
    "0.0015": 0.25142,
    "0.0005": 0.24039
   }
+ },
+ "passes_noisy": {
+  "chosen": 4,
+  "rates": {
+   "1": {
+    "quiet": 0.07908,
+    "street_mild": 0.11342,
+    "street_strong": 0.30813,
+    "metro_mild": 0.09452,
+    "metro_strong": 0.1988,
+    "wind_mild": 0.10618,
+    "wind_strong": 0.21487,
+    "aishell": 0.08055,
+    "strong": 0.2406,
+    "seven": 0.15929
+   },
+   "2": {
+    "quiet": 0.07908,
+    "street_mild": 0.11342,
+    "street_strong": 0.30655,
+    "metro_mild": 0.09641,
+    "metro_strong": 0.19943,
+    "wind_mild": 0.10555,
+    "wind_strong": 0.21613,
+    "aishell": 0.08055,
+    "strong": 0.24071,
+    "seven": 0.15951
+   },
+   "4": {
+    "quiet": 0.07782,
+    "street_mild": 0.11374,
+    "street_strong": 0.30435,
+    "metro_mild": 0.09389,
+    "metro_strong": 0.19786,
+    "wind_mild": 0.10618,
+    "wind_strong": 0.21834,
+    "aishell": 0.08191,
+    "strong": 0.24018,
+    "seven": 0.15888
+   }
+  }
  }
 }
