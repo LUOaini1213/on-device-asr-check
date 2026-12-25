@@ -135,8 +135,8 @@ sentences that contain digits or Latin letters, to show whether these rules driv
   background (95th minus 10th percentile of frame level), threshold chosen the same way on the same
   recordings; (b) stopping the same share of recordings at random.
 - The main result is the compressed streaming model, because it is the one that writes while the person talks
-  *(reason corrected: section 10, point 8)*. The rule is worth having if it catches more bad recordings than rule (a) with a 95% interval for the
-  difference above zero.
+  *(reason corrected: section 10, point 8)*. The rule is worth having if it catches more bad recordings than
+  rule (a) with a 95% interval for the difference above zero.
 
 ## 9. What would count as failure
 

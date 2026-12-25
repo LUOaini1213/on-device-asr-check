@@ -9,7 +9,7 @@ wrong without added noise and <!-- =zipformer-int8.street_strong -->25.7%<!-- / 
 - **Mild noise costs little, strong noise costs a lot.** When the voice has about three times the power of the noise,
   errors rise by a few points. When the noise has three times the power of the voice, a fifth to a third of the
   characters are wrong.
-- **Waiting for the whole sentence gave fewer errors.** The compressed Conformer is a smaller file (<!-- =conformer-int8.mb -->143<!-- / --> against
+- **The streaming model is not the one with the fewest errors.** The compressed Conformer is a smaller file (<!-- =conformer-int8.mb -->143<!-- / --> against
   <!-- =zipformer-int8.mb -->199<!-- / --> MB), needed less computing (provisional timing) and made fewer errors in four of the five conditions, but it shows nothing until the
   sentence ends. The strength of the streaming model is that text shows early.
 - **Compression cost next to nothing here.** Storing most weights as 8-bit numbers cuts the streaming model from <!-- =zipformer-fp32.mb -->357<!-- / --> to

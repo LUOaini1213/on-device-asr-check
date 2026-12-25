@@ -1,6 +1,6 @@
 {
- "changes": 23,
- "caught": 23,
+ "changes": 28,
+ "caught": 28,
  "details": [
   {
    "file": "textnorm.py",
@@ -103,6 +103,36 @@
    "broken": "conditions of one clip are treated as separate clips",
    "caught": true,
    "by": "tests/test_gate.py::test_share_interval_draws_whole_clips"
+  },
+  {
+   "file": "gate.py",
+   "broken": "the loudest recordings are stopped instead of the quietest",
+   "caught": true,
+   "by": "tests/test_gate.py::test_lowest_stops_exactly_the_number_asked_for"
+  },
+  {
+   "file": "engines.py",
+   "broken": "confidence is no longer a mean probability",
+   "caught": true,
+   "by": "tests/test_engines.py::test_confidence_is_the_geometric_mean_of_the_probabilities"
+  },
+  {
+   "file": "engines.py",
+   "broken": "an empty text can look certain",
+   "caught": true,
+   "by": "tests/test_engines.py::test_no_text_means_no_confidence[output1]"
+  },
+  {
+   "file": "sound.py",
+   "broken": "trained weights pass for position tables",
+   "caught": true,
+   "by": "tests/test_audio.py::test_a_position_table_is_told_from_trained_weights"
+  },
+  {
+   "file": "compare.py",
+   "broken": "a second run always seems to agree",
+   "caught": true,
+   "by": "tests/test_engines.py::test_a_second_run_is_held_against_the_saved_one"
   },
   {
    "file": "speed.py",
