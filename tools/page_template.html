@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin speech recognition on the device, in street and metro noise</title>
+<meta name="description" content="Listen to eight recordings with and without noise, and see what three speech models wrote.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h1M5 5v6M8 2v12M11 5v6M14 7v2' stroke='%23257de0' stroke-width='1.6' stroke-linecap='round'/></svg>">
+<style>
+:root{color-scheme:light;--surface:#fff;--page:#f4f5f6;--ink:#191919;--soft:#5c5c5c;--grid:#e4e4e4;--edge:#cfd3d6;--pick:#17324f;--pick-ink:#fff;
+--zipformer:#257de0;--conformer:#00b894;--whisper:#f47230;--bad:#b3261e;--bad-bg:#fbe9e7;--warn-bg:#fff3d6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--page:#101112;--ink:#efefef;--soft:#a6a6a6;--grid:#333;--edge:#484b4d;--pick:#cfe3f8;--pick-ink:#10233a;
+--zipformer:#338ced;--conformer:#00a888;--whisper:#e76624;--bad:#ff9d94;--bad-bg:#42201d;--warn-bg:#3d3216}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.25rem;margin:44px 0 8px}
+p,ul{max-width:68ch;margin:0 0 12px}
+section.bench{background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:16px;margin-top:22px}
+.bench h2{margin-top:0}
+fieldset{border:0;padding:0;margin:0 0 14px}
+legend{font-size:.875rem;color:var(--soft);padding:0;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;min-height:44px;min-width:44px;padding:6px 13px;border:1px solid var(--edge);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--pick);color:var(--pick-ink);border-color:var(--pick)}
+:focus-visible{outline:3px solid var(--zipformer);outline-offset:2px}
+audio{width:100%;display:block;margin:4px 0 14px}
+.said{font-size:1.1rem;margin-bottom:14px}
+.label{font-size:.875rem;color:var(--soft);display:block}
+.wrote{border-top:1px solid var(--grid);padding:12px 0 10px}
+.wrote h3{font-size:1rem;margin:0;display:flex;align-items:center;gap:8px}
+.wrote h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--dot)}
+.wrote p{font-size:1.1rem;line-height:2.3;margin:2px 0;overflow-wrap:anywhere}
+.facts{font-size:.875rem;color:var(--soft)}
+.ask{background:var(--warn-bg);color:var(--ink);border-radius:4px;padding:2px 7px}
+ruby.sub{color:var(--bad);background:var(--bad-bg);border-bottom:2px solid var(--bad)}
+ruby.sub rt{color:var(--ink);font-size:.62em}
+.del{color:var(--bad);border:1px dashed var(--bad);border-radius:3px;padding:0 2px;margin:0 1px}
+.ins{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.key{font-size:.875rem;color:var(--soft);line-height:2.2;margin:6px 0 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:12px}
+.charts svg{width:100%;height:auto;font-family:inherit}
+.mark{cursor:default}.mark:hover circle{stroke:var(--ink)}
+.names{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.875rem;margin:8px 0}
+.names span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);margin-right:6px}
+#tip{position:fixed;max-width:250px;background:var(--ink);color:var(--surface);font-size:.8125rem;line-height:1.4;padding:6px 9px;border-radius:6px;pointer-events:none;display:none;z-index:2}
+.wide{overflow-x:auto;background:var(--surface);border:1px solid var(--edge);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;font-size:.875rem;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--grid);vertical-align:top;min-width:92px}
+thead th{color:var(--soft);font-weight:500}tbody th{font-weight:600;min-width:120px}tbody tr:last-child>*{border-bottom:0}
+.wait{background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:14px 16px}
+.wait div{margin:0 0 12px}.wait div:last-child{margin:0}
+.track{display:block;height:16px;background:var(--grid);border-radius:4px;margin-top:4px}
+.track i{display:block;height:100%;border-radius:4px;background:var(--dot);min-width:4px}
+footer{font-size:.875rem;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Does Mandarin speech recognition on the device still hear well in the street and on the metro?</h1>
+<!--LEAD-->
+
+<section class="bench" aria-label="Listen and compare">
+<h2>Listen, then read what each model wrote</h2>
+<fieldset><legend>Sentence (the first eight test recordings under 12 seconds, not picked by hand)</legend><div class="row" id="clips"></div></fieldset>
+<fieldset><legend>Noise added</legend><div class="row" id="noises"></div></fieldset>
+<audio id="sound" controls preload="none"></audio>
+<p class="said" lang="zh"><span class="label" lang="en">The reader was given</span><span id="said"></span></p>
+<div id="wrote" aria-live="polite"></div>
+<div class="row"><button id="more" aria-pressed="false">Also show the original, uncompressed versions</button></div>
+<p class="key">How to read it: <span lang="zh"><ruby class="sub">合<rt>和</rt></ruby></span> wrong character, the right one above.
+<span class="del" lang="zh">的</span> missing. <span class="ins" lang="zh">啊</span> extra. Digits and punctuation are written out the same way for every model before comparing.</p>
+</section>
+
+<!--CHARTTEXT-->
+<div class="names"><span style="--dot:var(--whisper)">Whisper small</span><span style="--dot:var(--zipformer)">Zipformer, streaming</span><span style="--dot:var(--conformer)">Conformer</span></div>
+<div class="charts"><!--CHART--></div>
+<details><summary>All 25 results as a table</summary>
+<!-- errors -->
+<!-- /errors -->
+</details>
+
+<!--REST-->
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script>
+const NOISES={quiet:"None",street_mild:"Street, mild",street_strong:"Street, strong",metro_mild:"Metro, mild",metro_strong:"Metro, strong"};
+const MODELS=[["zipformer-int8","Streaming Zipformer","--zipformer"],["conformer-int8","Conformer","--conformer"],["whisper-small-int8","Whisper small","--whisper"],
+["zipformer-fp32","Streaming Zipformer, original","--zipformer"],["conformer-fp32","Conformer, original","--conformer"]];
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const $=id=>document.getElementById(id);
+let clip=0,noise="quiet",more=false;
+function piece([kind,ref,hyp]){
+  const gap=/^[a-z]/.test(ref||hyp)?" ":"";
+  if(kind==="ok")return gap+hyp+gap;
+  if(kind==="sub")return el("ruby",{className:"sub"},hyp,el("rt",{textContent:ref}));
+  return el("span",{className:kind,textContent:(ref||hyp)});
+}
+function show(){
+  const c=DATA.clips[clip];
+  for(const [id,now] of [["clips",String(clip)],["noises",noise]])for(const b of $(id).children)b.setAttribute("aria-pressed",b.value===now);
+  const sound=$("sound"),playing=!sound.paused&&!sound.ended,file=`audio/${c.clip}_${noise}.mp3`;
+  if(!sound.src.endsWith(file)){sound.src=file;if(playing)sound.play()}
+  $("said").textContent=c.text;
+  $("wrote").replaceChildren(...MODELS.slice(0,more?5:3).map(([key,name,dot])=>{
+    const w=c.written[noise][key],box=el("div",{className:"wrote"},el("h3",{textContent:name}),el("p",{lang:"zh"},...(w.pieces.length?w.pieces.map(piece):["(nothing)"])),
+      el("span",{className:"facts",textContent:`${w.errors} errors in ${w.units} characters. Confidence ${w.confidence.toFixed(2)}. `}));
+    box.style.setProperty("--dot",`var(${dot})`);
+    if(w.ask)box.append(el("span",{className:"facts ask",textContent:"Would ask: please say it again"}));
+    return box}));
+}
+DATA.clips.forEach((c,i)=>$("clips").append(el("button",{value:String(i),textContent:String(i+1),title:c.text,onclick(){clip=i;show()}})));
+Object.entries(NOISES).forEach(([k,n])=>$("noises").append(el("button",{value:k,textContent:n,onclick(){noise=k;show()}})));
+$("more").onclick=()=>{more=!more;$("more").setAttribute("aria-pressed",more);show()};
+show();
+const tip=$("tip");
+document.querySelectorAll(".mark").forEach(m=>{
+  m.querySelector("title")?.remove();
+  m.addEventListener("pointermove",e=>{tip.textContent=m.dataset.tip;tip.style.display="block";
+    tip.style.left=Math.max(8,Math.min(e.clientX+12,innerWidth-262))+"px";tip.style.top=Math.max(8,e.clientY-58)+"px"});
+  m.addEventListener("pointerleave",()=>tip.style.display="none")});
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@ def whisper_folder():
     from huggingface_hub import snapshot_download
 
     return snapshot_download("Systran/faster-whisper-small", revision=WHISPER_REVISION,
+                             allow_patterns=["config.json", "model.bin", "tokenizer.json", "vocabulary.txt"],
                              local_files_only="ASR_FETCH_WHISPER" not in os.environ)
 
 

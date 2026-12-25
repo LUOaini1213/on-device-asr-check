@@ -145,4 +145,7 @@ sentences that contain digits or Latin letters, to show whether these rules driv
 
 ## 10. Changes after this page was first committed
 
-None yet.
+1. **"公里/小时" is now read as 公里每小时.** Found while checking the first model's quiet outputs for faults in
+   the text rules. Without it, a model that writes the words out loses a point that a model writing the slash
+   does not. One of the 100 test sentences is affected. The other rules stay as committed, also where they
+   are harsh: "公元 1100 年" is compared as 一一零零年, although some people say 一千一百年.

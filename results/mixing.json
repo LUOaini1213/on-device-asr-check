@@ -1,0 +1,4162 @@
+[
+{
+"clip": "test-000",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 74.01,
+"turned_down": false,
+"voice_band_snr_db": 13.5
+},
+{
+"clip": "test-000",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 74.01,
+"turned_down": false,
+"voice_band_snr_db": 3.5
+},
+{
+"clip": "test-001",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 240.66,
+"turned_down": false,
+"voice_band_snr_db": 16.2
+},
+{
+"clip": "test-001",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 240.66,
+"turned_down": false,
+"voice_band_snr_db": 6.2
+},
+{
+"clip": "test-002",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 251.24,
+"turned_down": false,
+"voice_band_snr_db": 13.0
+},
+{
+"clip": "test-002",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 251.24,
+"turned_down": false,
+"voice_band_snr_db": 3.0
+},
+{
+"clip": "test-003",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 115.61,
+"turned_down": false,
+"voice_band_snr_db": 14.7
+},
+{
+"clip": "test-003",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 115.61,
+"turned_down": false,
+"voice_band_snr_db": 4.7
+},
+{
+"clip": "test-004",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 111.2,
+"turned_down": false,
+"voice_band_snr_db": 15.4
+},
+{
+"clip": "test-004",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 111.2,
+"turned_down": false,
+"voice_band_snr_db": 5.4
+},
+{
+"clip": "test-005",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 243.64,
+"turned_down": false,
+"voice_band_snr_db": 10.6
+},
+{
+"clip": "test-005",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 243.64,
+"turned_down": false,
+"voice_band_snr_db": 0.6
+},
+{
+"clip": "test-006",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 268.27,
+"turned_down": false,
+"voice_band_snr_db": 14.0
+},
+{
+"clip": "test-006",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 268.27,
+"turned_down": false,
+"voice_band_snr_db": 4.0
+},
+{
+"clip": "test-007",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 74.68,
+"turned_down": false,
+"voice_band_snr_db": 17.2
+},
+{
+"clip": "test-007",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 74.68,
+"turned_down": false,
+"voice_band_snr_db": 7.2
+},
+{
+"clip": "test-008",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 106.34,
+"turned_down": false,
+"voice_band_snr_db": 12.7
+},
+{
+"clip": "test-008",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 106.34,
+"turned_down": false,
+"voice_band_snr_db": 2.7
+},
+{
+"clip": "test-009",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 64.96,
+"turned_down": false,
+"voice_band_snr_db": 19.0
+},
+{
+"clip": "test-009",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 64.96,
+"turned_down": false,
+"voice_band_snr_db": 9.0
+},
+{
+"clip": "test-010",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 232.18,
+"turned_down": false,
+"voice_band_snr_db": 17.1
+},
+{
+"clip": "test-010",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 232.18,
+"turned_down": false,
+"voice_band_snr_db": 7.1
+},
+{
+"clip": "test-011",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 89.56,
+"turned_down": false,
+"voice_band_snr_db": 12.5
+},
+{
+"clip": "test-011",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 89.56,
+"turned_down": false,
+"voice_band_snr_db": 2.5
+},
+{
+"clip": "test-012",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 143.91,
+"turned_down": false,
+"voice_band_snr_db": 18.6
+},
+{
+"clip": "test-012",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 143.91,
+"turned_down": false,
+"voice_band_snr_db": 8.6
+},
+{
+"clip": "test-013",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 202.65,
+"turned_down": false,
+"voice_band_snr_db": 16.2
+},
+{
+"clip": "test-013",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 202.65,
+"turned_down": false,
+"voice_band_snr_db": 6.2
+},
+{
+"clip": "test-014",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 71.65,
+"turned_down": false,
+"voice_band_snr_db": 19.3
+},
+{
+"clip": "test-014",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 71.65,
+"turned_down": false,
+"voice_band_snr_db": 9.3
+},
+{
+"clip": "test-015",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 200.82,
+"turned_down": false,
+"voice_band_snr_db": 14.5
+},
+{
+"clip": "test-015",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 200.82,
+"turned_down": false,
+"voice_band_snr_db": 4.5
+},
+{
+"clip": "test-016",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 151.15,
+"turned_down": false,
+"voice_band_snr_db": 13.7
+},
+{
+"clip": "test-016",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 151.15,
+"turned_down": false,
+"voice_band_snr_db": 3.7
+},
+{
+"clip": "test-017",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 249.25,
+"turned_down": false,
+"voice_band_snr_db": 16.9
+},
+{
+"clip": "test-017",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 249.25,
+"turned_down": false,
+"voice_band_snr_db": 6.9
+},
+{
+"clip": "test-018",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 68.26,
+"turned_down": false,
+"voice_band_snr_db": 15.2
+},
+{
+"clip": "test-018",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 68.26,
+"turned_down": false,
+"voice_band_snr_db": 5.2
+},
+{
+"clip": "test-019",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 286.86,
+"turned_down": false,
+"voice_band_snr_db": 18.3
+},
+{
+"clip": "test-019",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 286.86,
+"turned_down": false,
+"voice_band_snr_db": 8.3
+},
+{
+"clip": "test-020",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 218.05,
+"turned_down": false,
+"voice_band_snr_db": 12.2
+},
+{
+"clip": "test-020",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 218.05,
+"turned_down": false,
+"voice_band_snr_db": 2.2
+},
+{
+"clip": "test-021",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 134.92,
+"turned_down": false,
+"voice_band_snr_db": 21.3
+},
+{
+"clip": "test-021",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 134.92,
+"turned_down": false,
+"voice_band_snr_db": 11.3
+},
+{
+"clip": "test-022",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 190.0,
+"turned_down": false,
+"voice_band_snr_db": 13.7
+},
+{
+"clip": "test-022",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 190.0,
+"turned_down": false,
+"voice_band_snr_db": 3.7
+},
+{
+"clip": "test-023",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 258.97,
+"turned_down": false,
+"voice_band_snr_db": 14.4
+},
+{
+"clip": "test-023",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 258.97,
+"turned_down": false,
+"voice_band_snr_db": 4.4
+},
+{
+"clip": "test-024",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 198.25,
+"turned_down": false,
+"voice_band_snr_db": 15.3
+},
+{
+"clip": "test-024",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 198.25,
+"turned_down": false,
+"voice_band_snr_db": 5.3
+},
+{
+"clip": "test-025",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 234.37,
+"turned_down": false,
+"voice_band_snr_db": 16.8
+},
+{
+"clip": "test-025",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 234.37,
+"turned_down": false,
+"voice_band_snr_db": 6.8
+},
+{
+"clip": "test-026",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 142.1,
+"turned_down": false,
+"voice_band_snr_db": 19.1
+},
+{
+"clip": "test-026",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 142.1,
+"turned_down": false,
+"voice_band_snr_db": 9.1
+},
+{
+"clip": "test-027",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 96.15,
+"turned_down": false,
+"voice_band_snr_db": 10.9
+},
+{
+"clip": "test-027",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 96.15,
+"turned_down": false,
+"voice_band_snr_db": 0.9
+},
+{
+"clip": "test-028",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 120.61,
+"turned_down": false,
+"voice_band_snr_db": 16.3
+},
+{
+"clip": "test-028",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 120.61,
+"turned_down": false,
+"voice_band_snr_db": 6.3
+},
+{
+"clip": "test-029",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 191.26,
+"turned_down": false,
+"voice_band_snr_db": 13.4
+},
+{
+"clip": "test-029",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 191.26,
+"turned_down": false,
+"voice_band_snr_db": 3.4
+},
+{
+"clip": "test-030",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 148.53,
+"turned_down": false,
+"voice_band_snr_db": 18.6
+},
+{
+"clip": "test-030",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 148.53,
+"turned_down": false,
+"voice_band_snr_db": 8.6
+},
+{
+"clip": "test-031",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 127.06,
+"turned_down": false,
+"voice_band_snr_db": 21.4
+},
+{
+"clip": "test-031",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 127.06,
+"turned_down": false,
+"voice_band_snr_db": 11.4
+},
+{
+"clip": "test-032",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 263.42,
+"turned_down": false,
+"voice_band_snr_db": 13.5
+},
+{
+"clip": "test-032",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 263.42,
+"turned_down": false,
+"voice_band_snr_db": 3.5
+},
+{
+"clip": "test-033",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 220.9,
+"turned_down": false,
+"voice_band_snr_db": 16.7
+},
+{
+"clip": "test-033",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 220.9,
+"turned_down": false,
+"voice_band_snr_db": 6.7
+},
+{
+"clip": "test-034",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 237.72,
+"turned_down": false,
+"voice_band_snr_db": 14.5
+},
+{
+"clip": "test-034",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 237.72,
+"turned_down": false,
+"voice_band_snr_db": 4.5
+},
+{
+"clip": "test-035",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 169.22,
+"turned_down": false,
+"voice_band_snr_db": 18.4
+},
+{
+"clip": "test-035",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 169.22,
+"turned_down": false,
+"voice_band_snr_db": 8.4
+},
+{
+"clip": "test-036",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 172.44,
+"turned_down": false,
+"voice_band_snr_db": 14.9
+},
+{
+"clip": "test-036",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 172.44,
+"turned_down": false,
+"voice_band_snr_db": 4.9
+},
+{
+"clip": "test-037",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 183.62,
+"turned_down": false,
+"voice_band_snr_db": 17.3
+},
+{
+"clip": "test-037",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 183.62,
+"turned_down": false,
+"voice_band_snr_db": 7.3
+},
+{
+"clip": "test-038",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 64.42,
+"turned_down": false,
+"voice_band_snr_db": 16.1
+},
+{
+"clip": "test-038",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 64.42,
+"turned_down": false,
+"voice_band_snr_db": 6.1
+},
+{
+"clip": "test-039",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 143.77,
+"turned_down": false,
+"voice_band_snr_db": 17.1
+},
+{
+"clip": "test-039",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 143.77,
+"turned_down": false,
+"voice_band_snr_db": 7.1
+},
+{
+"clip": "test-040",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 87.54,
+"turned_down": false,
+"voice_band_snr_db": 18.7
+},
+{
+"clip": "test-040",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 87.54,
+"turned_down": false,
+"voice_band_snr_db": 8.7
+},
+{
+"clip": "test-041",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 79.23,
+"turned_down": false,
+"voice_band_snr_db": 15.7
+},
+{
+"clip": "test-041",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 79.23,
+"turned_down": false,
+"voice_band_snr_db": 5.7
+},
+{
+"clip": "test-042",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 94.81,
+"turned_down": false,
+"voice_band_snr_db": 13.4
+},
+{
+"clip": "test-042",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 94.81,
+"turned_down": false,
+"voice_band_snr_db": 3.4
+},
+{
+"clip": "test-043",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 247.44,
+"turned_down": false,
+"voice_band_snr_db": 19.3
+},
+{
+"clip": "test-043",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 247.44,
+"turned_down": false,
+"voice_band_snr_db": 9.3
+},
+{
+"clip": "test-044",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 128.79,
+"turned_down": false,
+"voice_band_snr_db": 22.7
+},
+{
+"clip": "test-044",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 128.79,
+"turned_down": false,
+"voice_band_snr_db": 12.7
+},
+{
+"clip": "test-045",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 186.6,
+"turned_down": false,
+"voice_band_snr_db": 12.5
+},
+{
+"clip": "test-045",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 186.6,
+"turned_down": false,
+"voice_band_snr_db": 2.5
+},
+{
+"clip": "test-046",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 77.78,
+"turned_down": false,
+"voice_band_snr_db": 16.6
+},
+{
+"clip": "test-046",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 77.78,
+"turned_down": false,
+"voice_band_snr_db": 6.6
+},
+{
+"clip": "test-047",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 124.42,
+"turned_down": false,
+"voice_band_snr_db": 21.8
+},
+{
+"clip": "test-047",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 124.42,
+"turned_down": false,
+"voice_band_snr_db": 11.8
+},
+{
+"clip": "test-048",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 125.51,
+"turned_down": false,
+"voice_band_snr_db": 21.9
+},
+{
+"clip": "test-048",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 125.51,
+"turned_down": false,
+"voice_band_snr_db": 11.9
+},
+{
+"clip": "test-049",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 192.34,
+"turned_down": false,
+"voice_band_snr_db": 15.4
+},
+{
+"clip": "test-049",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 192.34,
+"turned_down": false,
+"voice_band_snr_db": 5.4
+},
+{
+"clip": "test-050",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 200.69,
+"turned_down": false,
+"voice_band_snr_db": 13.7
+},
+{
+"clip": "test-050",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 200.69,
+"turned_down": false,
+"voice_band_snr_db": 3.7
+},
+{
+"clip": "test-051",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 152.94,
+"turned_down": false,
+"voice_band_snr_db": 18.7
+},
+{
+"clip": "test-051",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 152.94,
+"turned_down": false,
+"voice_band_snr_db": 8.7
+},
+{
+"clip": "test-052",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 285.49,
+"turned_down": false,
+"voice_band_snr_db": 15.6
+},
+{
+"clip": "test-052",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 285.49,
+"turned_down": false,
+"voice_band_snr_db": 5.6
+},
+{
+"clip": "test-053",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 80.21,
+"turned_down": false,
+"voice_band_snr_db": 16.6
+},
+{
+"clip": "test-053",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 80.21,
+"turned_down": false,
+"voice_band_snr_db": 6.6
+},
+{
+"clip": "test-054",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 212.6,
+"turned_down": false,
+"voice_band_snr_db": 16.0
+},
+{
+"clip": "test-054",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 212.6,
+"turned_down": false,
+"voice_band_snr_db": 6.0
+},
+{
+"clip": "test-055",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 125.71,
+"turned_down": false,
+"voice_band_snr_db": 22.1
+},
+{
+"clip": "test-055",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 125.71,
+"turned_down": false,
+"voice_band_snr_db": 12.1
+},
+{
+"clip": "test-056",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 279.47,
+"turned_down": false,
+"voice_band_snr_db": 15.9
+},
+{
+"clip": "test-056",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 279.47,
+"turned_down": false,
+"voice_band_snr_db": 5.9
+},
+{
+"clip": "test-057",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 221.06,
+"turned_down": false,
+"voice_band_snr_db": 17.7
+},
+{
+"clip": "test-057",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 221.06,
+"turned_down": false,
+"voice_band_snr_db": 7.7
+},
+{
+"clip": "test-058",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 102.1,
+"turned_down": false,
+"voice_band_snr_db": 13.7
+},
+{
+"clip": "test-058",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 102.1,
+"turned_down": false,
+"voice_band_snr_db": 3.7
+},
+{
+"clip": "test-059",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 210.08,
+"turned_down": false,
+"voice_band_snr_db": 15.3
+},
+{
+"clip": "test-059",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 210.08,
+"turned_down": false,
+"voice_band_snr_db": 5.3
+},
+{
+"clip": "test-060",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 97.32,
+"turned_down": false,
+"voice_band_snr_db": 15.5
+},
+{
+"clip": "test-060",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 97.32,
+"turned_down": false,
+"voice_band_snr_db": 5.5
+},
+{
+"clip": "test-061",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 266.62,
+"turned_down": false,
+"voice_band_snr_db": 16.7
+},
+{
+"clip": "test-061",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 266.62,
+"turned_down": false,
+"voice_band_snr_db": 6.7
+},
+{
+"clip": "test-062",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 280.65,
+"turned_down": false,
+"voice_band_snr_db": 18.1
+},
+{
+"clip": "test-062",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 280.65,
+"turned_down": false,
+"voice_band_snr_db": 8.1
+},
+{
+"clip": "test-063",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 71.65,
+"turned_down": false,
+"voice_band_snr_db": 17.2
+},
+{
+"clip": "test-063",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 71.65,
+"turned_down": false,
+"voice_band_snr_db": 7.2
+},
+{
+"clip": "test-064",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 111.87,
+"turned_down": false,
+"voice_band_snr_db": 14.1
+},
+{
+"clip": "test-064",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 111.87,
+"turned_down": false,
+"voice_band_snr_db": 4.1
+},
+{
+"clip": "test-065",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 227.58,
+"turned_down": false,
+"voice_band_snr_db": 16.0
+},
+{
+"clip": "test-065",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 227.58,
+"turned_down": false,
+"voice_band_snr_db": 6.0
+},
+{
+"clip": "test-066",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 248.35,
+"turned_down": false,
+"voice_band_snr_db": 16.6
+},
+{
+"clip": "test-066",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 248.35,
+"turned_down": false,
+"voice_band_snr_db": 6.6
+},
+{
+"clip": "test-067",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 230.71,
+"turned_down": false,
+"voice_band_snr_db": 19.4
+},
+{
+"clip": "test-067",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 230.71,
+"turned_down": false,
+"voice_band_snr_db": 9.4
+},
+{
+"clip": "test-068",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 291.77,
+"turned_down": false,
+"voice_band_snr_db": 18.0
+},
+{
+"clip": "test-068",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 291.77,
+"turned_down": false,
+"voice_band_snr_db": 8.0
+},
+{
+"clip": "test-069",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 160.14,
+"turned_down": false,
+"voice_band_snr_db": 18.0
+},
+{
+"clip": "test-069",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 160.14,
+"turned_down": false,
+"voice_band_snr_db": 8.0
+},
+{
+"clip": "test-070",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 229.53,
+"turned_down": false,
+"voice_band_snr_db": 13.7
+},
+{
+"clip": "test-070",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 229.53,
+"turned_down": false,
+"voice_band_snr_db": 3.7
+},
+{
+"clip": "test-071",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 75.23,
+"turned_down": false,
+"voice_band_snr_db": 16.7
+},
+{
+"clip": "test-071",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 75.23,
+"turned_down": false,
+"voice_band_snr_db": 6.7
+},
+{
+"clip": "test-072",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 78.17,
+"turned_down": false,
+"voice_band_snr_db": 16.1
+},
+{
+"clip": "test-072",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 78.17,
+"turned_down": false,
+"voice_band_snr_db": 6.1
+},
+{
+"clip": "test-073",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 83.02,
+"turned_down": false,
+"voice_band_snr_db": 17.1
+},
+{
+"clip": "test-073",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 83.02,
+"turned_down": false,
+"voice_band_snr_db": 7.1
+},
+{
+"clip": "test-074",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 241.08,
+"turned_down": false,
+"voice_band_snr_db": 13.3
+},
+{
+"clip": "test-074",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 241.08,
+"turned_down": false,
+"voice_band_snr_db": 3.3
+},
+{
+"clip": "test-075",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 119.9,
+"turned_down": false,
+"voice_band_snr_db": 19.4
+},
+{
+"clip": "test-075",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 119.9,
+"turned_down": false,
+"voice_band_snr_db": 9.4
+},
+{
+"clip": "test-076",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 288.0,
+"turned_down": false,
+"voice_band_snr_db": 19.2
+},
+{
+"clip": "test-076",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 288.0,
+"turned_down": false,
+"voice_band_snr_db": 9.2
+},
+{
+"clip": "test-077",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 111.86,
+"turned_down": false,
+"voice_band_snr_db": 15.6
+},
+{
+"clip": "test-077",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 111.86,
+"turned_down": false,
+"voice_band_snr_db": 5.6
+},
+{
+"clip": "test-078",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 144.3,
+"turned_down": false,
+"voice_band_snr_db": 16.0
+},
+{
+"clip": "test-078",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 144.3,
+"turned_down": false,
+"voice_band_snr_db": 6.0
+},
+{
+"clip": "test-079",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 276.81,
+"turned_down": false,
+"voice_band_snr_db": 17.0
+},
+{
+"clip": "test-079",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 276.81,
+"turned_down": false,
+"voice_band_snr_db": 7.0
+},
+{
+"clip": "test-080",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 171.64,
+"turned_down": false,
+"voice_band_snr_db": 18.0
+},
+{
+"clip": "test-080",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 171.64,
+"turned_down": false,
+"voice_band_snr_db": 8.0
+},
+{
+"clip": "test-081",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 219.77,
+"turned_down": false,
+"voice_band_snr_db": 14.6
+},
+{
+"clip": "test-081",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 219.77,
+"turned_down": false,
+"voice_band_snr_db": 4.6
+},
+{
+"clip": "test-082",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 226.49,
+"turned_down": false,
+"voice_band_snr_db": 17.2
+},
+{
+"clip": "test-082",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 226.49,
+"turned_down": false,
+"voice_band_snr_db": 7.2
+},
+{
+"clip": "test-083",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 169.43,
+"turned_down": false,
+"voice_band_snr_db": 16.1
+},
+{
+"clip": "test-083",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 169.43,
+"turned_down": false,
+"voice_band_snr_db": 6.1
+},
+{
+"clip": "test-084",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 158.05,
+"turned_down": false,
+"voice_band_snr_db": 17.6
+},
+{
+"clip": "test-084",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 158.05,
+"turned_down": false,
+"voice_band_snr_db": 7.6
+},
+{
+"clip": "test-085",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 249.68,
+"turned_down": false,
+"voice_band_snr_db": 16.4
+},
+{
+"clip": "test-085",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 249.68,
+"turned_down": false,
+"voice_band_snr_db": 6.4
+},
+{
+"clip": "test-086",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 171.04,
+"turned_down": false,
+"voice_band_snr_db": 18.6
+},
+{
+"clip": "test-086",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 171.04,
+"turned_down": false,
+"voice_band_snr_db": 8.6
+},
+{
+"clip": "test-087",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 171.5,
+"turned_down": false,
+"voice_band_snr_db": 15.3
+},
+{
+"clip": "test-087",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 171.5,
+"turned_down": false,
+"voice_band_snr_db": 5.3
+},
+{
+"clip": "test-088",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 186.84,
+"turned_down": false,
+"voice_band_snr_db": 16.6
+},
+{
+"clip": "test-088",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 186.84,
+"turned_down": false,
+"voice_band_snr_db": 6.6
+},
+{
+"clip": "test-089",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 121.23,
+"turned_down": false,
+"voice_band_snr_db": 17.4
+},
+{
+"clip": "test-089",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 121.23,
+"turned_down": false,
+"voice_band_snr_db": 7.4
+},
+{
+"clip": "test-090",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 155.77,
+"turned_down": false,
+"voice_band_snr_db": 16.6
+},
+{
+"clip": "test-090",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 155.77,
+"turned_down": false,
+"voice_band_snr_db": 6.6
+},
+{
+"clip": "test-091",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 231.48,
+"turned_down": false,
+"voice_band_snr_db": 13.2
+},
+{
+"clip": "test-091",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 231.48,
+"turned_down": false,
+"voice_band_snr_db": 3.2
+},
+{
+"clip": "test-092",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 276.01,
+"turned_down": false,
+"voice_band_snr_db": 14.7
+},
+{
+"clip": "test-092",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 276.01,
+"turned_down": false,
+"voice_band_snr_db": 4.7
+},
+{
+"clip": "test-093",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 254.79,
+"turned_down": false,
+"voice_band_snr_db": 14.8
+},
+{
+"clip": "test-093",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 254.79,
+"turned_down": false,
+"voice_band_snr_db": 4.8
+},
+{
+"clip": "test-094",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 162.33,
+"turned_down": false,
+"voice_band_snr_db": 17.4
+},
+{
+"clip": "test-094",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 162.33,
+"turned_down": false,
+"voice_band_snr_db": 7.4
+},
+{
+"clip": "test-095",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 222.29,
+"turned_down": false,
+"voice_band_snr_db": 14.4
+},
+{
+"clip": "test-095",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 222.29,
+"turned_down": false,
+"voice_band_snr_db": 4.4
+},
+{
+"clip": "test-096",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 92.38,
+"turned_down": false,
+"voice_band_snr_db": 15.6
+},
+{
+"clip": "test-096",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 92.38,
+"turned_down": false,
+"voice_band_snr_db": 5.6
+},
+{
+"clip": "test-097",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 168.63,
+"turned_down": false,
+"voice_band_snr_db": 18.1
+},
+{
+"clip": "test-097",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 168.63,
+"turned_down": false,
+"voice_band_snr_db": 8.1
+},
+{
+"clip": "test-098",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 206.12,
+"turned_down": false,
+"voice_band_snr_db": 15.1
+},
+{
+"clip": "test-098",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 206.12,
+"turned_down": false,
+"voice_band_snr_db": 5.1
+},
+{
+"clip": "test-099",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 132.04,
+"turned_down": false,
+"voice_band_snr_db": 19.6
+},
+{
+"clip": "test-099",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 132.04,
+"turned_down": false,
+"voice_band_snr_db": 9.6
+},
+{
+"clip": "threshold-000",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 32.77,
+"turned_down": false,
+"voice_band_snr_db": 15.0
+},
+{
+"clip": "threshold-000",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 32.77,
+"turned_down": false,
+"voice_band_snr_db": 5.0
+},
+{
+"clip": "threshold-001",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 2.33,
+"turned_down": false,
+"voice_band_snr_db": 10.5
+},
+{
+"clip": "threshold-001",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 2.33,
+"turned_down": false,
+"voice_band_snr_db": 0.5
+},
+{
+"clip": "threshold-002",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 22.69,
+"turned_down": false,
+"voice_band_snr_db": 15.5
+},
+{
+"clip": "threshold-002",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 22.69,
+"turned_down": false,
+"voice_band_snr_db": 5.5
+},
+{
+"clip": "threshold-003",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 25.65,
+"turned_down": false,
+"voice_band_snr_db": 12.7
+},
+{
+"clip": "threshold-003",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 25.65,
+"turned_down": false,
+"voice_band_snr_db": 2.7
+},
+{
+"clip": "threshold-004",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 5.42,
+"turned_down": false,
+"voice_band_snr_db": 12.9
+},
+{
+"clip": "threshold-004",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 5.42,
+"turned_down": false,
+"voice_band_snr_db": 2.9
+},
+{
+"clip": "threshold-005",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 4.24,
+"turned_down": false,
+"voice_band_snr_db": 11.8
+},
+{
+"clip": "threshold-005",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 4.24,
+"turned_down": false,
+"voice_band_snr_db": 1.8
+},
+{
+"clip": "threshold-006",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 46.8,
+"turned_down": false,
+"voice_band_snr_db": 11.5
+},
+{
+"clip": "threshold-006",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 46.8,
+"turned_down": false,
+"voice_band_snr_db": 1.5
+},
+{
+"clip": "threshold-007",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 36.77,
+"turned_down": false,
+"voice_band_snr_db": 14.5
+},
+{
+"clip": "threshold-007",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 36.77,
+"turned_down": false,
+"voice_band_snr_db": 4.5
+},
+{
+"clip": "threshold-008",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 43.68,
+"turned_down": false,
+"voice_band_snr_db": 12.3
+},
+{
+"clip": "threshold-008",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 43.68,
+"turned_down": false,
+"voice_band_snr_db": 2.3
+},
+{
+"clip": "threshold-009",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 34.43,
+"turned_down": false,
+"voice_band_snr_db": 11.1
+},
+{
+"clip": "threshold-009",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 34.43,
+"turned_down": false,
+"voice_band_snr_db": 1.1
+},
+{
+"clip": "threshold-010",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 41.69,
+"turned_down": false,
+"voice_band_snr_db": 11.0
+},
+{
+"clip": "threshold-010",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 41.69,
+"turned_down": false,
+"voice_band_snr_db": 1.0
+},
+{
+"clip": "threshold-011",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 11.61,
+"turned_down": false,
+"voice_band_snr_db": 14.4
+},
+{
+"clip": "threshold-011",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 11.61,
+"turned_down": false,
+"voice_band_snr_db": 4.4
+},
+{
+"clip": "threshold-012",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 25.41,
+"turned_down": false,
+"voice_band_snr_db": 15.5
+},
+{
+"clip": "threshold-012",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 25.41,
+"turned_down": false,
+"voice_band_snr_db": 5.5
+},
+{
+"clip": "threshold-013",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 4.89,
+"turned_down": false,
+"voice_band_snr_db": 11.5
+},
+{
+"clip": "threshold-013",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 4.89,
+"turned_down": false,
+"voice_band_snr_db": 1.5
+},
+{
+"clip": "threshold-014",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 32.98,
+"turned_down": false,
+"voice_band_snr_db": 11.9
+},
+{
+"clip": "threshold-014",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 32.98,
+"turned_down": false,
+"voice_band_snr_db": 1.9
+},
+{
+"clip": "threshold-015",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 25.1,
+"turned_down": false,
+"voice_band_snr_db": 14.8
+},
+{
+"clip": "threshold-015",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 25.1,
+"turned_down": false,
+"voice_band_snr_db": 4.8
+},
+{
+"clip": "threshold-016",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 8.13,
+"turned_down": false,
+"voice_band_snr_db": 15.8
+},
+{
+"clip": "threshold-016",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 8.13,
+"turned_down": false,
+"voice_band_snr_db": 5.8
+},
+{
+"clip": "threshold-017",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 21.68,
+"turned_down": false,
+"voice_band_snr_db": 13.0
+},
+{
+"clip": "threshold-017",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 21.68,
+"turned_down": false,
+"voice_band_snr_db": 3.0
+},
+{
+"clip": "threshold-018",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 20.42,
+"turned_down": false,
+"voice_band_snr_db": 16.1
+},
+{
+"clip": "threshold-018",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 20.42,
+"turned_down": false,
+"voice_band_snr_db": 6.1
+},
+{
+"clip": "threshold-019",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 35.03,
+"turned_down": false,
+"voice_band_snr_db": 17.2
+},
+{
+"clip": "threshold-019",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 35.03,
+"turned_down": false,
+"voice_band_snr_db": 7.2
+},
+{
+"clip": "threshold-020",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 47.16,
+"turned_down": false,
+"voice_band_snr_db": 12.3
+},
+{
+"clip": "threshold-020",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 47.16,
+"turned_down": false,
+"voice_band_snr_db": 2.3
+},
+{
+"clip": "threshold-021",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 41.37,
+"turned_down": false,
+"voice_band_snr_db": 10.7
+},
+{
+"clip": "threshold-021",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 41.37,
+"turned_down": false,
+"voice_band_snr_db": 0.7
+},
+{
+"clip": "threshold-022",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 40.88,
+"turned_down": false,
+"voice_band_snr_db": 9.9
+},
+{
+"clip": "threshold-022",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 40.88,
+"turned_down": false,
+"voice_band_snr_db": -0.1
+},
+{
+"clip": "threshold-023",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 6.23,
+"turned_down": false,
+"voice_band_snr_db": 11.4
+},
+{
+"clip": "threshold-023",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 6.23,
+"turned_down": false,
+"voice_band_snr_db": 1.4
+},
+{
+"clip": "threshold-024",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 0.92,
+"turned_down": false,
+"voice_band_snr_db": 12.0
+},
+{
+"clip": "threshold-024",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 0.92,
+"turned_down": false,
+"voice_band_snr_db": 2.0
+},
+{
+"clip": "threshold-025",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 46.75,
+"turned_down": false,
+"voice_band_snr_db": 13.0
+},
+{
+"clip": "threshold-025",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 46.75,
+"turned_down": false,
+"voice_band_snr_db": 3.0
+},
+{
+"clip": "threshold-026",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 21.92,
+"turned_down": false,
+"voice_band_snr_db": 11.0
+},
+{
+"clip": "threshold-026",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 21.92,
+"turned_down": false,
+"voice_band_snr_db": 1.0
+},
+{
+"clip": "threshold-027",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 35.14,
+"turned_down": false,
+"voice_band_snr_db": 15.3
+},
+{
+"clip": "threshold-027",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 35.14,
+"turned_down": false,
+"voice_band_snr_db": 5.3
+},
+{
+"clip": "threshold-028",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 20.9,
+"turned_down": false,
+"voice_band_snr_db": 16.3
+},
+{
+"clip": "threshold-028",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 20.9,
+"turned_down": false,
+"voice_band_snr_db": 6.3
+},
+{
+"clip": "threshold-029",
+"condition": "street_mild",
+"snr_db": 5,
+"noise_from_s": 15.28,
+"turned_down": false,
+"voice_band_snr_db": 18.0
+},
+{
+"clip": "threshold-029",
+"condition": "street_strong",
+"snr_db": -5,
+"noise_from_s": 15.28,
+"turned_down": false,
+"voice_band_snr_db": 8.0
+},
+{
+"clip": "test-000",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 192.01,
+"turned_down": false,
+"voice_band_snr_db": 13.9
+},
+{
+"clip": "test-000",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 192.01,
+"turned_down": false,
+"voice_band_snr_db": 3.9
+},
+{
+"clip": "test-001",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 178.34,
+"turned_down": false,
+"voice_band_snr_db": 16.9
+},
+{
+"clip": "test-001",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 178.34,
+"turned_down": false,
+"voice_band_snr_db": 6.9
+},
+{
+"clip": "test-002",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 79.67,
+"turned_down": false,
+"voice_band_snr_db": 9.4
+},
+{
+"clip": "test-002",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 79.67,
+"turned_down": false,
+"voice_band_snr_db": -0.6
+},
+{
+"clip": "test-003",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 190.27,
+"turned_down": false,
+"voice_band_snr_db": 13.4
+},
+{
+"clip": "test-003",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 190.27,
+"turned_down": false,
+"voice_band_snr_db": 3.4
+},
+{
+"clip": "test-004",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 219.56,
+"turned_down": false,
+"voice_band_snr_db": 16.8
+},
+{
+"clip": "test-004",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 219.56,
+"turned_down": false,
+"voice_band_snr_db": 6.8
+},
+{
+"clip": "test-005",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 221.11,
+"turned_down": false,
+"voice_band_snr_db": 6.7
+},
+{
+"clip": "test-005",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 221.11,
+"turned_down": false,
+"voice_band_snr_db": -3.3
+},
+{
+"clip": "test-006",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 273.95,
+"turned_down": false,
+"voice_band_snr_db": 6.1
+},
+{
+"clip": "test-006",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 273.95,
+"turned_down": false,
+"voice_band_snr_db": -3.9
+},
+{
+"clip": "test-007",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 279.18,
+"turned_down": false,
+"voice_band_snr_db": 8.9
+},
+{
+"clip": "test-007",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 279.18,
+"turned_down": false,
+"voice_band_snr_db": -1.1
+},
+{
+"clip": "test-008",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 148.41,
+"turned_down": false,
+"voice_band_snr_db": 5.3
+},
+{
+"clip": "test-008",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 148.41,
+"turned_down": false,
+"voice_band_snr_db": -4.7
+},
+{
+"clip": "test-009",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 80.22,
+"turned_down": false,
+"voice_band_snr_db": 14.8
+},
+{
+"clip": "test-009",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 80.22,
+"turned_down": false,
+"voice_band_snr_db": 4.8
+},
+{
+"clip": "test-010",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 197.13,
+"turned_down": false,
+"voice_band_snr_db": 17.2
+},
+{
+"clip": "test-010",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 197.13,
+"turned_down": false,
+"voice_band_snr_db": 7.2
+},
+{
+"clip": "test-011",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 141.34,
+"turned_down": false,
+"voice_band_snr_db": 6.0
+},
+{
+"clip": "test-011",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 141.34,
+"turned_down": false,
+"voice_band_snr_db": -4.0
+},
+{
+"clip": "test-012",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 193.1,
+"turned_down": false,
+"voice_band_snr_db": 16.0
+},
+{
+"clip": "test-012",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 193.1,
+"turned_down": false,
+"voice_band_snr_db": 6.0
+},
+{
+"clip": "test-013",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 122.18,
+"turned_down": false,
+"voice_band_snr_db": 19.6
+},
+{
+"clip": "test-013",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 122.18,
+"turned_down": false,
+"voice_band_snr_db": 9.6
+},
+{
+"clip": "test-014",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 133.56,
+"turned_down": false,
+"voice_band_snr_db": 13.5
+},
+{
+"clip": "test-014",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 133.56,
+"turned_down": false,
+"voice_band_snr_db": 3.5
+},
+{
+"clip": "test-015",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 266.78,
+"turned_down": false,
+"voice_band_snr_db": 11.8
+},
+{
+"clip": "test-015",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 266.78,
+"turned_down": false,
+"voice_band_snr_db": 1.8
+},
+{
+"clip": "test-016",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 265.5,
+"turned_down": false,
+"voice_band_snr_db": 12.3
+},
+{
+"clip": "test-016",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 265.5,
+"turned_down": false,
+"voice_band_snr_db": 2.3
+},
+{
+"clip": "test-017",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 144.09,
+"turned_down": false,
+"voice_band_snr_db": 10.3
+},
+{
+"clip": "test-017",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 144.09,
+"turned_down": false,
+"voice_band_snr_db": 0.3
+},
+{
+"clip": "test-018",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 180.55,
+"turned_down": false,
+"voice_band_snr_db": 15.1
+},
+{
+"clip": "test-018",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 180.55,
+"turned_down": false,
+"voice_band_snr_db": 5.1
+},
+{
+"clip": "test-019",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 171.61,
+"turned_down": false,
+"voice_band_snr_db": 11.7
+},
+{
+"clip": "test-019",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 171.61,
+"turned_down": false,
+"voice_band_snr_db": 1.7
+},
+{
+"clip": "test-020",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 131.92,
+"turned_down": false,
+"voice_band_snr_db": 8.8
+},
+{
+"clip": "test-020",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 131.92,
+"turned_down": false,
+"voice_band_snr_db": -1.2
+},
+{
+"clip": "test-021",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 63.95,
+"turned_down": false,
+"voice_band_snr_db": 10.5
+},
+{
+"clip": "test-021",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 63.95,
+"turned_down": false,
+"voice_band_snr_db": 0.5
+},
+{
+"clip": "test-022",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 212.55,
+"turned_down": false,
+"voice_band_snr_db": 10.4
+},
+{
+"clip": "test-022",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 212.55,
+"turned_down": false,
+"voice_band_snr_db": 0.4
+},
+{
+"clip": "test-023",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 94.34,
+"turned_down": false,
+"voice_band_snr_db": 17.3
+},
+{
+"clip": "test-023",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 94.34,
+"turned_down": false,
+"voice_band_snr_db": 7.3
+},
+{
+"clip": "test-024",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 71.44,
+"turned_down": false,
+"voice_band_snr_db": 8.2
+},
+{
+"clip": "test-024",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 71.44,
+"turned_down": false,
+"voice_band_snr_db": -1.8
+},
+{
+"clip": "test-025",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 179.53,
+"turned_down": false,
+"voice_band_snr_db": 15.5
+},
+{
+"clip": "test-025",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 179.53,
+"turned_down": false,
+"voice_band_snr_db": 5.5
+},
+{
+"clip": "test-026",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 88.53,
+"turned_down": false,
+"voice_band_snr_db": 15.6
+},
+{
+"clip": "test-026",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 88.53,
+"turned_down": false,
+"voice_band_snr_db": 5.6
+},
+{
+"clip": "test-027",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 215.06,
+"turned_down": false,
+"voice_band_snr_db": 9.7
+},
+{
+"clip": "test-027",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 215.06,
+"turned_down": false,
+"voice_band_snr_db": -0.3
+},
+{
+"clip": "test-028",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 261.05,
+"turned_down": false,
+"voice_band_snr_db": 13.2
+},
+{
+"clip": "test-028",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 261.05,
+"turned_down": false,
+"voice_band_snr_db": 3.2
+},
+{
+"clip": "test-029",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 280.86,
+"turned_down": false,
+"voice_band_snr_db": 6.7
+},
+{
+"clip": "test-029",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 280.86,
+"turned_down": false,
+"voice_band_snr_db": -3.3
+},
+{
+"clip": "test-030",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 78.84,
+"turned_down": false,
+"voice_band_snr_db": 10.4
+},
+{
+"clip": "test-030",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 78.84,
+"turned_down": false,
+"voice_band_snr_db": 0.4
+},
+{
+"clip": "test-031",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 162.67,
+"turned_down": false,
+"voice_band_snr_db": 17.3
+},
+{
+"clip": "test-031",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 162.67,
+"turned_down": false,
+"voice_band_snr_db": 7.3
+},
+{
+"clip": "test-032",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 225.64,
+"turned_down": false,
+"voice_band_snr_db": 14.1
+},
+{
+"clip": "test-032",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 225.64,
+"turned_down": false,
+"voice_band_snr_db": 4.1
+},
+{
+"clip": "test-033",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 212.06,
+"turned_down": false,
+"voice_band_snr_db": 9.7
+},
+{
+"clip": "test-033",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 212.06,
+"turned_down": false,
+"voice_band_snr_db": -0.3
+},
+{
+"clip": "test-034",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 99.49,
+"turned_down": false,
+"voice_band_snr_db": 10.8
+},
+{
+"clip": "test-034",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 99.49,
+"turned_down": false,
+"voice_band_snr_db": 0.8
+},
+{
+"clip": "test-035",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 280.32,
+"turned_down": false,
+"voice_band_snr_db": 9.1
+},
+{
+"clip": "test-035",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 280.32,
+"turned_down": false,
+"voice_band_snr_db": -0.9
+},
+{
+"clip": "test-036",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 155.15,
+"turned_down": false,
+"voice_band_snr_db": 9.6
+},
+{
+"clip": "test-036",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 155.15,
+"turned_down": false,
+"voice_band_snr_db": -0.4
+},
+{
+"clip": "test-037",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 234.17,
+"turned_down": false,
+"voice_band_snr_db": 12.1
+},
+{
+"clip": "test-037",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 234.17,
+"turned_down": false,
+"voice_band_snr_db": 2.1
+},
+{
+"clip": "test-038",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 211.25,
+"turned_down": false,
+"voice_band_snr_db": 7.5
+},
+{
+"clip": "test-038",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 211.25,
+"turned_down": false,
+"voice_band_snr_db": -2.5
+},
+{
+"clip": "test-039",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 264.79,
+"turned_down": false,
+"voice_band_snr_db": 13.8
+},
+{
+"clip": "test-039",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 264.79,
+"turned_down": false,
+"voice_band_snr_db": 3.8
+},
+{
+"clip": "test-040",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 144.5,
+"turned_down": false,
+"voice_band_snr_db": 10.7
+},
+{
+"clip": "test-040",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 144.5,
+"turned_down": false,
+"voice_band_snr_db": 0.7
+},
+{
+"clip": "test-041",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 144.19,
+"turned_down": false,
+"voice_band_snr_db": 9.7
+},
+{
+"clip": "test-041",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 144.19,
+"turned_down": false,
+"voice_band_snr_db": -0.3
+},
+{
+"clip": "test-042",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 271.31,
+"turned_down": false,
+"voice_band_snr_db": 8.3
+},
+{
+"clip": "test-042",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 271.31,
+"turned_down": false,
+"voice_band_snr_db": -1.7
+},
+{
+"clip": "test-043",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 147.1,
+"turned_down": false,
+"voice_band_snr_db": 14.5
+},
+{
+"clip": "test-043",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 147.1,
+"turned_down": false,
+"voice_band_snr_db": 4.5
+},
+{
+"clip": "test-044",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 107.96,
+"turned_down": false,
+"voice_band_snr_db": 16.4
+},
+{
+"clip": "test-044",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 107.96,
+"turned_down": false,
+"voice_band_snr_db": 6.4
+},
+{
+"clip": "test-045",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 80.79,
+"turned_down": false,
+"voice_band_snr_db": 12.8
+},
+{
+"clip": "test-045",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 80.79,
+"turned_down": false,
+"voice_band_snr_db": 2.8
+},
+{
+"clip": "test-046",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 161.02,
+"turned_down": false,
+"voice_band_snr_db": 13.6
+},
+{
+"clip": "test-046",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 161.02,
+"turned_down": false,
+"voice_band_snr_db": 3.6
+},
+{
+"clip": "test-047",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 114.73,
+"turned_down": false,
+"voice_band_snr_db": 20.1
+},
+{
+"clip": "test-047",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 114.73,
+"turned_down": false,
+"voice_band_snr_db": 10.1
+},
+{
+"clip": "test-048",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 249.65,
+"turned_down": false,
+"voice_band_snr_db": 14.5
+},
+{
+"clip": "test-048",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 249.65,
+"turned_down": false,
+"voice_band_snr_db": 4.5
+},
+{
+"clip": "test-049",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 65.51,
+"turned_down": false,
+"voice_band_snr_db": 12.5
+},
+{
+"clip": "test-049",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 65.51,
+"turned_down": false,
+"voice_band_snr_db": 2.5
+},
+{
+"clip": "test-050",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 186.99,
+"turned_down": false,
+"voice_band_snr_db": 14.9
+},
+{
+"clip": "test-050",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 186.99,
+"turned_down": false,
+"voice_band_snr_db": 4.9
+},
+{
+"clip": "test-051",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 157.95,
+"turned_down": false,
+"voice_band_snr_db": 12.0
+},
+{
+"clip": "test-051",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 157.95,
+"turned_down": false,
+"voice_band_snr_db": 2.0
+},
+{
+"clip": "test-052",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 246.41,
+"turned_down": false,
+"voice_band_snr_db": 9.3
+},
+{
+"clip": "test-052",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 246.41,
+"turned_down": false,
+"voice_band_snr_db": -0.7
+},
+{
+"clip": "test-053",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 205.33,
+"turned_down": false,
+"voice_band_snr_db": 11.1
+},
+{
+"clip": "test-053",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 205.33,
+"turned_down": false,
+"voice_band_snr_db": 1.1
+},
+{
+"clip": "test-054",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 67.77,
+"turned_down": false,
+"voice_band_snr_db": 9.2
+},
+{
+"clip": "test-054",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 67.77,
+"turned_down": false,
+"voice_band_snr_db": -0.8
+},
+{
+"clip": "test-055",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 176.86,
+"turned_down": false,
+"voice_band_snr_db": 16.4
+},
+{
+"clip": "test-055",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 176.86,
+"turned_down": false,
+"voice_band_snr_db": 6.4
+},
+{
+"clip": "test-056",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 287.67,
+"turned_down": false,
+"voice_band_snr_db": 11.2
+},
+{
+"clip": "test-056",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 287.67,
+"turned_down": false,
+"voice_band_snr_db": 1.2
+},
+{
+"clip": "test-057",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 85.47,
+"turned_down": false,
+"voice_band_snr_db": 11.8
+},
+{
+"clip": "test-057",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 85.47,
+"turned_down": false,
+"voice_band_snr_db": 1.8
+},
+{
+"clip": "test-058",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 142.63,
+"turned_down": false,
+"voice_band_snr_db": 7.5
+},
+{
+"clip": "test-058",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 142.63,
+"turned_down": false,
+"voice_band_snr_db": -2.5
+},
+{
+"clip": "test-059",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 275.34,
+"turned_down": false,
+"voice_band_snr_db": 10.3
+},
+{
+"clip": "test-059",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 275.34,
+"turned_down": false,
+"voice_band_snr_db": 0.3
+},
+{
+"clip": "test-060",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 109.2,
+"turned_down": false,
+"voice_band_snr_db": 17.0
+},
+{
+"clip": "test-060",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 109.2,
+"turned_down": false,
+"voice_band_snr_db": 7.0
+},
+{
+"clip": "test-061",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 214.36,
+"turned_down": false,
+"voice_band_snr_db": 14.1
+},
+{
+"clip": "test-061",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 214.36,
+"turned_down": false,
+"voice_band_snr_db": 4.1
+},
+{
+"clip": "test-062",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 150.4,
+"turned_down": false,
+"voice_band_snr_db": 12.3
+},
+{
+"clip": "test-062",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 150.4,
+"turned_down": false,
+"voice_band_snr_db": 2.3
+},
+{
+"clip": "test-063",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 198.33,
+"turned_down": false,
+"voice_band_snr_db": 17.7
+},
+{
+"clip": "test-063",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 198.33,
+"turned_down": false,
+"voice_band_snr_db": 7.7
+},
+{
+"clip": "test-064",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 69.42,
+"turned_down": false,
+"voice_band_snr_db": 6.6
+},
+{
+"clip": "test-064",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 69.42,
+"turned_down": false,
+"voice_band_snr_db": -3.4
+},
+{
+"clip": "test-065",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 63.0,
+"turned_down": false,
+"voice_band_snr_db": 10.9
+},
+{
+"clip": "test-065",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 63.0,
+"turned_down": false,
+"voice_band_snr_db": 0.9
+},
+{
+"clip": "test-066",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 105.4,
+"turned_down": false,
+"voice_band_snr_db": 15.0
+},
+{
+"clip": "test-066",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 105.4,
+"turned_down": false,
+"voice_band_snr_db": 5.0
+},
+{
+"clip": "test-067",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 177.38,
+"turned_down": false,
+"voice_band_snr_db": 15.0
+},
+{
+"clip": "test-067",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 177.38,
+"turned_down": false,
+"voice_band_snr_db": 5.0
+},
+{
+"clip": "test-068",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 202.32,
+"turned_down": false,
+"voice_band_snr_db": 16.4
+},
+{
+"clip": "test-068",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 202.32,
+"turned_down": false,
+"voice_band_snr_db": 6.4
+},
+{
+"clip": "test-069",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 258.65,
+"turned_down": false,
+"voice_band_snr_db": 18.5
+},
+{
+"clip": "test-069",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 258.65,
+"turned_down": false,
+"voice_band_snr_db": 8.5
+},
+{
+"clip": "test-070",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 236.86,
+"turned_down": false,
+"voice_band_snr_db": 10.8
+},
+{
+"clip": "test-070",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 236.86,
+"turned_down": false,
+"voice_band_snr_db": 0.8
+},
+{
+"clip": "test-071",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 206.87,
+"turned_down": false,
+"voice_band_snr_db": 10.0
+},
+{
+"clip": "test-071",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 206.87,
+"turned_down": false,
+"voice_band_snr_db": -0.0
+},
+{
+"clip": "test-072",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 201.92,
+"turned_down": false,
+"voice_band_snr_db": 14.4
+},
+{
+"clip": "test-072",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 201.92,
+"turned_down": false,
+"voice_band_snr_db": 4.4
+},
+{
+"clip": "test-073",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 157.56,
+"turned_down": false,
+"voice_band_snr_db": 11.9
+},
+{
+"clip": "test-073",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 157.56,
+"turned_down": false,
+"voice_band_snr_db": 1.9
+},
+{
+"clip": "test-074",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 166.67,
+"turned_down": false,
+"voice_band_snr_db": 10.2
+},
+{
+"clip": "test-074",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 166.67,
+"turned_down": false,
+"voice_band_snr_db": 0.2
+},
+{
+"clip": "test-075",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 122.46,
+"turned_down": false,
+"voice_band_snr_db": 20.1
+},
+{
+"clip": "test-075",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 122.46,
+"turned_down": false,
+"voice_band_snr_db": 10.1
+},
+{
+"clip": "test-076",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 157.81,
+"turned_down": false,
+"voice_band_snr_db": 12.6
+},
+{
+"clip": "test-076",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 157.81,
+"turned_down": false,
+"voice_band_snr_db": 2.6
+},
+{
+"clip": "test-077",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 217.73,
+"turned_down": false,
+"voice_band_snr_db": 17.3
+},
+{
+"clip": "test-077",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 217.73,
+"turned_down": false,
+"voice_band_snr_db": 7.3
+},
+{
+"clip": "test-078",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 268.67,
+"turned_down": false,
+"voice_band_snr_db": 8.9
+},
+{
+"clip": "test-078",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 268.67,
+"turned_down": false,
+"voice_band_snr_db": -1.1
+},
+{
+"clip": "test-079",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 98.21,
+"turned_down": false,
+"voice_band_snr_db": 12.4
+},
+{
+"clip": "test-079",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 98.21,
+"turned_down": false,
+"voice_band_snr_db": 2.4
+},
+{
+"clip": "test-080",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 122.13,
+"turned_down": false,
+"voice_band_snr_db": 20.0
+},
+{
+"clip": "test-080",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 122.13,
+"turned_down": false,
+"voice_band_snr_db": 10.0
+},
+{
+"clip": "test-081",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 253.03,
+"turned_down": false,
+"voice_band_snr_db": 14.9
+},
+{
+"clip": "test-081",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 253.03,
+"turned_down": false,
+"voice_band_snr_db": 4.9
+},
+{
+"clip": "test-082",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 98.14,
+"turned_down": false,
+"voice_band_snr_db": 9.8
+},
+{
+"clip": "test-082",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 98.14,
+"turned_down": false,
+"voice_band_snr_db": -0.2
+},
+{
+"clip": "test-083",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 82.34,
+"turned_down": false,
+"voice_band_snr_db": 11.5
+},
+{
+"clip": "test-083",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 82.34,
+"turned_down": true,
+"voice_band_snr_db": 1.5
+},
+{
+"clip": "test-084",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 260.89,
+"turned_down": false,
+"voice_band_snr_db": 18.4
+},
+{
+"clip": "test-084",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 260.89,
+"turned_down": false,
+"voice_band_snr_db": 8.4
+},
+{
+"clip": "test-085",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 143.05,
+"turned_down": false,
+"voice_band_snr_db": 8.6
+},
+{
+"clip": "test-085",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 143.05,
+"turned_down": false,
+"voice_band_snr_db": -1.4
+},
+{
+"clip": "test-086",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 157.14,
+"turned_down": false,
+"voice_band_snr_db": 5.6
+},
+{
+"clip": "test-086",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 157.14,
+"turned_down": false,
+"voice_band_snr_db": -4.4
+},
+{
+"clip": "test-087",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 209.26,
+"turned_down": false,
+"voice_band_snr_db": 7.7
+},
+{
+"clip": "test-087",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 209.26,
+"turned_down": false,
+"voice_band_snr_db": -2.3
+},
+{
+"clip": "test-088",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 193.93,
+"turned_down": false,
+"voice_band_snr_db": 16.8
+},
+{
+"clip": "test-088",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 193.93,
+"turned_down": false,
+"voice_band_snr_db": 6.8
+},
+{
+"clip": "test-089",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 230.55,
+"turned_down": false,
+"voice_band_snr_db": 10.9
+},
+{
+"clip": "test-089",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 230.55,
+"turned_down": false,
+"voice_band_snr_db": 0.9
+},
+{
+"clip": "test-090",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 254.8,
+"turned_down": false,
+"voice_band_snr_db": 18.0
+},
+{
+"clip": "test-090",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 254.8,
+"turned_down": false,
+"voice_band_snr_db": 8.0
+},
+{
+"clip": "test-091",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 118.13,
+"turned_down": false,
+"voice_band_snr_db": 17.7
+},
+{
+"clip": "test-091",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 118.13,
+"turned_down": false,
+"voice_band_snr_db": 7.7
+},
+{
+"clip": "test-092",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 149.0,
+"turned_down": false,
+"voice_band_snr_db": 5.8
+},
+{
+"clip": "test-092",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 149.0,
+"turned_down": false,
+"voice_band_snr_db": -4.2
+},
+{
+"clip": "test-093",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 87.13,
+"turned_down": false,
+"voice_band_snr_db": 19.3
+},
+{
+"clip": "test-093",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 87.13,
+"turned_down": false,
+"voice_band_snr_db": 9.3
+},
+{
+"clip": "test-094",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 69.38,
+"turned_down": false,
+"voice_band_snr_db": 6.8
+},
+{
+"clip": "test-094",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 69.38,
+"turned_down": false,
+"voice_band_snr_db": -3.2
+},
+{
+"clip": "test-095",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 256.0,
+"turned_down": false,
+"voice_band_snr_db": 15.3
+},
+{
+"clip": "test-095",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 256.0,
+"turned_down": false,
+"voice_band_snr_db": 5.3
+},
+{
+"clip": "test-096",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 221.72,
+"turned_down": false,
+"voice_band_snr_db": 15.0
+},
+{
+"clip": "test-096",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 221.72,
+"turned_down": false,
+"voice_band_snr_db": 5.0
+},
+{
+"clip": "test-097",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 239.6,
+"turned_down": false,
+"voice_band_snr_db": 13.1
+},
+{
+"clip": "test-097",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 239.6,
+"turned_down": false,
+"voice_band_snr_db": 3.1
+},
+{
+"clip": "test-098",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 264.64,
+"turned_down": false,
+"voice_band_snr_db": 14.4
+},
+{
+"clip": "test-098",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 264.64,
+"turned_down": false,
+"voice_band_snr_db": 4.4
+},
+{
+"clip": "test-099",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 198.0,
+"turned_down": false,
+"voice_band_snr_db": 13.1
+},
+{
+"clip": "test-099",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 198.0,
+"turned_down": false,
+"voice_band_snr_db": 3.1
+},
+{
+"clip": "threshold-000",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 37.3,
+"turned_down": false,
+"voice_band_snr_db": 15.0
+},
+{
+"clip": "threshold-000",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 37.3,
+"turned_down": false,
+"voice_band_snr_db": 5.0
+},
+{
+"clip": "threshold-001",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 32.9,
+"turned_down": false,
+"voice_band_snr_db": 13.5
+},
+{
+"clip": "threshold-001",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 32.9,
+"turned_down": false,
+"voice_band_snr_db": 3.5
+},
+{
+"clip": "threshold-002",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 32.3,
+"turned_down": false,
+"voice_band_snr_db": 15.2
+},
+{
+"clip": "threshold-002",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 32.3,
+"turned_down": false,
+"voice_band_snr_db": 5.2
+},
+{
+"clip": "threshold-003",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 34.31,
+"turned_down": false,
+"voice_band_snr_db": 13.5
+},
+{
+"clip": "threshold-003",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 34.31,
+"turned_down": false,
+"voice_band_snr_db": 3.5
+},
+{
+"clip": "threshold-004",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 12.34,
+"turned_down": false,
+"voice_band_snr_db": 13.4
+},
+{
+"clip": "threshold-004",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 12.34,
+"turned_down": false,
+"voice_band_snr_db": 3.4
+},
+{
+"clip": "threshold-005",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 34.15,
+"turned_down": false,
+"voice_band_snr_db": 15.4
+},
+{
+"clip": "threshold-005",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 34.15,
+"turned_down": false,
+"voice_band_snr_db": 5.4
+},
+{
+"clip": "threshold-006",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 30.45,
+"turned_down": false,
+"voice_band_snr_db": 14.6
+},
+{
+"clip": "threshold-006",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 30.45,
+"turned_down": false,
+"voice_band_snr_db": 4.6
+},
+{
+"clip": "threshold-007",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 37.45,
+"turned_down": false,
+"voice_band_snr_db": 14.9
+},
+{
+"clip": "threshold-007",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 37.45,
+"turned_down": false,
+"voice_band_snr_db": 4.9
+},
+{
+"clip": "threshold-008",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 30.81,
+"turned_down": false,
+"voice_band_snr_db": 15.2
+},
+{
+"clip": "threshold-008",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 30.81,
+"turned_down": false,
+"voice_band_snr_db": 5.2
+},
+{
+"clip": "threshold-009",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 17.44,
+"turned_down": false,
+"voice_band_snr_db": 10.5
+},
+{
+"clip": "threshold-009",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 17.44,
+"turned_down": false,
+"voice_band_snr_db": 0.5
+},
+{
+"clip": "threshold-010",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 14.76,
+"turned_down": false,
+"voice_band_snr_db": 11.9
+},
+{
+"clip": "threshold-010",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 14.76,
+"turned_down": true,
+"voice_band_snr_db": 1.9
+},
+{
+"clip": "threshold-011",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 21.94,
+"turned_down": false,
+"voice_band_snr_db": 10.2
+},
+{
+"clip": "threshold-011",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 21.94,
+"turned_down": false,
+"voice_band_snr_db": 0.2
+},
+{
+"clip": "threshold-012",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 33.63,
+"turned_down": false,
+"voice_band_snr_db": 15.5
+},
+{
+"clip": "threshold-012",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 33.63,
+"turned_down": false,
+"voice_band_snr_db": 5.5
+},
+{
+"clip": "threshold-013",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 36.49,
+"turned_down": false,
+"voice_band_snr_db": 13.8
+},
+{
+"clip": "threshold-013",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 36.49,
+"turned_down": false,
+"voice_band_snr_db": 3.8
+},
+{
+"clip": "threshold-014",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 15.2,
+"turned_down": false,
+"voice_band_snr_db": 12.2
+},
+{
+"clip": "threshold-014",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 15.2,
+"turned_down": false,
+"voice_band_snr_db": 2.2
+},
+{
+"clip": "threshold-015",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 16.95,
+"turned_down": false,
+"voice_band_snr_db": 14.4
+},
+{
+"clip": "threshold-015",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 16.95,
+"turned_down": false,
+"voice_band_snr_db": 4.4
+},
+{
+"clip": "threshold-016",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 47.76,
+"turned_down": false,
+"voice_band_snr_db": 19.4
+},
+{
+"clip": "threshold-016",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 47.76,
+"turned_down": false,
+"voice_band_snr_db": 9.4
+},
+{
+"clip": "threshold-017",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 20.57,
+"turned_down": false,
+"voice_band_snr_db": 9.6
+},
+{
+"clip": "threshold-017",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 20.57,
+"turned_down": false,
+"voice_band_snr_db": -0.4
+},
+{
+"clip": "threshold-018",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 32.61,
+"turned_down": false,
+"voice_band_snr_db": 14.8
+},
+{
+"clip": "threshold-018",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 32.61,
+"turned_down": false,
+"voice_band_snr_db": 4.8
+},
+{
+"clip": "threshold-019",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 16.71,
+"turned_down": false,
+"voice_band_snr_db": 21.1
+},
+{
+"clip": "threshold-019",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 16.71,
+"turned_down": false,
+"voice_band_snr_db": 11.1
+},
+{
+"clip": "threshold-020",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 23.45,
+"turned_down": false,
+"voice_band_snr_db": 9.8
+},
+{
+"clip": "threshold-020",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 23.45,
+"turned_down": false,
+"voice_band_snr_db": -0.2
+},
+{
+"clip": "threshold-021",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 33.83,
+"turned_down": false,
+"voice_band_snr_db": 12.9
+},
+{
+"clip": "threshold-021",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 33.83,
+"turned_down": false,
+"voice_band_snr_db": 2.9
+},
+{
+"clip": "threshold-022",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 41.36,
+"turned_down": false,
+"voice_band_snr_db": 12.3
+},
+{
+"clip": "threshold-022",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 41.36,
+"turned_down": false,
+"voice_band_snr_db": 2.3
+},
+{
+"clip": "threshold-023",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 19.28,
+"turned_down": false,
+"voice_band_snr_db": 10.3
+},
+{
+"clip": "threshold-023",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 19.28,
+"turned_down": false,
+"voice_band_snr_db": 0.3
+},
+{
+"clip": "threshold-024",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 21.41,
+"turned_down": false,
+"voice_band_snr_db": 8.9
+},
+{
+"clip": "threshold-024",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 21.41,
+"turned_down": false,
+"voice_band_snr_db": -1.1
+},
+{
+"clip": "threshold-025",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 41.22,
+"turned_down": false,
+"voice_band_snr_db": 15.4
+},
+{
+"clip": "threshold-025",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 41.22,
+"turned_down": false,
+"voice_band_snr_db": 5.4
+},
+{
+"clip": "threshold-026",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 14.13,
+"turned_down": false,
+"voice_band_snr_db": 10.1
+},
+{
+"clip": "threshold-026",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 14.13,
+"turned_down": false,
+"voice_band_snr_db": 0.1
+},
+{
+"clip": "threshold-027",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 30.09,
+"turned_down": false,
+"voice_band_snr_db": 15.4
+},
+{
+"clip": "threshold-027",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 30.09,
+"turned_down": false,
+"voice_band_snr_db": 5.4
+},
+{
+"clip": "threshold-028",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 44.78,
+"turned_down": false,
+"voice_band_snr_db": 17.4
+},
+{
+"clip": "threshold-028",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 44.78,
+"turned_down": false,
+"voice_band_snr_db": 7.4
+},
+{
+"clip": "threshold-029",
+"condition": "metro_mild",
+"snr_db": 5,
+"noise_from_s": 20.82,
+"turned_down": false,
+"voice_band_snr_db": 10.2
+},
+{
+"clip": "threshold-029",
+"condition": "metro_strong",
+"snr_db": -5,
+"noise_from_s": 20.82,
+"turned_down": false,
+"voice_band_snr_db": 0.2
+}
+]
