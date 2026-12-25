@@ -1,6 +1,6 @@
 {
  "changes": 46,
- "caught": 45,
+ "caught": 46,
  "details": [
   {
    "file": "textnorm.py",
@@ -239,8 +239,8 @@
   {
    "file": "tune/score.py",
    "broken": "the rate is upside down",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "tests/test_tune.py::test_a_rate_is_wrong_characters_over_all_characters"
   },
   {
    "file": "tune/score.py",
