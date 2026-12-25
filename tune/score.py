@@ -1,6 +1,6 @@
 """Every number of the second version, from the saved outputs. No speech model is needed.
 
-    python -m tune.score            # writes results/v2/summary.json, the README and the page's figures
+    python -m tune.score            # writes results/v2/summary.json, docs/trained.svg and the README's figures
     python -m tune.score --check    # fails if the committed files differ from a fresh calculation
 """
 import json
@@ -135,11 +135,13 @@ def build() -> dict:
 
 
 def main() -> None:
+    from tune.chart import readme_svg
     from tune.report import fill
 
     fresh = json.loads(json.dumps(build()))
     readme = ROOT / "README.md"
-    files = {RESULTS / "summary.json": json.dumps(fresh, indent=1) + "\n", readme: fill(readme.read_text(encoding="utf-8"), fresh)}
+    files = {RESULTS / "summary.json": json.dumps(fresh, indent=1) + "\n", ROOT / "docs" / "trained.svg": readme_svg(fresh["error_rates"]),
+             readme: fill(readme.read_text(encoding="utf-8"), fresh)}
     for path, text in files.items():
         if "--check" in sys.argv:
             assert path.read_text(encoding="utf-8") == text, f"{path.name} does not match a fresh calculation"
