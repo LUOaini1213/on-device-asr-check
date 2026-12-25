@@ -28,16 +28,28 @@ XASR = MODELS / "xasr" / "sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer
 PUBLISHER = MODELS / "small2026" / "ctc-chunk-32-left-128.int8.onnx"
 TOKENS = MODELS / "small2026" / "tokens.txt"
 
-# name: (kind, file or folder)
+RUNS_SCORED = {"noisy": "noisy-8-int8", "noisy-long": "noisy-16-int8"}  # training run: name of its 8-bit file
+
+
+def chosen_run() -> str:
+    """The noisy run with fewer errors on the tuning set, written down by tune.choose."""
+    path = RESULTS / "choices.json"
+    return read_json(path).get("run", {}).get("chosen", "noisy") if path.exists() else "noisy"
+
+
+TRAINED = chosen_run()
+# name: (kind, file or folder). "trained" is the chosen run, so trained-int8 is the same file as one of the two runs.
 SYSTEMS = {
     "publisher-int8": ("ctc", PUBLISHER),
     "published-int8": ("ctc", OWN / "published-640.int8-repaired.onnx"),
     "control-int8": ("ctc", OWN / "clean-640.int8-repaired.onnx"),
-    "trained-int8": ("ctc", OWN / "noisy-640.int8-repaired.onnx"),
-    "trained-fp32": ("ctc", OWN / "noisy-640.onnx"),
-    "trained-4bit": ("ctc", OWN / "noisy-640.4bit.onnx"),
+    "noisy-8-int8": ("ctc", OWN / "noisy-640.int8-repaired.onnx"),
+    "noisy-16-int8": ("ctc", OWN / "noisy-long-640.int8-repaired.onnx"),
+    "trained-int8": ("ctc", OWN / f"{TRAINED}-640.int8-repaired.onnx"),
+    "trained-fp32": ("ctc", OWN / f"{TRAINED}-640.onnx"),
+    "trained-4bit": ("ctc", OWN / f"{TRAINED}-640.4bit.onnx"),
     "published-int8-320": ("ctc", OWN / "published-320.int8-repaired.onnx"),
-    "trained-int8-320": ("ctc", OWN / "noisy-320.int8-repaired.onnx"),
+    "trained-int8-320": ("ctc", OWN / f"{TRAINED}-320.int8-repaired.onnx"),
     "zipformer-int8": ("transducer", ROOT / "models" / "zipformer"),
     "conformer-int8": ("conformer", ROOT / "models" / "conformer"),
     "xasr-480-int8": ("transducer", XASR),
@@ -131,6 +143,8 @@ def folder(split: str) -> Path:
 
 
 def rows_of(name: str, split: str) -> list[dict]:
+    if split == "test" and name == "trained-int8":  # the same file as one of the two noisy runs, stored under that name
+        name = RUNS_SCORED[TRAINED]
     path = folder(split) / f"{name}.jsonl"
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
@@ -170,7 +184,8 @@ if __name__ == "__main__":
     parser.add_argument("--file", action="append", default=[], help="name=path of a CTC model outside the list")
     parser.add_argument("--only", nargs="*", help="only these conditions")
     args = parser.parse_args()
-    chosen = {n: SYSTEMS[n] for n in (SYSTEMS if args.systems == ["all"] else args.systems)}
+    every = [n for n, (_, path) in SYSTEMS.items() if n != "trained-int8" and path.exists()]
+    chosen = {n: SYSTEMS[n] for n in (every if args.systems == ["all"] else args.systems)}
     for item in args.file:
         name, path = item.split("=", 1)
         chosen[name] = ("ctc", Path(path))

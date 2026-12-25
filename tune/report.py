@@ -6,7 +6,9 @@ import re
 
 from asrcheck.report import markdown, pct, points, span
 
-NAMES = {"trained-int8": "**Trained here on noise**, 8-bit", "control-int8": "Control: same training without noise, 8-bit",
+RUNS = {"noisy-8-int8": "8 passes", "noisy-16-int8": "16 passes"}
+NAMES = {"noisy-16-int8": "Trained here on noise, 16 passes, 8-bit", "noisy-8-int8": "Trained here on noise, 8 passes, 8-bit",
+         "control-int8": "Control: the same 8 passes without noise, 8-bit",
          "published-int8": "Same model as published, 8-bit (compressed here)", "xasr-480-int8": "X-ASR 480 ms, 8-bit",
          "zipformer-int8": "Streaming Zipformer of the first version, 8-bit", "conformer-int8": "Conformer, 8-bit, waits for the end of the sentence"}
 CONDITIONS = {"quiet": "No noise added", "street_mild": "Street, mild", "street_strong": "Street, strong", "metro_mild": "Metro, mild",
@@ -24,10 +26,19 @@ def gap(found: dict, unit: str = " points") -> str:
     return f"{points(found['points'])}{unit} ({span(found['low'], found['high'])})"
 
 
+def passes(s: dict) -> int:
+    """How long the chosen model was trained."""
+    return {"noisy": 8, "noisy-long": 16}[s["choices"]["run"]["chosen"]]
+
+
 def error_table(s: dict) -> list[list[str]]:
     rows = [["Wrong characters, 95% interval in brackets", "File", "Mean of the three strong noises", *CONDITIONS.values(), "AISHELL-1, other quiet speech"]]
     for name, label in {**NAMES, s["filter"]["name"]: f"Trained here, with the noise filter in front ({s['filter']['chosen'].replace('-', ', ')}%)"}.items():
+        if name not in s["error_rates"]:
+            continue
         r = s["error_rates"][name]
+        if name in RUNS and RUNS[name] == f"{passes(s)} passes":
+            label = f"**{label}** (chosen)"
         size = s["megabytes"].get(name)
         rows.append([label, f"{size:.0f} MB" if size else f"{s['megabytes']['trained-int8'] + s['megabytes'][s['filter']['chosen'].rsplit('-', 1)[0]]:.0f} MB",
                      cell(r["strong"]), *(cell(r[c]) for c in CONDITIONS), cell(r["aishell"])])
@@ -55,7 +66,7 @@ def mark_table(s: dict) -> list[list[str]]:
     return [["", "Question, fixed before training", "Needed", "Measured", ""],
             ["A", "Trained against published model, strong noise", "15% fewer errors, interval without zero",
              f"{pct(m['A']['share'])} fewer ({span(m['A']['low'], m['A']['high'])}); {points(m['A']['gap_points'])} points ({span(m['A']['gap_low'], m['A']['gap_high'])})", verdict(m["A"]["passed"])],
-            ["B", "Is it the noise? Trained against the control run", "fewer errors, interval without zero", gap(m["B"]), verdict(m["B"]["passed"])],
+            ["B", "Is it the noise? 8 passes with against 8 passes without", "fewer errors, interval without zero", gap(m["B"]), verdict(m["B"]["passed"])],
             ["C", "No harm without noise", "at most +0.5 points", gap(m["C"]), verdict(m["C"]["passed"])],
             ["D", "No forgetting: 500 AISHELL-1 sentences", "at most +1.0 points", gap(m["D"]), verdict(m["D"]["passed"])],
             ["E", "8-bit against 32-bit", "at most +0.5 points and 27 MB", half(m["E"], "", ""), verdict(m["E"]["passed"])],

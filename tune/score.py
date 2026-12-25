@@ -17,15 +17,23 @@ from tune.paths import LISTS, RESULTS, read_json
 ROUNDS, SEED = 5000, 20261231
 CONDITIONS = ("quiet", "street_mild", "street_strong", "metro_mild", "metro_strong", "wind_mild", "wind_strong")
 STRONG = ("street_strong", "metro_strong", "wind_strong")
-SYSTEMS = ("trained-int8", "control-int8", "published-int8", "publisher-int8", "trained-fp32", "trained-4bit",
+SYSTEMS = ("trained-int8", "noisy-8-int8", "noisy-16-int8", "control-int8", "published-int8", "publisher-int8", "trained-fp32", "trained-4bit",
            "trained-int8-320", "published-int8-320", "zipformer-int8", "conformer-int8", "xasr-480-int8")
 BASE, MAIN = "published-int8", "trained-int8"
+SHORT = "noisy-8-int8"  # the noisy run that differs from the control in nothing but the noise
 # Marks of the design, section 18. Points are shares of all characters.
 LIMITS = {"A": 0.15, "C": 0.005, "D": 0.010, "E": (0.005, 27.0), "F": (0.010, 19.0), "G": (0.010, 0.005), "H": 0.010}
 
 
+def outputs_of(system: str):
+    """The chosen run and the run it was chosen from are one file, so its texts are stored once."""
+    if system == MAIN:
+        system = {"noisy": SHORT, "noisy-long": "noisy-16-int8"}[read_json(RESULTS / "choices.json")["run"]["chosen"]]
+    return RESULTS / "outputs" / f"{system}.jsonl"
+
+
 def rows_of(system: str) -> dict:
-    lines = (RESULTS / "outputs" / f"{system}.jsonl").read_text(encoding="utf-8").splitlines()
+    lines = outputs_of(system).read_text(encoding="utf-8").splitlines()
     return {(r["condition"], r["clip"]): r for r in map(json.loads, lines)}
 
 
@@ -85,7 +93,7 @@ class Scores:
 
 def marks(s: Scores, megabytes: dict[str, float], mixed: str) -> dict:
     """Judge every mark by the rule that was written down before."""
-    fewer, noise = s.fewer(MAIN, BASE, STRONG), s.gap(MAIN, "control-int8", STRONG)
+    fewer, noise = s.fewer(MAIN, BASE, STRONG), s.gap(SHORT, "control-int8", STRONG)
     out = {"A": {**fewer, **{f"gap_{k}": v for k, v in s.gap(MAIN, BASE, STRONG).items()},
                  "passed": fewer["share"] >= LIMITS["A"] and s.gap(MAIN, BASE, STRONG)["high"] < 0},
            "B": {**noise, "passed": noise["high"] < 0}}
@@ -108,18 +116,20 @@ def build() -> dict:
     test, aishell = lists()
     choice = read_json(RESULTS / "filter_choice.json")
     mixed = f"{MAIN}+{choice['best']}"
-    names = [*SYSTEMS, mixed]
+    names = [n for n in (*SYSTEMS, mixed) if outputs_of(n).exists()]
     units = np.array([len(normalise(c["reference"])) for c in test])
     aishell_units = np.array([len(normalise(c["reference"])) for c in aishell])
     s = Scores({n: errors_of(n) for n in names}, units, aishell_units)
     sizes = read_json(RESULTS / "sizes.json")
     megabytes = {n: v / 1e6 for n, v in sizes["bytes"].items()}
     table = {n: {**{c: s.rate(n, c) for c in (*CONDITIONS, "aishell")}, "strong": s.rate(n, STRONG), "seven": s.rate(n, CONDITIONS)} for n in names}
-    pairs = {"trained_minus_published": (MAIN, BASE), "trained_minus_control": (MAIN, "control-int8"), "control_minus_published": ("control-int8", BASE),
+    pairs = {"trained_minus_published": (MAIN, BASE), "noisy_minus_control": (SHORT, "control-int8"), "control_minus_published": ("control-int8", BASE),
              "repaired_minus_publisher": (BASE, "publisher-int8"), "trained_minus_zipformer": (MAIN, "zipformer-int8"),
              "trained_minus_conformer": (MAIN, "conformer-int8"), "trained_minus_xasr": (MAIN, "xasr-480-int8"),
              "trained320_minus_published320": ("trained-int8-320", "published-int8-320"), "trained320_minus_trained640": ("trained-int8-320", MAIN),
              "filter_minus_none": (mixed, MAIN)}
+    if "noisy-16-int8" in names:
+        pairs["long_minus_short"] = ("noisy-16-int8", SHORT)
     gaps = {k: {**{c: s.gap(a, b, c) for c in (*CONDITIONS, "aishell")}, "strong": s.gap(a, b, STRONG)} for k, (a, b) in pairs.items()}
     mixing = read_json(LISTS / "mixing_test.json")
     band = {c: float(np.median([r["voice_band_snr_db"] for r in mixing if r["condition"] == c])) for c in CONDITIONS[1:]}
@@ -127,10 +137,11 @@ def build() -> dict:
         "recordings": {"test": len(test), "test_s": sum(c["seconds"] for c in test), "test_units": int(units.sum()),
                        "aishell": len(aishell), "aishell_units": int(aishell_units.sum()), "aishell_readers": len({c["speaker"] for c in aishell})},
         "voice_band_snr_db": band, "error_rates": table, "gaps": gaps,
-        "fewer": {"trained_than_published": s.fewer(MAIN, BASE, STRONG), "trained_than_control": s.fewer(MAIN, "control-int8", STRONG),
+        "fewer": {"trained_than_published": s.fewer(MAIN, BASE, STRONG), "noisy_than_control": s.fewer(SHORT, "control-int8", STRONG),
                   "trained_than_published_320": s.fewer("trained-int8-320", "published-int8-320", STRONG)},
         "marks": marks(s, megabytes, mixed), "megabytes": megabytes, "filter": {"name": mixed, "chosen": choice["best"]},
-        "scoring_minutes": {n: sum(r["compute_s"] for r in rows_of(n).values()) / 60 for n in names},
+        "scoring_minutes": {n: sum(r["compute_s"] for r in rows_of(n).values()) / 60 for n in names if n != MAIN},
+        "choices": read_json(RESULTS / "choices.json"),
     })
 
 

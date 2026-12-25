@@ -27,7 +27,8 @@ STEPS = [
     *((TRAIN, "-m", "tune.train", "noisy", "--name", f"trial-{r}", "--rate", r, "--steps", "400") for r in ("0.0045", "0.0015", "0.0005")),
     (TRAIN, "-m", "tune.choose", "rate"),
     (TRAIN, "-m", "tune.train", "clean"), (TRAIN, "-m", "tune.train", "noisy"),
-    (TRAIN, "-m", "tune.choose", "passes", "clean"), (TRAIN, "-m", "tune.choose", "passes", "noisy"), (TRAIN, "-m", "tune.choose", "files"),
+    (TRAIN, "-m", "tune.choose", "passes", "clean"), (TRAIN, "-m", "tune.choose", "passes", "noisy"),
+    (TRAIN, "-m", "tune.choose", "run"), (TRAIN, "-m", "tune.choose", "files"),
     (HERE, "-m", "tune.denoise", "clean", "tuning", "gtcrn", "dpdfnet2"), (HERE, "-m", "tune.denoise", "listen", "tuning", "trained-int8"),
     (HERE, "-m", "tune.listen", "test", "all"), (HERE, "-m", "tune.denoise", "clean", "test"), (HERE, "-m", "tune.denoise", "listen", "test", "trained-int8"),
     (HERE, "-m", "tune.speed"), (HERE, "tools/build_live.py"), (HERE, "tools/build_live.py", "--models")]

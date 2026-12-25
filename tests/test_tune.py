@@ -167,6 +167,7 @@ def made_up(trained=0.20, control=0.25, published=0.25, quiet=0.0, aishell=0.0, 
     errors = {"trained-int8": rows(trained, 0.08 + quiet, 0.08 + aishell), "control-int8": rows(control, 0.08, 0.08),
               "published-int8": rows(published, 0.08, 0.08), "trained-fp32": rows(trained - small, 0.08 + quiet - small, 0.08),
               "trained-4bit": rows(trained, 0.08, 0.08), "zipformer-int8": rows(0.2, 0.08, 0.08), "mixed": rows(trained - filtered, 0.08 + quiet, 0.08)}
+    errors["noisy-8-int8"] = errors["trained-int8"]
     return score.Scores(errors, units, units, rounds=400)
 
 

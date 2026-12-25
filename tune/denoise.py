@@ -92,6 +92,7 @@ def listen(split: str, system: str) -> None:
         pairs = [(kind, int(share) / 100)]
     else:
         pairs = [(kind, share) for kind in FILES for share in SHARES]
+        run(system, split, engine)  # nothing in front, to compare with
     for kind, share in pairs:
         name = name_of(system, kind, share)
         run(name, split, engine, sound=reader(kind, split, share))

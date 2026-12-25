@@ -63,7 +63,7 @@ CHANGES = [
     ("tune/score.py", 'cer(e, u), "low"', 'cer(u, e), "low"', "the rate is upside down"),
     ("tune/score.py", "1 - a.sum() / b.sum()", "(b.sum() - a.sum()) / self.units.sum()", "points are sold as a share"),
     ("tune/score.py", 'fewer["share"] >= LIMITS["A"] and s.gap(MAIN, BASE, STRONG)["high"] < 0', 'fewer["share"] >= LIMITS["A"]', "the main mark ignores its interval"),
-    ("tune/score.py", 'noise = s.fewer(MAIN, BASE, STRONG), s.gap(MAIN, "control-int8", STRONG)', 'noise = s.fewer(MAIN, BASE, STRONG), s.gap(MAIN, BASE, STRONG)', "the control run is not used"),
+    ("tune/score.py", 'noise = s.fewer(MAIN, BASE, STRONG), s.gap(SHORT, "control-int8", STRONG)', 'noise = s.fewer(MAIN, BASE, STRONG), s.gap(SHORT, BASE, STRONG)', "the control run is not used"),
     ("tune/score.py", '"passed": errors_ok and size_ok}', '"passed": errors_ok or size_ok}', "one half of a mark is enough"),
     ("tune/score.py", 'gain["points"] <= -LIMITS["G"][0]', 'gain["points"] <= LIMITS["G"][0]', "a filter that makes things worse passes"),
     ("tune/report.py", 'return "passed" if passed else "**missed**"', 'return "passed"', "the README hides a missed mark"),
