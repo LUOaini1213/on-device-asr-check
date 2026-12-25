@@ -1957,16 +1957,22 @@
   "whisper-small-int8-greedy": 45.6199
  },
  "rerun": {
+  "conformer-int8-silence-cut": {
+   "compared": 200,
+   "of": 200,
+   "same_text": 200,
+   "largest_confidence_difference": 0.0
+  },
   "conformer-int8": {
-   "compared": 62,
+   "compared": 142,
    "of": 650,
-   "same_text": 62,
+   "same_text": 142,
    "largest_confidence_difference": 0.0
   },
   "zipformer-int8": {
-   "compared": 3,
+   "compared": 100,
    "of": 650,
-   "same_text": 3,
+   "same_text": 100,
    "largest_confidence_difference": 0.0
   }
  }

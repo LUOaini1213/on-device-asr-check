@@ -95,7 +95,8 @@ same recordings.
 The files shrink by <!-- =zipformer.smaller -->44%<!-- / --> and <!-- =conformer.smaller -->60%<!-- / -->, not by three quarters, because only the large multiplication tables become
 8-bit. Two other parts of the encoder, the part of the model that listens, stay in 32 bits: the convolution weights
 (<!-- =zipformer.convolution_mb -->55<!-- / --> MB in the Zipformer, <!-- =conformer.convolution_mb -->39<!-- / --> MB in the Conformer) and fixed tables that mark the place in the sentence (<!-- =zipformer.positions_mb -->77<!-- / --> and <!-- =conformer.positions_mb -->20<!-- / --> MB).
-These tables hold plain sine and cosine values and were never trained.
+These tables hold plain sine and cosine values and were never trained. The small decoder, which remembers the last characters
+written, is not compressed at all.
 Whisper has no row here: its public file is stored in 16-bit numbers (<!-- =whisper-small-int8.mb -->484<!-- / --> MB) and is
 turned into 8-bit numbers when it is loaded, and no 32-bit version was run.
 
@@ -217,8 +218,8 @@ python -m venv .venv
 What every model wrote is saved in this repository, so the scores need no speech model and no download. The full run
 lets the models listen again, writes the new texts to `work/fresh` and counts how many equal the saved ones
 ([`results/rerun.json`](results/rerun.json)). A first check of this kind, on the same laptop, gave the same text for
-<!-- =rerun.zipformer-int8 -->3 of 3<!-- / --> recordings with the compressed Zipformer and <!-- =rerun.conformer-int8 -->62 of 62<!-- / --> with the compressed Conformer. The other versions were
-not repeated. Whisper's second tries use chance, so some of its texts may differ. For a check of some minutes, run
+<!-- =rerun.zipformer-int8 -->100 of 100<!-- / --> recordings with the compressed Zipformer and <!-- =rerun.conformer-int8 -->142 of 142<!-- / --> with the compressed Conformer. The other versions were
+not repeated here. Whisper's second tries use chance, so some of its texts may differ. For a check of some minutes, run
 `python -m asrcheck.recognise --out work/fresh --clips 20 zipformer-int8` and then `python -m asrcheck.compare work/fresh`.
 
 Recognising 130 recordings in five conditions with five versions took <!-- =run.minutes -->146<!-- / --> minutes of processing on a laptop that was

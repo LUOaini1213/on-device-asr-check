@@ -35,7 +35,8 @@ def test_a_position_table_is_told_from_trained_weights():
     table = np.empty((1, 2000, 16))
     table[0, :, 0::2], table[0, :, 1::2] = np.sin(place * speed), np.cos(place * speed)
     assert sound.is_position_table(table)
-    assert not sound.is_position_table(RNG.normal(0, 0.7, table.shape))
+    for size in (0.05, 0.7):  # trained weights are mostly small; 0.7 has the same mean square as a sine
+        assert not sound.is_position_table(RNG.normal(0, size, table.shape))
     assert not sound.is_position_table(table[:, :50])  # too short for a whole sentence
 
 
