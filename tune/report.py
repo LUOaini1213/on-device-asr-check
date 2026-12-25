@@ -76,7 +76,30 @@ def mark_table(s: dict) -> list[list[str]]:
             ["H", "Against the 199 MB file, strong noise", "at most +1.0 points", gap(m["H"]), verdict(m["H"]["passed"])]]
 
 
-TABLES = {"v2-errors": error_table, "v2-files": file_table, "v2-marks": mark_table}
+def diagnosis_table(s: dict) -> list[list[str]]:
+    d = s["diagnosis"]
+
+    def fewer(cell: dict) -> str:
+        return f"{pct(cell['noisy, share fewer'], 0)} fewer: {pct(cell['published'])} to {pct(cell['noisy'])}"
+
+    return [["", "No noise added", "Noise recordings from the training", "Noise recordings the model never heard"],
+            *([f"{label} sentences", *(fewer(d[f"{key} sentences, {what}"]) for what in ("quiet", "known noise", "new noise"))]
+              for key, label in (("known", "93 training"), ("new", "93 new")))]
+
+
+def speed_table(s: dict) -> list[list[str]]:
+    names = {"trained-int8": "Trained here, 8-bit", "trained-4bit": "Trained here, 4-bit", "trained-int8-320": "Trained here, 8-bit, 320 ms steps",
+             "zipformer-int8": "Streaming Zipformer of the first version", "conformer-int8": "Conformer", "xasr-480-int8": "X-ASR 480 ms",
+             "filter-gtcrn": "Noise filter GTCRN alone", "filter-dpdfnet2": "Noise filter DPDFNet2 alone"}
+    rows = [["Laptop processor, two threads", "Computing for one second of sound", "First character after"]]
+    for name, label in names.items():
+        m = s["speed"][name]
+        first = m.get("first_character_s")
+        rows.append([label, f"{m['median']:.3f} s{' *' if m['provisional'] else ''}", f"{first:.1f} s" if first else ("the whole sentence" if name == "conformer-int8" else "")])
+    return rows
+
+
+TABLES = {"v2-diagnosis": diagnosis_table, "v2-speed": speed_table, "v2-errors": error_table, "v2-files": file_table, "v2-marks": mark_table}
 
 
 def figures(s: dict) -> dict[str, str]:
@@ -102,8 +125,24 @@ def figures(s: dict) -> dict[str, str]:
             "marks.passed": str(sum(m["passed"] for m in s["marks"].values())), "marks.all": str(len(s["marks"])),
             "marks.missed": ", ".join(k for k, m in s["marks"].items() if not m["passed"]) or "none",
             "scoring.hours": f"{sum(s['scoring_minutes'].values()) / 60:.1f}"}
-    for name, value in s.get("extra", {}).items():
-        out[name] = value
+    a, dev = s["marks"]["A"], s["choices"]
+    out["goal"] = "The goal set before was 15%" + (", so it was reached." if a["passed"] else ", so it was missed.")
+    missed = [k for k, m in s["marks"].items() if not m["passed"]]
+    out["marks.sentence"] = f"{len(s['marks']) - len(missed)} of {len(s['marks'])} marks were passed" + (f"; missed: {', '.join(missed)}." if missed else ".")
+    out |= {"dev.one_pass": pct(dev["rate"]["strong_noise"][str(dev["rate"]["chosen"])]), "dev.start": pct(s["start"]["strong"]),
+            "dev.eight": pct(dev["run"]["rates"]["noisy"]["strong"]), "dev.sixteen": pct(dev["run"]["rates"]["noisy-long"]["strong"]),
+            "start.same": str(s["start"]["same"]), "start.all": str(s["start"]["recordings"]), "download.gb": f"{s['download_gb']:.1f}"}
+    for name, minutes in s["training_minutes"].items():
+        out[f"minutes.{name}"] = f"{minutes:.0f}"
+    t = s["training_speech"]
+    out |= {"train.fleurs": f"{t['fleurs']:,}", "train.aishell": f"{t['aishell']:,}", "train.sentences": f"{t['fleurs_sentences']:,}", "train.hours": f"{t['hours']:.0f}"}
+    step = dev["files"]["step_chosen"]
+    cost = points(dev["files"]["strong_noise_320_minus_640"])
+    out["choice.step"] = (f"Steps of 320 ms show text earlier and cost {cost} points in strong noise; the limit was 1.0, so the setting for a device is {step} ms.")
+    gain, best = 100 * s["filter"]["gain_on_tuning"], s["filter"]["chosen"].rsplit("-", 1)
+    names = {"gtcrn": "GTCRN", "dpdfnet2": "DPDFNet2"}
+    out["choice.filter"] = (f"Of two noise filters in front of the model, {names[best[0]]} mixed to {best[1]}% with the original sound was best there: {abs(gain):.1f} points "
+                            f"{'fewer' if gain > 0 else 'more'} errors in strong noise.")
     return {f"v2.{k}": v for k, v in out.items()}
 
 

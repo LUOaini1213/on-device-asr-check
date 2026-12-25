@@ -139,7 +139,19 @@ def build() -> dict:
         "voice_band_snr_db": band, "error_rates": table, "gaps": gaps,
         "fewer": {"trained_than_published": s.fewer(MAIN, BASE, STRONG), "noisy_than_control": s.fewer(SHORT, "control-int8", STRONG),
                   "trained_than_published_320": s.fewer("trained-int8-320", "published-int8-320", STRONG)},
-        "marks": marks(s, megabytes, mixed), "megabytes": megabytes, "filter": {"name": mixed, "chosen": choice["best"]},
+        "marks": marks(s, megabytes, mixed), "megabytes": megabytes, "filter": {"name": mixed, "chosen": choice["best"], "gain_on_tuning": choice["gain_in_strong_noise"]},
+        "diagnosis": read_json(RESULTS / "diagnosis.json"),
+        "speed": {p.stem: {"median": float(np.median([r["time_per_audio_second"] for r in m["passes"]])), **{k: m[k] for k in ("provisional", "memory_added_mb")},
+                           **({"first_character_s": m["first_character_s"]} if "first_character_s" in m else {})}
+                  for p in sorted((RESULTS / "speed").glob("*.json")) for m in [read_json(p)]},
+        "training_speech": {"fleurs": len(read_json(LISTS / "train_fleurs.json")), "aishell": len(read_json(LISTS / "train_aishell.json")),
+                            "fleurs_sentences": len({r["text"] for r in read_json(LISTS / "train_fleurs.json")}),
+                            "hours": sum(r["seconds"] for n in ("fleurs", "aishell") for r in read_json(LISTS / f"train_{n}.json")) / 3600},
+        "training_minutes": {n: json.loads((RESULTS / "training" / f"{n}.jsonl").read_text(encoding="utf-8").splitlines()[-1])["minutes"]
+                             for n in ("clean", "noisy", "noisy-long")},
+        "start": {"strong": read_json(RESULTS / "start_choice.json")["rates"]["2026, 32-bit"]["strong"],
+                  "same": read_json(RESULTS / "start_check.json")["torch_equals_onnx"], "recordings": read_json(RESULTS / "start_check.json")["recordings"]},
+        "download_gb": sum(r["bytes"] for r in read_json(ROOT / "scripts" / "downloads_v2.json") + read_json(RESULTS / "parts.json")) / 1e9,
         "scoring_minutes": {n: sum(r["compute_s"] for r in rows_of(n).values()) / 60 for n in names if n != MAIN},
         "choices": read_json(RESULTS / "choices.json"),
     })
