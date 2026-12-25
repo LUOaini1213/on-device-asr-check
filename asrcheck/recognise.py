@@ -11,7 +11,7 @@ import time
 
 import psutil
 
-from asrcheck.engines import MODELS, confidence, load
+from asrcheck.engines import ALL, PLANNED_WHISPER, confidence, load
 from asrcheck.mixing import CONDITIONS, read
 from asrcheck.sampling import AUDIO, CLIPS, ROOT
 from asrcheck.speed import heard_times
@@ -26,7 +26,9 @@ def rows_of(model: str) -> list[dict]:
 
 
 def run(model: str, deadline: float) -> bool:
-    clips = [c for c in json.loads(CLIPS.read_text(encoding="utf-8")) if c["split"] in SPLITS]
+    # The planned Whisper run is kept for its error rate only, so it needs no threshold recordings.
+    splits = ("test",) if model == PLANNED_WHISPER else SPLITS
+    clips = [c for c in json.loads(CLIPS.read_text(encoding="utf-8")) if c["split"] in splits]
     done = {(r["condition"], r["clip"]) for r in rows_of(model)}
     todo = [(cond, c["clip"]) for cond in CONDITIONS for c in clips if (cond, c["clip"]) not in done]
     if not todo:
@@ -52,9 +54,9 @@ def run(model: str, deadline: float) -> bool:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("models", nargs="*", default=list(MODELS))
+    parser.add_argument("models", nargs="*", default=list(ALL))
     parser.add_argument("--minutes", type=float, default=600)
     args = parser.parse_args()
     end = time.time() + args.minutes * 60
-    for name in args.models or list(MODELS):
+    for name in args.models or list(ALL):
         print(name, "complete" if run(name, end) else "stopped at the time limit, run again to go on", flush=True)

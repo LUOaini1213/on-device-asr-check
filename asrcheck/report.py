@@ -19,7 +19,8 @@ def pct(value: float, digits: int = 1) -> str:
 
 
 def points(value: float) -> str:
-    return f"{100 * value:+.1f}"
+    text = f"{100 * value:+.1f}"
+    return "0.0" if float(text) == 0 else text
 
 
 def span(low: float, high: float, digits: int = 1) -> str:
@@ -31,6 +32,9 @@ def error_table(s: dict) -> list[list[str]]:
     for model, name in NAMES.items():
         cells = s["error_rates"][model]
         rows.append([name, *(f"{pct(cells[c]['cer'])} ({span(cells[c]['low'], cells[c]['high'])})" for c in CONDITIONS)])
+    cells = s["whisper_as_planned"]
+    rows.append(["Whisper small as first planned, without second tries",
+                 *(f"{pct(cells[c]['cer'])} ({span(cells[c]['low'], cells[c]['high'])})" for c in CONDITIONS)])
     return rows
 
 
@@ -108,6 +112,9 @@ def figures(s: dict) -> dict[str, str]:
         out[f"{model}.caught"] = pct(s["repeat_rule"][model]["confidence"]["caught_share"], 0)
         out[f"{model}.mb"] = f"{s['model_mb'][model]:.0f}"
         out[f"{model}.done"] = f"{first[model]['text_complete_after_end_s']:.1f}"
+    longest = max(first[m]["first_character_s"] for m in NAMES)
+    for model in NAMES:
+        out[f"{model}.bar"] = f"{100 * first[model]['first_character_s'] / longest:.0f}%"
     for family, c in comp.items():
         total = c["conditions"]["all five"]
         out[f"{family}.smaller"] = pct(c["smaller_by"], 0)
@@ -131,13 +138,17 @@ def figures(s: dict) -> dict[str, str]:
             "units": f"{s['recordings']['test_units']:,}"}
     for name, noise in s["noise"].items():
         out[f"band.{name}"] = f"{noise['voice_band_snr_db']:+.0f}"
+    for model, extra in s["extra_outside_the_sentence"].items():
+        for condition, number in extra.items():
+            out[f"extra.{model}.{condition}"] = str(number)
     for limit, r in s["repeat_rule_other_limits"].items():
         for key, value in (("bad", r["confidence"]["bad"]), ("caught", pct(r["confidence"]["caught_share"], 0)),
                            ("false", pct(r["confidence"]["false_stop_share"], 0)),
                            ("loudness", pct(r["loudness"]["caught_share"], 0))):
             out[f"limit{limit}.{key}"] = str(value)
-    for condition, b in s["whisper_beam5"].items():
-        out[f"beam5.{condition}"] = pct(b["cer"])
+    for condition, cell in s["whisper_as_planned"].items():
+        out[f"planned.{condition}"] = pct(cell["cer"])
+        out[f"planned.{condition}.over"] = str(cell["more_wrong_than_right"])
     return out
 
 

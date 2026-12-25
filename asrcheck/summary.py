@@ -12,11 +12,11 @@ import sys
 import numpy as np
 
 from asrcheck import gate
-from asrcheck.engines import MODELS
+from asrcheck.engines import ALL, MODELS, PLANNED_WHISPER
 from asrcheck.mixing import CONDITIONS, LEVELS
 from asrcheck.recognise import rows_of
 from asrcheck.sampling import CLIPS, ROOT
-from asrcheck.scoring import cer, count, interval, paired_difference, resamples
+from asrcheck.scoring import align, cer, count, interval, paired_difference, resamples
 from asrcheck.textnorm import han_only, normalise
 
 ROUNDS, SEED = 5000, 20261227
@@ -29,9 +29,10 @@ FAMILIES = ("zipformer", "conformer")
 def load() -> tuple[list[dict], dict]:
     clips = [c for c in json.loads(CLIPS.read_text(encoding="utf-8")) if c["split"] != "pilot"]
     outputs = {}
-    for model in MODELS:
+    for model in ALL:
         table = {(r["condition"], r["clip"]): r for r in rows_of(model)}
-        missing = [(cond, c["clip"]) for cond in CONDITIONS for c in clips if (cond, c["clip"]) not in table]
+        missing = [(cond, c["clip"]) for cond in CONDITIONS for c in clips if (cond, c["clip"]) not in table
+                   and (c["split"] == "test" or model != PLANNED_WHISPER)]
         assert not missing, f"{model}: {len(missing)} recordings not run yet, for example {missing[0]}"
         outputs[model] = table
     return clips, outputs
@@ -65,6 +66,7 @@ def error_rates(scores: dict, clips: list[dict], draws: np.ndarray) -> dict:
             table.setdefault(model, {})[name] = {
                 "cer": cer(s["errors"], s["units"]), "low": low, "high": high,
                 "errors": int(s["errors"].sum()), "units": int(s["units"].sum()),
+                "more_wrong_than_right": int((s["errors"] > s["units"]).sum()),
                 "wrong": int(s["sub"].sum()), "missing": int(s["del"].sum()), "extra": int(s["ins"].sum()),
                 "cer_without_digits_or_latin": cer(s["errors"][plain], s["units"][plain]),
                 "cer_chinese_only": cer(s["han_errors"], s["han_units"])}
@@ -73,6 +75,22 @@ def error_rates(scores: dict, clips: list[dict], draws: np.ndarray) -> dict:
 
 def order(table: dict, key: str) -> dict:
     return {c: sorted(table, key=lambda m: table[m][c][key]) for c in CONDITIONS}
+
+
+def extra_outside(ref: list[str], hyp: list[str]) -> int:
+    """Extra characters before the first or after the last correct one: words heard where nobody read."""
+    kinds = [kind for kind, _, _ in align(ref, hyp)]
+    if "ok" not in kinds:
+        return kinds.count("ins")
+    first, last = kinds.index("ok"), len(kinds) - 1 - kinds[::-1].index("ok")
+    return kinds[:first].count("ins") + kinds[last + 1:].count("ins")
+
+
+def extra_words(clips: list[dict], outputs: dict) -> dict:
+    """Added after scoring, to explain the many extra characters in the metro noise."""
+    refs = {c["clip"]: normalise(c["reference"]) for c in clips}
+    return {m: {cond: sum(extra_outside(ref, normalise(outputs[m][cond, clip]["text"])) for clip, ref in refs.items())
+                for cond in CONDITIONS} for m in MODELS}
 
 
 def compression(scores: dict, sizes: dict, draws: np.ndarray) -> dict:
@@ -104,7 +122,6 @@ def flat(scores: dict, model: str, sound: dict, clips: list[dict]) -> dict:
 
 def repeat_rule(test: dict, threshold: dict, draws: np.ndarray, limit: float = gate.BAD) -> dict:
     bad, bad_t = test["rate"] > limit, threshold["rate"] > limit
-    everything = np.ones(len(bad), bool)
     out = {"bad_means_cer_over": limit, "threshold_recordings": len(bad_t), "threshold_bad": int(bad_t.sum())}
     stops = {}
     for name in ("confidence", "loudness"):
@@ -126,7 +143,6 @@ def repeat_rule(test: dict, threshold: dict, draws: np.ndarray, limit: float = g
     out["mean_clip_cer"] = {"all": before, "let_through": after}
     out["by_condition"] = {c: gate.outcome(stops["confidence"][test["condition"] == c], bad[test["condition"] == c])
                            for c in CONDITIONS}
-    assert everything.sum() == len(test["groups"])
     return out
 
 
@@ -173,21 +189,16 @@ def build() -> dict:
     clips, outputs = load()
     sound = json.loads(SOUND.read_text(encoding="utf-8"))
     speed = {m: json.loads((RESULTS / "speed" / f"{m}.json").read_text(encoding="utf-8")) for m in MODELS}
-    beam = json.loads((RESULTS / "whisper_beam5.json").read_text(encoding="utf-8"))
     test = [c for c in clips if c["split"] == "test"]
     held = [c for c in clips if c["split"] == "threshold"]
-    scores, scores_t = score_all(test, outputs), score_all(held, outputs)
+    scores = score_all(test, outputs)
+    scores_t = score_all(held, {m: outputs[m] for m in MODELS})
     draws = resamples(len(test), ROUNDS, SEED)
+    planned = {PLANNED_WHISPER: scores.pop(PLANNED_WHISPER)}
     table = error_rates(scores, test, draws)
     sizes = {m: sound["model_bytes"][m] / 1e6 for m in MODELS}
     rules = {m: repeat_rule(flat(scores, m, sound, test), flat(scores_t, m, sound, held), draws) for m in MODELS}
     main_test, main_held = flat(scores, MAIN, sound, test), flat(scores_t, MAIN, sound, held)
-    side = {}
-    for condition, texts in beam.items():
-        counts = [count(normalise(c["reference"]), normalise(texts[c["clip"]])) for c in test]
-        errors, units = np.array([c["errors"] for c in counts]), np.array([c["units"] for c in counts])
-        gap = paired_difference(errors, scores["whisper-small-int8"][condition]["errors"], units, draws)
-        side[condition] = {"cer": cer(errors, units), "minus_greedy": gap[0], "low": gap[1], "high": gap[2]}
     return rounded({
         "recordings": {"test": len(test), "test_s": sum(c["seconds"] for c in test), "threshold": len(held),
                        "test_units": table[MAIN]["quiet"]["units"],
@@ -197,14 +208,15 @@ def build() -> dict:
         "error_rates": table,
         "order": order(table, "cer"), "order_without_digits_or_latin": order(table, "cer_without_digits_or_latin"),
         "compression": compression(scores, sizes, draws), "model_mb": sizes,
-        "whisper_beam5": side, "repeat_rule": rules,
+        "extra_outside_the_sentence": extra_words(test, outputs),
+        "whisper_as_planned": error_rates(planned, test, draws)[PLANNED_WHISPER], "repeat_rule": rules,
         "repeat_rule_other_limits": {str(x): repeat_rule(main_test, main_held, draws, x) for x in (0.2, 0.5)},
         "first_text": first_text(test, outputs, sound, speed),
         "speed": {m: {"passes": [p["time_per_audio_second"] for p in s["passes"]],
                       "median": float(np.median([p["time_per_audio_second"] for p in s["passes"]])),
                       "load_by_others_pct": [p["load_by_others_pct"] for p in s["passes"]],
                       "memory_added_mb": s["memory_added_mb"], "provisional": s["provisional"]} for m, s in speed.items()},
-        "scoring_run_minutes": {m: sum(r["compute_s"] for r in outputs[m].values()) / 60 for m in MODELS},
+        "scoring_run_minutes": {m: sum(r["compute_s"] for r in outputs[m].values()) / 60 for m in ALL},
     })
 
 

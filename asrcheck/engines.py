@@ -1,7 +1,8 @@
 """The five models behind one interface. All run on the processor with two threads.
 
-Every engine picks the single best next token (greedy search), so none gets extra search effort,
-and returns the text plus the log-probability the model gave to each token it wrote.
+Zipformer and Conformer take the single best next token (greedy search). Whisper runs with the settings
+its library uses by default, and once more the way it was first planned (docs/design.md, section 10).
+Every engine returns the text and how probable the model found the tokens it wrote.
 """
 import os
 import time
@@ -21,6 +22,8 @@ FILES = {"fp32": ("encoder-epoch-99-avg-1.onnx", "decoder-epoch-99-avg-1.onnx", 
 MODELS = {"zipformer-fp32": ("zipformer", "fp32"), "zipformer-int8": ("zipformer", "int8"),
           "conformer-fp32": ("conformer", "fp32"), "conformer-int8": ("conformer", "int8"),
           "whisper-small-int8": ("whisper", "int8")}
+PLANNED_WHISPER = "whisper-small-int8-greedy"
+ALL = {**MODELS, PLANNED_WHISPER: ("whisper-greedy", "int8")}
 WHISPER_REVISION = "536b0662742c02347bc0e980a01041f333bce120"
 
 
@@ -34,8 +37,8 @@ def whisper_folder():
 
 
 def file_sizes(name: str) -> dict[str, int]:
-    family, precision = MODELS[name]
-    if family == "whisper":
+    family, precision = ALL[name]
+    if family.startswith("whisper"):
         return {"model.bin": os.path.getsize(os.path.join(whisper_folder(), "model.bin"))}
     return {f: os.path.getsize(ROOT / "models" / family / f) for f in FILES[precision]}
 
@@ -98,19 +101,25 @@ class Conformer:
 
 
 class Whisper:
-    """Waits for the whole sentence. Told that the language is Chinese; no prompt, no second try."""
+    """Waits for the whole sentence. Told that the language is Chinese; no prompt.
+
+    By default the library keeps the five best texts while writing, and tries again with some chance
+    when the result repeats itself or looks improbable. The planned run switched both off.
+    """
 
     streaming = False
+    options: dict = {}
 
     def __init__(self, precision: str):
+        import ctranslate2
         from faster_whisper import WhisperModel
 
+        ctranslate2.set_random_seed(20261225)  # only the second tries use chance
         self.model = WhisperModel(whisper_folder(), device="cpu", compute_type=precision, cpu_threads=THREADS)
 
-    def transcribe(self, audio: np.ndarray, beam_size: int = 1) -> dict:
+    def transcribe(self, audio: np.ndarray) -> dict:
         began = time.perf_counter()
-        segments, _ = self.model.transcribe(audio.astype(np.float32), language="zh", beam_size=beam_size,
-                                            temperature=0.0, condition_on_previous_text=False)
+        segments, _ = self.model.transcribe(audio.astype(np.float32), language="zh", **self.options)
         segments = list(segments)
         spent = time.perf_counter() - began
         tokens = sum(len(s.tokens) for s in segments)
@@ -118,9 +127,16 @@ class Whisper:
         return dict(text="".join(s.text for s in segments), mean_logprob=mean, tokens=tokens, compute_s=spent)
 
 
+class GreedyWhisper(Whisper):
+    """The planned run: one best token at a time, no second try."""
+
+    options = dict(beam_size=1, temperature=0.0, condition_on_previous_text=False)
+
+
 def load(name: str):
-    family, precision = MODELS[name]
-    return {"zipformer": Zipformer, "conformer": Conformer, "whisper": Whisper}[family](precision)
+    family, precision = ALL[name]
+    return {"zipformer": Zipformer, "conformer": Conformer, "whisper": Whisper,
+            "whisper-greedy": GreedyWhisper}[family](precision)
 
 
 def confidence(output: dict) -> float:

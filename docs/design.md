@@ -34,7 +34,7 @@ publishers says these recordings were used for training; for the internal set no
 All models run on the processor with two threads and pick the single best next token (greedy search), so
 none gets more search effort. Whisper is told that the language is Chinese, gets no prompt, and does not
 retry. As a side check, Whisper is run once more on the quiet and the strong street recordings with its
-usual beam of 5.
+usual beam of 5. *(Changed after the first outputs: section 10, point 2.)*
 
 The 8-bit transducers use the published set: 8-bit encoder and joiner, 32-bit decoder (the decoder is
 12 to 14 MB either way).
@@ -149,3 +149,11 @@ sentences that contain digits or Latin letters, to show whether these rules driv
    the text rules. Without it, a model that writes the words out loses a point that a model writing the slash
    does not. One of the 100 test sentences is affected. The other rules stay as committed, also where they
    are harsh: "公元 1100 年" is compared as 一一零零年, although some people say 一千一百年.
+2. **Whisper now runs with the default settings of its library; the planned run is kept as a separate row.**
+   The plan switched off Whisper's second try, to give every model the same search effort. In the first
+   outputs Whisper wrote the same few words over and over on one quiet recording: 250 extra characters for a
+   sentence of 22, which alone added 7 points to its error rate. The library normally notices such a loop and
+   tries again. Switching that off was a handicap we put on Whisper, not a property of the model. So the main
+   row, the chart, the page, the timing and the repeat rule use the defaults (beam of 5, second tries, fixed
+   random seed), and the planned run is printed below it for all five conditions. The separate beam-of-5
+   check on two conditions is no longer needed.

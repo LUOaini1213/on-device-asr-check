@@ -1,6 +1,7 @@
 import numpy as np
 
 from asrcheck import scoring
+from asrcheck.summary import extra_outside
 
 
 def test_counts_each_kind_of_error():
@@ -44,3 +45,11 @@ def test_difference_is_paired():
     base = np.random.default_rng(3).integers(0, 20, 50)
     gap, low, high = scoring.paired_difference(base + 3, base, units, scoring.resamples(50, 1000, 4))
     assert abs(gap - 0.1) < 1e-9 and abs(low - 0.1) < 1e-9 and abs(high - 0.1) < 1e-9
+
+
+def test_extra_words_outside_the_sentence():
+    ref = list("今天天气很好")
+    assert extra_outside(ref, list("谢谢今天天气很好")) == 2
+    assert extra_outside(ref, list("今天天气很好再见")) == 2
+    assert extra_outside(ref, list("今天天天气很好")) == 0  # inside the sentence
+    assert extra_outside(ref, []) == 0

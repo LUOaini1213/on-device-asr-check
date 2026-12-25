@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = [["scripts/fetch.py"], ["-m", "asrcheck.sampling"], ["-m", "asrcheck.mixing"], ["-m", "asrcheck.sound"],
-         ["-m", "asrcheck.recognise"], ["scripts/whisper_beam5.py"], ["-m", "asrcheck.speed"]]
+         ["-m", "asrcheck.recognise"], ["-m", "asrcheck.speed"]]
 SCORE = [["-m", "asrcheck.summary"], ["tools/build_page.py"] + (["--no-audio"] if "--score" in sys.argv else [])]
 
 for step in SCORE if "--score" in sys.argv else STEPS + SCORE:
