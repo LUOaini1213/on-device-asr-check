@@ -1,0 +1,21 @@
+{
+ "system": "filter-dpdfnet2",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.1293,
+   "load_by_others_pct": 2.3
+  },
+  {
+   "time_per_audio_second": 0.1304,
+   "load_by_others_pct": 3.3
+  },
+  {
+   "time_per_audio_second": 0.1298,
+   "load_by_others_pct": 2.1
+  }
+ ],
+ "memory_added_mb": 57,
+ "provisional": false
+}

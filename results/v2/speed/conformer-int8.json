@@ -1,0 +1,21 @@
+{
+ "system": "conformer-int8",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0166,
+   "load_by_others_pct": 1.4
+  },
+  {
+   "time_per_audio_second": 0.0167,
+   "load_by_others_pct": 1.8
+  },
+  {
+   "time_per_audio_second": 0.0167,
+   "load_by_others_pct": 3.2
+  }
+ ],
+ "memory_added_mb": 326,
+ "provisional": false
+}

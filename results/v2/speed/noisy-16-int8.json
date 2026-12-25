@@ -1,0 +1,23 @@
+{
+ "system": "noisy-16-int8",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0224,
+   "load_by_others_pct": 1.6
+  },
+  {
+   "time_per_audio_second": 0.0226,
+   "load_by_others_pct": 2.4
+  },
+  {
+   "time_per_audio_second": 0.0226,
+   "load_by_others_pct": 2.3
+  }
+ ],
+ "memory_added_mb": 107,
+ "provisional": false,
+ "first_character_s": 0.91,
+ "first_character_waiting_s": 0.9
+}

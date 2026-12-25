@@ -1,0 +1,23 @@
+{
+ "system": "trained-int8-320",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0317,
+   "load_by_others_pct": 2.0
+  },
+  {
+   "time_per_audio_second": 0.0316,
+   "load_by_others_pct": 1.9
+  },
+  {
+   "time_per_audio_second": 0.0327,
+   "load_by_others_pct": 5.7
+  }
+ ],
+ "memory_added_mb": 99,
+ "provisional": false,
+ "first_character_s": 0.75,
+ "first_character_waiting_s": 0.74
+}

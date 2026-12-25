@@ -1,0 +1,23 @@
+{
+ "system": "zipformer-int8",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0439,
+   "load_by_others_pct": 2.1
+  },
+  {
+   "time_per_audio_second": 0.044,
+   "load_by_others_pct": 2.6
+  },
+  {
+   "time_per_audio_second": 0.0439,
+   "load_by_others_pct": 1.9
+  }
+ ],
+ "memory_added_mb": 277,
+ "provisional": false,
+ "first_character_s": 0.55,
+ "first_character_waiting_s": 0.54
+}
