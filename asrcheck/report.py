@@ -52,13 +52,14 @@ def compression_table(s: dict) -> list[list[str]]:
 
 
 def speed_table(s: dict) -> list[list[str]]:
-    rows = [["Model", "Files", "Added memory", "Time for one second of audio (three passes)",
+    rows = [["Model", "Files", "Added memory", "Time for one second of audio (three passes)", "Processor used by other programs",
              "First character after the voice starts", "Text complete after the voice ends"]]
     for model, name in NAMES.items():
         v, f = s["speed"][model], s["first_text"][model]
         mark = " *" if v["provisional"] else ""
         rows.append([name, f"{s['model_mb'][model]:.0f} MB", f"{v['memory_added_mb']} MB",
                      f"{v['median']:.2f} s ({', '.join(f'{p:.2f}' for p in v['passes'])}){mark}",
+                     "{:.0f} to {:.0f}%".format(min(v["load_by_others_pct"]), max(v["load_by_others_pct"])),
                      f"{f['first_character_s']:.1f} s{mark}", f"{f['text_complete_after_end_s']:.1f} s{mark}"])
     return rows
 

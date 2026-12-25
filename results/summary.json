@@ -1553,9 +1553,9 @@
     "p10": 0.338,
     "p90": 0.924
    },
-   "computing_s": 0.028,
-   "first_character_s": 0.628,
-   "text_complete_after_end_s": 0.248
+   "computing_s": 0.021,
+   "first_character_s": 0.621,
+   "text_complete_after_end_s": 0.244
   },
   "zipformer-int8": {
    "clips_with_text": 100,
@@ -1564,9 +1564,9 @@
     "p10": 0.338,
     "p90": 0.924
    },
-   "computing_s": 0.018,
-   "first_character_s": 0.618,
-   "text_complete_after_end_s": 0.249
+   "computing_s": 0.015,
+   "first_character_s": 0.615,
+   "text_complete_after_end_s": 0.246
   },
   "conformer-fp32": {
    "waiting_for_sound_s": {
@@ -1574,9 +1574,9 @@
     "p10": 4.762,
     "p90": 11.628
    },
-   "computing_s": 0.6115,
-   "first_character_s": 7.6015,
-   "text_complete_after_end_s": 0.6115
+   "computing_s": 0.4665,
+   "first_character_s": 7.4565,
+   "text_complete_after_end_s": 0.4665
   },
   "conformer-int8": {
    "waiting_for_sound_s": {
@@ -1584,9 +1584,9 @@
     "p10": 4.762,
     "p90": 11.628
    },
-   "computing_s": 0.333,
-   "first_character_s": 7.323,
-   "text_complete_after_end_s": 0.333
+   "computing_s": 0.243,
+   "first_character_s": 7.233,
+   "text_complete_after_end_s": 0.243
   },
   "whisper-small-int8": {
    "waiting_for_sound_s": {
@@ -1594,83 +1594,83 @@
     "p10": 4.762,
     "p90": 11.628
    },
-   "computing_s": 3.2905,
-   "first_character_s": 10.2805,
-   "text_complete_after_end_s": 3.2905
+   "computing_s": 3.2785,
+   "first_character_s": 10.2685,
+   "text_complete_after_end_s": 3.2785
   }
  },
  "speed": {
   "zipformer-fp32": {
    "passes": [
-    0.0953,
-    0.0935,
-    0.097
+    0.082,
+    0.078,
+    0.0757
    ],
-   "median": 0.0953,
+   "median": 0.078,
    "load_by_others_pct": [
-    45.7,
-    44.5,
-    46.1
+    27.5,
+    19.4,
+    17.1
    ],
    "memory_added_mb": 447,
    "provisional": true
   },
   "zipformer-int8": {
    "passes": [
-    0.0669,
-    0.067,
-    0.0662
+    0.0542,
+    0.0545,
+    0.0551
    ],
-   "median": 0.0669,
+   "median": 0.0545,
    "load_by_others_pct": [
-    45.8,
-    44.8,
-    44.7
+    16.7,
+    18.9,
+    19.3
    ],
-   "memory_added_mb": 275,
+   "memory_added_mb": 277,
    "provisional": true
   },
   "conformer-fp32": {
    "passes": [
-    0.0464,
-    0.0476,
-    0.0485
+    0.0387,
+    0.0361,
+    0.0365
    ],
-   "median": 0.0476,
+   "median": 0.0365,
    "load_by_others_pct": [
-    43.5,
-    46.9,
-    50.0
+    24.6,
+    16.2,
+    20.1
    ],
    "memory_added_mb": 524,
    "provisional": true
   },
   "conformer-int8": {
    "passes": [
-    0.0264,
-    0.0267,
-    0.0268
+    0.02,
+    0.02,
+    0.0199
    ],
-   "median": 0.0267,
+   "median": 0.02,
    "load_by_others_pct": [
-    45.9,
-    45.5,
-    47.6
+    15.8,
+    16.1,
+    16.3
    ],
-   "memory_added_mb": 312,
+   "memory_added_mb": 314,
    "provisional": true
   },
   "whisper-small-int8": {
    "passes": [
-    0.2733,
-    0.2567,
-    0.2539
+    0.2401,
+    0.2486,
+    0.294
    ],
-   "median": 0.2567,
+   "median": 0.2486,
    "load_by_others_pct": [
-    56.0,
-    52.4,
-    51.4
+    42.0,
+    44.2,
+    58.4
    ],
    "memory_added_mb": 696,
    "provisional": true

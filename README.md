@@ -90,16 +90,16 @@ turned into 8-bit numbers when it is loaded, and no 32-bit version was run.
 ## Speed and the first character
 
 <!-- speed -->
-| Model | Files | Added memory | Time for one second of audio (three passes) | First character after the voice starts | Text complete after the voice ends |
-|---|---|---|---|---|---|
-| Streaming Zipformer, original | 357 MB | 447 MB | 0.10 s (0.10, 0.09, 0.10) * | 0.6 s * | 0.2 s * |
-| Streaming Zipformer, compressed | 199 MB | 275 MB | 0.07 s (0.07, 0.07, 0.07) * | 0.6 s * | 0.2 s * |
-| Conformer, original | 354 MB | 524 MB | 0.05 s (0.05, 0.05, 0.05) * | 7.6 s * | 0.6 s * |
-| Conformer, compressed | 143 MB | 312 MB | 0.03 s (0.03, 0.03, 0.03) * | 7.3 s * | 0.3 s * |
-| Whisper small, compressed | 484 MB | 696 MB | 0.26 s (0.27, 0.26, 0.25) * | 10.3 s * | 3.3 s * |
+| Model | Files | Added memory | Time for one second of audio (three passes) | Processor used by other programs | First character after the voice starts | Text complete after the voice ends |
+|---|---|---|---|---|---|---|
+| Streaming Zipformer, original | 357 MB | 447 MB | 0.08 s (0.08, 0.08, 0.08) * | 17 to 28% | 0.6 s * | 0.2 s * |
+| Streaming Zipformer, compressed | 199 MB | 277 MB | 0.05 s (0.05, 0.05, 0.06) * | 17 to 19% | 0.6 s * | 0.2 s * |
+| Conformer, original | 354 MB | 524 MB | 0.04 s (0.04, 0.04, 0.04) * | 16 to 25% | 7.5 s * | 0.5 s * |
+| Conformer, compressed | 143 MB | 314 MB | 0.02 s (0.02, 0.02, 0.02) * | 16 to 16% | 7.2 s * | 0.2 s * |
+| Whisper small, compressed | 484 MB | 696 MB | 0.25 s (0.24, 0.25, 0.29) * | 42 to 58% | 10.3 s * | 3.3 s * |
 <!-- /speed -->
 
-\* Provisional: other programs were using <!-- =speed.load -->44 to 56%<!-- / --> of the processor, so a quiet machine would be faster. The share is
+\* Provisional: other programs were using <!-- =speed.load -->16 to 58%<!-- / --> of the processor, so an idle machine would be faster. The share is
 written beside every pass in [`results/speed`](results/speed), and `python -m asrcheck.speed` measures again.
 
 "First character" is time on the speaker's clock, not file processing time. Sound is handed over in 20 ms packets at
