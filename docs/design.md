@@ -667,7 +667,7 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 
 **The free time on the graphics card ended** (28 December 2026, between 3:42 and 4:05)
 
-27. **The run of point 26 was cut off and is lost.** After about 5 hours on two machines the free tier gave no more time and took the machine away. The run had reached at least step 810 of 3,257; no copy of it had been brought home. So its question
+27. **The run of point 26 was cut off and is lost.** After about 5 hours on two machines (22:53 to 0:00 and 0:01 to about 4:00) the free tier gave no more time and took the machine away; the message was seen at 4:07. No session was open any more at 4:17, and the page was closed. The card has not been asked for again since. The run had reached at least step 810 of 3,257; no copy of it had been brought home. So its question
    stays open, and by its own rule **the model of point 22 stays: one pass at 0.0002, half trained and half start weights.** Its 8-bit files had been brought to the laptop before.
 28. **Also lost:** the 32-bit weights of that model (its download had not ended) and the texts of all trials. The figures are kept in [`runs.json`](../results/v3/runs.json), copied from the screen. Mark L4, 8 bits against 32 bits,
    can therefore only be judged on the tuning set, from the figures there.
