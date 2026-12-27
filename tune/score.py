@@ -15,6 +15,7 @@ from asrcheck.textnorm import normalise
 from tune.paths import LISTS, RESULTS, read_json
 
 ROUNDS, SEED = 5000, 20261231
+DIGITS = 6  # kept in summary.json. The README prints 1 or 2 of a percentage; with 4 kept, 9.646% was rounded twice, to 9.7%
 CONDITIONS = ("quiet", "street_mild", "street_strong", "metro_mild", "metro_strong", "wind_mild", "wind_strong")
 STRONG = ("street_strong", "metro_strong", "wind_strong")
 SYSTEMS = ("trained-int8", "noisy-8-int8", "noisy-16-int8", "control-int8", "published-int8", "publisher-int8", "trained-fp32", "trained-4bit",
@@ -158,7 +159,7 @@ def build() -> dict:
         "download_gb": sum(r["bytes"] for r in read_json(ROOT / "scripts" / "downloads_v2.json") + read_json(RESULTS / "parts.json")) / 1e9,
         "scoring_minutes": {n: sum(r["compute_s"] for r in rows_of(n).values()) / 60 for n in names if n != MAIN},
         "choices": read_json(RESULTS / "choices.json"),
-    })
+    }, DIGITS)
 
 
 def main() -> None:

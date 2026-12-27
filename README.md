@@ -6,7 +6,7 @@ that runs without a server. In strong street, metro and wind noise it makes <!--
 street for this test.
 
 - **It helps in the street and on the metro, not in wind.** Against the published model: street <!-- =v2.trained_minus_published.street_strong -->-4.6 points (-5.8 to -3.5)<!-- / -->, metro
-  <!-- =v2.trained_minus_published.metro_strong -->-1.5 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
+  <!-- =v2.trained_minus_published.metro_strong -->-1.4 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
 - **The noise did it, not the practice.** The same training without noise ends at <!-- =v2.control-int8.strong -->31.7%<!-- / --> wrong characters in strong noise, with noise at
   <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->. The published model has <!-- =v2.published-int8.strong -->31.4%<!-- / -->.
 - **The model learned its training sentences by heart.** That is why the gain is small. A second run, twice as long, was not better (<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->).
@@ -32,12 +32,12 @@ in with other, similar sentences.
 <!-- v2-errors -->
 | Wrong characters, 95% interval in brackets | File | Mean of the three strong noises | No noise added | Street, mild | Street, strong | Metro, mild | Metro, strong | Wind, mild | Wind, strong | AISHELL-1, other quiet speech |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Trained here on noise, 16 passes, 8-bit | 29 MB | 30.0% (28.1 to 32.0) | 10.0% (8.9 to 11.1) | 15.8% (14.5 to 17.3) | 42.8% (39.8 to 45.9) | 13.3% (12.0 to 14.6) | 29.5% (27.0 to 32.2) | 12.3% (11.1 to 13.6) | 17.7% (16.0 to 19.5) | 8.1% (7.0 to 9.2) |
-| **Trained here on noise, 8 passes, 8-bit** (chosen) | 29 MB | 29.4% (27.6 to 31.4) | 9.7% (8.6 to 10.7) | 15.6% (14.2 to 17.0) | 42.6% (39.6 to 45.8) | 12.8% (11.5 to 14.2) | 28.8% (26.2 to 31.5) | 11.8% (10.7 to 13.0) | 16.9% (15.2 to 18.7) | 7.6% (6.5 to 8.7) |
-| Control: the same 8 passes without noise, 8-bit | 29 MB | 31.7% (29.8 to 33.8) | 9.6% (8.5 to 10.6) | 16.1% (14.8 to 17.6) | 46.0% (42.8 to 49.2) | 13.3% (12.0 to 14.7) | 31.2% (28.6 to 34.0) | 12.0% (10.8 to 13.3) | 17.9% (16.2 to 19.7) | 7.7% (6.6 to 8.8) |
-| Same model as published, 8-bit (compressed here) | 29 MB | 31.4% (29.4 to 33.6) | 9.1% (8.2 to 10.2) | 15.7% (14.3 to 17.2) | 47.2% (43.7 to 50.8) | 12.4% (11.1 to 13.9) | 30.3% (27.5 to 33.2) | 11.7% (10.5 to 13.0) | 16.8% (15.2 to 18.6) | 6.9% (5.9 to 8.0) |
-| X-ASR 480 ms, 8-bit | 169 MB | 22.6% (20.5 to 24.8) | 4.2% (3.5 to 5.0) | 7.1% (6.0 to 8.2) | 36.3% (32.7 to 40.1) | 6.3% (5.2 to 7.4) | 21.6% (18.4 to 25.1) | 5.2% (4.5 to 6.2) | 9.9% (8.5 to 11.4) | 5.5% (4.6 to 6.6) |
-| Streaming Zipformer of the first version, 8-bit | 199 MB | 30.5% (28.2 to 32.9) | 7.0% (6.1 to 7.9) | 12.6% (11.2 to 14.1) | 48.0% (44.3 to 51.8) | 10.2% (9.0 to 11.7) | 28.3% (25.1 to 31.6) | 9.4% (8.3 to 10.7) | 15.2% (13.4 to 17.1) | 5.0% (4.0 to 6.1) |
+| Trained here on noise, 16 passes, 8-bit | 29 MB | 30.0% (28.1 to 32.0) | 10.0% (9.0 to 11.1) | 15.8% (14.5 to 17.3) | 42.8% (39.8 to 45.9) | 13.3% (12.0 to 14.6) | 29.6% (27.0 to 32.2) | 12.3% (11.1 to 13.6) | 17.7% (16.0 to 19.5) | 8.1% (7.0 to 9.2) |
+| **Trained here on noise, 8 passes, 8-bit** (chosen) | 29 MB | 29.4% (27.5 to 31.4) | 9.6% (8.6 to 10.7) | 15.5% (14.2 to 17.0) | 42.6% (39.6 to 45.8) | 12.8% (11.5 to 14.2) | 28.8% (26.2 to 31.5) | 11.8% (10.7 to 13.0) | 16.9% (15.3 to 18.7) | 7.6% (6.5 to 8.7) |
+| Control: the same 8 passes without noise, 8-bit | 29 MB | 31.7% (29.8 to 33.8) | 9.6% (8.5 to 10.6) | 16.1% (14.7 to 17.6) | 46.0% (42.8 to 49.2) | 13.3% (12.0 to 14.7) | 31.2% (28.6 to 34.0) | 12.0% (10.8 to 13.3) | 17.9% (16.2 to 19.7) | 7.7% (6.6 to 8.8) |
+| Same model as published, 8-bit (compressed here) | 29 MB | 31.4% (29.4 to 33.6) | 9.1% (8.1 to 10.2) | 15.7% (14.3 to 17.2) | 47.2% (43.7 to 50.8) | 12.4% (11.1 to 13.9) | 30.3% (27.5 to 33.2) | 11.7% (10.5 to 13.0) | 16.8% (15.2 to 18.6) | 6.9% (5.8 to 8.0) |
+| X-ASR 480 ms, 8-bit | 169 MB | 22.6% (20.5 to 24.8) | 4.2% (3.5 to 5.0) | 7.1% (6.0 to 8.2) | 36.3% (32.7 to 40.1) | 6.3% (5.3 to 7.4) | 21.6% (18.4 to 25.1) | 5.2% (4.4 to 6.1) | 9.9% (8.5 to 11.4) | 5.5% (4.6 to 6.6) |
+| Streaming Zipformer of the first version, 8-bit | 199 MB | 30.5% (28.2 to 32.9) | 6.9% (6.1 to 7.9) | 12.6% (11.2 to 14.1) | 48.0% (44.3 to 51.8) | 10.2% (9.0 to 11.7) | 28.3% (25.1 to 31.6) | 9.4% (8.3 to 10.7) | 15.2% (13.4 to 17.1) | 5.0% (4.0 to 6.1) |
 | Conformer, 8-bit, waits for the end of the sentence | 143 MB | 24.6% (22.6 to 26.8) | 6.2% (5.3 to 7.3) | 10.0% (8.8 to 11.3) | 36.1% (32.9 to 39.4) | 9.4% (8.2 to 10.8) | 25.3% (22.4 to 28.5) | 7.9% (6.7 to 9.1) | 12.5% (10.9 to 14.3) | 5.3% (4.3 to 6.4) |
 | The chosen model with a noise filter in front (DPDFNet2, 50% filtered sound) | 39 MB | 28.1% (26.2 to 30.0) | 9.7% (8.6 to 10.7) | 15.5% (14.1 to 16.9) | 40.6% (37.6 to 43.7) | 12.6% (11.3 to 13.9) | 27.1% (24.7 to 29.7) | 11.5% (10.3 to 12.6) | 16.5% (14.8 to 18.2) | 7.6% (6.6 to 8.8) |
 <!-- /v2-errors -->
@@ -60,7 +60,7 @@ same sentences, same order and settings, only no noise. In strong noise the nois
 | D | No forgetting: 500 AISHELL-1 sentences | at most +1.0 points | +0.65 points (0.19 to 1.10) | passed |
 | E | 8-bit against 32-bit | at most +0.5 points and 27 MB | +0.15 points (0.00 to 0.30), passed; 29.2 MB, **missed** | **missed** |
 | F | 4-bit against 32-bit | at most +1.0 points and 19 MB | +0.65 points (0.42 to 0.88), passed; 20.8 MB, **missed** | **missed** |
-| G | Noise filter in front | at least 1 point fewer in strong noise, quiet at most +0.5 | -1.4 points (-1.8 to -1.0); quiet 0.0 (-0.1 to 0.2) | passed |
+| G | Noise filter in front | at least 1 point fewer in strong noise, quiet at most +0.5 | -1.4 points (-1.8 to -1.0); quiet 0.0 (-0.2 to 0.2) | passed |
 | H | Against the 199 MB file, strong noise | at most +1.0 points | -1.0 points (-2.0 to -0.1) | passed |
 <!-- /v2-marks -->
 
@@ -100,13 +100,13 @@ development material.
 <!-- v2-files -->
 | File | Size | Mean of all seven conditions | No noise added | Mean of the three strong noises |
 |---|---|---|---|---|
-| The publisher's own 8-bit file | 29.1 MB | 33.9% (32.4 to 35.4) | 23.1% (21.8 to 24.4) | 44.1% (42.1 to 46.2) |
-| Published weights, 8-bit, repaired here | 29.2 MB | 20.5% (19.1 to 21.9) | 9.1% (8.2 to 10.2) | 31.4% (29.4 to 33.6) |
+| The publisher's own 8-bit file | 29.1 MB | 33.9% (32.4 to 35.4) | 23.1% (21.8 to 24.4) | 44.1% (42.2 to 46.2) |
+| Published weights, 8-bit, repaired here | 29.2 MB | 20.5% (19.1 to 21.9) | 9.1% (8.1 to 10.2) | 31.4% (29.4 to 33.6) |
 | Trained here, 32-bit | 102.2 MB | 19.6% (18.2 to 20.9) | 9.6% (8.6 to 10.7) | 29.2% (27.3 to 31.1) |
-| Trained here, 8-bit | 29.2 MB | 19.7% (18.4 to 21.1) | 9.7% (8.6 to 10.7) | 29.4% (27.6 to 31.4) |
-| Trained here, 4-bit | 20.8 MB | 20.2% (18.9 to 21.6) | 10.0% (8.8 to 11.1) | 30.2% (28.3 to 32.1) |
+| Trained here, 8-bit | 29.2 MB | 19.7% (18.4 to 21.1) | 9.6% (8.6 to 10.7) | 29.4% (27.5 to 31.4) |
+| Trained here, 4-bit | 20.8 MB | 20.2% (18.9 to 21.6) | 10.0% (8.9 to 11.1) | 30.2% (28.3 to 32.1) |
 | Trained here, 8-bit, 320 ms steps | 29.2 MB | 21.4% (20.0 to 22.8) | 10.2% (9.2 to 11.3) | 31.8% (29.9 to 33.8) |
-| Published weights, 8-bit, repaired here, 320 ms steps | 29.2 MB | 22.5% (21.0 to 24.0) | 10.2% (9.1 to 11.2) | 34.1% (32.0 to 36.3) |
+| Published weights, 8-bit, repaired here, 320 ms steps | 29.2 MB | 22.5% (21.0 to 24.0) | 10.2% (9.1 to 11.3) | 34.1% (32.0 to 36.3) |
 <!-- /v2-files -->
 
 **What was wrong with the published 8-bit file.** The last table turns sound into one of 11,661 characters and pieces. All of them share a large common part. It
