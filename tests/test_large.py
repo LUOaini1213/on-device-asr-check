@@ -77,6 +77,15 @@ def test_every_fortieth_batch_has_english_words(tables):
     assert sorted(i for b, k in zip(batches, kinds) if True not in k for i in b) == list(range(250))
 
 
+def test_three_passes_hold_every_sentence_three_times_in_another_order(tables):
+    speech = data.Speech.__new__(data.Speech)
+    speech.table, speech.mandarin = [{"start": 0, "length": 16000 + k} for k in range(60)], 60
+    one, three = speech.batches(3.1), speech.batches(3.1, 3)
+    assert three[:len(one)] == one and len(three) == 3 * len(one)
+    assert sorted(i for b in three for i in b) == sorted(3 * list(range(60)))
+    assert three[len(one):2 * len(one)] != one != three[2 * len(one):]
+
+
 def test_only_english_words_of_the_sentence_count_as_right(tmp_path, monkeypatch):
     rows = [{"clip": "a", "reference": "他制作了一个 WiFi 门铃。"}, {"clip": "b", "reference": "摩尔多瓦 (Moldova) 的主要宗教"}]
     write_json(tmp_path / "english.json", rows)

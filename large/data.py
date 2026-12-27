@@ -40,10 +40,10 @@ class Speech:
         samples = self.samples["train" if i < self.mandarin else "english"]
         return samples[row["start"]:row["start"] + row["length"]].astype(np.float32) / 32768
 
-    def batches(self, seconds: float) -> list[list[int]]:
-        """One pass over the Mandarin sentences. After every 39 batches comes one with English words; those few are heard again and again."""
+    def batches(self, seconds: float, passes: int = 1) -> list[list[int]]:
+        """Passes over the Mandarin sentences, each in another order. After every 39 batches comes one with English words; those few are heard again and again."""
         out, english, turn = [], [], 0
-        for batch in self.sorted_batches(range(self.mandarin), seconds, 0):
+        for batch in (b for k in range(passes) for b in self.sorted_batches(range(self.mandarin), seconds, 1000 * k)):
             out.append(batch)
             if self.mandarin < len(self.table) and len(out) % ENGLISH_EVERY == ENGLISH_EVERY - 1:
                 if not english:

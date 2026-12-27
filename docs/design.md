@@ -605,3 +605,16 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 17. **The interruption was tried on purpose.** A tiny run of 12 steps was killed after step 8 and went on from its full state. Then the machine was deleted. On a new machine with another card everything was set up again
    by the scripts, the small copy (161 MB) came back from the laptop in 18 pieces, and the run went on from step 8 to its end. Two things were learned: the browser allows one download for each open tab, and it puts a tab in the
    background to sleep, which breaks the connection but not the work on the machine.
+18. **The check of the final start:** PyTorch and our 32-bit export write the same text for 49 of 50 sentences (0.05% of the characters differ), our 8-bit export and the published 8-bit file for 47 of 50. So the start is loaded
+   rightly and is the published model by the texts as well ([`start_check.json`](../results/v3/start_check.json)). In 32 bits it makes 20.03% errors in strong noise, 0.45 points fewer than the published 8-bit file. That is
+   what the compression costs. Choices therefore compare 32 bits with 32 bits, a trained model with the start; the marks compare 8 bits with 8 bits.
+
+**Written while the first short trial was running, before any trained model was scored** (28 December 2026, 0:55)
+
+19. **Two main runs, one pass and three passes.** The first speed test had been disturbed by downloads. Alone on the machine the card handles about 140 s of sound each second, so one pass takes 80 minutes and not
+   4 hours. There are no more different sentences among the approved data. So the time planned for the main run is used like this:
+   - *one pass* first, as planned;
+   - *three passes* second, about 4 hours, from the same start with the same rate, every pass in another order and with other noise. The rate falls over the whole run.
+   - The one with fewer errors in strong noise on the tuning set is kept, if it has at most 0.3 points more errors than the start without noise and enough English words; the shares of trained weights (50, 75, 100%) of
+     both runs are compared in one table. Within 0.1 points the shorter run wins.
+   - In the second version twice as many passes did not help. There were 1,195 different FLEURS sentences then and 161,492 sentences now, so the question is open again.

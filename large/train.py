@@ -1,6 +1,7 @@
 """Train the large model further on one graphics card.
 
-    python -m large.train main --rate 0.0002 --batch 240            # the main run; the same command goes on after a stop
+    python -m large.train main-1 --rate 0.0002 --batch 240            # one pass; the same command goes on after a stop
+    python -m large.train main-3 --rate 0.0002 --batch 240 --passes 3
     python -m large.train trial-a --rate 0.0002 --batch 240 --steps 300   # a short trial on the first batches of the same order
     python -m large.train timing --batch 240 --steps 12 --no-save         # speed and memory
 
@@ -76,6 +77,7 @@ def main() -> None:
     parser.add_argument("--rate", type=float, default=0.0002)
     parser.add_argument("--batch", type=float, required=True, help="seconds of sound in a batch, padding included")
     parser.add_argument("--steps", type=int, help="stop after so many batches; the rate falls over them")
+    parser.add_argument("--passes", type=int, default=1)
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY)
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
@@ -85,7 +87,7 @@ def main() -> None:
 
     pieces = words()
     speech = Speech(lambda text: encode(text, pieces))
-    noise, batches = Noise(speech), speech.batches(args.batch)
+    noise, batches = Noise(speech), speech.batches(args.batch, args.passes)
     steps = min(args.steps or len(batches), len(batches))
     print(len(speech.table), "sentences,", speech.left_out, "left out,", len(batches), "batches,", steps, "steps", flush=True)
 
@@ -113,7 +115,7 @@ def main() -> None:
 
     step = since = failures = in_mean = 0
     spent, heard, mean = 0.0, 0.0, {k: torch.zeros_like(v) for k, v in start.items()}
-    same = {"rate": args.rate, "batch": args.batch, "steps": steps}
+    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes}
     if (folder / "state.pt").exists() and not args.no_save:
         state = torch.load(folder / "state.pt", map_location="cpu", weights_only=False)
         assert state["same"] == same, f"this folder holds a run with other settings: {state['same']}"
