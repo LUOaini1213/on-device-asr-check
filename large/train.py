@@ -62,6 +62,36 @@ def save(path: Path, state: dict) -> None:
     os.replace(part, path)
 
 
+def losses_beside_the_start(model, teacher, x, clean, lengths, tokens, weight: float) -> tuple[torch.Tensor, torch.Tensor]:
+    """How far the trained model, hearing the noise, is from the untouched start, hearing the same sentence without it.
+
+    Compared is what the joiner gets from the encoder, for every frame of 40 ms: the squared distance, divided by the spread of the start's own
+    values. The joiner is the same in both, so equal values mean equal texts. Both listen in the same steps. With a weight for the labels the
+    publisher's loss is added. Second value: the distance alone.
+    """
+    from icefall.utils import make_pad_mask
+
+    half = dict(device_type=DEVICE.type, dtype=torch.float16, enabled=DEVICE.type == "cuda")
+    with torch.no_grad(), torch.amp.autocast(**half):
+        wanted, frames = teacher.forward_encoder(clean, lengths)
+        wanted = teacher.joiner.encoder_proj(wanted).float()
+    with torch.amp.autocast(**half):
+        encoded, _ = model.forward_encoder(x, lengths)
+        heard = model.joiner.encoder_proj(encoded)
+    inside = ~make_pad_mask(frames)
+    wanted, heard = wanted[inside], heard.float()[inside]
+    distance = ((heard - wanted) ** 2).mean(dim=1).sum() / wanted.var(dim=0).mean()
+    if not weight:
+        return distance, distance.detach()
+    import k2
+
+    y = k2.RaggedTensor(tokens).to(x.device)
+    with torch.amp.autocast(**half):
+        simple, pruned = model.forward_transducer(encoded, frames, y, torch.tensor([len(t) for t in tokens], device=x.device), prune_range=PRUNE,
+                                                  am_scale=0.0, lm_scale=0.25)
+    return distance + weight * (SIMPLE_LOSS * simple + pruned), distance.detach()
+
+
 def losses(model, x, lengths, tokens):
     """The publisher's loss: the pruned transducer loss and half of the simple one, summed over the batch."""
     import k2
@@ -78,6 +108,8 @@ def main() -> None:
     parser.add_argument("--batch", type=float, required=True, help="seconds of sound in a batch, padding included")
     parser.add_argument("--steps", type=int, help="stop after so many batches; the rate falls over them")
     parser.add_argument("--passes", type=int, default=1)
+    parser.add_argument("--teach", action="store_true", help="learn to hear in noise what the start hears without it")
+    parser.add_argument("--labels", type=float, default=0.0, help="with --teach: weight of the publisher's loss beside it")
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY)
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
@@ -100,6 +132,10 @@ def main() -> None:
 
     model, settings = load()
     start = {k: v.clone() for k, v in model.state_dict().items()}
+    teacher = None
+    if args.teach:
+        teacher = load()[0].to(DEVICE).eval()
+        teacher.requires_grad_(False)
     model.to(DEVICE).train()
     for name, module in model.named_modules():
         if hasattr(module, "name"):
@@ -111,11 +147,12 @@ def main() -> None:
     shares = [group["lr"] / args.rate for group in optimiser.param_groups]
     scaler = torch.amp.GradScaler(DEVICE.type, init_scale=1.0, enabled=DEVICE.type == "cuda")
     fbank = Fbank().to(DEVICE)
-    augment = SpecAugment(time_warp_factor=80, num_frame_masks=10, features_mask_size=27, num_feature_masks=2, frames_mask_size=100)
+    # Stretching the time would move the frames of the two models apart, so it is left out when one learns from the other.
+    augment = SpecAugment(time_warp_factor=None if args.teach else 80, num_frame_masks=10, features_mask_size=27, num_feature_masks=2, frames_mask_size=100)
 
     step = since = failures = in_mean = 0
     spent, heard, mean = 0.0, 0.0, {k: torch.zeros_like(v) for k, v in start.items()}
-    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes}
+    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels}
     if (folder / "state.pt").exists() and not args.no_save:
         state = torch.load(folder / "state.pt", map_location="cpu", weights_only=False)
         assert state["same"] == same, f"this folder holds a run with other settings: {state['same']}"
@@ -153,7 +190,8 @@ def main() -> None:
         value = int(np.random.default_rng([SEED, 2, number]).integers(2**31))
         random.seed(value)
         torch.manual_seed(value)
-        model.encoder.chunk_size, model.encoder.left_context_frames = [(v,) for v in draw_step(random.Random(value), settings)]
+        for listener in (model, teacher) if teacher else (model,):
+            listener.encoder.chunk_size, listener.encoder.left_context_frames = [(v,) for v in draw_step(random.Random(value), settings)]
         for group, share in zip(optimiser.param_groups, shares):
             group["lr"] = share * rate_at(step, steps, args.rate, since)
         sound, tokens = float(batch["samples"].sum()) / RATE, sum(map(len, batch["tokens"]))
@@ -161,8 +199,13 @@ def main() -> None:
             x, lengths = fbank(torch.from_numpy(batch["audio"]).to(DEVICE), torch.from_numpy(batch["samples"]).to(DEVICE))
             where = torch.stack([torch.arange(len(x)), torch.zeros(len(x), dtype=torch.long), lengths.cpu()], dim=1).to(torch.int32)
             x = augment(x, where)
-            with torch.amp.autocast(DEVICE.type, dtype=torch.float16, enabled=DEVICE.type == "cuda"):
-                loss, pruned = losses(model, x, lengths, batch["tokens"])
+            if teacher:
+                clean, _ = fbank(torch.from_numpy(batch["clean"]).to(DEVICE), torch.from_numpy(batch["samples"]).to(DEVICE))
+                loss, pruned = losses_beside_the_start(model, teacher, x, clean, lengths, batch["tokens"], args.labels)
+                tokens = int(lengths.sum()) // 4  # shown as the distance for each frame
+            else:
+                with torch.amp.autocast(DEVICE.type, dtype=torch.float16, enabled=DEVICE.type == "cuda"):
+                    loss, pruned = losses(model, x, lengths, batch["tokens"])
             if not torch.isfinite(loss):
                 raise NotANumber
             scaler.scale(loss).backward()

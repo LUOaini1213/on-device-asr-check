@@ -632,3 +632,26 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    | 0.00006 | 18.65% | 3.79% | 10.99% | 45 |
 
    The best rate lies between the other two, so no fourth one is tried. 0.0002 and 0.00006 are close together; the trial cannot tell them apart. The number of English words is near its limit of 45 and will be watched.
+
+**After the run with one pass; the three-pass run was stopped** (28 December 2026, 3:05)
+
+22. **What one pass gave** (tuning set, 32 bits, 83 minutes):
+
+   | Trained share | Strong noise | No noise | AISHELL, no noise | English words right |
+   |---|---|---|---|---|
+   | untouched start | 20.03% | 3.98% | 4.98% | 49 |
+   | short trial, 15 h, 100% | 18.55% | 3.73% | 4.57% | 46 |
+   | one pass, 195 h, 100% | 19.25% | 3.78% | 3.55% | 50 |
+   | one pass, 75% | 18.24% | 3.70% | 3.69% | 49 |
+   | one pass, 50% | **17.96%** | 3.78% | 4.30% | 48 |
+
+   Fully trained, the model is worse in noise than after the short trial. `large/errors.py` shows why. In strong street noise the missing characters fall from 18.0 to 11.3 points, most of it already in the short trial (11.8). The
+   wrong characters rise from 13.2 to 16.0 in the trial and to 17.1 in the full pass. The model writes where it was silent before, but it guesses more and more in the manner of the training sentences: the error on AISHELL falls
+   by 29%, on FLEURS in noise it rises again.
+23. **The three-pass run was stopped after 60 of 9,776 steps.** Three times as much of the same would pull further in this direction. This is a judgement from the figures above, not a result: three passes were not tried.
+24. **Another way of teaching is tried instead.** The untouched start hears the sentence without noise, the model in training hears it with noise, and it learns to give the joiner the same values, frame by frame. This teaches hearing
+   through noise and nothing about the sentences, so it should pull less towards the training corpora, and it holds on to English by itself. The idea is an old one (teacher and student, Mosner and others 2019). Time is not stretched in
+   this form, because the frames of the two must match.
+   - *Short trials* as before, 250 steps, rate 0.0002: only the distance to the start; and the distance together with the publisher's loss, weight 1.
+   - The better one in strong noise, inside the two limits, gets a full pass if it beats the trial with labels alone (18.55%). Otherwise the model of point 22 stays.
+   - All choices stay on the tuning set. Because more is being tried on it than was planned, its figures become more and more flattering; only the new test counts.

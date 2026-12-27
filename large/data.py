@@ -118,16 +118,18 @@ class Noise(second.Noise):
 
 
 def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int) -> dict:
-    """Sound with zeros after each sentence's end, its lengths, and the labels."""
+    """Sound with zeros after each sentence's end, the same sound without the noise, its lengths, and the labels."""
     rng = np.random.default_rng([SEED, 1, number])
     audio = np.zeros((len(rows), max(speech.table[i]["length"] for i in rows)), dtype=np.float32)
+    clean = np.zeros_like(audio)
     for k, i in enumerate(rows):
         voice = speech.read(i) * 10 ** (rng.uniform(*GAIN) / 20)
+        clean[k, :len(voice)] = voice * min(1.0, 0.99 / (float(np.abs(voice).max()) + 1e-9))
         if rng.random() < NOISY_SHARE:
             voice = noise.add(voice, rng)
         peak = float(np.abs(voice).max())
         audio[k, :len(voice)] = voice * (0.99 / peak) if peak > 0.99 else voice
-    return {"audio": audio, "samples": np.array([speech.table[i]["length"] for i in rows]), "tokens": [speech.table[i]["tokens"] for i in rows]}
+    return {"audio": audio, "clean": clean, "samples": np.array([speech.table[i]["length"] for i in rows]), "tokens": [speech.table[i]["tokens"] for i in rows]}
 
 
 def stream(speech: Speech, noise: Noise, batches: list[list[int]], first: int, last: int, ahead: int = 6):
