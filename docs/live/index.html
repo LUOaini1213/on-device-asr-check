@@ -45,9 +45,9 @@ a{color:inherit;text-underline-offset:3px}
 <main>
 <h1>One speech model before and after training on noise, both running in this page</h1>
 <p>Play a sentence and watch two small models write it down while the sound goes on. The left one is the model as other people published it, only made smaller here. The right one
-is the same model after it was trained in this project on speech with street, transport and wind noise.</p>
+is the same model after it was trained further in this project, on speech with street, transport and wind noise.</p>
 <p><strong>Everything happens inside your browser.</strong> There is no server that listens. Sound from the microphone is not sent and not stored. You can check it: once the models
-are loaded, switch off your network and go on.</p>
+are loaded, switch off your network and go on. Where the two model files are missing, as in the public repository, the page shows what both models wrote in the scoring run.</p>
 
 <section class="card" aria-label="Listen and compare">
 <p id="state" role="status">Loading the page …</p>
@@ -72,7 +72,7 @@ are loaded, switch off your network and go on.</p>
 <li>Eight recordings prove nothing. The figures from 199 sentences in seven conditions are in the <a href="https://github.com/LUOaini1213/on-device-asr-check#readme">project description</a>.</li>
 <li>The live text can differ by a character from the saved text of the scoring run: the engine in the browser rounds a little differently.</li>
 <li>The times are measured on your device, in one thread, while the page is running. They are not a benchmark.</li>
-<li>The models know Mandarin. They were trained on read sentences; free talk and strong accents are harder.</li>
+<li>Both models know Mandarin. The training here used read sentences only; free talk and strong accents are harder. The trained model no longer writes English words, the published one does.</li>
 </ul>
 <p lang="zh">中文说明：左边是公开发布的原模型，右边是在本项目里用带噪声的语音继续训练过的同一个模型。两个模型都在你的浏览器里运行，录音不上传、不保存；噪声是用电脑混进去的，不是在真实街头录的。</p>
 

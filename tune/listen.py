@@ -22,7 +22,9 @@ from tune.noises import AUDIO, CONDITIONS, STRONG
 from tune.paths import DATA, LISTS, MODELS, RESULTS, RUNS, read_json
 
 RATE = 16000
-THREADS = int(os.environ.get("LISTEN_THREADS", 2))  # the texts do not depend on it; tune.speed always uses two
+# With two threads the 8-bit files write other texts for a tenth to half of the recordings; the error rates move by at most 0.2 points.
+# The stored texts come back exactly with one. tune.speed always uses two.
+THREADS = int(os.environ.get("LISTEN_THREADS", 1))
 TAIL = RATE  # one second of silence after the end, so that every streaming model can finish its last step
 OWN = MODELS / "own"
 XASR = MODELS / "xasr" / "sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05"

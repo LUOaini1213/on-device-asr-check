@@ -392,6 +392,22 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
 14. **The new test was scored once**, on 26 December 2026, after all choices had been committed. Nothing was changed because of the result. Marks A, C, E and F were missed.
 15. **One of the short trials (rate 0.0005) stopped with an error of the graphics card** and went on from its last saved state. The two full runs did not stop.
 
+**After an independent review** (27 December 2026). No list, mark, choice or stored text was changed.
+
+16. **Rounding.** `summary.json` kept four digits and the README rounded them a second time, so 9.646% was printed as 9.7%. Six digits are kept now. Some
+    printed figures moved by 0.1; no mark did.
+17. **The cause in item 3 is only a part of it.** A few of the 256 rows of the last table hold numbers dozens of times larger than the differences between characters, and they
+    still do without the common part. One scale for the whole table is then too rough. On the 93 tuning sentences, with the trained weights and all other tables in 8 bits
+    (`scripts/last_table.py`, [`last_table.json`](../results/v2/last_table.json)), wrong characters without noise: 8.3% with this table in 32 bits, 11.7% with one scale, 9.5% with one scale and
+    the common part taken away, 8.7% with a scale for every 32 weights, 8.3% with both. The published 8-bit file loses about 13 points and not 3. The published 32-bit
+    weights were not at hand for this check, so it is not shown that this table explains the whole loss there.
+18. **Known and new sentences differ in their readers, too.** FLEURS gives its training and its other parts to different people. So the diagnosis shows that the model fits
+    its training recordings, and cannot tell whether other sentences or other voices are missing.
+19. **English.** Sentences with Latin letters were left out of the training (section 12), and no mark looked at what that does. In 1,893 test texts the trained model writes no Latin
+    letter, nor does the control; the published model does in 95. Of the 22 English words in the test sentences the published model gets 7 right without noise, the two trained ones none.
+20. **Threads.** The stored texts were written with one thread. With two, the 8-bit files write 10 to 50% of the texts differently. All 199 test sentences, repeated without noise and in strong metro
+    noise: the rates of the published and the trained model move by at most 0.14 points, and mark C would be missed with two threads as well (+0.53).
+
 # Third version: train the large model further, then let it teach the small one
 
 Written and committed before any weight of the large model was loaded and before anything was trained or scored. Sections 1 to 21 describe

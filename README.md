@@ -6,12 +6,14 @@ that runs without a server. In strong street, metro and wind noise it makes <!--
 street for this test.
 
 - **It helps in the street and on the metro, not in wind.** Against the published model: street <!-- =v2.trained_minus_published.street_strong -->-4.6 points (-5.8 to -3.5)<!-- / -->, metro
-  <!-- =v2.trained_minus_published.metro_strong -->-1.5 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
-- **The noise did it, not the practice.** The same training without noise ends at <!-- =v2.control-int8.strong -->31.7%<!-- / --> wrong characters in strong noise, with noise at
+  <!-- =v2.trained_minus_published.metro_strong -->-1.4 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
+- **The gain comes from the noise, not from more practice.** The same training without noise ends at <!-- =v2.control-int8.strong -->31.7%<!-- / --> wrong characters in strong noise, with noise at
   <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->. The published model has <!-- =v2.published-int8.strong -->31.4%<!-- / -->.
-- **The model learned its training sentences by heart.** That is why the gain is small. A second run, twice as long, was not better (<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->).
-- **The publisher's compressed file was broken.** It gets <!-- =v2.publisher-int8.quiet -->23.1%<!-- / --> wrong without any added noise. The cause was found in one table; repaired, the same weights get
-  <!-- =v2.published-int8.quiet -->9.1%<!-- / --> wrong at the same size. This gain is larger than the one from the training.
+- **The model learned its training recordings by heart.** That is the likely reason why the gain is small. A second run, twice as long, was not better (<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->).
+- **The published 8-bit file loses much of the model's accuracy.** The 32-bit file does not. In the runs here the 8-bit file gets <!-- =v2.publisher-int8.quiet -->23.1%<!-- / --> of the characters wrong without
+  any added noise. The likely cause is the rounding of one table; compressed in another way, the same weights get
+  <!-- =v2.published-int8.quiet -->9.1%<!-- / --> wrong at the same size. That difference is larger than the gain from the training.
+- **The training took something away:** the published model writes English words and letters, the trained one no longer does.
 - **Larger models are still better.** X-ASR, <!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB against <!-- =v2.trained-int8.mb -->29<!-- / --> MB here, gets <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / --> wrong in strong noise and <!-- =v2.xasr-480-int8.quiet -->4.2%<!-- / --> without.
 
 ![Share of wrong characters for the published model, the control and the trained model](docs/trained.svg)
@@ -32,12 +34,12 @@ in with other, similar sentences.
 <!-- v2-errors -->
 | Wrong characters, 95% interval in brackets | File | Mean of the three strong noises | No noise added | Street, mild | Street, strong | Metro, mild | Metro, strong | Wind, mild | Wind, strong | AISHELL-1, other quiet speech |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Trained here on noise, 16 passes, 8-bit | 29 MB | 30.0% (28.1 to 32.0) | 10.0% (8.9 to 11.1) | 15.8% (14.5 to 17.3) | 42.8% (39.8 to 45.9) | 13.3% (12.0 to 14.6) | 29.5% (27.0 to 32.2) | 12.3% (11.1 to 13.6) | 17.7% (16.0 to 19.5) | 8.1% (7.0 to 9.2) |
-| **Trained here on noise, 8 passes, 8-bit** (chosen) | 29 MB | 29.4% (27.6 to 31.4) | 9.7% (8.6 to 10.7) | 15.6% (14.2 to 17.0) | 42.6% (39.6 to 45.8) | 12.8% (11.5 to 14.2) | 28.8% (26.2 to 31.5) | 11.8% (10.7 to 13.0) | 16.9% (15.2 to 18.7) | 7.6% (6.5 to 8.7) |
-| Control: the same 8 passes without noise, 8-bit | 29 MB | 31.7% (29.8 to 33.8) | 9.6% (8.5 to 10.6) | 16.1% (14.8 to 17.6) | 46.0% (42.8 to 49.2) | 13.3% (12.0 to 14.7) | 31.2% (28.6 to 34.0) | 12.0% (10.8 to 13.3) | 17.9% (16.2 to 19.7) | 7.7% (6.6 to 8.8) |
-| Same model as published, 8-bit (compressed here) | 29 MB | 31.4% (29.4 to 33.6) | 9.1% (8.2 to 10.2) | 15.7% (14.3 to 17.2) | 47.2% (43.7 to 50.8) | 12.4% (11.1 to 13.9) | 30.3% (27.5 to 33.2) | 11.7% (10.5 to 13.0) | 16.8% (15.2 to 18.6) | 6.9% (5.9 to 8.0) |
-| X-ASR 480 ms, 8-bit | 169 MB | 22.6% (20.5 to 24.8) | 4.2% (3.5 to 5.0) | 7.1% (6.0 to 8.2) | 36.3% (32.7 to 40.1) | 6.3% (5.2 to 7.4) | 21.6% (18.4 to 25.1) | 5.2% (4.5 to 6.2) | 9.9% (8.5 to 11.4) | 5.5% (4.6 to 6.6) |
-| Streaming Zipformer of the first version, 8-bit | 199 MB | 30.5% (28.2 to 32.9) | 7.0% (6.1 to 7.9) | 12.6% (11.2 to 14.1) | 48.0% (44.3 to 51.8) | 10.2% (9.0 to 11.7) | 28.3% (25.1 to 31.6) | 9.4% (8.3 to 10.7) | 15.2% (13.4 to 17.1) | 5.0% (4.0 to 6.1) |
+| Trained here on noise, 16 passes, 8-bit | 29 MB | 30.0% (28.1 to 32.0) | 10.0% (9.0 to 11.1) | 15.8% (14.5 to 17.3) | 42.8% (39.8 to 45.9) | 13.3% (12.0 to 14.6) | 29.6% (27.0 to 32.2) | 12.3% (11.1 to 13.6) | 17.7% (16.0 to 19.5) | 8.1% (7.0 to 9.2) |
+| **Trained here on noise, 8 passes, 8-bit** (chosen) | 29 MB | 29.4% (27.5 to 31.4) | 9.6% (8.6 to 10.7) | 15.5% (14.2 to 17.0) | 42.6% (39.6 to 45.8) | 12.8% (11.5 to 14.2) | 28.8% (26.2 to 31.5) | 11.8% (10.7 to 13.0) | 16.9% (15.3 to 18.7) | 7.6% (6.5 to 8.7) |
+| Control: the same 8 passes without noise, 8-bit | 29 MB | 31.7% (29.8 to 33.8) | 9.6% (8.5 to 10.6) | 16.1% (14.7 to 17.6) | 46.0% (42.8 to 49.2) | 13.3% (12.0 to 14.7) | 31.2% (28.6 to 34.0) | 12.0% (10.8 to 13.3) | 17.9% (16.2 to 19.7) | 7.7% (6.6 to 8.8) |
+| Same model as published, 8-bit (compressed here) | 29 MB | 31.4% (29.4 to 33.6) | 9.1% (8.1 to 10.2) | 15.7% (14.3 to 17.2) | 47.2% (43.7 to 50.8) | 12.4% (11.1 to 13.9) | 30.3% (27.5 to 33.2) | 11.7% (10.5 to 13.0) | 16.8% (15.2 to 18.6) | 6.9% (5.8 to 8.0) |
+| X-ASR 480 ms, 8-bit | 169 MB | 22.6% (20.5 to 24.8) | 4.2% (3.5 to 5.0) | 7.1% (6.0 to 8.2) | 36.3% (32.7 to 40.1) | 6.3% (5.3 to 7.4) | 21.6% (18.4 to 25.1) | 5.2% (4.4 to 6.1) | 9.9% (8.5 to 11.4) | 5.5% (4.6 to 6.6) |
+| Streaming Zipformer of the first version, 8-bit | 199 MB | 30.5% (28.2 to 32.9) | 6.9% (6.1 to 7.9) | 12.6% (11.2 to 14.1) | 48.0% (44.3 to 51.8) | 10.2% (9.0 to 11.7) | 28.3% (25.1 to 31.6) | 9.4% (8.3 to 10.7) | 15.2% (13.4 to 17.1) | 5.0% (4.0 to 6.1) |
 | Conformer, 8-bit, waits for the end of the sentence | 143 MB | 24.6% (22.6 to 26.8) | 6.2% (5.3 to 7.3) | 10.0% (8.8 to 11.3) | 36.1% (32.9 to 39.4) | 9.4% (8.2 to 10.8) | 25.3% (22.4 to 28.5) | 7.9% (6.7 to 9.1) | 12.5% (10.9 to 14.3) | 5.3% (4.3 to 6.4) |
 | The chosen model with a noise filter in front (DPDFNet2, 50% filtered sound) | 39 MB | 28.1% (26.2 to 30.0) | 9.7% (8.6 to 10.7) | 15.5% (14.1 to 16.9) | 40.6% (37.6 to 43.7) | 12.6% (11.3 to 13.9) | 27.1% (24.7 to 29.7) | 11.5% (10.3 to 12.6) | 16.5% (14.8 to 18.2) | 7.6% (6.6 to 8.8) |
 <!-- /v2-errors -->
@@ -60,13 +62,16 @@ same sentences, same order and settings, only no noise. In strong noise the nois
 | D | No forgetting: 500 AISHELL-1 sentences | at most +1.0 points | +0.65 points (0.19 to 1.10) | passed |
 | E | 8-bit against 32-bit | at most +0.5 points and 27 MB | +0.15 points (0.00 to 0.30), passed; 29.2 MB, **missed** | **missed** |
 | F | 4-bit against 32-bit | at most +1.0 points and 19 MB | +0.65 points (0.42 to 0.88), passed; 20.8 MB, **missed** | **missed** |
-| G | Noise filter in front | at least 1 point fewer in strong noise, quiet at most +0.5 | -1.4 points (-1.8 to -1.0); quiet 0.0 (-0.1 to 0.2) | passed |
+| G | Noise filter in front | at least 1 point fewer in strong noise, quiet at most +0.5 | -1.4 points (-1.8 to -1.0); quiet 0.0 (-0.2 to 0.2) | passed |
 | H | Against the 199 MB file, strong noise | at most +1.0 points | -1.0 points (-2.0 to -0.1) | passed |
 <!-- /v2-marks -->
 
 Points are percentage points of wrong characters. <!-- =v2.marks.sentence -->4 of 8 marks were passed; missed: A, C, E, F.<!-- / --> "Published model" means the published weights compressed here, which is the harder
 opponent: the publisher's own compressed file makes far more errors. The size limits were written for a model with 22.6 million weights; the one that won the choice has
-25.3 million.
+25.3 million, and nothing was adjusted for that: E and F are missed.
+
+Mark H was passed only because of the street. In strong street noise the trained model makes <!-- =v2.trained_minus_zipformer.street_strong.size -->5.4<!-- / --> points fewer errors than the 199 MB file, but without added
+noise it makes <!-- =v2.trained_minus_zipformer.quiet.size -->2.7<!-- / --> points more, and in strong wind <!-- =v2.trained_minus_zipformer.wind_strong.size -->1.8<!-- / --> more.
 
 ## Why the gain is not larger
 
@@ -76,19 +81,21 @@ than the published model in strong noise:
 <!-- v2-diagnosis -->
 |  | No noise added | Noise recordings from the training | Noise recordings the model never heard |
 |---|---|---|---|
-| 93 training sentences | 72% fewer: 7.6% to 2.1% | 40% fewer: 23.2% to 13.9% | 45% fewer: 18.8% to 10.3% |
-| 93 new sentences | 4% fewer: 8.1% to 7.8% | 13% fewer: 30.3% to 26.5% | 10% fewer: 26.6% to 23.9% |
+| 93 recordings from the training | 72% fewer: 7.6% to 2.1% | 40% fewer: 23.2% to 13.9% | 45% fewer: 18.8% to 10.3% |
+| 93 recordings of new sentences | 4% fewer: 8.1% to 7.8% | 13% fewer: 30.3% to 26.5% | 10% fewer: 26.6% to 23.9% |
 <!-- /v2-diagnosis -->
 
-On sentences from the training the gain is several times larger, also in noise the model had never heard. New noise costs little, new sentences cost nearly
-everything. So the model did not run out of noises. It had <!-- =v2.train.hours -->16<!-- / --> hours of speech with only <!-- =v2.train.sentences -->1,195<!-- / --> different FLEURS sentences, and learned them by heart.
+On recordings from the training the gain is several times larger, also in noise the model had never heard. New noise costs little, new recordings cost nearly
+everything. So the model did not run out of noises. It had <!-- =v2.train.hours -->16<!-- / --> hours of speech: <!-- =v2.train.sentences -->1,195<!-- / --> different FLEURS sentences, each read about twice, and <!-- =v2.next.used -->6,831<!-- / --> from AISHELL-1,
+which the published model had [already been trained on](https://huggingface.co/pkufool/zipformer-small-streaming). By the description of FLEURS the new sentences are also read by other people, so this table cannot tell
+whether other words or other voices are missing.
 The other runs point the same way: one pass already gave <!-- =v2.dev.one_pass -->24.0%<!-- / --> errors in strong noise on the tuning set, eight passes
 <!-- =v2.dev.eight -->24.0%<!-- / -->, sixteen <!-- =v2.dev.sixteen -->24.4%<!-- / -->.
 
 The control run fits this. It learned the same sentences without noise, and in strong noise it beats the published model only in the street; on the metro, in wind and on AISHELL-1
 it is slightly worse. So the practice itself costs a little, and the noise has to win that back first.
 
-**Next step:** more different sentences, and a teacher. All of the training part of [AISHELL-1](https://www.openslr.org/33/) has <!-- =v2.next.sentences -->113,737<!-- / --> different sentences, of which this run used
+**Next step:** more different sentences and readers, and a teacher. All of the training part of [AISHELL-1](https://www.openslr.org/33/) has <!-- =v2.next.sentences -->113,737<!-- / --> different sentences by 340 readers, of which this run used
 <!-- =v2.next.used -->6,831<!-- / -->; [AISHELL-3](https://www.openslr.org/93/) would add more. Both are Apache 2.0. A larger public model (X-ASR, Apache 2.0) would hear the clean sound while the small one hears the same
 sound with noise and learns from the transcript and from the larger model together. This needs a new test that nobody has used; the 199 sentences here then become
 development material.
@@ -100,18 +107,21 @@ development material.
 <!-- v2-files -->
 | File | Size | Mean of all seven conditions | No noise added | Mean of the three strong noises |
 |---|---|---|---|---|
-| The publisher's own 8-bit file | 29.1 MB | 33.9% (32.4 to 35.4) | 23.1% (21.8 to 24.4) | 44.1% (42.1 to 46.2) |
-| Published weights, 8-bit, repaired here | 29.2 MB | 20.5% (19.1 to 21.9) | 9.1% (8.2 to 10.2) | 31.4% (29.4 to 33.6) |
+| The publisher's own 8-bit file | 29.1 MB | 33.9% (32.4 to 35.4) | 23.1% (21.8 to 24.4) | 44.1% (42.2 to 46.2) |
+| Published weights, 8-bit, repaired here | 29.2 MB | 20.5% (19.1 to 21.9) | 9.1% (8.1 to 10.2) | 31.4% (29.4 to 33.6) |
 | Trained here, 32-bit | 102.2 MB | 19.6% (18.2 to 20.9) | 9.6% (8.6 to 10.7) | 29.2% (27.3 to 31.1) |
-| Trained here, 8-bit | 29.2 MB | 19.7% (18.4 to 21.1) | 9.7% (8.6 to 10.7) | 29.4% (27.6 to 31.4) |
-| Trained here, 4-bit | 20.8 MB | 20.2% (18.9 to 21.6) | 10.0% (8.8 to 11.1) | 30.2% (28.3 to 32.1) |
+| Trained here, 8-bit | 29.2 MB | 19.7% (18.4 to 21.1) | 9.6% (8.6 to 10.7) | 29.4% (27.5 to 31.4) |
+| Trained here, 4-bit | 20.8 MB | 20.2% (18.9 to 21.6) | 10.0% (8.9 to 11.1) | 30.2% (28.3 to 32.1) |
 | Trained here, 8-bit, 320 ms steps | 29.2 MB | 21.4% (20.0 to 22.8) | 10.2% (9.2 to 11.3) | 31.8% (29.9 to 33.8) |
-| Published weights, 8-bit, repaired here, 320 ms steps | 29.2 MB | 22.5% (21.0 to 24.0) | 10.2% (9.1 to 11.2) | 34.1% (32.0 to 36.3) |
+| Published weights, 8-bit, repaired here, 320 ms steps | 29.2 MB | 22.5% (21.0 to 24.0) | 10.2% (9.1 to 11.3) | 34.1% (32.0 to 36.3) |
 <!-- /v2-files -->
 
-**What was wrong with the published 8-bit file.** The last table turns sound into one of 11,661 characters and pieces. All of them share a large common part. It
-has no effect, because only the differences between characters count, but it uses up most of the 256 values. Taking the common part away changes nothing in the
-32-bit model. After that, and with a scale of its own for every 32 weights of this table, the 8-bit file works.
+**What was wrong with the published 8-bit file.** The last table turns sound into one of 11,661 characters and pieces. It needs fine steps, because the differences between
+characters are small, but a few of its 256 rows hold numbers dozens of times larger, and one scale for the whole table leaves two or three steps for all the rest. A part of the large numbers is
+common to all characters; it has no effect and can be taken away. With that, and with a scale of its own for every 32 weights of this table, the 8-bit file works. Each
+of the two steps helps alone, the separate scales more ([`results/v2/last_table.json`](results/v2/last_table.json)). That check was made on the trained weights, where the plain way costs 3 points; the published file
+loses more, and whether this table explains all of that was not tested. The loss was seen with one file (`ctc-chunk-32-left-128.int8.onnx`, 25 June 2026) in sherpa-onnx 2.0.4 on one laptop, and the publisher has not checked it. The
+model itself is fine: its page gives 6.7% wrong on AISHELL-1 with this head and shorter steps, and the repaired file gets <!-- =v2.published-int8.aishell -->6.9%<!-- / --> on 500 of those sentences. The published 8-bit file gets <!-- =v2.publisher-int8.aishell -->20.8%<!-- / -->.
 
 **Other choices**, all made on 93 tuning sentences. <!-- =v2.choice.step -->Steps of 320 ms show text earlier and cost +2.0 points in strong noise. The limit was 1.0, so the setting for a device is 640 ms.<!-- / -->
 <!-- =v2.choice.filter -->Of two noise filters in front of the model, DPDFNet2 was best there, with 50% filtered and the rest original sound: 1.1 points fewer errors in strong noise.<!-- / --> On the test it takes away <!-- =v2.filter_minus_none.strong.size -->1.4<!-- / --> points in strong noise. Model and filter
@@ -134,9 +144,9 @@ Other programs used at most a few percent of the processor. "First character" is
 
 ## How it was trained
 
-- Start: [zipformer-small-streaming](https://huggingface.co/pkufool/zipformer-small-streaming), 25.3 million weights, trained by others on about 200,000 hours of Chinese and
-  English. Of two small published models it made fewer errors in noise. Its PyTorch file is another state than its ONNX file, so the weights were read out of
-  the ONNX file; the result wrote the same text for <!-- =v2.start.same -->186<!-- / --> of <!-- =v2.start.all -->186<!-- / --> recordings.
+- Start: [zipformer-small-streaming](https://huggingface.co/pkufool/zipformer-small-streaming), 25.3 million weights, trained by others, by their description on about 200,000 hours of Chinese and
+  English. Of two small published models it made fewer errors in noise. Its PyTorch file (`model.pt`) holds other weights than its ONNX files and is about as good, but the published file was to
+  be the starting point. So the weights were read out of the ONNX file; the result wrote the same text for <!-- =v2.start.same -->186<!-- / --> of <!-- =v2.start.all -->186<!-- / --> recordings.
 - Speech: <!-- =v2.train.fleurs -->2,564<!-- / --> FLEURS recordings and <!-- =v2.train.aishell -->6,951<!-- / --> from AISHELL-1, <!-- =v2.train.hours -->16<!-- / --> hours. Eight passes took <!-- =v2.minutes.noisy -->89<!-- / --> minutes with noise and <!-- =v2.minutes.clean -->76<!-- / --> without on a GTX 1650 with 4 GB. The
   run with 16 passes took <!-- =v2.minutes.noisy-long -->109<!-- / --> minutes on a T4 in the free tier of Google Colab.
 - Noise in 80% of the sentences: places and vehicles (DEMAND), single sounds (SLR28) and wind recorded on phones, at a new strength every time. The test noises come from other
@@ -146,7 +156,7 @@ Other programs used at most a few percent of the processor. "First character" is
 ## The page
 
 [`docs/live`](docs/live/index.html) runs both 8-bit models inside the browser, in one thread and without a server: noisy test recordings to listen to,
-the published and the trained model side by side with their text and computing time, and a microphone button. The engine is sherpa-onnx, compiled to WebAssembly here
+the published and the trained model side by side with their text and computing time, and a microphone button. The button was tried in Chromium with a recorded sentence in place of a real microphone. The engine is sherpa-onnx, compiled to WebAssembly here
 ([`tools/build_engine.sh`](tools/build_engine.sh)). On the laptop used here each model needed <!-- =v2.browser -->0.07<!-- / --> seconds of computing for a second of sound in the browser.
 
 The two model files (about 58 MB together) are not in this repository. Without them the page shows what both models wrote in the scoring run. To see it live on
@@ -160,13 +170,20 @@ python -m http.server 8000 --directory docs  # then open http://localhost:8000/l
 ## Limits
 
 - People read written sentences, and the noise was added by computer. A person in a real street speaks louder, and a phone filters the sound first.
+- **English is lost.** The training labels hold no Latin letters, and the trained model never writes one. The published model does, for example TMZ or MM. Only nine of
+  the 199 sentences contain such words, so the scores hardly show it, and no mark was set for it.
+- The published model also comes with a second, larger output part (a transducer, about 35 million weights in all). By its page that one makes fewer errors in quiet, 5.7% against 6.7% on
+  AISHELL-1. It was not tried here.
 - One metro recording, four street recordings and two wind recordings were used for the test. The intervals cover other sentences, not other places.
+- The metro noise of the tuning set is the first minute of the same recording whose other four minutes are used in the test. No choice was made on a piece that is in
+  the test, but it is one train. Street and wind for tuning are other recordings than in the test.
 - The metro test recording comes from the same collection as some of the training noise, recorded with the same microphones in another place. The gain
   on the metro may be flattered. Both noise filters were trained by others on data that contain this collection, too. Street and wind in the test come from other collections.
 - Wind was recorded on phones, not on earphones or watches.
 - Each kind of training was run once. Another random start would give somewhat other numbers, and the intervals do not contain that.
 - The training labels hold no punctuation. The published model writes commas now and then; the trained one never does.
 - All timings come from one laptop (Intel Core i7-11370H). Nothing was measured on a phone.
+- The texts were written with one thread, the timings taken with two. With two threads the 8-bit files write some sentences differently; the error rates checked moved by at most 0.2 points.
 - FLEURS does not name its readers, so a reader of the tuning sentences may also be in the test.
 
 ## Version 1 in short
@@ -192,7 +209,7 @@ python -m venv .venv
 
 What every model wrote is saved in this repository, so the scores need no model and no download. To train again, `scripts/run_v2.py` without `--score` goes
 through all steps. It needs a second environment ([`requirements-train.txt`](requirements-train.txt)), an NVIDIA card with 4 GB, about <!-- =v2.download.gb -->5.7<!-- / --> GB of
-downloads and 20 GB of disk.
+downloads and 20 GB of disk. The run with 16 passes is not one of the steps: it was made with `PASSES = 16` in `tune/train.py` under the name `noisy-long`, on Colab.
 
 | Where | What |
 |---|---|
@@ -220,7 +237,7 @@ downloads and 20 GB of disk.
 ## 中文摘要
 
 在一台笔记本的显卡上，拿别人公开的一个小型流式语音识别模型，用带噪声的语音接着训练，再压缩，放进不需要服务器的网页；噪声是用电脑混进真人朗读里的，不是在真实街头录的。
-在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval -->4 to 8<!-- / -->%）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。
-同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因是模型把训练句子背下来了，缺的是更多不同的句子。
-原发布者的 8 位压缩文件有问题，不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；找到并修好其中一张表以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
+在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。
+同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因很可能是模型把训练录音背下来了，缺的是更多不同的句子和朗读的人。训练后的模型也不再写英文单词和字母，原模型会写。
+原发布者的 8 位压缩文件在这里的测试中丢了很多准确度（32 位文件没有问题），不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；很可能是其中一张表的取整造成的，换一种方式压缩以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
 网页能播放带噪录音，让原模型和训练后的模型同时出字，也能用麦克风，声音不离开浏览器；更大的模型仍然更准，X-ASR（<!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB）强噪声下错 <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / -->。

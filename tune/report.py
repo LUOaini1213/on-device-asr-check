@@ -89,8 +89,8 @@ def diagnosis_table(s: dict) -> list[list[str]]:
         return f"{pct(cell['noisy, share fewer'], 0)} fewer: {pct(cell['published'])} to {pct(cell['noisy'])}"
 
     return [["", "No noise added", "Noise recordings from the training", "Noise recordings the model never heard"],
-            *([f"{label} sentences", *(fewer(d[f"{key} sentences, {what}"]) for what in ("quiet", "known noise", "new noise"))]
-              for key, label in (("known", "93 training"), ("new", "93 new")))]
+            *([label, *(fewer(d[f"{key} sentences, {what}"]) for what in ("quiet", "known noise", "new noise"))]
+              for key, label in (("known", "93 recordings from the training"), ("new", "93 recordings of new sentences")))]
 
 
 def speed_table(s: dict) -> list[list[str]]:
@@ -120,7 +120,8 @@ def figures(s: dict) -> dict[str, str]:
             out[f"{name}.{condition}.size"] = f"{abs(100 * found['points']):.1f}"
             out[f"{name}.{condition}.interval"] = span(*sorted((abs(found["low"]), abs(found["high"]))))
     for name, found in s["fewer"].items():
-        out |= {f"{name}": pct(found["share"], 0), f"{name}.interval": span(found["low"], found["high"], 0)}
+        out |= {f"{name}": pct(found["share"], 0), f"{name}.interval": span(found["low"], found["high"], 0),
+                f"{name}.interval.zh": span(found["low"], found["high"], 0).replace(" to ", "% 到 ") + "%"}
     for name, size in s["megabytes"].items():
         out[f"{name}.mb"] = f"{size:.0f}"
         out[f"{name}.mb1"] = f"{size:.1f}"

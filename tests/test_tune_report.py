@@ -5,6 +5,7 @@ import re
 import pytest
 
 from asrcheck.sampling import ROOT
+from asrcheck.textnorm import normalise
 from tune import chart, report, score
 from tune.paths import RESULTS, read_json
 
@@ -40,6 +41,14 @@ def test_every_system_heard_every_recording(fresh):
     for name in fresh["error_rates"]:
         rows = score.rows_of(name)
         assert len(rows) == 7 * 199 + 500, name
+
+
+def test_printed_figures_are_rounded_once(fresh):
+    """9.646% is 9.6%. Kept as 0.0965 it was printed as 9.7%."""
+    units = sum(len(normalise(c["reference"])) for c in score.lists()[0])
+    for name in ("noisy-8-int8", "zipformer-int8"):
+        share = score.errors_of(name)["quiet"].sum() / units
+        assert report.pct(fresh["error_rates"][name]["quiet"]["cer"]) == f"{100 * share:.1f}%"
 
 
 def test_rates_lie_inside_their_intervals(fresh):
