@@ -534,6 +534,7 @@ The gain of the large model is only ever measured against X-ASR itself, never ag
 | L2 | Large model, no noise | at most 0.3 points more errors |
 | L3 | Large model, strong wind alone | fewer errors, and the interval excludes zero (extra; L1 can pass without it) |
 | L4 | 8-bit against 32-bit | at most 0.5 points more over the seven conditions |
+| L5 | Large model, English words in Mandarin sentences (added: section 33, point 1) | at least 90% as many right as the start |
 | S1 | Small model, later, strong noise | at least 15% fewer errors than the small model as published, and the interval excludes zero |
 | S2 | Small model, later, no noise | at most 0.5 points more errors |
 
@@ -547,9 +548,30 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 ## 32. What this cannot show
 
 - Read sentences with noise added by calculation, as before. One kind of recording for each noise in the test; the intervals cover sentences, not places.
-- X-ASR also understands English. The training is Mandarin only, and nothing here measures what that does to its English.
+- X-ASR also understands English. The training is Mandarin only, and nothing here measures what that does to its English. *(Partly answered: section 33, point 1.)*
 - One run, one random seed.
 
 ## 33. Changes after this part was first committed
 
-None yet.
+**Before any training and before anything was scored** (27 December 2026, late evening)
+
+1. **English gets a guard.** The review of the second version found that its small model had lost its English: not one Latin letter in 1,893 texts. X-ASR understands Mandarin and English, and all speech of
+   section 24 is Mandarin. Three things are done:
+   - *The text side stays as published:* the decoder, the joiner and the two simple output layers, together 8% of the weights, are not trained. Otherwise every Mandarin sentence would push the English pieces down
+     a little. Hearing through noise is the work of the encoder.
+   - *Every 20th batch holds sentences with English words:* FLEURS Mandarin training sentences that the second version had left out because of their Latin letters (487 recordings of 244 sentences). It is not known
+     whether a reader read a name in brackets aloud. So the label is the text that the untouched start writes for the recording without noise, and only recordings with an English word in that text are used. They
+     are few and come round several times, each time with other noise.
+   - *It is counted:* 193 other FLEURS recordings with English words, from the development and test parts, are heard without noise. "Right" are English words that are in the sentence and in the text. **A learning rate and
+     a share of trained weights may only be chosen if at least 90% as many words are right as with the untouched start.** The count is made in the short trials, before the main run.
+   - New mark **L5**: the finished large model gets at least 90% as many of these words right as the start. This is English inside Mandarin sentences. Whole English sentences are not measured, because no English
+     speech is among the approved data.
+2. **Punctuation.** The start and the published file it is compared with write none: 0 of 1,893 stored texts have any. The publisher has another family of files with punctuation and another start for it. That model is
+   not trained here, so nothing is lost, but nothing here says how it would do.
+3. **More sentences also means more voices.** The diagnosis of the second version could not tell whether its model lacked other sentences or other people, since the new sentences were also read by others.
+   AISHELL-1 and AISHELL-3 bring about 340 and 170 readers. A gain can therefore not be put down to the sentences alone; both change together.
+4. **Street noise of the new test:** CHiME-3 has a fifth recording of a street junction (`BGD_150212_050_STR`) that no version has used. Half of the sentences get this one, the other half the pedestrian areas. It was made
+   on the same day as one of the four in the tuning set, so it may be the same junction at another time. The two halves are reported separately as well.
+5. **No recording is shared between tuning and test.** In the second version the metro of both came from one recording, split in time. The new test takes nothing from a recording that was used before.
+6. **One thread.** With two threads 10 to 50% of the texts of 8-bit files differ. Every text that is compared is written with one thread.
+7. **Memory of the 480 ms steps:** drawn from 96, 128, 256 frames or everything. The model does not accept 64 frames with this step.

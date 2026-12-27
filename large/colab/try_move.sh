@@ -1,4 +1,4 @@
-# A tiny run with the real model, stopped on purpose. First argument: "begin" on one machine, "end" on the next.
+# Set ASR_WORK to the folder of the small set (small_set.py). A tiny run with the real model, stopped on purpose. First argument: "begin" on one machine, "end" on the next.
 #   begin: 12 steps, killed hard after step 8 was saved, gone on from the full state; the small copy of step 8 is cut into pieces
 #   end:   the pieces are put together on a new machine and the run goes on from step 8 to the end
 set -uo pipefail
