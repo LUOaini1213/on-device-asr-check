@@ -4,7 +4,7 @@
 set -uo pipefail
 P="$VENV/bin/python -W ignore"
 for try in 1 2 3 4 5; do
-  $P -m large.train "$1" --rate "$2" --batch 240 --passes "$3"
+  $P -m large.train "$1" --rate "$2" --batch 240 --passes "$3" --save-every 300
   [ -f "$ASR_WORK/work/v3/runs/$1/last.pt" ] && break
   sleep 20
 done
