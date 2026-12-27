@@ -482,7 +482,7 @@ random tilt of up to 3 dB per octave now also applies to wind; wind gets gusts, 
 | Optimiser | ScaledAdam with a fresh state, as in the publisher's own fine-tuning program; 16-bit numbers |
 | Rate | up over the first steps, then down along half a cosine to a tenth |
 | Batch | the largest that fits the card with room to spare, found in a timing test |
-| Steps while listening | 480 ms in half of the batches, otherwise 320, 640, 1,280, 1,920 ms or the whole sentence |
+| Steps while listening | 480 ms in half of the batches, otherwise 320, 640, 1,280, 1,920 ms or the whole sentence *(changed: section 33, point 15)* |
 | Masks and loudness | as in the second version |
 | Final weights | mean over the last quarter of the run, mixed with the start weights: 50, 75 or 100% trained |
 
@@ -591,3 +591,17 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 12. **English, untouched:** of the English words in the 193 sentences the start gets 53 right, the published file 49. The limit for every choice is therefore 48 words.
 13. **Size of the run.** A batch of 240 s of sound; the card handles about 50 s of sound each second and uses about 9 of 15 GB (measured with 200 and 280 s). All the speech of section 24 fits into one pass of 5 to 6 hours, so nothing has to be left out. The short
    trials have 250 steps each.
+
+**The start was changed, before any training** (28 December 2026, 0:45)
+
+14. **The publisher's base file was approved and is the published model.** All 555 tables that the published 480 ms file keeps in 32 bits are identical to tables of `checkpoint/pretrained.pt`. By rules 1, 2 and 5 of section 23
+   it is the start of the training now, and start and baseline are the same model. The training state of points 8 to 10 is not used any further. The marks stay as they are: at least 10% fewer errors in strong noise than the
+   published file, at most 0.3 points more without noise.
+15. **Steps in training** follow the publisher's settings for this model: 480 ms in half of the batches, otherwise 160, 960, 1,920 ms or the whole sentence; memory of 96, 128, 256 frames or everything. Section 26 named the
+   steps of the other state.
+16. **The speech:** 161,492 different sentences, 189.7 h: 110,943 from AISHELL-1 (139.6 h), 49,391 from AISHELL-3 (46.7 h), 1,158 from FLEURS (3.3 h). Left out: 11,294 recordings whose sentence was used already or is in a tuning
+   or test list, and 2,992 with a character the model cannot write ([`speech.json`](../results/v3/speech.json)). One pass takes about 4 hours at the measured speed, less than the 6 to 8 planned. There is no second pass:
+   repeating sentences did not help in the second version.
+17. **The interruption was tried on purpose.** A tiny run of 12 steps was killed after step 8 and went on from its full state. Then the machine was deleted. On a new machine with another card everything was set up again
+   by the scripts, the small copy (161 MB) came back from the laptop in 18 pieces, and the run went on from step 8 to its end. Two things were learned: the browser allows one download for each open tab, and it puts a tab in the
+   background to sleep, which breaks the connection but not the work on the machine.
