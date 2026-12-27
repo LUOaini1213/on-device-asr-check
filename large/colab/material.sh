@@ -13,7 +13,7 @@ with open(sys.argv[1], "rb") as f:
 print("training state sha256", h.hexdigest())
 assert h.hexdigest().startswith("09aac588b3bc5a1c")
 S
-  $P -m large.public "$state"
+  $P -m large.public state "$state"
   rm "$state"
 fi
 $P scripts/fetch.py data/fleurs/dev data/fleurs/test data/demand & a=$!

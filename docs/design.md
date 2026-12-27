@@ -582,7 +582,7 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 9. **It is not the published model.** Our 8-bit export and the published 8-bit file agree in 25 of 50 texts; 45 were asked for. The reason is in the weights: of 555 tables that the published file keeps in 32 bits, none is
    the same as a table of the state and only 7 come within 10% of one (median distance 1.0 times the size of the table; 0 would mean the same). Two moments of one training would be far closer: they are two trainings. The settings say
    so as well: the state learned with steps of 320 to 1,920 ms, the published files need 160 to 1,920 ms. The running average that is stored in the state cannot be used: it gets half of the characters wrong.
-   ([`start_check.json`](../results/v3/start_check.json))
+   ([`state_check.json`](../results/v3/state_check.json))
 10. **It is a little weaker, and within the limits of rule 4.** Tuning set, 292 sentences, one thread, the state in 32 bits: 4.19% wrong characters without noise against 3.93% for the published file (+0.26; limit
    0.3), 21.29% against 20.48% in strong noise (+0.81; limit 1.0). So it may be trained. By rule 5 the marks are judged against the published file. The training starts 0.8 points behind it, and 10% fewer
    errors than the published file are about 14% fewer than the start.

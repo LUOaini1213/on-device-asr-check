@@ -27,9 +27,7 @@ from tune.paths import WORK
 
 RUNS = WORK / "work" / "v3" / "runs"
 MAIN_STEP = 24  # frames of 20 ms: 480 ms
-OTHER_STEPS = (16, 32, 64, 96, -1)
-LEFT = (64, 128, 256, -1)  # frames of memory
-MAIN_LEFT = (96, 128, 256, -1)  # with steps of 480 ms the model needs at least 56 frames, counted in whole steps
+LEAST_LEFT = 56  # frames of memory that the model needs at least, counted in whole steps
 SIMPLE_LOSS, PRUNE = 0.5, 5
 WARM_UP, END_RATE = 50, 0.1
 PARTS = 8
@@ -49,11 +47,11 @@ def rate_at(step: int, steps: int, start: float, since: int) -> float:
     return start * down * min(1.0, 0.1 + 0.9 * since / WARM_UP)
 
 
-def draw_step(rng: random.Random) -> tuple[int, int]:
-    """480 ms in half of the batches; otherwise one of the steps of the original training."""
-    if rng.random() < 0.5:
-        return MAIN_STEP, rng.choice(MAIN_LEFT)
-    return rng.choice(OTHER_STEPS), rng.choice(LEFT)
+def draw_step(rng: random.Random, settings: dict) -> tuple[int, int]:
+    """480 ms in half of the batches; otherwise one of the other steps of the original training. The memory is one the step allows."""
+    steps, memory = ([int(v) for v in settings[k].split(",")] for k in ("chunk_size", "left_context_frames"))
+    step = MAIN_STEP if rng.random() < 0.5 else rng.choice([s for s in steps if s != MAIN_STEP])
+    return step, rng.choice([m for m in memory if m == -1 or step == -1 or max(m // step, 1) * step >= LEAST_LEFT])
 
 
 def save(path: Path, state: dict) -> None:
@@ -153,7 +151,7 @@ def main() -> None:
         value = int(np.random.default_rng([SEED, 2, number]).integers(2**31))
         random.seed(value)
         torch.manual_seed(value)
-        model.encoder.chunk_size, model.encoder.left_context_frames = [(v,) for v in draw_step(random.Random(value))]
+        model.encoder.chunk_size, model.encoder.left_context_frames = [(v,) for v in draw_step(random.Random(value), settings)]
         for group, share in zip(optimiser.param_groups, shares):
             group["lr"] = share * rate_at(step, steps, args.rate, since)
         sound, tokens = float(batch["samples"].sum()) / RATE, sum(map(len, batch["tokens"]))

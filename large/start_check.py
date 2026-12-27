@@ -5,6 +5,7 @@
 
 Results go to results/v3/start_check.json.
 """
+import json
 import sys
 
 import numpy as np
@@ -17,7 +18,7 @@ from tune import listen
 from tune.paths import LISTS, MODELS, read_json, write_json
 
 RESULT = ROOT / "results" / "v3" / "start_check.json"
-STATES = {"last step": "start.pt", "running average": "average.pt"}
+STATES = {"start": "start.pt"}
 SENTENCES = 50
 CONDITIONS = ("quiet",)
 
@@ -84,11 +85,12 @@ def texts() -> None:
 
     clips = [c["clip"] for c in chosen()]
     sounds = {k: read(listen.AUDIO / "test" / "quiet" / f"{k}.wav") for k in clips}
-    out = {"published 8-bit": {}}
-    engines = {"published 8-bit": listen.XASR, "our export, 8-bit": OWN / "start-int8", "our export, 32-bit": OWN / "start-fp32"}
-    for name, folder in engines.items():
+    kept = [json.loads(line) for line in (RESULT.parent / "texts" / "published.jsonl").read_text(encoding="utf-8").splitlines()]
+    out = {"published 8-bit": {r["clip"]: r["text"] for r in kept if r["condition"] == "quiet" and r["clip"] in sounds}}  # one thread, as here
+    for name, folder in {"our export, 8-bit": OWN / "start-int8", "our export, 32-bit": OWN / "start-fp32"}.items():
         engine = listen.load("transducer", folder)
         out[name] = {k: engine.transcribe(sounds[k])["text"] for k in clips}
+        print(name, "has listened", flush=True)
     model, _ = load(START)
     out["PyTorch"] = dict(zip(clips, hear(model.to(DEVICE).eval(), [sounds[k].astype(np.float32) for k in clips], words())))
     said = listen.references("test")

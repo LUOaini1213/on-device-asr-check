@@ -1,6 +1,7 @@
 """The publisher's own code for X-ASR, used as it is, and the public training state.
 
-    python -m large.public C:/some/pretrained.pt     # takes weights and settings out of the 2.56 GB state
+    python -m large.public state C:/some/pretrained.pt     # takes weights and settings out of the 2.56 GB training state
+    python -m large.public base C:/some/pretrained.pt      # the 639 MB base file becomes the start; the training state is kept as state.pt
 
 The code is fetched at a fixed commit (scripts/fetch_xasr.py). Two folders have to be known:
 XASR_CODE, the publisher's folder "zipformer", and ICEFALL, a copy of the icefall repository.
@@ -21,6 +22,7 @@ TOKENS = CODE.parent / "data" / "lang_5000" / "tokens.txt"
 START = MODELS / "xasr" / "start.pt"
 SHAPE = ("num_encoder_layers", "downsampling_factor", "feedforward_dim", "num_heads", "encoder_dim", "query_head_dim", "value_head_dim",
          "pos_head_dim", "pos_dim", "encoder_unmasked_dim", "cnn_module_kernel", "decoder_dim", "joiner_dim", "causal")
+BASE_STEPS = {"chunk_size": "8,24,48,96,-1", "left_context_frames": "96,128,256,-1"}  # X-ASR-zh-en/zipformer/README.md
 SETTLED = 100000.0  # tells the model that its early training phase, with its extra dropout, is over
 
 
@@ -31,16 +33,34 @@ def use_public_code() -> None:
             sys.path.insert(0, str(folder))
 
 
+def read(path) -> dict:
+    """Weights and plain values only; nothing in the file is executed."""
+    with torch.serialization.safe_globals([pathlib.PosixPath, pathlib.PurePosixPath]):
+        return torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+
+
 def take_out(path) -> None:
     """Keep the weights of the last step, the running average and the settings; leave out the state of the optimiser."""
-    with torch.serialization.safe_globals([pathlib.PosixPath, pathlib.PurePosixPath, pathlib._local.PosixPath] if hasattr(pathlib, "_local")
-                                          else [pathlib.PosixPath, pathlib.PurePosixPath]):
-        state = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    state = read(path)
     plain = {k: v for k, v in state.items() if isinstance(v, (int, float, str, bool))}
     START.parent.mkdir(parents=True, exist_ok=True)
     for name, key in (("start.pt", "model"), ("average.pt", "model_avg")):
         torch.save({"model": {k: v.float().clone() for k, v in state[key].items()}, "settings": plain}, START.with_name(name))
     print({k: plain[k] for k in ("batch_idx_train", "chunk_size", "left_context_frames", "vocab_size", "enable_musan", *SHAPE)})
+
+
+def take_base(path) -> None:
+    """The publisher's base file has weights but no settings. Its shape is that of the training state; its steps are in the publisher's README."""
+    other = START.with_name("state.pt")
+    if not other.exists():
+        START.rename(other)
+    settings = {**torch.load(other, map_location="cpu", weights_only=True)["settings"], **BASE_STEPS}
+    state = read(path)
+    print("the file holds", {k: type(v).__name__ for k, v in state.items()} if len(state) < 20 else f"{len(state)} tables")
+    model = {k: v.float().clone() for k, v in state.get("model", state).items()}
+    torch.save({"model": model, "settings": {k: v for k, v in settings.items() if k in (*SHAPE, *BASE_STEPS, "vocab_size", "context_size")}}, START)
+    load(START)
+    print(len(model), "tables,", round(sum(v.numel() for v in model.values()) / 1e6, 2), "million weights, fit the model")
 
 
 def build(settings: dict, chunks: str | None = None, left: str | None = None):
@@ -80,5 +100,7 @@ def encode(text: str, pieces) -> list[int] | None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("state")
-    take_out(parser.parse_args().state)
+    parser.add_argument("kind", choices=("state", "base"))
+    parser.add_argument("file")
+    args = parser.parse_args()
+    {"state": take_out, "base": take_base}[args.kind](args.file)
