@@ -690,8 +690,122 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    English words right: 46, the published file 49. Over the seven conditions the 8-bit file has 0.12 points more errors than its 32-bit weights had. **In mild street and metro noise there is no gain;** the point estimates are even slightly worse.
 30. **What to expect of the new test.** These figures are flattered: rate, share and run were chosen on the same sentences. On the 199 sentences whose noise comes from other places than the training noise the gain is 9.7%, on the other 93 it is
    12.7%. In the second version 8.2% on the tuning set became 6.3% on the test. If the true gain is 9%, a test of 250 sentences shows 10% or more in about one case in five; if it is 9.5%, in one of three; other noise adds
-   uncertainty that this does not contain. So mark L1 is more likely to be missed than passed with this model.
+   uncertainty that this does not contain. So mark L1 is more likely to be missed than passed with this model. *(Measured since: section 37. About one in two.)*
 31. **Where the drift comes from is not settled.** What is known: the gain in noise, fewer missing characters, comes within the first 15 hours; after that only speech like the training corpora gets better. Without noise the other
    speech does not suffer (3.98 to 3.78% for the fully trained weights), so other voices and microphones are still heard well. The harm shows where noise hides sounds and the model has to guess. This speaks for learned expectations
    about the sentences rather than for voices or microphones, but it is a conclusion and no measurement. The wrong characters of the chosen model lean a little more towards the sentences of AISHELL-1 (by 0.05 bits for each character,
    `large/habits.py`), which is too little to prove it. Length alone does not explain it: short and long sentences gain and lose alike.
+
+# Second session for the large model, and what follows
+
+Written on 28 December 2026 before the session. The closed test (section 28) stays closed.
+
+## 34. Why another session
+
+The model of the first session makes 10.4% fewer errors in strong noise than the published file on the sentences it was chosen on. Mark L1 asks for 10% on sentences it was not chosen on. The chance was put at about one in three
+(section 33, point 30). This session tries to raise it.
+
+## 35. Three open sets become two, and every noise recording gets one place
+
+In the first session everything was chosen on 292 sentences: the 93 tuning and the 199 test sentences of the second version. So the 199 cannot confirm anything for those choices. From now on:
+
+| Set | Speech | Used for |
+|---|---|---|
+| **Choosing** | FLEURS, development part: all 360 recordings of its 131 suitable sentences | every choice in this session |
+| **Confirming** | FLEURS, test part: 299 sentences, one recording each | once for each finished 8-bit model, never for a choice |
+| **Closed** | THCHS-30: 250 sentences, already drawn | the marks; opened only by the rule of section 37 |
+
+What the confirming sentences were used for before: 100 were the test of the first version and have not been used for any choice about X-ASR. 199 were the test of the second version, and part of the 292 on which the rate 0.0002, the idea of mixing
+with the start and the run of the first session were chosen. Both halves are reported separately. A sentence of one set is in no other set and in no training list.
+
+**A noise recording belongs to one set as a whole**, not in pieces. `python -m large.sets check` stops if a recording or a sentence is in two sets.
+
+| | Training | Choosing | Confirming | Closed |
+|---|---|---|---|---|
+| Street | DEMAND `STRAFFIC` (new in training) | CHiME-3 street, two recordings of 11 February 2015 | CHiME-3 street, 3 and 12 February | CHiME-3 street, the fifth recording; pedestrian areas |
+| Metro, bus, places | DEMAND bus, car, station, square, cafeteria | none | DEMAND `TMETRO`, now all of it | CHiME-3 bus |
+| Wind | phone wind, 26 sessions; generated wind | phone wind, 6 sessions | Aachen, outdoors | Aachen, booth |
+| Other | single sounds; voices of training sentences | | | own phone recordings, if they come (section 38) |
+
+- There is one metro recording. It is needed for confirming, so choices are made without a metro. "Strong noise" is the mean of street and wind in the choosing set and of street, metro and wind in the confirming set.
+- `STRAFFIC` was the street noise of the 93 tuning sentences. It is training noise now and in no other set, and those old mixes are not used any more.
+- Training sentences, corpora and their share stay as they were. MUSAN and Common Voice are not used in this session.
+
+## 36. The session: order, what changes, and how one is picked
+
+Everything starts from the published weights again, with labels, rate 0.0002 and batches of 240 s as before. "Mean" is the mean of the weights over the last quarter of a run.
+
+1. **Trials**, 250 steps each on the same sentences:
+   - *trial-first*: the mixture of noise of the first session. It is the reference on the new choosing set.
+   - *trial-hard*: harder noise. Six in ten of the noisy sentences get a strength from where most errors are made: places, traffic and single sounds -10 to 0 dB, wind -20 to -10 dB, voices 0 to +8 dB. The other four in ten keep
+     the old ranges. Street traffic becomes a kind of its own: places 35%, traffic 15%, wind 25%, single sounds 10%, voices 15%. 30% of the sentences stay without noise.
+   - *trial-near*: the better of the two, and in addition the output stays near the start's output on the sentences without noise. Both hear the same sound; the loss adds the distance between their probabilities (Kullback-Leibler,
+     weight 2) at the places the transducer loss looks at. This differs from the teaching that failed in the first session: it is only asked for without noise, and it compares probabilities, not inner values.
+2. **Four short runs** with the picked recipe, each from the start and on another quarter of the speech (about 48 hours of sound each). Their means are averaged. Together they hear every sentence once, like the one long pass, but no single run
+   moves far from the start.
+3. **If the card is still there: one long pass** with the same recipe, for comparison.
+4. The averaged and the long weights are mixed with the start: 100, 75, 50 and 25% trained.
+
+**The rule for every choice** (`large.judge pick`), 32 bits against the untouched start in 32 bits, on the choosing set: the fewest errors in strong noise among those with
+
+- at most 0.3 points more errors without noise,
+- at most 0.3 points more errors in mild noise (mean of the mild conditions). This limit is new; in the first session mild noise had none,
+- at most two English words fewer than the start in the 50 recordings with English words of the development part (one word is about 6% there).
+
+If two are within 0.1 points, the simpler one is taken: the first mixture before the hard one, no nearness before nearness, more trained weight before less, four short runs before the long one.
+
+**Home first.** After every run the weights are brought to the laptop, with logs and all texts so far, before anything is listened to and before the next run. The script waits for it. Trials go home as the change since the start in 8 bits for each
+row, the runs of points 2 to 4 as the change in 16 bits, from which the final and every mixed set of 32-bit weights can be worked out. The finished model goes home in 8 bits as well.
+
+If the free time ends early, what is at home counts: fewer than four short runs can still be averaged.
+
+## 37. The gate for the closed test
+
+**The closed test is opened only if a finished 8-bit model makes at least 12.0% fewer errors in strong noise than the published 8-bit file on the confirming set**, the interval of the difference excludes zero, and all three limits are kept there: no noise at
+most +0.3 points, mild noise at most +0.3 points, English words at least 90% of the published file's (30 of 33). `python -m large.judge gate NAME` says yes or no. Each finished model is measured there once.
+
+Where the 12% come from (`large/chance.py`, with the model of the first session and the published file, 28 December 2026, 6:35):
+
+- Drawing the 299 sentences anew moves the gain by 1.2 percentage points. Between noise recordings of the same kind it differs by 2.3 points more than chance explains. Another half point is taken off because the closed test has other sentences.
+- With that, the chance of reaching 10% on the closed test is
+
+  | Gain on the confirming set | 10.0% | 10.5% | 11.0% | 11.5% | **12.0%** | 12.5% | 13.0% |
+  |---|---|---|---|---|---|---|---|
+  | Chance of 10% or more on the closed test | 41% | 50% | 59% | 67% | **74%** | 81% | 86% |
+
+- Two in three would need 11.6%. The figure is set a little higher, because the simulation does not know how the gain in a bus compares with the gain in the metro, and because this will be the second model that is looked at there.
+
+**Where the model of the first session stands:** 24.01 to 21.47%, 10.6% fewer errors (8.1 to 13.0). On the 100 sentences that were never used for a choice about X-ASR it is 9.6% (5.5 to 13.4), on the other 199 11.0%. All limits are kept. By kind: street 12.7%,
+wind 13.9%, **metro only 4.9% (-1.4 to 10.9)**. So it does not pass the gate, and its chance on the closed test is about one in two. The first guess, one in three (section 33, point 30), was too low.
+
+If no model passes, the test stays closed, and what is left to try is reported.
+
+## 38. Own phone recordings of a metro, a roadside and wind: the rule, written before any exists
+
+If they come, the metro recordings take the place of the bus in the closed test, and roadside and wind recordings become the main street and wind noise. The CHiME-3 and Aachen recordings then make a second table. They are used for nothing else: not for
+training, not for a choice, not for confirming.
+
+- **What is needed:** for each of the three at least two recordings at different places or times, three minutes or more each, with the phone held as in a call, nobody speaking into it, and the phone's own noise suppression off if it can be switched
+  off.
+- **Kept out of the public repository.** Only length, date, kind and a SHA-256 are written down.
+- **Preparing:** first channel, 16 kHz, 16 bits. No filter, no change of loudness. The first and last five seconds are cut off, because the phone is being handled then.
+- **Stretches in which somebody can be understood are left out,** loudspeaker announcements as well. Two steps, in this order:
+  1. The published X-ASR and the Conformer of the first version listen to the untouched recording in pieces of ten seconds. A piece is left out, with one second on either side, if either of them writes three or more Chinese characters or one English
+     word of three letters or more. This also throws away pieces in which a model only imagines words; that is accepted.
+  2. The person who made the recording listens to the rest once and names any further stretch with understandable speech.
+- **Which part is used:** what is left is not joined together. A stretch for a sentence must lie inside one unbroken piece. A recording with less than 60 seconds left is not used. A kind with less than two usable recordings is not used, and then the
+  recordings of section 28 stay for that kind.
+- **Mixing:** as in all sets. Recording and place are drawn with a fixed seed, the same for both strengths; the noise is scaled so that the voice stands +5 dB (mild) and -5 dB (strong) against roadside and metro, and -5 and -15 dB against wind,
+  measured over all frequencies. The figure for the voice band is reported too. How loud it really was cannot be known, because phones change their sensitivity by themselves.
+- A few minutes for 250 sentences means that stretches are heard more than once. The intervals cover sentences, not places.
+
+## 39. The small model, in the session after
+
+- **Start:** the published small model of the second version, 25.3 million weights. **Speech:** the same 161,492 sentences. **Labels:** the human ones. The large model is not used as a teacher for them: it still gets about 4% of AISHELL wrong. Teaching by inner values
+  made the large model worse in the first session and is not tried again.
+- **English:** as for the large model, every 40th batch holds sentences with English words; their labels are the texts of the small model's own published version. In the second version it lost all its English.
+- **Order:** two short trials of the rate (0.0005, the best of the second version, and 0.00015); one pass with the mixture of noise that won for the large model; and, if the card is still there, the control: the same pass without noise. All are mixed with the start: 100, 75,
+  50 and 25% trained. The same rule, sets, limits and "home first".
+- **After it:** 8 bits, repaired as in the second version, 640 ms, once on the confirming set. Marks S1 (at least 15% fewer errors than the published small model) and S2 stay. In the second version 6% was reached. The gate for the closed test is set
+  for the small model in the same way before that session, when its first confirming figures are there.
+- **Program:** `large/small.py`. The small model is built with the same public code as the large one: all 629 tables fit, and with the weights of the second version it writes the same text as the stored outputs for 20 of 20 recordings.
