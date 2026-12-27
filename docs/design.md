@@ -618,3 +618,4 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    - The one with fewer errors in strong noise on the tuning set is kept, if it has at most 0.3 points more errors than the start without noise and enough English words; the shares of trained weights (50, 75, 100%) of
      both runs are compared in one table. Within 0.1 points the shorter run wins.
    - In the second version twice as many passes did not help. There were 1,195 different FLEURS sentences then and 161,492 sentences now, so the question is open again.
+20. **English, limit for the final start:** the start gets 49 of the English words right, as many as the published file. A choice needs at least 45 (90% of 49 is 44.1). Point 12 was about the other state.
