@@ -5,7 +5,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from large import carry, train  # noqa: E402
+from large import carry, keep, train  # noqa: E402
 
 
 def test_the_small_copy_gives_the_weights_back_within_half_a_step_of_its_scale(tmp_path):
@@ -24,6 +24,20 @@ def test_the_small_copy_gives_the_weights_back_within_half_a_step_of_its_scale(t
     path.unlink()
     carry.join(tmp_path / "pieces", path)
     assert path.read_bytes() == before
+
+
+def test_kept_weights_come_back_and_untouched_tables_are_left_out(tmp_path, monkeypatch):
+    torch.manual_seed(2)
+    start = {"a": torch.randn(50, 40), "decoder": torch.randn(9)}
+    now = {"a": start["a"] + 1e-3 * torch.randn(50, 40), "decoder": start["decoder"].clone()}
+    for name, value in (("start", start), ("now", now)):
+        torch.save({"model": value}, tmp_path / f"{name}.pt")
+    monkeypatch.setattr(keep, "START", tmp_path / "start.pt")
+    keep.pack(tmp_path / "now.pt", tmp_path / "change.pt")
+    assert list(torch.load(tmp_path / "change.pt")) == ["a"]
+    keep.unpack(tmp_path / "change.pt", tmp_path / "back.pt")
+    back = torch.load(tmp_path / "back.pt")["model"]
+    assert torch.equal(back["decoder"], start["decoder"]) and (back["a"] - now["a"]).abs().max() < 2e-6
 
 
 def test_a_damaged_piece_is_noticed(tmp_path):
