@@ -67,6 +67,20 @@ CHANGES = [
     ("tune/score.py", '"passed": errors_ok and size_ok}', '"passed": errors_ok or size_ok}', "one half of a mark is enough"),
     ("tune/score.py", 'gain["points"] <= -LIMITS["G"][0]', 'gain["points"] <= LIMITS["G"][0]', "a filter that makes things worse passes"),
     ("tune/report.py", 'return "passed" if passed else "**missed**"', 'return "passed"', "the README hides a missed mark"),
+    ("large/data.py", "NOISY_SHARE = 0.7", "NOISY_SHARE = 0.95", "almost no sentence stays clean"),
+    ("large/data.py", 'np.random.default_rng([SEED, 1, number])', 'np.random.default_rng()', "a restart hears other noise"),
+    ("large/data.py", "speed = rng.uniform(*SPEED)", "speed, noise = rng.uniform(*SPEED), None; length = length - 1", "the noise is one sample too short"),
+    ("large/data.py", "/ 10 ** (rng.uniform(*RANGES[kind]) / 10))", "/ 10 ** (rng.uniform(*RANGES['voices']) / 10))", "all noise is as weak as voices"),
+    ("large/data.py", "rng.uniform(-GUST / 2, GUST / 2, points)", "rng.uniform(-GUST, GUST, points)", "gusts are twice as strong"),
+    ("large/data.py", "seconds, 1000 * k))", "seconds, 0))", "every pass has the same order"),
+    ("large/data.py", "len(out) % ENGLISH_EVERY == ENGLISH_EVERY - 1", "len(out) % ENGLISH_EVERY == 1", "English comes at another place"),
+    ("large/data.py", "longest_then * (len(batch) + 1) > seconds", "longest * len(batch) > seconds", "a batch grows too long for the card"),
+    ("large/prepare.py", 'return "".join(normalise(text))', 'return text', "2000 and 两千 are two sentences"),
+    ("large/prepare.py", 'return out | {plain(c["reference"]) for c in read_json(LISTS / "test.json")}', "return out", "the new test may be in the training"),
+    ("large/prepare.py", "return name, text if clean and text else None", "return name, text or None", "K歌 becomes 歌"),
+    ("large/english.py", "min(n, want.get(w, 0))", "min(n, 1)", "every English word counts as right"),
+    ("large/score.py", "1 - a.sum() / b.sum()", "(b - a).sum() / units.sum()", "points are shown as a share"),
+    ("large/score.py", '{"strong": STRONG, "seven": CONDITIONS}', '{"strong": CONDITIONS, "seven": CONDITIONS}', "strong noise is the mean of everything"),
 ]
 
 
@@ -77,7 +91,7 @@ def main() -> None:
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
 
         def where(file: str) -> Path:
-            return copy / file if file.startswith("tune/") else copy / "asrcheck" / file
+            return copy / file if file.startswith(("tune/", "large/")) else copy / "asrcheck" / file
 
         def tests_pass(file: str = "") -> tuple[bool, str]:
             # The comparison with the saved results would catch nearly everything. It is left out for the

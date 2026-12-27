@@ -1,11 +1,13 @@
 """The third version without the heavy packages: noise, batches, label rules, the small copy, and the figures of the design."""
+import json
 import re
 
 import numpy as np
 import pytest
 
 from asrcheck.mixing import RATE, speech_power
-from large import data, english, prepare
+from asrcheck.scoring import resamples
+from large import data, english, prepare, score
 from tune import data as second
 from tune import lists
 from tune.paths import write_json
@@ -145,3 +147,41 @@ def test_one_recording_is_drawn_for_each_text():
 def test_numbers_and_words_count_as_the_same_sentence():
     assert prepare.plain("大约 2000 人。") == prepare.plain("大约两千人") == prepare.plain("大约二千人")
     assert prepare.plain("大约两千人") != prepare.plain("大约三千人")
+
+
+# --- counting --------------------------------------------------------------------------------------------------------
+def test_the_table_gives_differences_in_points_and_shares_with_their_intervals():
+    units = np.array([20, 30, 50, 40])
+    base = {c: np.array([4, 6, 10, 8]) for c in score.CONDITIONS}
+    better = {c: v - np.array([1, 2, 3, 2]) if c in score.STRONG else v for c, v in base.items()}
+    t = score.table("a", better, base, units, resamples(4, 2000, 1))
+    assert t["quiet"]["gap"] == 0 and t["quiet"]["fewer"] == 0
+    assert t["strong"]["gap"] == pytest.approx(-8 / 140) and t["strong"]["fewer"] == pytest.approx(8 / 28)
+    assert t["strong"]["gap_low"] < t["strong"]["gap"] < t["strong"]["gap_high"] < 0
+    assert t["seven"]["gap"] == pytest.approx(-8 / 140 * 3 / 7)
+
+
+def test_a_missing_recording_is_not_counted_as_right():
+    said = {"a": list("天气很好")}
+    texts = {(c, "a"): "天气很好" for c in score.CONDITIONS}
+    assert all(v.sum() == 0 for v in score.errors_of(texts, said).values())
+    del texts["quiet", "a"]
+    with pytest.raises(KeyError):
+        score.errors_of(texts, said)
+
+
+def test_the_published_texts_cover_all_tuning_sentences_and_the_new_test_is_apart():
+    said, texts = score.references(), score.texts_of("published")
+    assert len(said) == 292 and all((c, k) in texts for c in score.CONDITIONS for k in said)
+    test = json.loads((prepare.LISTS / "test.json").read_text(encoding="utf-8"))
+    assert len(test) == 250 == len({r["sentence"] for r in test}) and len({r["reader"] for r in test}) == 10
+    old = {prepare.plain(c.get("reference") or c["text"]) for n in ("tuning", "test", "tuning_aishell", "aishell_test")
+           for c in json.loads((lists.LISTS / f"{n}.json").read_text(encoding="utf-8"))}
+    assert not old & {prepare.plain(r["reference"]) for r in test}
+    assert {prepare.plain(r["reference"]) for r in test} <= prepare.kept_out()
+
+
+def test_english_sentences_for_training_and_for_counting_are_different():
+    count, train = (json.loads((english.LISTS / f"{n}.json").read_text(encoding="utf-8")) for n in ("english", "english_train"))
+    assert not {prepare.plain(r["reference"]) for r in count} & {prepare.plain(r["reference"]) for r in train}
+    assert not {r["file"] for r in count} & {r["file"] for r in train}
