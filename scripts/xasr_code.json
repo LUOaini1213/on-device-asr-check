@@ -1,0 +1,19 @@
+{
+ "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+ "X-ASR-zh-en/zipformer/asr_datamodule.py": "15a120e03fa1661dae74faef6ad7dee92a6658ebfcd1d6e4e4a3ac1395dd8c6a",
+ "X-ASR-zh-en/zipformer/beam_search.py": "ae6afa2654215175ba5be630c7c34ee885a42df4cc79b1abb743c707d716212a",
+ "X-ASR-zh-en/zipformer/decoder.py": "92ee967e4b927a3ef2e4cc2d900756609a191f859c956a400cfe642d6ef0cf52",
+ "X-ASR-zh-en/zipformer/encoder_interface.py": "fc70f530c33e2489435ff2cb4bb0dad8b9d6f58a248c425cbd6100c62f628569",
+ "X-ASR-zh-en/zipformer/export-onnx-streaming.py": "21a54c751e8e2b354f8071a0499a24c66fabaf19d5d26856ba1318ccee21424c",
+ "X-ASR-zh-en/zipformer/joiner.py": "2d924a5a00f7a2bb2340c1a991f8a71037bcfbc7e98cbabe26527ffa7d4030d4",
+ "X-ASR-zh-en/zipformer/model.py": "1e516fec1ad65220470a7db69bf3d16e4736a0b9943ef8f5ad75bb962d7a3296",
+ "X-ASR-zh-en/zipformer/multi_dataset.py": "d8296987f410bd85426e1d858eea16b839d7037a14060d852f26f68222542cb2",
+ "X-ASR-zh-en/zipformer/optim.py": "7282cd6db1d234e086110feb1f39f076a76095a6b026b939cebc81f2ed0f5d45",
+ "X-ASR-zh-en/zipformer/scaling.py": "d5a5db141cd00b4beaa990fe6827599b3248b2fddd87e8dc7809b0dbd9d6633b",
+ "X-ASR-zh-en/zipformer/scaling_converter.py": "59eb1f8dfb08fd836c297decf77550340a1ee82a8e6b7dd0d271b3f00ecabbcb",
+ "X-ASR-zh-en/zipformer/subsampling.py": "e04de281f136560e2d44b5f7df174d0364b5feb2c22608173b60de02630c2a66",
+ "X-ASR-zh-en/zipformer/train.py": "c9fceec117c4afc690166810254b0732a1f596138f68eb7b86e3871c4c4e408f",
+ "X-ASR-zh-en/zipformer/zipformer.py": "794a05ae32cc5ef6d96a4d16ba30df97822c841a0453b654335e98b328067638",
+ "X-ASR-zh-en/zipformer/data/lang_5000/bpe.model": "f3858eb428e082d7e89f13b0711c7a2ce195fa98dd5b80879645d346fb3e01e7",
+ "X-ASR-zh-en/zipformer/data/lang_5000/tokens.txt": "ad0df596d9cc60c90795409549ccf7d1c4f901bdc060dd6b2b067d9ef2fddfaf"
+}

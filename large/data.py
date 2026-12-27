@@ -1,0 +1,131 @@
+"""Training batches of the third version: every sentence once, with more varied noise than in the second version.
+
+As before, everything random is drawn from the seed and the number of the batch, so an interrupted run goes on with the same numbers.
+"""
+import queue
+import threading
+
+import numpy as np
+
+from asrcheck.mixing import RATE, speech_power
+from tune import data as second
+from tune.paths import DATA, read_json
+
+SEED = 20270601
+NOISY_SHARE = 0.7
+KINDS = {"places": 0.45, "wind": 0.25, "points": 0.15, "voices": 0.15}
+RANGES = {"places": (-10.0, 15.0), "points": (-10.0, 15.0), "wind": (-20.0, 5.0), "voices": (0.0, 20.0)}  # voice over noise, dB
+SECOND_NOISE = 0.25
+SPEED = (0.75, 1.33)
+GUST = 12.0  # dB between the loudest and the quietest moment at most
+MADE_WIND = 0.4  # share of the generated wind among all wind
+CROWD = (3, 7)
+GAIN = second.GAIN
+
+
+class Speech:
+    def __init__(self, encode):
+        table = read_json(DATA / "speech" / "train.json")
+        for row in table:
+            row["tokens"] = encode(row["text"])
+        self.table = [row for row in table if row["tokens"]]
+        self.left_out = len(table) - len(self.table)
+        self.samples = np.memmap(DATA / "speech" / "train.pcm", dtype=np.int16, mode="r")
+
+    read = second.Speech.read
+
+    def batches(self, seconds: float) -> list[list[int]]:
+        """Sentences of like length together, at most `seconds` of sound with the padding, in one fixed random order."""
+        rng = np.random.default_rng([SEED, 0])
+        lengths = np.array([r["length"] for r in self.table]) / RATE
+        out, batch, longest = [], [], 0.0
+        for i in np.argsort(lengths * rng.uniform(0.9, 1.1, len(lengths))):
+            longest_then = max(longest, lengths[i])
+            if batch and longest_then * (len(batch) + 1) > seconds:
+                out.append(batch)
+                batch, longest_then = [], lengths[i]
+            batch.append(int(i))
+            longest = longest_then
+        out.append(batch)
+        return [out[i] for i in rng.permutation(len(out))]
+
+
+class Noise(second.Noise):
+    """The recordings of the second version, played at other speeds; wind with gusts; and other people's voices."""
+
+    def __init__(self, speech: Speech):
+        super().__init__()
+        made = [r for r in self.tables["wind"] if r[0].startswith("made")]
+        self.tables["made"], self.tables["wind"] = made, [r for r in self.tables["wind"] if not r[0].startswith("made")]
+        self.samples["made"] = self.samples["wind"]
+        self.speech = speech
+
+    def crowd(self, length: int, rng) -> np.ndarray:
+        """Several people talking at once, all from the training sentences."""
+        out = np.zeros(length, dtype=np.float32)
+        for _ in range(int(rng.integers(CROWD[0], CROWD[1] + 1))):
+            talk = self.speech.read(int(rng.integers(len(self.speech.table))))
+            level = float(np.sqrt(np.mean(talk**2)))
+            if level > 1e-4:
+                talk = np.tile(talk, int(np.ceil(length / len(talk))) + 1)[int(rng.integers(len(talk))):][:length]
+                out += talk / level * 10 ** (rng.uniform(-6, 0) / 20)
+        return out
+
+    @staticmethod
+    def gusts(length: int, rng) -> np.ndarray:
+        """A slow random change of loudness, one new value about every second."""
+        points = max(2, int(length / RATE / rng.uniform(0.5, 2.0)) + 1)
+        return 10 ** (np.interp(np.linspace(0, points - 1, length), np.arange(points), rng.uniform(-GUST / 2, GUST / 2, points)) / 20)
+
+    def _one(self, kind: str, length: int, rng) -> np.ndarray:
+        if kind == "voices":
+            noise = self.crowd(length, rng)
+        else:
+            source = "made" if kind == "wind" and self.tables["made"] and rng.random() < MADE_WIND else kind
+            speed = rng.uniform(*SPEED)
+            piece = self.piece(source, int(np.ceil(length * speed)) + 1, rng)
+            noise = self.tilt(np.interp(np.arange(length) * speed, np.arange(len(piece)), piece).astype(np.float32), rng)
+            if kind == "wind":
+                noise = (noise * self.gusts(length, rng)).astype(np.float32)
+        return noise / np.sqrt(np.mean(noise**2) + 1e-12)
+
+    def add(self, voice: np.ndarray, rng) -> np.ndarray:
+        kind = rng.choice(list(KINDS), p=list(KINDS.values()))
+        noise = self._one(kind, len(voice), rng)
+        if rng.random() < SECOND_NOISE:
+            other = rng.choice([k for k in KINDS if k != kind])
+            noise = noise + self._one(other, len(voice), rng) * 10 ** (-rng.uniform(0, 10) / 20)
+            noise = noise / np.sqrt(np.mean(noise**2))
+        return voice + noise * np.sqrt(speech_power(voice) / 10 ** (rng.uniform(*RANGES[kind]) / 10))
+
+
+def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int) -> dict:
+    """Sound with zeros after each sentence's end, its lengths, and the labels."""
+    rng = np.random.default_rng([SEED, 1, number])
+    audio = np.zeros((len(rows), max(speech.table[i]["length"] for i in rows)), dtype=np.float32)
+    for k, i in enumerate(rows):
+        voice = speech.read(i) * 10 ** (rng.uniform(*GAIN) / 20)
+        if rng.random() < NOISY_SHARE:
+            voice = noise.add(voice, rng)
+        peak = float(np.abs(voice).max())
+        audio[k, :len(voice)] = voice * (0.99 / peak) if peak > 0.99 else voice
+    return {"audio": audio, "samples": np.array([speech.table[i]["length"] for i in rows]), "tokens": [speech.table[i]["tokens"] for i in rows]}
+
+
+def stream(speech: Speech, noise: Noise, batches: list[list[int]], first: int, last: int, ahead: int = 6):
+    """Batches number first to last - 1, made ahead in a second thread."""
+    waiting: queue.Queue = queue.Queue(maxsize=ahead)
+
+    def work():
+        try:
+            for number in range(first, last):
+                waiting.put((number, make_batch(speech, noise, batches[number], number)))
+            waiting.put(None)
+        except BaseException as error:  # shown where the training can see it
+            waiting.put(error)
+
+    threading.Thread(target=work, daemon=True).start()
+    while (item := waiting.get()) is not None:
+        if isinstance(item, BaseException):
+            raise item
+        yield item
