@@ -619,3 +619,16 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
      both runs are compared in one table. Within 0.1 points the shorter run wins.
    - In the second version twice as many passes did not help. There were 1,195 different FLEURS sentences then and 161,492 sentences now, so the question is open again.
 20. **English, limit for the final start:** the start gets 49 of the English words right, as many as the published file. A choice needs at least 45 (90% of 49 is 44.1). Point 12 was about the other state.
+
+**After the short trials** (28 December 2026, 1:25)
+
+21. **Learning rate: 0.0002.** 250 steps each, 15 hours of sound, 292 tuning sentences, all in 32 bits:
+
+   | Rate | Strong noise | No noise | All seven | English words right |
+   |---|---|---|---|---|
+   | untouched start | 20.03% | 3.98% | 11.63% | 49 |
+   | 0.0006 | 19.22% | 3.89% | 11.35% | 48 |
+   | **0.0002** | **18.55%** | 3.73% | 11.00% | 46 |
+   | 0.00006 | 18.65% | 3.79% | 10.99% | 45 |
+
+   The best rate lies between the other two, so no fourth one is tried. 0.0002 and 0.00006 are close together; the trial cannot tell them apart. The number of English words is near its limit of 45 and will be watched.
