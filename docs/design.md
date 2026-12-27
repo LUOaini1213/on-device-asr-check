@@ -656,3 +656,11 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    - *Short trials* as before, 250 steps, rate 0.0002: only the distance to the start; and the distance together with the publisher's loss, weight 1.
    - The better one in strong noise, inside the two limits, gets a full pass if it beats the trial with labels alone (18.55%). Otherwise the model of point 22 stays.
    - All choices stay on the tuning set. Because more is being tried on it than was planned, its figures become more and more flattering; only the new test counts.
+
+**After the trials of the second way of teaching** (28 December 2026, 3:22)
+
+25. **It does not help and is dropped.** 250 steps each, strong noise: only the distance to the start 23.31%, worse than the untouched start (20.03%); distance and labels together 19.21%; labels alone 18.55%. A likely reason for the first
+   figure, not tested: where noise hides a sound, the best guess in squared distance is the average, and with average values the model writes nothing.
+26. **One last run: a full pass with the lower rate, 0.00006.** The short trials could not tell 0.0002 and 0.00006 apart (18.55 and 18.65%), and what hurts the long run is the way it moves off from the start, which is slower with the lower
+   rate. Shares of 50, 75 and 100% as before. **It replaces the model of point 22 only if it makes at least 0.3 points fewer errors in strong noise** (17.66% or less) and keeps the two limits; the tuning set has been looked at often by now, and
+   a smaller lead could be luck. After this run no more is trained for the large model before the new test.
