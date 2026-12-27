@@ -5,9 +5,10 @@ import numpy as np
 import pytest
 
 from asrcheck.mixing import RATE, speech_power
-from large import data, prepare
+from large import data, english, prepare
 from tune import data as second
 from tune import lists
+from tune.paths import write_json
 
 
 @pytest.fixture(scope="module")
@@ -17,7 +18,8 @@ def tables():
     speech = data.Speech.__new__(data.Speech)
     lengths = [30000, 52000, 41000, 25000, 60000, 33000, 47000, 39000, 90000, 20000]
     voice = np.concatenate([np.where((np.arange(n) // 4000) % 2, 1, 0.01) * rng.normal(size=n) * 3000 for n in lengths])
-    speech.samples = voice.astype(np.int16)
+    speech.samples = {"train": voice.astype(np.int16), "english": voice.astype(np.int16)[::-1]}
+    speech.mandarin = len(lengths)
     speech.table = [{"start": int(s), "length": n, "tokens": [k + 1]} for k, (s, n) in enumerate(zip(np.r_[0, np.cumsum(lengths)[:-1]], lengths))]
     noise = data.Noise.__new__(data.Noise)
     noise.speech = speech
@@ -63,6 +65,25 @@ def test_every_sentence_is_heard_once_and_no_batch_is_too_long(tables):
     assert sorted(i for b in batches for i in b) == list(range(len(speech.table)))
     assert all(len(b) * max(speech.table[i]["length"] for i in b) / RATE <= 8.0 for b in batches if len(b) > 1)
     assert batches == speech.batches(8.0)
+
+
+def test_every_twentieth_batch_has_english_words(tables):
+    speech = data.Speech.__new__(data.Speech)
+    speech.table, speech.mandarin = [{"start": 0, "length": 16000 + k} for k in range(130)], 120
+    batches = speech.batches(3.1)
+    kinds = [{i >= 120 for i in b} for b in batches]
+    assert all(len(k) == 1 for k in kinds)
+    assert [n for n, k in enumerate(kinds) if True in k] == list(range(19, len(batches), 20)) and len(batches) >= 40
+    assert sorted(i for b, k in zip(batches, kinds) if True not in k for i in b) == list(range(120))
+
+
+def test_only_english_words_of_the_sentence_count_as_right(tmp_path, monkeypatch):
+    rows = [{"clip": "a", "reference": "他制作了一个 WiFi 门铃。"}, {"clip": "b", "reference": "摩尔多瓦 (Moldova) 的主要宗教"}]
+    write_json(tmp_path / "english.json", rows)
+    monkeypatch.setattr(english, "LISTS", tmp_path)
+    assert english.right_words({"a": "他制作了一个 WIFI 门铃", "b": "摩尔多瓦的主要宗教"}) == {"written": 1, "right": 1}
+    assert english.right_words({"a": "他制作了一个 WIFE WIFI WIFI", "b": "MOLDOVA 的 A"}) == {"written": 4, "right": 2}
+    assert english.right_words({"a": "", "b": ""}) == {"written": 0, "right": 0}
 
 
 def test_a_stream_can_start_in_the_middle(tables):

@@ -2,16 +2,7 @@
 set -euo pipefail
 P="$VENV/bin/python -W ignore"
 D="$ASR_WORK/data"
-get() {  # name of the resource, folder, file, bytes
-  mkdir -p "$D/$2"
-  for try in 1 2 3 4 5 6; do
-    for host in https://www.openslr.org https://openslr.trmal.net https://openslr.elda.org; do
-      [ "$(stat -c %s "$D/$2/$3" 2>/dev/null || echo 0)" = "$4" ] && return 0
-      curl -sSfL -C - --speed-limit 200000 --speed-time 60 -o "$D/$2/$3" "$host/resources/$1/$3" || true
-    done
-  done
-  [ "$(stat -c %s "$D/$2/$3")" = "$4" ]
-}
+get() { $P scripts/fetch_big.py "$1/$3" "$D/$2/$3" "$4"; }  # number of the resource, folder, file, bytes
 date
 if [ ! -f "$D/thchs30/test/thchs-249.wav" ]; then
   get 18 thchs30 data_thchs30.tgz 6453425169; date

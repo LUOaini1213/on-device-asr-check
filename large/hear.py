@@ -18,12 +18,13 @@ import torch
 from asrcheck.mixing import RATE, read
 from asrcheck.scoring import count
 from asrcheck.textnorm import normalise
+from large import english
 from large.public import START, load, words
 from large.train import DEVICE
 from tune import listen
 from tune.features import Fbank
 from tune.noises import CONDITIONS, STRONG
-from tune.paths import WORK
+from tune.paths import WORK, read_json
 
 TEXTS = WORK / "work" / "v3" / "texts"
 STEP, LEFT = 24, 256  # frames of 20 ms: 480 ms, and 5.12 s of memory
@@ -55,7 +56,8 @@ def greedy(model, encoded: torch.Tensor, lengths: torch.Tensor, unknown: int) ->
 
 
 @torch.inference_mode()
-def texts(model, clips: list[np.ndarray], pieces, batch_seconds: float = 600.0, step: int = STEP, left: int = LEFT) -> list[str]:
+def texts(model, clips: list[np.ndarray], pieces, batch_seconds: float = 600.0, step: int = STEP, left: int = LEFT, numbers: bool = False) -> list:
+    """What the model writes for each recording; numbers: as the numbers of its pieces."""
     fbank = Fbank().to(DEVICE)
     model.encoder.chunk_size, model.encoder.left_context_frames = (step,), (left,)
     order, out, k = np.argsort([len(c) for c in clips]), [""] * len(clips), 0
@@ -72,7 +74,7 @@ def texts(model, clips: list[np.ndarray], pieces, batch_seconds: float = 600.0, 
         with torch.amp.autocast(DEVICE.type, dtype=torch.float16, enabled=DEVICE.type == "cuda"):
             encoded, encoded_lengths = model.forward_encoder(x, lengths)
         for i, ids in zip(rows, greedy(model, encoded.float(), encoded_lengths, pieces.unk_id())):
-            out[i] = pieces.decode(ids)
+            out[i] = ids if numbers else pieces.decode(ids)
         k += size
     return out
 
@@ -124,11 +126,14 @@ def main() -> None:
             torch.save({"model": weights}, args.save)
     model.to(DEVICE).eval()
     rows = recordings(args.set)
+    rows += [("english", r["clip"], english.AUDIO / f"{r['clip']}.wav") for r in read_json(english.LISTS / "english.json")]
     said = texts(model, [read(path).astype(np.float32) for _, _, path in rows], words())
     out = [{"condition": c, "clip": k, "text": t} for (c, k, _), t in zip(rows, said)]
     (TEXTS / args.set).mkdir(parents=True, exist_ok=True)
     (TEXTS / args.set / f"{args.name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
-    print(args.name, {k: round(100 * v, 2) for k, v in rates(out, references(args.set)).items()}, f"{time.time() - began:.0f} s", flush=True)
+    found = {k: round(100 * v, 2) for k, v in rates([r for r in out if r["condition"] != "english"], references(args.set)).items()}
+    print(args.name, found, "English words", english.right_words({r["clip"]: r["text"] for r in out if r["condition"] == "english"}),
+          f"{time.time() - began:.0f} s", flush=True)
 
 
 if __name__ == "__main__":

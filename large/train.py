@@ -35,6 +35,7 @@ WARM_UP, END_RATE = 50, 0.1
 PARTS = 8
 SAVE_EVERY, LOG_EVERY, MEAN_EVERY = 100, 10, 20
 MOST_FAILURES = 20
+FROZEN = ["decoder", "joiner", "simple_am_proj", "simple_lm_proj"]  # the text side stays as published
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # the processor is only for tests
 
 
@@ -104,7 +105,9 @@ def main() -> None:
         if hasattr(module, "name"):
             module.name = name
     set_batch_count(model, SETTLED)
-    optimiser = ScaledAdam(get_parameter_groups_with_lrs(model, lr=args.rate, include_names=True), lr=args.rate, clipping_scale=2.0)
+    for name in FROZEN:
+        getattr(model, name).requires_grad_(False)
+    optimiser = ScaledAdam(get_parameter_groups_with_lrs(model, lr=args.rate, include_names=True, freeze_modules=FROZEN), lr=args.rate, clipping_scale=2.0)
     shares = [group["lr"] / args.rate for group in optimiser.param_groups]
     scaler = torch.amp.GradScaler(DEVICE.type, init_scale=1.0, enabled=DEVICE.type == "cuda")
     fbank = Fbank().to(DEVICE)

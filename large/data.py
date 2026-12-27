@@ -21,6 +21,7 @@ GUST = 12.0  # dB between the loudest and the quietest moment at most
 MADE_WIND = 0.4  # share of the generated wind among all wind
 CROWD = (3, 7)
 GAIN = second.GAIN
+ENGLISH_EVERY = 20  # every 20th batch holds sentences with English words
 
 
 class Speech:
@@ -30,16 +31,33 @@ class Speech:
             row["tokens"] = encode(row["text"])
         self.table = [row for row in table if row["tokens"]]
         self.left_out = len(table) - len(self.table)
-        self.samples = np.memmap(DATA / "speech" / "train.pcm", dtype=np.int16, mode="r")
+        self.mandarin = len(self.table)
+        self.table += read_json(DATA / "speech" / "english.json")  # their labels are the start's own pieces (large/english.py)
+        self.samples = {name: np.memmap(DATA / "speech" / f"{name}.pcm", dtype=np.int16, mode="r") for name in ("train", "english")}
 
-    read = second.Speech.read
+    def read(self, i: int) -> np.ndarray:
+        row = self.table[i]
+        samples = self.samples["train" if i < self.mandarin else "english"]
+        return samples[row["start"]:row["start"] + row["length"]].astype(np.float32) / 32768
 
     def batches(self, seconds: float) -> list[list[int]]:
+        """One pass over the Mandarin sentences. After every 19 batches comes one with English words; those few are heard again and again."""
+        out, english, turn = [], [], 0
+        for batch in self.sorted_batches(range(self.mandarin), seconds, 0):
+            out.append(batch)
+            if self.mandarin < len(self.table) and len(out) % ENGLISH_EVERY == ENGLISH_EVERY - 1:
+                if not english:
+                    turn += 1
+                    english = self.sorted_batches(range(self.mandarin, len(self.table)), seconds, turn)
+                out.append(english.pop())
+        return out
+
+    def sorted_batches(self, rows, seconds: float, turn: int) -> list[list[int]]:
         """Sentences of like length together, at most `seconds` of sound with the padding, in one fixed random order."""
-        rng = np.random.default_rng([SEED, 0])
-        lengths = np.array([r["length"] for r in self.table]) / RATE
+        rng, rows = np.random.default_rng([SEED, 0, turn]), np.array(rows)
+        lengths = {int(i): self.table[i]["length"] / RATE for i in rows}
         out, batch, longest = [], [], 0.0
-        for i in np.argsort(lengths * rng.uniform(0.9, 1.1, len(lengths))):
+        for i in rows[np.argsort(np.array(list(lengths.values())) * rng.uniform(0.9, 1.1, len(rows)))].tolist():
             longest_then = max(longest, lengths[i])
             if batch and longest_then * (len(batch) + 1) > seconds:
                 out.append(batch)
