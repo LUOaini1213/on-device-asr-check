@@ -111,3 +111,23 @@ def test_nearness_grows_when_the_weights_move(tiny):
     with torch.no_grad():
         weight.copy_(before)
     assert float(moved) > float(moved_plain) + 0.01 and float(none) == pytest.approx(float(moved_plain), rel=1e-5)
+
+
+def test_ctc_pieces_are_written_once_and_blanks_not_at_all():
+    from large import small
+
+    assert small.collapse([0, 5, 5, 0, 5, 6, 6, 0, 0]) == [5, 5, 6] and small.collapse([0, 0]) == [] and small.collapse([]) == []
+
+
+def test_eight_bits_for_each_row_keep_nearly_all_of_the_movement(tmp_path, monkeypatch, capsys):
+    torch.manual_seed(6)
+    start = {"a": torch.randn(80, 60), "b": torch.randn(60)}
+    now = {k: v + 1e-3 * torch.randn_like(v) for k, v in start.items()}
+    for name, value in (("start", start), ("now", now)):
+        torch.save({"model": value}, tmp_path / f"{name}.pt")
+    monkeypatch.setattr(keep, "START", tmp_path / "start.pt")
+    keep.pack8(tmp_path / "now.pt", tmp_path / "c.pt")
+    assert float(capsys.readouterr().out.split("of which ")[1].split("%")[0]) < 1.5
+    keep.unpack(tmp_path / "c.pt", tmp_path / "back.pt")
+    back = torch.load(tmp_path / "back.pt")["model"]
+    assert all((back[k] - now[k]).abs().max() < 2e-5 for k in now)

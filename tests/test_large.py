@@ -7,9 +7,9 @@ import pytest
 
 from asrcheck.mixing import RATE, speech_power
 from asrcheck.scoring import resamples
-from large import data, english, judge, prepare, score, sets
+from large import chance, data, english, judge, prepare, score, sets
 from tune import data as second
-from tune import lists
+from tune import lists, noises
 from tune.paths import write_json
 
 
@@ -56,6 +56,17 @@ def test_the_hard_mixture_draws_six_in_ten_from_the_strong_noise(tables, monkeyp
     assert found.min() >= min(low, wide[0]) - 0.1 and found.max() <= wide[1] + 0.1
     by_chance = (high - max(low, wide[0])) / (wide[1] - wide[0])  # share of the wide range that lies in the hard one
     assert abs(np.mean(found <= high + 0.05) - (0.6 + 0.4 * by_chance)) < 0.09
+
+
+def test_street_traffic_is_a_kind_of_its_own_and_not_among_the_places(monkeypatch):
+    def files(self):
+        self.tables = {"places": [["TBUS-ch01", 0, 9], ["STRAFFIC-ch01", 9, 9]], "wind": [["session-0", 0, 9], ["made-0", 9, 9]], "points": [["p", 0, 9]]}
+        self.samples = {k: np.zeros(18, dtype=np.int16) for k in self.tables}
+
+    monkeypatch.setattr(second.Noise, "__init__", files)
+    noise = data.Noise(None, "hard")
+    assert noise.tables["places"] == [["TBUS-ch01", 0, 9]] and noise.tables["traffic"] == [["STRAFFIC-ch01", 9, 9]]
+    assert noise.tables["wind"] == [["session-0", 0, 9]] and noise.tables["made"] == [["made-0", 9, 9]]
 
 
 def test_the_mixtures_add_up_and_only_the_hard_one_has_traffic():
@@ -266,8 +277,36 @@ def test_the_choice_keeps_the_limits_and_prefers_the_simpler_one_when_two_are_al
         return {"strong": {"rate": strong}, "quiet": {"points": quiet}, "mild": {"points": mild}}
 
     words = dict.fromkeys("abcde", 16)
-    assert judge.pick({"a": r(0.200), "b": r(0.190)}, words) == "b"
-    assert judge.pick({"a": r(0.1908), "b": r(0.190)}, words) == "a"
-    assert judge.pick({"a": r(0.200), "b": r(0.190, quiet=0.004), "c": r(0.191, mild=0.004)}, words) == "a"
-    assert judge.pick({"a": r(0.200), "b": r(0.190)}, {**words, "b": 13}) == "a"
-    assert judge.pick({"a": r(0.200, quiet=0.01)}, words) is None
+    assert judge.pick({"a": r(0.200), "b": r(0.190)}, words, 16) == "b"
+    assert judge.pick({"a": r(0.1908), "b": r(0.190)}, words, 16) == "a"
+    assert judge.pick({"a": r(0.200), "b": r(0.190, quiet=0.004), "c": r(0.191, mild=0.004)}, words, 16) == "a"
+    assert judge.pick({"a": r(0.200), "b": r(0.190)}, {**words, "b": 14}, 16) == "b"
+    assert judge.pick({"a": r(0.200), "b": r(0.190)}, {**words, "b": 13}, 16) == "a"
+    assert judge.pick({"a": r(0.200, quiet=0.01)}, words, 16) is None
+
+
+def test_the_chance_rises_with_the_gain_and_falls_when_recordings_differ_more():
+    assert chance.chance(0.105, 0.01, 0.02) == pytest.approx(0.5)  # half a point is taken off for other sentences
+    grows = [chance.chance(k, 0.01, 0.02) for k in np.arange(0.08, 0.16, 0.01)]
+    assert all(a < b for a, b in zip(grows, grows[1:]))
+    assert chance.chance(0.13, 0.01, 0.05) < chance.chance(0.13, 0.01, 0.01)
+
+
+def test_recordings_that_only_differ_by_chance_show_no_spread_of_their_own():
+    rng = np.random.default_rng(8)
+    alike = [{"kind": "street", "fewer": g, "spread": 0.02} for g in 0.10 + 0.02 * rng.normal(size=400)]
+    apart = [{"kind": "street", "fewer": g, "spread": 0.02} for g in 0.10 + np.hypot(0.02, 0.05) * rng.normal(size=400)]
+    assert chance.between(alike) < 0.012 and chance.between(apart) == pytest.approx(0.05, abs=0.01)
+
+
+def test_the_sets_of_conditions_for_strong_and_mild_noise():
+    assert sets.strong("choosing") == ("street_strong", "wind_strong") and sets.mild("choosing") == ("street_mild", "wind_mild")
+    assert sets.strong("confirming") == ("street_strong", "metro_strong", "wind_strong") and len(sets.mild("confirming")) == 3
+
+
+def test_the_stored_mixes_keep_strength_and_length():
+    for name in sets.SETS:
+        rows, clips = ([*json.loads((sets.LISTS / f).read_text(encoding="utf-8"))] for f in (f"mixing_{name}.json", f"{name}.json"))
+        assert len(rows) == len(clips) * (len(sets.CONDITIONS[name]) - 1)
+        assert {(r["condition"].split("_")[0], r["snr_db"]) for r in rows} == {(n, db) for n in {c.split("_")[0] for c in sets.CONDITIONS[name][1:]}
+                                                                             for db in noises.LEVELS[n].values()}

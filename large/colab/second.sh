@@ -48,9 +48,9 @@ fi
 run long ${HOW[$recipe]}; home long "$R/long/mean.pt" 16
 for share in 1.0 0.75 0.5 0.25; do listen "long-$share" --weights "$R/long/mean.pt" --share $share --save "$R/long-$share.pt"; done
 long=$($P -m large.judge pick long-1.0 long-0.75 long-0.5 long-0.25 | tee /dev/stderr | sed -n 's/^PICKED //p')
-final=$($P -m large.judge pick "$four" "$long" | tee /dev/stderr | sed -n 's/^PICKED //p')
+if [ "$four" = None ]; then final="$long"; elif [ "$long" = None ]; then final="$four"; else final=$($P -m large.judge pick "$four" "$long" | tee /dev/stderr | sed -n 's/^PICKED //p'); fi
 echo "LONG $long FINAL $final"; date
-if [ "$final" = "$long" ]; then
+if [ "$final" = "$long" ] && [ "$long" != None ]; then
   $P -m large.export "$long" --weights "$R/$long.pt" > /tmp/export.txt 2>&1
   tar cf "$H/$long-int8.tar" -C "$ASR_WORK/models/own/v3" "$long-int8"; echo "BRING $H/$long-int8.tar $(sha256sum "$H/$long-int8.tar" | cut -c1-16)"
   until [ -f "$H/$long-int8.home" ]; do sleep 2; done

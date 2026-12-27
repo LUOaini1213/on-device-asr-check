@@ -81,6 +81,21 @@ CHANGES = [
     ("large/english.py", "min(n, want.get(w, 0))", "min(n, 1)", "every English word counts as right"),
     ("large/score.py", "1 - a.sum() / b.sum()", "(b - a).sum() / units.sum()", "points are shown as a share"),
     ("large/score.py", '{"strong": STRONG, "seven": CONDITIONS}', '{"strong": CONDITIONS, "seven": CONDITIONS}', "strong noise is the mean of everything"),
+    ("large/sets.py", 'assert not sets[a] & sets[b], f"in {a} and in {b}: {sets[a] & sets[b]}"', "pass", "a noise recording may be in two sets"),
+    ("large/sets.py", 'assert used <= sets[name], f"{name} uses {used - sets[name]}"', "pass", "a mix may use a recording of another set"),
+    ("large/sets.py", 'assert not said[a] & said[b], f"a sentence is in {a} and in {b}"', "pass", "a sentence may be in two sets"),
+    ("large/judge.py", "np.random.default_rng(SEED).integers(0, len(self.sentences), (ROUNDS, len(self.sentences)))",
+     "np.random.default_rng(SEED).integers(0, 1, (ROUNDS, len(self.sentences)))", "the interval draws one sentence only"),
+    ("large/judge.py", 'result["strong"]["fewer"] >= GATE and result["strong"]["high"] < 0', 'result["strong"]["fewer"] >= GATE', "the gate ignores the interval"),
+    ("large/judge.py", '"mild noise": result["mild"]["points"] <= MILD_LIMIT', '"mild noise": result["quiet"]["points"] <= MILD_LIMIT', "mild noise is not looked at"),
+    ("large/judge.py", '"English": words >= ENGLISH_SHARE * base_words', '"English": words >= 0', "English may be lost"),
+    ("large/judge.py", 'return next(n for n in kept if results[n]["strong"]["rate"] <= best + SAME)', 'return next(n for n in reversed(kept) if results[n]["strong"]["rate"] <= best + SAME)',
+     "of two alike the more involved one is taken"),
+    ("large/judge.py", 'words[n] >= base_words - ENGLISH_LOSS]', 'words[n] >= 0]', "a recipe that loses English can be picked"),
+    ("large/data.py", '"voices": 0.15}, "hard": 0.6}', '"voices": 0.15}, "hard": 0.1}', "the hard mixture is not hard"),
+    ("large/data.py", 'if not r[0].startswith("STRAFFIC")]', "if True]", "the first mixture has street traffic too"),
+    ("large/chance.py", "(reached - OTHER_SENTENCES - GOAL)", "(reached - GOAL)", "nothing is taken off for other sentences"),
+    ("large/chance.py", "(q - freedom) / scale", "q / scale", "chance counts as a difference between recordings"),
 ]
 
 

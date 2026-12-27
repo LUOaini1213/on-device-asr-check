@@ -22,7 +22,7 @@ RESULTS = ROOT / "results" / "v3"
 ROUNDS, SEED = 5000, 20270611
 GATE = 0.12  # share of fewer errors in strong noise on the confirming set; fixed in section 37
 QUIET_LIMIT, MILD_LIMIT, ENGLISH_SHARE = 0.003, 0.003, 0.9
-ENGLISH_CHOOSING = 14  # of the 16 words that the start gets right in the development part; one word is 6% there
+ENGLISH_LOSS = 2  # words that may be lost in the 50 recordings of the development part; the start gets about 16 right, so one word is 6% there
 SAME = 0.001  # within 0.1 points the one that is named first wins
 
 
@@ -79,9 +79,9 @@ def limits(result: dict, words: int, base_words: int) -> dict:
     return {"no noise": result["quiet"]["points"] <= QUIET_LIMIT, "mild noise": result["mild"]["points"] <= MILD_LIMIT, "English": words >= ENGLISH_SHARE * base_words}
 
 
-def pick(results: dict[str, dict], words: dict[str, int]) -> str | None:
+def pick(results: dict[str, dict], words: dict[str, int], base_words: int) -> str | None:
     """The fewest errors in strong noise among the systems that keep all limits. They are given from the simplest to the most involved."""
-    kept = [n for n, r in results.items() if r["quiet"]["points"] <= QUIET_LIMIT and r["mild"]["points"] <= MILD_LIMIT and words[n] >= ENGLISH_CHOOSING]
+    kept = [n for n, r in results.items() if r["quiet"]["points"] <= QUIET_LIMIT and r["mild"]["points"] <= MILD_LIMIT and words[n] >= base_words - ENGLISH_LOSS]
     if not kept:
         return None
     best = min(results[n]["strong"]["rate"] for n in kept)
@@ -111,13 +111,14 @@ def main() -> None:
     name = {"gate": "confirming", "pick": "choosing"}.get(args.set, args.set)
     counts = Counts(name)
     if args.set == "pick":
-        base = counts.errors("start")
+        start = args.base if args.base != "published" else "start"
+        base, base_words = counts.errors(start), right_words(name, start)
         results = {s: counts.compare(counts.errors(s), base) for s in args.systems}
         words = {s: right_words(name, s) for s in args.systems}
         for s, r in results.items():
             print(f"{s:16s} strong {100 * r['strong']['rate']:.2f} ({100 * r['strong']['points']:+.2f}), no noise {100 * r['quiet']['points']:+.2f}, "
-                  f"mild {100 * r['mild']['points']:+.2f}, English {words[s]}")
-        print("PICKED", pick(results, words))
+                  f"mild {100 * r['mild']['points']:+.2f}, English {words[s]} of {base_words}")
+        print("PICKED", pick(results, words, base_words))
         return
     base, base_words = counts.errors(args.base), right_words(name, args.base)
     for system in args.systems:

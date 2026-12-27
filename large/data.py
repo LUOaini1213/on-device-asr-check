@@ -33,14 +33,14 @@ ENGLISH_EVERY = 40  # every 40th batch holds sentences with English words
 
 
 class Speech:
-    def __init__(self, encode):
+    def __init__(self, encode, english: str = "english"):
         table = read_json(DATA / "speech" / "train.json")
         for row in table:
             row["tokens"] = encode(row["text"])
         self.table = [row for row in table if row["tokens"]]
         self.left_out = len(table) - len(self.table)
         self.mandarin = len(self.table)
-        self.table += read_json(DATA / "speech" / "english.json")  # their labels are the start's own pieces (large/english.py)
+        self.table += read_json(DATA / "speech" / f"{english}.json")  # their labels are the start's own pieces (large/english.py)
         self.samples = {name: np.memmap(DATA / "speech" / f"{name}.pcm", dtype=np.int16, mode="r") for name in ("train", "english")}
 
     def read(self, i: int) -> np.ndarray:
@@ -133,7 +133,7 @@ class Noise(second.Noise):
         return voice + noise * np.sqrt(speech_power(voice) / 10 ** (rng.uniform(*strength) / 10))
 
 
-def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int) -> dict:
+def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int, noisy_share: float = NOISY_SHARE) -> dict:
     """Sound with zeros after each sentence's end, the same sound without the noise, which sentences have noise, the lengths, and the labels."""
     rng = np.random.default_rng([SEED, 1, number])
     audio = np.zeros((len(rows), max(speech.table[i]["length"] for i in rows)), dtype=np.float32)
@@ -141,7 +141,7 @@ def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int) -> di
     for k, i in enumerate(rows):
         voice = speech.read(i) * 10 ** (rng.uniform(*GAIN) / 20)
         clean[k, :len(voice)] = voice * min(1.0, 0.99 / (float(np.abs(voice).max()) + 1e-9))
-        noisy[k] = rng.random() < NOISY_SHARE
+        noisy[k] = rng.random() < noisy_share
         if noisy[k]:
             voice = noise.add(voice, rng)
         peak = float(np.abs(voice).max())
@@ -149,14 +149,14 @@ def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int) -> di
     return {"audio": audio, "clean": clean, "noisy": noisy, "samples": np.array([speech.table[i]["length"] for i in rows]), "tokens": [speech.table[i]["tokens"] for i in rows]}
 
 
-def stream(speech: Speech, noise: Noise, batches: list[list[int]], first: int, last: int, ahead: int = 6):
+def stream(speech: Speech, noise: Noise, batches: list[list[int]], first: int, last: int, ahead: int = 6, noisy_share: float = NOISY_SHARE):
     """Batches number first to last - 1, made ahead in a second thread."""
     waiting: queue.Queue = queue.Queue(maxsize=ahead)
 
     def work():
         try:
             for number in range(first, last):
-                waiting.put((number, make_batch(speech, noise, batches[number], number)))
+                waiting.put((number, make_batch(speech, noise, batches[number], number, noisy_share)))
             waiting.put(None)
         except BaseException as error:  # shown where the training can see it
             waiting.put(error)
