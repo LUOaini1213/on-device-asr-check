@@ -1,7 +1,7 @@
 # First version: five published models in street and metro noise
 
-*This page describes the first version of the project as it was finished on 25 December 2026. What came after it, a model
-trained here on noisy speech, is in the [README](../README.md).*
+*This page describes the first version of the project as it was finished on 25 December 2026. What came after it, a published model
+trained further here on noisy speech, is in the [README](../README.md).*
 
 This project tests five versions of speech recognition models that run on the device itself. The test sound is 100 real
 recordings of people reading Mandarin sentences aloud, from the public collection FLEURS, once as recorded and once
