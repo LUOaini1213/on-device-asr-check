@@ -70,7 +70,7 @@ CHANGES = [
     ("large/data.py", "NOISY_SHARE = 0.7", "NOISY_SHARE = 0.95", "almost no sentence stays clean"),
     ("large/data.py", 'np.random.default_rng([SEED, 1, number])', 'np.random.default_rng()', "a restart hears other noise"),
     ("large/data.py", "speed = rng.uniform(*SPEED)", "speed, noise = rng.uniform(*SPEED), None; length = length - 1", "the noise is one sample too short"),
-    ("large/data.py", "/ 10 ** (rng.uniform(*RANGES[kind]) / 10))", "/ 10 ** (rng.uniform(*RANGES['voices']) / 10))", "all noise is as weak as voices"),
+    ("large/data.py", "/ 10 ** (rng.uniform(*strength) / 10))", "/ 10 ** (rng.uniform(*RANGES['voices']) / 10))", "all noise is as weak as voices"),
     ("large/data.py", "rng.uniform(-GUST / 2, GUST / 2, points)", "rng.uniform(-GUST, GUST, points)", "gusts are twice as strong"),
     ("large/data.py", "seconds, 1000 * k))", "seconds, 0))", "every pass has the same order"),
     ("large/data.py", "len(out) % ENGLISH_EVERY == ENGLISH_EVERY - 1", "len(out) % ENGLISH_EVERY == 1", "English comes at another place"),
