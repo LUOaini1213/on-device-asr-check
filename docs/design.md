@@ -609,7 +609,7 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    rightly and is the published model by the texts as well ([`start_check.json`](../results/v3/start_check.json)). In 32 bits it makes 20.03% errors in strong noise, 0.45 points fewer than the published 8-bit file. That is
    what the compression costs. Choices therefore compare 32 bits with 32 bits, a trained model with the start; the marks compare 8 bits with 8 bits.
 
-**Written while the first short trial was running, before any trained model was scored** (28 December 2026, 0:55)
+**Written while the first short trial was running, before any trained model was scored** (28 December 2026, 0:49)
 
 19. **Two main runs, one pass and three passes.** The first speed test had been disturbed by downloads. Alone on the machine the card handles about 140 s of sound each second, so one pass takes 80 minutes and not
    4 hours. There are no more different sentences among the approved data. So the time planned for the main run is used like this:
