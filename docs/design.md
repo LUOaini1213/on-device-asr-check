@@ -671,3 +671,27 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    stays open, and by its own rule **the model of point 22 stays: one pass at 0.0002, half trained and half start weights.** Its 8-bit files had been brought to the laptop before.
 28. **Also lost:** the 32-bit weights of that model (its download had not ended) and the texts of all trials. The figures are kept in [`runs.json`](../results/v3/runs.json), copied from the screen. Mark L4, 8 bits against 32 bits,
    can therefore only be judged on the tuning set, from the figures there.
+
+**The chosen model in 8 bits, tuning set** (28 December 2026, 5:00)
+
+29. **Measured as the marks will be:** 8-bit file against the published 8-bit file, sherpa-onnx, one thread, 292 sentences ([`main-1-int8.json`](../results/v3/tuning/main-1-int8.json)).
+
+   | | Published | Trained | Difference in points (95% interval) | Fewer errors |
+   |---|---|---|---|---|
+   | Strong noise | 20.48% | **18.35%** | -2.13 (-2.60 to -1.66) | 10.4% (8.3 to 12.5) |
+   | street, strong | 32.40% | 28.77% | -3.63 (-4.49 to -2.79) | 11.2% |
+   | metro, strong | 18.05% | 16.74% | -1.31 (-2.38 to -0.39) | 7.3% |
+   | wind, strong | 10.98% | 9.54% | -1.44 (-1.98 to -0.94) | 13.1% |
+   | No noise | 3.93% | 3.63% | -0.30 (-0.52 to -0.09) | 7.6% |
+   | street, mild | 6.28% | 6.60% | +0.32 (-0.22 to +1.06) | -5.1% |
+   | metro, mild | 5.42% | 5.68% | +0.26 (-0.14 to +0.72) | -4.8% |
+   | wind, mild | 5.03% | 4.92% | -0.11 (-0.35 to +0.12) | 2.1% |
+
+   English words right: 46, the published file 49. Over the seven conditions the 8-bit file has 0.12 points more errors than its 32-bit weights had. **In mild street and metro noise there is no gain;** the point estimates are even slightly worse.
+30. **What to expect of the new test.** These figures are flattered: rate, share and run were chosen on the same sentences. On the 199 sentences whose noise comes from other places than the training noise the gain is 9.7%, on the other 93 it is
+   12.7%. In the second version 8.2% on the tuning set became 6.3% on the test. If the true gain is 9%, a test of 250 sentences shows 10% or more in about one case in five; if it is 9.5%, in one of three; other noise adds
+   uncertainty that this does not contain. So mark L1 is more likely to be missed than passed with this model.
+31. **Where the drift comes from is not settled.** What is known: the gain in noise, fewer missing characters, comes within the first 15 hours; after that only speech like the training corpora gets better. Without noise the other
+   speech does not suffer (3.98 to 3.78% for the fully trained weights), so other voices and microphones are still heard well. The harm shows where noise hides sounds and the model has to guess. This speaks for learned expectations
+   about the sentences rather than for voices or microphones, but it is a conclusion and no measurement. The wrong characters of the chosen model lean a little more towards the sentences of AISHELL-1 (by 0.05 bits for each character,
+   `large/habits.py`), which is too little to prove it. Length alone does not explain it: short and long sentences gain and lose alike.
