@@ -1,0 +1,117 @@
+"""The third version without the heavy packages: noise, batches, label rules, the small copy, and the figures of the design."""
+import re
+
+import numpy as np
+import pytest
+
+from asrcheck.mixing import RATE, speech_power
+from large import data, prepare
+from tune import data as second
+from tune import lists
+
+
+@pytest.fixture(scope="module")
+def tables():
+    """Small made-up recordings in place of the files on disk."""
+    rng = np.random.default_rng(5)
+    speech = data.Speech.__new__(data.Speech)
+    lengths = [30000, 52000, 41000, 25000, 60000, 33000, 47000, 39000, 90000, 20000]
+    voice = np.concatenate([np.where((np.arange(n) // 4000) % 2, 1, 0.01) * rng.normal(size=n) * 3000 for n in lengths])
+    speech.samples = voice.astype(np.int16)
+    speech.table = [{"start": int(s), "length": n, "tokens": [k + 1]} for k, (s, n) in enumerate(zip(np.r_[0, np.cumsum(lengths)[:-1]], lengths))]
+    noise = data.Noise.__new__(data.Noise)
+    noise.speech = speech
+    noise.tables = {k: [["a", 0, 20000], ["b", 20000, 15000]] for k in ("places", "wind", "points", "made")}
+    noise.samples = {k: (rng.normal(size=35000) * 800).astype(np.int16) for k in noise.tables}
+    return speech, noise
+
+
+def test_noise_lands_at_a_strength_inside_the_range_of_its_kind(tables, monkeypatch):
+    speech, noise = tables
+    voice = speech.read(1)
+    monkeypatch.setattr(data, "SECOND_NOISE", 0.0)
+    for kind, (low, high) in data.RANGES.items():
+        monkeypatch.setattr(data, "KINDS", {kind: 1.0})
+        found = []
+        for seed in range(40):
+            added = noise.add(voice, np.random.default_rng(seed)) - voice
+            found.append(10 * np.log10(speech_power(voice) / np.mean(added.astype(np.float64) ** 2)))
+        assert low - 0.1 <= min(found) < low + 6 and high - 6 < max(found) <= high + 0.1
+
+
+def test_about_three_in_ten_sentences_stay_clean(tables):
+    speech, noise = tables
+    clean = 0
+    for number in range(60):
+        batch = data.make_batch(speech, noise, [3, 5], number)
+        for k, i in enumerate((3, 5)):
+            now, before = batch["audio"][k, :len(speech.read(i))].astype(np.float64), speech.read(i).astype(np.float64)
+            scale = now @ before / (before @ before)
+            clean += np.abs(now - scale * before).max() < 1e-3
+    assert 24 <= clean <= 48
+
+
+def test_a_batch_is_the_same_after_a_restart_and_differs_from_the_next(tables):
+    speech, noise = tables
+    first, again, other = (data.make_batch(speech, noise, [0, 4], n)["audio"] for n in (7, 7, 8))
+    assert np.array_equal(first, again) and not np.array_equal(first, other)
+
+
+def test_every_sentence_is_heard_once_and_no_batch_is_too_long(tables):
+    speech, _ = tables
+    batches = speech.batches(8.0)
+    assert sorted(i for b in batches for i in b) == list(range(len(speech.table)))
+    assert all(len(b) * max(speech.table[i]["length"] for i in b) / RATE <= 8.0 for b in batches if len(b) > 1)
+    assert batches == speech.batches(8.0)
+
+
+def test_a_stream_can_start_in_the_middle(tables):
+    speech, noise = tables
+    batches = speech.batches(8.0)
+    whole = list(data.stream(speech, noise, batches, 0, len(batches)))
+    late = list(data.stream(speech, noise, batches, 2, len(batches)))
+    assert [n for n, _ in late] == list(range(2, len(batches)))
+    assert np.array_equal(whole[2][1]["audio"], late[0][1]["audio"])
+
+
+def test_gusts_change_the_loudness_slowly_and_by_at_most_twelve_decibels():
+    for seed in range(20):
+        curve = 20 * np.log10(data.Noise.gusts(RATE * 6, np.random.default_rng(seed)))
+        assert curve.max() - curve.min() <= data.GUST + 1e-6 and np.abs(np.diff(curve)).max() < 30 / RATE
+    assert curve.max() - curve.min() > 1
+
+
+def test_the_crowd_is_as_long_as_asked_and_not_silent(tables):
+    _, noise = tables
+    for seed in range(10):
+        crowd = noise.crowd(70000, np.random.default_rng(seed))
+        assert len(crowd) == 70000 and np.sqrt(np.mean(crowd[-8000:] ** 2)) > 0.01
+
+
+def test_shares_and_ranges_are_the_ones_of_the_design():
+    text = (lists.ROOT / "docs" / "design.md").read_text(encoding="utf-8").split("## 25.")[1].split("## 26.")[0]
+    named = {"Places": "places", "Wind": "wind", "Single sounds": "points", "Voices": "voices"}
+    rows = re.findall(r"\| (\w[\w ]*) \| (\d+)% \|[^\n]*\| (-?\d+) to \+(\d+) dB \|", text)
+    assert {named[n]: int(s) / 100 for n, s, _, _ in rows} == data.KINDS
+    assert {named[n]: (float(a), float(b)) for n, _, a, b in rows} == data.RANGES
+    assert f"{round(100 * (1 - data.NOISY_SHARE))}% of the sentences stay as they are" in text
+    assert "0.75 to 1.33 times" in text and data.SPEED == (0.75, 1.33) and data.SECOND_NOISE == second.SECOND_NOISE
+
+
+@pytest.mark.parametrize("line,said", [
+    ("SSB00050001.wav\t广 guang3 州 zhou1 女 nv3 大 da4", "广州女大"), ("SSB00050002.wav\t绿 lü4 花 huar1 儿", "绿花儿"),
+    ("SSB00050003.wav\tK 歌 ge1", None), ("SSB00050004.wav\t三 san1 % 儿", None)])
+def test_aishell3_lines(line, said):
+    assert prepare.aishell3_text(line) == (line.split("\t")[0], said)
+
+
+def test_one_recording_is_drawn_for_each_text():
+    names = {f"r{k}": "天气很好" if k < 5 else f"第{'一二三四五'[k - 5]}句" for k in range(10)}
+    drawn = prepare.one_of_each(names, 1)
+    assert len(drawn) == 6 and drawn == prepare.one_of_each(names, 1)
+    assert sorted(drawn.values()) == sorted(set(names.values()))
+
+
+def test_numbers_and_words_count_as_the_same_sentence():
+    assert prepare.plain("大约 2000 人。") == prepare.plain("大约两千人") == prepare.plain("大约二千人")
+    assert prepare.plain("大约两千人") != prepare.plain("大约三千人")

@@ -21,8 +21,7 @@ from scipy.io import wavfile
 
 from asrcheck.mixing import RATE
 from asrcheck.sampling import CLIPS, ROOT
-from asrcheck.textnorm import HAN, spoken
-from large.public import encode, words
+from asrcheck.textnorm import HAN, normalise
 from tune import lists as second
 from tune import noises
 from tune.paths import DATA, read_json, write_json
@@ -36,8 +35,8 @@ READERS, SENTENCES = 10, 250
 
 
 def plain(text: str) -> str:
-    """Characters only, numbers as spoken: two sentences count as the same if this is the same."""
-    return "".join(re.findall(f"[{HAN}〇]", spoken(text)))
+    """The sentence as the scoring sees it: two sentences count as the same if this is the same."""
+    return "".join(normalise(text))
 
 
 def new_test() -> None:
@@ -97,6 +96,9 @@ class Writer:
     """Appends recordings to one file and refuses a sentence that was already used or is kept out."""
 
     def __init__(self):
+        from large.public import encode, words
+
+        self.encode = encode
         self.used, self.table, self.place, self.why = kept_out(), [], 0, {}
         self.pieces = words()
         (DATA / "speech").mkdir(parents=True, exist_ok=True)
@@ -104,7 +106,7 @@ class Writer:
 
     def wants(self, text: str) -> bool:
         reason = ("empty" if not text else "used before or in a tuning or test list" if plain(text) in self.used
-                  else "a character the model does not know" if encode(text, self.pieces) is None else None)
+                  else "a character the model does not know" if self.encode(text, self.pieces) is None else None)
         if reason:
             self.why[reason] = self.why.get(reason, 0) + 1
         return reason is None

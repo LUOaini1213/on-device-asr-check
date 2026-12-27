@@ -1,6 +1,7 @@
 """Pack the code into one notebook for a free graphics machine on Google Colab.
 
     python -m large.notebook C:/somewhere/large-model.ipynb
+    python -m large.notebook C:/somewhere/code.zip            # only the code, for a notebook that is already running
 
 The notebook holds the programs, the lists of the second version and nothing else: no speech, no weights, no token. Long work runs beside the
 notebook in processes of its own, so a lost connection does not stop it.
@@ -104,9 +105,14 @@ def bundle() -> bytes:
 
 def main() -> None:
     data = bundle()
+    if sys.argv[1].endswith(".zip"):  # only the code, to bring a running notebook up to date
+        Path(sys.argv[1]).write_bytes(data)
+        print(len(data), hashlib.sha256(data).hexdigest())
+        return
     text = base64.b85encode(data).decode()
     lines = "\n".join(text[i:i + 160] for i in range(0, len(text), 160))
-    cells = [("unpack", UNPACK.replace("@@", lines).replace("##", hashlib.sha256(data).hexdigest()))]
+    # the checksum first: both signs also occur in the packed code
+    cells = [("unpack", UNPACK.replace("##", hashlib.sha256(data).hexdigest()).replace("@@", lines))]
     cells += [(name, f"#@title {title}\n{source}") for name, title, source in CELLS]
     out = [{"cell_type": "markdown", "id": "intro", "metadata": {}, "source": INTRO.splitlines(keepends=True)}]
     for name, source in cells:
