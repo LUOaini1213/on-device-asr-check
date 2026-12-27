@@ -6,7 +6,7 @@ const KIND = {quiet: "No noise added", street_mild: "Street, mild", street_stron
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const box = {};
-let worker = null, ready = false, clip = null, samples = null, sent = 0, run = 0, listening = null, timer = 0;
+let worker = null, ready = false, clip = null, samples = null, sent = 0, run = 0, listening = null, asking = false, timer = 0;
 
 for (const [name, [title, dot]] of Object.entries(NAMES)) {
   const text = el("p", {className: "text", lang: "zh"}), facts = el("p", {className: "facts"});
@@ -42,6 +42,11 @@ function showMarked(name, text) {
   return path.filter(([kind]) => kind).length;
 }
 
+function showSentence() {
+  $("saidlabel").textContent = "The reader was given";
+  $("said").textContent = clip.text;
+}
+
 function choose(next) {
   stopMicrophone();
   clip = next;
@@ -49,8 +54,7 @@ function choose(next) {
   clearInterval(timer);
   for (const b of $("clips").children) b.setAttribute("aria-pressed", b.value === clip.file);
   $("sound").src = "clips/" + clip.file;
-  $("saidlabel").textContent = "The reader was given";
-  $("said").textContent = clip.text;
+  showSentence();
   samples = null;
   const mine = run;
   fetch("clips/" + clip.file).then(r => r.arrayBuffer()).then(data => {
@@ -93,26 +97,36 @@ function finish() {
 $("sound").addEventListener("play", () => {
   if (!ready || !samples) return;
   stopMicrophone();
+  showSentence();
   $("sound").currentTime = 0;
   begin();
   clearInterval(timer);
   timer = setInterval(() => sendUpTo($("sound").currentTime * RATE), 50);
 });
 $("sound").addEventListener("ended", () => { if (ready && samples) { sendUpTo(samples.length); finish(); } });
-$("fast").onclick = () => { $("sound").pause(); clearInterval(timer); stopMicrophone(); begin(); sendUpTo(samples.length); finish(); };
+$("fast").onclick = () => { $("sound").pause(); clearInterval(timer); stopMicrophone(); showSentence(); begin(); sendUpTo(samples.length); finish(); };
 
 async function startMicrophone() {
   $("sound").pause();
   clearInterval(timer);
   const media = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
-  const context = new AudioContext({sampleRate: RATE});
-  await context.audioWorklet.addModule("microphone.js");
-  const node = new AudioWorkletNode(context, "pieces");
-  begin();
-  $("saidlabel").textContent = "Your microphone is on. Speak Mandarin, then press the button again.";
-  $("said").textContent = "";
-  node.port.onmessage = ({data}) => worker.postMessage({type: "sound", samples: data});
-  context.createMediaStreamSource(media).connect(node);
+  let context = null;
+  try {
+    context = new AudioContext({sampleRate: RATE});
+    await context.audioWorklet.addModule("microphone.js");
+    const node = new AudioWorkletNode(context, "pieces"), source = context.createMediaStreamSource(media);
+    $("sound").pause(); // it may have been started while the browser was asking
+    clearInterval(timer);
+    begin();
+    $("saidlabel").textContent = "Your microphone is on. Speak Mandarin, then press the button again.";
+    $("said").textContent = "";
+    node.port.onmessage = ({data}) => worker.postMessage({type: "sound", samples: data});
+    source.connect(node);
+  } catch (error) { // never leave the microphone open when it cannot be used
+    for (const track of media.getTracks()) track.stop();
+    if (context) context.close();
+    throw error;
+  }
   listening = {media, context};
   $("mic").textContent = "Stop the microphone";
   $("mic").setAttribute("aria-pressed", "true");
@@ -123,11 +137,18 @@ function stopMicrophone() {
   for (const track of listening.media.getTracks()) track.stop();
   listening.context.close();
   listening = null;
+  $("saidlabel").textContent = "Your microphone is off.";
   $("mic").textContent = "Use my microphone";
   $("mic").setAttribute("aria-pressed", "false");
-  worker.postMessage({type: "end", run, microphone: true});
+  worker.postMessage({type: "end", run});
 }
-$("mic").onclick = () => listening ? stopMicrophone() : startMicrophone().catch(error => state("The microphone is not available: " + error.message));
+$("mic").onclick = async () => {
+  if (listening) return stopMicrophone();
+  if (asking) return; // a second press while the browser asks would open the microphone twice
+  asking = true;
+  try { await startMicrophone(); } catch (error) { state("The microphone is not available: " + error.message); }
+  asking = false;
+};
 
 $("load").onclick = () => {
   $("load").disabled = true;
