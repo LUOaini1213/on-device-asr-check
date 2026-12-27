@@ -633,7 +633,7 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 
    The best rate lies between the other two, so no fourth one is tried. 0.0002 and 0.00006 are close together; the trial cannot tell them apart. The number of English words is near its limit of 45 and will be watched.
 
-**After the run with one pass; the three-pass run was stopped** (28 December 2026, 3:05)
+**After the run with one pass; the three-pass run was stopped** (28 December 2026, 2:57)
 
 22. **What one pass gave** (tuning set, 32 bits, 83 minutes):
 
@@ -644,6 +644,7 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    | one pass, 195 h, 100% | 19.25% | 3.78% | 3.55% | 50 |
    | one pass, 75% | 18.24% | 3.70% | 3.69% | 49 |
    | one pass, 50% | **17.96%** | 3.78% | 4.30% | 48 |
+   | one pass, 25% (one more on the lower side, as the rule allows) | 18.71% | 3.84% | 4.85% | 48 |
 
    Fully trained, the model is worse in noise than after the short trial. `large/errors.py` shows why. In strong street noise the missing characters fall from 18.0 to 11.3 points, most of it already in the short trial (11.8). The
    wrong characters rise from 13.2 to 16.0 in the trial and to 17.1 in the full pass. The model writes where it was silent before, but it guesses more and more in the manner of the training sentences: the error on AISHELL falls
