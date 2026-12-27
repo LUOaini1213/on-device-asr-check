@@ -94,7 +94,7 @@ def prepare() -> None:
 
 
 def tracks(split: str) -> dict[str, list[tuple[str, np.ndarray]]]:
-    """The noise recordings a set may use. Tuning and test never share a recording or a part of one."""
+    """The noise recordings a set may use. Tuning and test share one recording, the metro, but never a part of it."""
     low, high = (RATE * s for s in METRO_SECONDS[split])
     metro = [(f"TMETRO {low // RATE}-{high // RATE} s", noise_track("TMETRO")[low:high])]
     if split == "tuning":
