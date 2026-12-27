@@ -575,3 +575,19 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 5. **No recording is shared between tuning and test.** In the second version the metro of both came from one recording, split in time. The new test takes nothing from a recording that was used before.
 6. **One thread.** With two threads 10 to 50% of the texts of 8-bit files differ. Every text that is compared is written with one thread.
 7. **Memory of the 480 ms steps:** drawn from 96, 128, 256 frames or everything. The model does not accept 64 frames with this step.
+
+**After the start was checked, before any training** (28 December 2026, 0:30)
+
+8. **The start is loaded rightly.** PyTorch and our 32-bit export write the same text for 50 of 50 sentences.
+9. **It is not the published model.** Our 8-bit export and the published 8-bit file agree in 25 of 50 texts; 45 were asked for. The reason is in the weights: of 555 tables that the published file keeps in 32 bits, not one is
+   like a table of the state (median distance 1.0, where 0 means the same and about 1.4 two unrelated tables). The two do not come from the same training at different times; they are two trainings. The settings say
+   so as well: the state learned with steps of 320 to 1,920 ms, the published files need 160 to 1,920 ms. The running average that is stored in the state cannot be used: it gets half of the characters wrong.
+   ([`start_check.json`](../results/v3/start_check.json))
+10. **It is a little weaker, and within the limits of rule 4.** Tuning set, 292 sentences, one thread, the state in 32 bits: 4.19% wrong characters without noise against 3.93% for the published file (+0.26; limit
+   0.3), 21.29% against 20.48% in strong noise (+0.81; limit 1.0). So it may be trained. By rule 5 the marks are judged against the published file. The training starts 0.8 points behind it, and 10% fewer
+   errors than the published file are about 14% fewer than the start.
+11. **The publisher has a file that would be the better start:** `checkpoint/pretrained.pt` in its code repository (639 MB, Apache 2.0), described as the base of the main training. It was not among the data approved for this
+   project, so it was not fetched, and it is not known whether it is the published model.
+12. **English, untouched:** of the English words in the 193 sentences the start gets 53 right, the published file 49. The limit for every choice is therefore 48 words.
+13. **Size of the run.** A batch of 240 s of sound; the card handles about 50 s of sound each second and uses 9 of 15 GB. All the speech of section 24 fits into one pass of 5 to 6 hours, so nothing has to be left out. The short
+   trials have 250 steps each.
