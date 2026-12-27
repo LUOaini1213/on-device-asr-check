@@ -391,3 +391,149 @@ If the check in section 13 fails or mark A is missed, the README says so in its 
     diagnosis in `tune/diagnose.py` was made on training and tuning recordings before the new test was scored.
 14. **The new test was scored once**, on 26 December 2026, after all choices had been committed. Nothing was changed because of the result. Marks A, C, E and F were missed.
 15. **One of the short trials (rate 0.0005) stopped with an error of the graphics card** and went on from its last saved state. The two full runs did not stop.
+
+# Third version: train the large model further, then let it teach the small one
+
+Written and committed before any weight of the large model was loaded and before anything was trained or scored. Sections 1 to 21 describe
+the first two versions and stay as they were. Later changes to this part are listed in section 33.
+
+## 22. The question
+
+The second version trained a small model on 16 hours of speech and got 6% fewer errors in strong noise; the goal was 15%. It learned its sentences by
+heart. In wind it gained nothing. The best streaming model in that test, X-ASR, is six times larger, and it too gets 22.6% of the characters wrong in
+strong noise. Its public settings say that no noise was added in its training.
+
+1. Does X-ASR make fewer errors in street, metro and wind noise after a few hours of further training with such noise, without getting worse in quiet?
+2. Can it then teach the small model more than the small model learned from 16 hours alone? This second part starts only after the first has been
+   reported, and gets its own plan then. Its pass marks are fixed here (section 30).
+
+## 23. The start, and what was already known about it
+
+The start is the public training state `streaming_exp/pretrained.pt` of X-ASR (2.56 GB, Apache 2.0): 147 million weights in the encoder, a transducer. Two
+things were seen in its list of settings and in the public code before this plan was written:
+
+- It was trained with steps of 320, 640, 1,280 and 1,920 ms and the whole sentence. The published files for listening have steps of 160, **480**, 960 and
+  1,920 ms, and the publisher's code page describes a training with those. So the state may belong to another training than the published files.
+- There are two families of published files: with and without punctuation. The second version measured the one without. The state has the token list without.
+
+**Rule for the start, in this order. No training before it is settled.**
+
+1. *Loaded rightly:* the texts of the PyTorch model and of our own ONNX export (480 ms steps, publisher's export program) differ in at most 1% of the characters on
+   50 development sentences.
+2. *Same model:* our 8-bit export and the published 8-bit 480 ms file write the same text for at least 45 of these 50 sentences.
+3. If 2 fails, the reason is looked for in the weights: the published file keeps its decoder and all offsets in 32 bits, so they can be compared number by number.
+4. A state that is not the published model may still be trained if it is no weaker: on the tuning set at most 0.3 points more errors than the published file without
+   noise and at most 1.0 point more in strong noise.
+5. **The marks are judged against the stronger of the two**: the published 480 ms file, or the untouched state exported in the same way. A weak start can then not
+   make the training look good.
+
+## 24. Speech for training
+
+| Corpus | Part used | Licence |
+|---|---|---|
+| AISHELL-1 (OpenSLR 33) | training part, without the two readers of the tuning set | Apache 2.0 |
+| AISHELL-3 (OpenSLR 93) | training part | Apache 2.0 |
+| FLEURS Mandarin | training part, as in the second version | CC BY 4.0 |
+
+- **Every sentence is used once.** Of recordings with the same text one is drawn. A sentence that is also in a tuning or test list of any version is left out, and so is a
+  sentence with a character that the model cannot write.
+- **One pass.** The run is sized to 6 to 8 hours on the free graphics card. If the speech does not fit, a part is drawn at random, the same share of each corpus, FLEURS whole.
+- THCHS-30 (OpenSLR 18) stays out of the training completely. Its test part becomes the new test.
+
+## 25. Noise in training
+
+30% of the sentences stay as they are (20% in the second version, which got 0.5 points worse in quiet). The others get:
+
+| Kind | Share | Source | Voice against noise |
+|---|---|---|---|
+| Places | 45% | DEMAND: bus, car, station, square, cafeteria, as before | -10 to +15 dB |
+| Wind | 25% | phone wind, 26 sessions, as before; and the generated wind of the same archive | -20 to +5 dB |
+| Single sounds | 15% | SLR28 point noises, as before | -10 to +15 dB |
+| Voices | 15% | three to seven other training sentences at once | 0 to +20 dB |
+
+A second noise is added in a quarter of the cases, as before. New, to get more variety out of little material: every noise is played at 0.75 to 1.33 times its speed; the
+random tilt of up to 3 dB per octave now also applies to wind; wind gets gusts, a slow random change of its loudness by up to 12 dB.
+
+**Street and wind are looked at separately.** In the second version the small model got better in the phone wind of the tuning set (23.4 to 21.8%) but not in the wind of the test
+(16.8 to 16.9%), which other microphones had recorded. So it had learned that wind, not wind. The three changes for wind answer this guess. Street noise is where most errors are:
+36% for X-ASR, against 22% on the metro and 10% in wind.
+
+## 26. Training
+
+| | |
+|---|---|
+| Loss | the publisher's: pruned transducer loss, the simple loss counted half |
+| Optimiser | ScaledAdam with a fresh state, as in the publisher's own fine-tuning program; 16-bit numbers |
+| Rate | up over the first steps, then down along half a cosine to a tenth |
+| Batch | the largest that fits the card with room to spare, found in a timing test |
+| Steps while listening | 480 ms in half of the batches, otherwise 320, 640, 1,280, 1,920 ms or the whole sentence |
+| Masks and loudness | as in the second version |
+| Final weights | mean over the last quarter of the run, mixed with the start weights: 50, 75 or 100% trained |
+
+**Learning rate.** Three short trials with 0.0006, 0.0002 and 0.00006 on the same sentences. By the publisher's formula the original training ended near 0.00005, with batches a hundred times
+larger; the best value for the small model was 0.0005, the lowest of three. Chosen is the rate with the fewest errors in strong noise among those with at most 0.3 points more errors than the
+start without noise; if none is, the one with the fewest over all seven conditions. If the best rate is the highest or the lowest, one more on that side may be tried.
+
+**The share of trained weights** in the final mix is chosen in the same way.
+
+## 27. Tuning set
+
+All choices are made on 292 FLEURS sentences: the 93 tuning sentences of the second version and its 199 test sentences, which are development material from now on. Each keeps the noise it had: street
+from DEMAND and CHiME-3, metro from DEMAND, wind from the six phone sessions kept for tuning and from the Aachen outdoor recordings. None of these recordings is in the training. The 100 sentences by two
+AISHELL readers are reported beside it. "Strong noise" is still the plain mean of strong street, metro and wind.
+
+## 28. New test, not touched before the final scoring
+
+- **Sentences:** the 250 different sentences in the test part of THCHS-30, one reader each, 25 for each of the ten readers. Drawn with a fixed seed. No version has used this corpus.
+- **Noise:** recordings that no version has listened to, from collections already in use:
+
+  | | Recording | How it differs from what was trained and tuned on |
+  |---|---|---|
+  | Street | CHiME-3, pedestrian areas | other places than its street recordings in the tuning set |
+  | Public transport | CHiME-3, inside a bus | other vehicle, city and microphone than DEMAND |
+  | Wind | Aachen, fan in a booth, changing and steady wind | other place and wind than its outdoor recordings in the tuning set |
+
+  Levels as before: mild +5 and strong -5 dB, for wind -5 and -15 dB.
+- **There is no second metro recording in the material we have,** so the bus stands in for it. And wind from a fan is not wind outdoors. If our own phone recordings of a street, a metro and wind exist
+  before the test is mixed, they become the main noise of the test and the table above becomes a second table. That is decided before anything is scored and noted in section 33.
+
+**X-ASR may know these sentences.** It was trained on about a million hours, most of it not named. THCHS-30, AISHELL and FLEURS are public and may be among them. Its error rate here says little about new
+speech, and it must not be set against models that never saw the corpus. The main comparison is still fair: it is the same model before and after our training. What it knew before, it knew in both. Only our
+training differs, and that never touches THCHS-30.
+
+## 29. What is compared
+
+1. X-ASR as published, 480 ms, 8-bit
+2. the untouched start, exported here, 480 ms, 8-bit
+3. X-ASR trained further, exported in the same way, 480 ms, 8-bit and 32-bit
+4. later: the small model as published (repaired 8-bit file), the small model of the second version, the new small model
+
+The gain of the large model is only ever measured against X-ASR itself, never against a small model.
+
+## 30. Pass marks
+
+| | Question | Passed if |
+|---|---|---|
+| L1 | Large model, strong noise | at least 10% fewer errors than the baseline of section 23, and the interval of the difference excludes zero |
+| L2 | Large model, no noise | at most 0.3 points more errors |
+| L3 | Large model, strong wind alone | fewer errors, and the interval excludes zero (extra; L1 can pass without it) |
+| L4 | 8-bit against 32-bit | at most 0.5 points more over the seven conditions |
+| S1 | Small model, later, strong noise | at least 15% fewer errors than the small model as published, and the interval excludes zero |
+| S2 | Small model, later, no noise | at most 0.5 points more errors |
+
+L1, L2, S1 and S2 may not be lowered. Score, text rules and bootstrap as in sections 5, 6 and 17: 5,000 rounds, whole sentences drawn, the same draws for all systems.
+
+## 31. Interruptions
+
+The free machine can disappear at any time. The full state is saved on it every 100 steps. A small copy, enough to go on from, is brought to the laptop at least twice during the main run. Before the main run
+the whole way is tried once on purpose with a tiny run: stop, new machine, bring the copy back, go on.
+
+## 32. What this cannot show
+
+- Read sentences with noise added by calculation, as before. One kind of recording for each noise in the test; the intervals cover sentences, not places.
+- X-ASR also understands English. The training is Mandarin only, and nothing here measures what that does to its English.
+- One run, one random seed.
+
+## 33. Changes after this part was first committed
+
+None yet.
