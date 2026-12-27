@@ -1,0 +1,31 @@
+{
+ "model": "noisy-640.onnx",
+ "sentences": 93,
+ "table": {
+  "largest": 25.044137954711914,
+  "largest_without_common_part": 15.811822891235352,
+  "spread_without_common_part": 0.3298812508583069
+ },
+ "rates": {
+  "32-bit": {
+   "quiet": 0.08286,
+   "metro_strong": 0.20164
+  },
+  "one scale": {
+   "quiet": 0.11657,
+   "metro_strong": 0.24701
+  },
+  "one scale, common part taken away": {
+   "quiet": 0.09546,
+   "metro_strong": 0.22086
+  },
+  "a scale for every 32": {
+   "quiet": 0.08727,
+   "metro_strong": 0.20416
+  },
+  "a scale for every 32, common part taken away": {
+   "quiet": 0.08255,
+   "metro_strong": 0.20258
+  }
+ }
+}
