@@ -4,7 +4,7 @@ P="$VENV/bin/python -W ignore"
 D="$ASR_WORK/data"
 get() { $P scripts/fetch_big.py "$1/$3" "$D/$2/$3" "$4"; }  # number of the resource, folder, file, bytes
 date
-if [ ! -f "$D/thchs30/test/thchs-249.wav" ]; then
+if [ ! -f results/v3/lists/test.json ]; then  # the list is drawn once; training only needs to know its sentences
   get 18 thchs30 data_thchs30.tgz 6453425169; date
   $P -m large.prepare test
   rm "$D/thchs30/data_thchs30.tgz"; date

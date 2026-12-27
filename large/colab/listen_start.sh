@@ -5,4 +5,4 @@ $P -m large.start_check weights
 $P -m large.export start 2>&1 | grep -v "WARNING\|INFO" | tail -20
 $P -m large.start_check texts
 $P -m large.hear start tuning
-$P -m large.hear start-average tuning --start "$ASR_WORK/models/xasr/average.pt"
+$P -m large.score start --keep

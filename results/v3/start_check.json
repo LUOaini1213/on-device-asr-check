@@ -1,0 +1,41 @@
+{
+ "weights": {
+  "last step": {
+   "tables compared": 555,
+   "identical": 0,
+   "within 10%": 7,
+   "median distance": 0.9975
+  },
+  "running average": {
+   "tables compared": 555,
+   "identical": 0,
+   "within 10%": 5,
+   "median distance": 0.9968
+  }
+ },
+ "texts": {
+  "wrong characters": {
+   "published 8-bit": 0.04637,
+   "our export, 8-bit": 0.05346,
+   "our export, 32-bit": 0.05292,
+   "PyTorch": 0.05292
+  },
+  "PyTorch and our 32-bit export": {
+   "same": 50,
+   "of": 50,
+   "characters that differ": 0.0
+  },
+  "our 32-bit and 8-bit export": {
+   "same": 46,
+   "of": 50,
+   "characters that differ": 0.00324
+  },
+  "our 8-bit export and the published file": {
+   "same": 25,
+   "of": 50,
+   "characters that differ": 0.02863
+  },
+  "loaded rightly": true,
+  "is the published model": false
+ }
+}
