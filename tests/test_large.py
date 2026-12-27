@@ -67,14 +67,14 @@ def test_every_sentence_is_heard_once_and_no_batch_is_too_long(tables):
     assert batches == speech.batches(8.0)
 
 
-def test_every_twentieth_batch_has_english_words(tables):
+def test_every_fortieth_batch_has_english_words(tables):
     speech = data.Speech.__new__(data.Speech)
-    speech.table, speech.mandarin = [{"start": 0, "length": 16000 + k} for k in range(130)], 120
+    speech.table, speech.mandarin = [{"start": 0, "length": 16000 + k} for k in range(260)], 250
     batches = speech.batches(3.1)
-    kinds = [{i >= 120 for i in b} for b in batches]
+    kinds = [{i >= 250 for i in b} for b in batches]
     assert all(len(k) == 1 for k in kinds)
-    assert [n for n, k in enumerate(kinds) if True in k] == list(range(19, len(batches), 20)) and len(batches) >= 40
-    assert sorted(i for b, k in zip(batches, kinds) if True not in k for i in b) == list(range(120))
+    assert [n for n, k in enumerate(kinds) if True in k] == list(range(39, len(batches), 40)) and len(batches) >= 80
+    assert sorted(i for b, k in zip(batches, kinds) if True not in k for i in b) == list(range(250))
 
 
 def test_only_english_words_of_the_sentence_count_as_right(tmp_path, monkeypatch):

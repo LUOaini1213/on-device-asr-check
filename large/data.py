@@ -21,7 +21,7 @@ GUST = 12.0  # dB between the loudest and the quietest moment at most
 MADE_WIND = 0.4  # share of the generated wind among all wind
 CROWD = (3, 7)
 GAIN = second.GAIN
-ENGLISH_EVERY = 20  # every 20th batch holds sentences with English words
+ENGLISH_EVERY = 40  # every 40th batch holds sentences with English words
 
 
 class Speech:
@@ -41,7 +41,7 @@ class Speech:
         return samples[row["start"]:row["start"] + row["length"]].astype(np.float32) / 32768
 
     def batches(self, seconds: float) -> list[list[int]]:
-        """One pass over the Mandarin sentences. After every 19 batches comes one with English words; those few are heard again and again."""
+        """One pass over the Mandarin sentences. After every 39 batches comes one with English words; those few are heard again and again."""
         out, english, turn = [], [], 0
         for batch in self.sorted_batches(range(self.mandarin), seconds, 0):
             out.append(batch)

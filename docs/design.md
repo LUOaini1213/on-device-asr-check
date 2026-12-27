@@ -559,9 +559,9 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
    section 24 is Mandarin. Three things are done:
    - *The text side stays as published:* the decoder, the joiner and the two simple output layers, together 8% of the weights, are not trained. Otherwise every Mandarin sentence would push the English pieces down
      a little. Hearing through noise is the work of the encoder.
-   - *Every 20th batch holds sentences with English words:* FLEURS Mandarin training sentences that the second version had left out because of their Latin letters (487 recordings of 244 sentences). It is not known
-     whether a reader read a name in brackets aloud. So the label is the text that the untouched start writes for the recording without noise, and only recordings with an English word in that text are used. They
-     are few and come round several times, each time with other noise.
+   - *Every 40th batch holds sentences with English words:* FLEURS Mandarin training sentences that the second version had left out because of their Latin letters (487 recordings of 244 sentences). It is not known
+     whether a reader read a name in brackets aloud. So the label is the text that the untouched start writes for the recording without noise, and only recordings with an English word in that text are used. There
+     are only 131 of them, 28 minutes, and they come round about a dozen times, each time with other noise. (First planned was every 20th batch, before it was known how few there are.)
    - *It is counted:* 193 other FLEURS recordings with English words, from the development and test parts, are heard without noise. "Right" are English words that are in the sentence and in the text. **A learning rate and
      a share of trained weights may only be chosen if at least 90% as many words are right as with the untouched start.** The count is made in the short trials, before the main run.
    - New mark **L5**: the finished large model gets at least 90% as many of these words right as the start. This is English inside Mandarin sentences. Whole English sentences are not measured, because no English
