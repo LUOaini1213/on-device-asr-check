@@ -116,6 +116,7 @@ def main() -> None:
     parser.add_argument("--start", type=Path, default=START, help="another file with weights and settings")
     parser.add_argument("--share", type=float, default=1.0)
     parser.add_argument("--save", type=Path, help="keep the mixed weights here")
+    parser.add_argument("--part", action="store_true", help="only the recordings that are there; the result is not for a choice")
     args = parser.parse_args()
     began = time.time()
     model, _ = load(args.start)
@@ -127,6 +128,9 @@ def main() -> None:
     model.to(DEVICE).eval()
     rows = recordings(args.set)
     rows += [("english", r["clip"], english.AUDIO / f"{r['clip']}.wav") for r in read_json(english.LISTS / "english.json")]
+    if args.part:
+        rows = [r for r in rows if r[2].exists()]
+        args.name += "-part"
     said = texts(model, [read(path).astype(np.float32) for _, _, path in rows], words())
     out = [{"condition": c, "clip": k, "text": t} for (c, k, _), t in zip(rows, said)]
     (TEXTS / args.set).mkdir(parents=True, exist_ok=True)
