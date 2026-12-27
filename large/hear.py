@@ -18,7 +18,7 @@ import torch
 from asrcheck.mixing import RATE, read
 from asrcheck.scoring import count
 from asrcheck.textnorm import normalise
-from large import english
+from large import english, sets
 from large.public import START, load, words
 from large.train import DEVICE
 from tune import listen
@@ -111,7 +111,7 @@ def rates(rows: list[dict], said: dict) -> dict[str, float]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
-    parser.add_argument("set", choices=tuple(SETS))
+    parser.add_argument("set", choices=(*SETS, *sets.SETS))
     parser.add_argument("--weights", nargs="*", default=[], type=Path)
     parser.add_argument("--start", type=Path, default=START, help="another file with weights and settings")
     parser.add_argument("--share", type=float, default=1.0)
@@ -126,6 +126,14 @@ def main() -> None:
         if args.save:
             torch.save({"model": weights}, args.save)
     model.to(DEVICE).eval()
+    if args.set in sets.SETS:  # second session: the texts are counted by large.judge
+        rows = sets.recordings(args.set)
+        said = texts(model, [read(path).astype(np.float32) for _, _, path in rows], words())
+        (TEXTS / args.set).mkdir(parents=True, exist_ok=True)
+        (TEXTS / args.set / f"{args.name}.jsonl").write_text("".join(json.dumps({"condition": c, "clip": k, "text": t}, ensure_ascii=False) + "\n"
+                                                             for (c, k, _), t in zip(rows, said)), encoding="utf-8")
+        print(args.name, args.set, len(rows), "recordings heard in", round(time.time() - began), "s", flush=True)
+        return
     rows = recordings(args.set)
     rows += [("english", r["clip"], english.AUDIO / f"{r['clip']}.wav") for r in read_json(english.LISTS / "english.json")]
     if args.part:

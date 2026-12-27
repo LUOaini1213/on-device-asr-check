@@ -237,6 +237,15 @@ def noise() -> None:
     noises.prepare()
     folder = DATA / "noise"
     table = read_json(folder / "tables.json")
+    place = sum(r[2] for r in table["places"])
+    with zipfile.ZipFile(ROOT / "data" / "demand" / "STRAFFIC_16k.zip") as z, (folder / "places.pcm").open("ab") as out:
+        for microphone in noises.MICROPHONES:  # street traffic: training noise since the second session, and in no other set any more
+            inside = [n for n in z.namelist() if n.lower().endswith(f"{microphone}.wav")]
+            rate, data = wavfile.read(io.BytesIO(z.read(inside[0])))
+            assert len(inside) == 1 and rate == RATE and data.dtype == np.int16
+            out.write(data.tobytes())
+            table["places"].append([f"STRAFFIC-{microphone}", place, len(data)])
+            place += len(data)
     place = sum(r[2] for r in table["wind"])
     with zipfile.ZipFile(DATA / "wind" / "wind_noise_dataset.zip") as z, (folder / "wind.pcm").open("ab") as out:
         for name in sorted(n for n in z.namelist() if n.startswith("artifitial_wind_noise/train/") and n.endswith(".wav")):

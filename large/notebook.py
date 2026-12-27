@@ -2,6 +2,7 @@
 
     python -m large.notebook C:/somewhere/large-model.ipynb
     python -m large.notebook C:/somewhere/code.zip            # only the code, for a notebook that is already running
+    python -m large.notebook C:/somewhere/light.ipynb --light # without the code: the page stays small, code.zip is brought by hand
 
 The notebook holds the programs, the lists of the second version and nothing else: no speech, no weights, no token. Long work runs beside the
 notebook in processes of its own, so a lost connection does not stop it.
@@ -104,6 +105,12 @@ def bundle() -> bytes:
     return buffer.getvalue()
 
 
+LIGHT = """from pathlib import Path as _P
+assert _P("/content/code.zip").exists(), "bring code.zip into the files panel first"
+data = _P("/content/code.zip").read_bytes()
+print(hashlib.sha256(data).hexdigest()[:16])"""
+
+
 def main() -> None:
     data = bundle()
     if sys.argv[1].endswith(".zip"):  # only the code, to bring a running notebook up to date
@@ -112,8 +119,12 @@ def main() -> None:
         return
     text = base64.b85encode(data).decode()
     lines = "\n".join(text[i:i + 160] for i in range(0, len(text), 160))
+    unpack = UNPACK
+    if "--light" in sys.argv:
+        start, end = UNPACK.index('BUNDLE = r'), UNPACK.index('CODE, WORK, VENV')
+        unpack = UNPACK[:start] + LIGHT + "\n" + UNPACK[end:]
     # the checksum first: both signs also occur in the packed code
-    cells = [("unpack", UNPACK.replace("##", hashlib.sha256(data).hexdigest()).replace("@@", lines))]
+    cells = [("unpack", unpack.replace("##", hashlib.sha256(data).hexdigest()).replace("@@", lines))]
     cells += [(name, f"#@title {title}\n{source}") for name, title, source in CELLS]
     out = [{"cell_type": "markdown", "id": "intro", "metadata": {}, "source": INTRO.splitlines(keepends=True)}]
     for name, source in cells:

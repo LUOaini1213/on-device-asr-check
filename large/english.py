@@ -60,6 +60,9 @@ def members(path, wanted: set):
 def sounds() -> None:
     AUDIO.mkdir(parents=True, exist_ok=True)
     for part in ("dev", "test"):
+        if not (ROOT / "data" / "fleurs" / f"{part}.tar.gz").exists():
+            print("no", part, "archive here, its sentences are left out")
+            continue
         wanted = {r["file"]: r["clip"] for r in read_json(LISTS / "english.json") if r["part"] == part}
         for name, data in members(ROOT / "data" / "fleurs" / f"{part}.tar.gz", set(wanted)):
             wavfile.write(AUDIO / f"{wanted[name]}.wav", RATE, data)
@@ -99,10 +102,12 @@ def english_words(text: str) -> dict[str, int]:
     return out
 
 
-def right_words(said: dict[str, str]) -> dict[str, int]:
-    """said: text for each clip. English words written, and those among them that are in the sentence."""
+def right_words(said: dict[str, str], clips: set | None = None) -> dict[str, int]:
+    """said: text for each clip. English words written, and those among them that are in the sentence. clips: only these."""
     written = right = 0
     for row in read_json(LISTS / "english.json"):
+        if clips is not None and row["clip"] not in clips:
+            continue
         have, want = english_words(said[row["clip"]]), english_words(row["reference"])
         written += sum(have.values())
         right += sum(min(n, want.get(w, 0)) for w, n in have.items())

@@ -6,7 +6,7 @@
     python -m large.train timing --batch 240 --steps 12 --no-save         # speed and memory
 
 Weights go to ASR_WORK/work/v3/runs/<name>: state.pt (everything, to go on on the same machine), carry.pt (small, to go on on another one),
-part-1.pt to part-8.pt (mean weights of each eighth of the run), last.pt and log.jsonl.
+part-1.pt to part-8.pt (mean weights of each eighth of the run), mean.pt (the last quarter), last.pt and log.jsonl.
 """
 import argparse
 import json
@@ -32,7 +32,7 @@ LEAST_LEFT = 56  # frames of memory that the model needs at least, counted in wh
 SIMPLE_LOSS, PRUNE = 0.5, 5
 WARM_UP, END_RATE = 50, 0.1
 PARTS = 8
-SAVE_EVERY, LOG_EVERY, MEAN_EVERY = 100, 10, 20
+SAVE_EVERY, LOG_EVERY, MEAN_EVERY = 100, 10, 10
 MOST_FAILURES = 20
 FROZEN = ["decoder", "joiner", "simple_am_proj", "simple_lm_proj"]  # the text side stays as published
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # the processor is only for tests
@@ -92,6 +92,45 @@ def losses_beside_the_start(model, teacher, x, clean, lengths, tokens, weight: f
     return distance + weight * (SIMPLE_LOSS * simple + pruned), distance.detach()
 
 
+def near_the_start(model, teacher, x, lengths, tokens, clean_rows, weight: float) -> tuple[torch.Tensor, torch.Tensor]:
+    """The publisher's loss for all sentences; and for those without noise, how far the output has moved from the start's output.
+
+    Both hear the same sound, with the same masks, in the same steps. Compared are the probabilities of all pieces, frame by frame, at the five
+    places of the text that the transducer loss looks at; the decoder and the joiner are the same in both. This is the publisher's
+    forward_transducer written out, because that function keeps its output to itself; tests/test_large_heavy.py holds the two together.
+    """
+    import k2
+
+    from icefall.utils import add_sos, make_pad_mask
+
+    half = dict(device_type=DEVICE.type, dtype=torch.float16, enabled=DEVICE.type == "cuda")
+    y = k2.RaggedTensor(tokens).to(x.device)
+    boundary = torch.zeros((len(x), 4), dtype=torch.int64, device=x.device)
+    with torch.amp.autocast(**half):
+        encoded, frames = model.forward_encoder(x, lengths)
+        said = model.decoder(add_sos(y, sos_id=0).pad(mode="constant", padding_value=0))
+        lm, am = model.simple_lm_proj(said), model.simple_am_proj(encoded)
+    symbols = y.pad(mode="constant", padding_value=0).to(torch.int64)
+    boundary[:, 2], boundary[:, 3] = torch.tensor([len(t) for t in tokens], device=x.device), frames
+    simple, (px, py) = k2.rnnt_loss_smoothed(lm=lm.float(), am=am.float(), symbols=symbols, termination_symbol=0, lm_only_scale=0.25, am_only_scale=0.0,
+                                             boundary=boundary, reduction="sum", return_grad=True)
+    ranges = k2.get_rnnt_prune_ranges(px_grad=px, py_grad=py, boundary=boundary, s_range=PRUNE)
+    with torch.amp.autocast(**half):
+        heard, before = k2.do_rnnt_pruning(am=model.joiner.encoder_proj(encoded), lm=model.joiner.decoder_proj(said), ranges=ranges)
+        logits = model.joiner(heard, before, project_input=False)
+    pruned = k2.rnnt_loss_pruned(logits=logits.float(), symbols=symbols, ranges=ranges, termination_symbol=0, boundary=boundary, reduction="sum")
+    loss = SIMPLE_LOSS * simple + pruned
+    if weight and len(clean_rows):
+        with torch.no_grad(), torch.amp.autocast(**half):
+            those = lengths[clean_rows]  # the encoder wants the sound cut to the longest of them
+            wanted = teacher.joiner.encoder_proj(teacher.forward_encoder(x[clean_rows, :int(those.max())], those)[0])
+            wanted = teacher.joiner(wanted[:, :, None].expand(-1, -1, PRUNE, -1), before[clean_rows][:, :wanted.shape[1]], project_input=False)
+        mine = logits[clean_rows][:, :wanted.shape[1]].float().log_softmax(-1)
+        apart = torch.nn.functional.kl_div(mine, wanted.float().log_softmax(-1), reduction="none", log_target=True).sum(-1).mean(-1)
+        loss = loss + weight * apart[~make_pad_mask(frames[clean_rows])[:, :apart.shape[1]]].sum()
+    return loss, pruned.detach()
+
+
 def losses(model, x, lengths, tokens):
     """The publisher's loss: the pruned transducer loss and half of the simple one, summed over the batch."""
     import k2
@@ -110,6 +149,9 @@ def main() -> None:
     parser.add_argument("--passes", type=int, default=1)
     parser.add_argument("--teach", action="store_true", help="learn to hear in noise what the start hears without it")
     parser.add_argument("--labels", type=float, default=0.0, help="with --teach: weight of the publisher's loss beside it")
+    parser.add_argument("--recipe", default="first", choices=("first", "hard"), help="the mixture of noise, large/data.py")
+    parser.add_argument("--near", type=float, default=0.0, help="weight of staying near the start's output on sentences without noise")
+    parser.add_argument("--quarter", type=int, choices=(1, 2, 3, 4), help="only this quarter of the pass")
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY)
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
@@ -119,8 +161,12 @@ def main() -> None:
 
     pieces = words()
     speech = Speech(lambda text: encode(text, pieces))
-    noise, batches = Noise(speech), speech.batches(args.batch, args.passes)
-    steps = min(args.steps or len(batches), len(batches))
+    noise, batches = Noise(speech, args.recipe), speech.batches(args.batch, args.passes)
+    first = 0
+    if args.quarter:  # numbers of the batches stay as they are in the whole pass, and so do sentences and noise
+        first, end = ((args.quarter - 1 + k) * len(batches) // 4 for k in (0, 1))
+        batches = batches[:end]
+    steps = min(args.steps or len(batches), len(batches) - first)
     print(len(speech.table), "sentences,", speech.left_out, "left out,", len(batches), "batches,", steps, "steps", flush=True)
 
     use_public_code()
@@ -133,7 +179,7 @@ def main() -> None:
     model, settings = load()
     start = {k: v.clone() for k, v in model.state_dict().items()}
     teacher = None
-    if args.teach:
+    if args.teach or args.near:
         teacher = load()[0].to(DEVICE).eval()
         teacher.requires_grad_(False)
     model.to(DEVICE).train()
@@ -152,7 +198,7 @@ def main() -> None:
 
     step = since = failures = in_mean = 0
     spent, heard, mean = 0.0, 0.0, {k: torch.zeros_like(v) for k, v in start.items()}
-    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels}
+    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels, "recipe": args.recipe, "near": args.near, "quarter": args.quarter}
     if (folder / "state.pt").exists() and not args.no_save:
         state = torch.load(folder / "state.pt", map_location="cpu", weights_only=False)
         assert state["same"] == same, f"this folder holds a run with other settings: {state['same']}"
@@ -186,7 +232,7 @@ def main() -> None:
             save(folder / f"part-{number}.pt", {"model": mean, "samples": in_mean})
         in_mean, mean = 0, {k: torch.zeros_like(v) for k, v in start.items()}
 
-    for number, batch in stream(speech, noise, batches, step, steps):
+    for number, batch in stream(speech, noise, batches, first + step, first + steps):
         value = int(np.random.default_rng([SEED, 2, number]).integers(2**31))
         random.seed(value)
         torch.manual_seed(value)
@@ -199,7 +245,10 @@ def main() -> None:
             x, lengths = fbank(torch.from_numpy(batch["audio"]).to(DEVICE), torch.from_numpy(batch["samples"]).to(DEVICE))
             where = torch.stack([torch.arange(len(x)), torch.zeros(len(x), dtype=torch.long), lengths.cpu()], dim=1).to(torch.int32)
             x = augment(x, where)
-            if teacher:
+            if args.near:
+                clean_rows = torch.from_numpy(np.flatnonzero(~batch["noisy"])).to(DEVICE)
+                loss, pruned = near_the_start(model, teacher, x, lengths, batch["tokens"], clean_rows, args.near)
+            elif teacher:
                 clean, _ = fbank(torch.from_numpy(batch["clean"]).to(DEVICE), torch.from_numpy(batch["samples"]).to(DEVICE))
                 loss, pruned = losses_beside_the_start(model, teacher, x, clean, lengths, batch["tokens"], args.labels)
                 tokens = int(lengths.sum()) // 4  # shown as the distance for each frame
@@ -250,6 +299,10 @@ def main() -> None:
     if not args.no_save:
         keep()
         save(folder / "last.pt", {"model": {k: v.detach().float().cpu() for k, v in model.state_dict().items()}})
+        parts = [torch.load(p, map_location="cpu", weights_only=True) for p in (folder / f"part-{k}.pt" for k in (PARTS - 1, PARTS)) if p.exists()]
+        if parts:  # the weights that count: the mean over the last quarter of the run
+            total = sum(p["samples"] for p in parts)
+            save(folder / "mean.pt", {"model": {k: sum(p["model"][k] * (p["samples"] / total) for p in parts) for k in start}, "samples": total})
     print("finished after", round((spent + time.time() - began) / 60, 1), "minutes,", failures, "batches left out", flush=True)
 
 

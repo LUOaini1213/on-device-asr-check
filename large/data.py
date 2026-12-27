@@ -20,6 +20,14 @@ SPEED = (0.75, 1.33)
 GUST = 12.0  # dB between the loudest and the quietest moment at most
 MADE_WIND = 0.4  # share of the generated wind among all wind
 CROWD = (3, 7)
+# Two mixtures of noise. "first" is the one of the first session. "hard" adds street traffic as a kind of its own, and draws six in ten of the noisy
+# sentences from the strengths where most errors are made (design, section 36).
+RECIPES = {
+    "first": {"kinds": KINDS, "hard": 0.0},
+    "hard": {"kinds": {"places": 0.35, "traffic": 0.15, "wind": 0.25, "points": 0.10, "voices": 0.15}, "hard": 0.6},
+}
+HARD_RANGES = {"places": (-10.0, 0.0), "traffic": (-10.0, 0.0), "points": (-10.0, 0.0), "wind": (-20.0, -10.0), "voices": (0.0, 8.0)}
+RANGES = {**RANGES, "traffic": RANGES["places"]}
 GAIN = second.GAIN
 ENGLISH_EVERY = 40  # every 40th batch holds sentences with English words
 
@@ -71,8 +79,14 @@ class Speech:
 class Noise(second.Noise):
     """The recordings of the second version, played at other speeds; wind with gusts; and other people's voices."""
 
-    def __init__(self, speech: Speech):
+    def __init__(self, speech: Speech, recipe: str = "first"):
         super().__init__()
+        self.recipe = RECIPES[recipe]
+        # Street traffic lies in the same file as the places, but the mixture of the first session did not have it.
+        self.tables["traffic"] = [r for r in self.tables["places"] if r[0].startswith("STRAFFIC")]
+        self.tables["places"] = [r for r in self.tables["places"] if not r[0].startswith("STRAFFIC")]
+        self.samples["traffic"] = self.samples["places"]
+        assert self.tables["traffic"] or "traffic" not in self.recipe["kinds"], "the street traffic is missing"
         made = [r for r in self.tables["wind"] if r[0].startswith("made")]
         self.tables["made"], self.tables["wind"] = made, [r for r in self.tables["wind"] if not r[0].startswith("made")]
         self.samples["made"] = self.samples["wind"]
@@ -108,28 +122,31 @@ class Noise(second.Noise):
         return noise / np.sqrt(np.mean(noise**2) + 1e-12)
 
     def add(self, voice: np.ndarray, rng) -> np.ndarray:
-        kind = rng.choice(list(KINDS), p=list(KINDS.values()))
+        kinds = self.recipe["kinds"]
+        kind = rng.choice(list(kinds), p=list(kinds.values()))
         noise = self._one(kind, len(voice), rng)
         if rng.random() < SECOND_NOISE:
-            other = rng.choice([k for k in KINDS if k != kind])
+            other = rng.choice([k for k in kinds if k != kind])
             noise = noise + self._one(other, len(voice), rng) * 10 ** (-rng.uniform(0, 10) / 20)
             noise = noise / np.sqrt(np.mean(noise**2))
-        return voice + noise * np.sqrt(speech_power(voice) / 10 ** (rng.uniform(*RANGES[kind]) / 10))
+        strength = (HARD_RANGES if self.recipe["hard"] and rng.random() < self.recipe["hard"] else RANGES)[kind]
+        return voice + noise * np.sqrt(speech_power(voice) / 10 ** (rng.uniform(*strength) / 10))
 
 
 def make_batch(speech: Speech, noise: Noise, rows: list[int], number: int) -> dict:
-    """Sound with zeros after each sentence's end, the same sound without the noise, its lengths, and the labels."""
+    """Sound with zeros after each sentence's end, the same sound without the noise, which sentences have noise, the lengths, and the labels."""
     rng = np.random.default_rng([SEED, 1, number])
     audio = np.zeros((len(rows), max(speech.table[i]["length"] for i in rows)), dtype=np.float32)
-    clean = np.zeros_like(audio)
+    clean, noisy = np.zeros_like(audio), np.zeros(len(rows), dtype=bool)
     for k, i in enumerate(rows):
         voice = speech.read(i) * 10 ** (rng.uniform(*GAIN) / 20)
         clean[k, :len(voice)] = voice * min(1.0, 0.99 / (float(np.abs(voice).max()) + 1e-9))
-        if rng.random() < NOISY_SHARE:
+        noisy[k] = rng.random() < NOISY_SHARE
+        if noisy[k]:
             voice = noise.add(voice, rng)
         peak = float(np.abs(voice).max())
         audio[k, :len(voice)] = voice * (0.99 / peak) if peak > 0.99 else voice
-    return {"audio": audio, "clean": clean, "samples": np.array([speech.table[i]["length"] for i in rows]), "tokens": [speech.table[i]["tokens"] for i in rows]}
+    return {"audio": audio, "clean": clean, "noisy": noisy, "samples": np.array([speech.table[i]["length"] for i in rows]), "tokens": [speech.table[i]["tokens"] for i in rows]}
 
 
 def stream(speech: Speech, noise: Noise, batches: list[list[int]], first: int, last: int, ahead: int = 6):

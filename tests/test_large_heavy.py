@@ -63,3 +63,51 @@ def test_half_of_the_batches_use_480_ms_and_the_memory_is_always_allowed(steps, 
     assert 0.46 < sum(s == train.MAIN_STEP for s, _ in drawn) / len(drawn) < 0.54
     assert {s for s, _ in drawn} == {int(s) for s in steps.split(",")} | {train.MAIN_STEP}
     assert all(m == -1 or s == -1 or max(m // s, 1) * s >= train.LEAST_LEFT for s, m in drawn)
+
+
+# --- second session --------------------------------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def tiny():
+    """Two copies of a very small model of the publisher's kind, and a batch of made-up features. Needs k2 and the publisher's code."""
+    pytest.importorskip("k2")
+    from large import public
+
+    if not public.CODE.is_dir() or not public.ICEFALL.is_dir():
+        pytest.skip("the publisher's code is not here")
+    settings = dict(num_encoder_layers="1,1,1,1,1,1", downsampling_factor="1,2,4,8,4,2", feedforward_dim="64,64,96,96,96,64", num_heads="2,2,2,4,2,2",
+                    encoder_dim="48,48,64,64,64,48", query_head_dim="8", value_head_dim="6", pos_head_dim="4", pos_dim=48, encoder_unmasked_dim="32,32,48,48,48,32",
+                    cnn_module_kernel="31,31,15,15,15,31", decoder_dim=64, joiner_dim=64, causal=True, chunk_size="24", left_context_frames="128", vocab_size=50, context_size=2)
+    torch.manual_seed(4)
+    model, other = public.build(settings), public.build(settings)
+    other.load_state_dict(model.state_dict())
+    x, lengths = torch.randn(4, 300, 80), torch.tensor([300, 280, 260, 200])
+    return model.eval(), other.eval(), x, lengths, [[5, 6, 7], [8, 9], [10, 11, 12, 13], [14]]
+
+
+def test_the_loss_written_out_here_is_the_publishers(tiny):
+    model, _, x, lengths, tokens = tiny
+    mine, _ = train.near_the_start(model, None, x, lengths, tokens, torch.tensor([0, 2]), 0.0)
+    theirs, _ = train.losses(model, x, lengths, tokens)
+    assert float(mine) == pytest.approx(float(theirs), rel=1e-5)
+
+
+@pytest.mark.parametrize("rows", [[0, 2], [2, 3], [3]])  # with and without the longest sentence of the batch
+def test_nearness_is_zero_for_the_start_itself(tiny, rows):
+    model, start, x, lengths, tokens = tiny
+    plain, _ = train.near_the_start(model, start, x, lengths, tokens, torch.tensor(rows), 0.0)
+    same, _ = train.near_the_start(model, start, x, lengths, tokens, torch.tensor(rows), 5.0)
+    assert float(same) == pytest.approx(float(plain), rel=1e-3)
+
+
+def test_nearness_grows_when_the_weights_move(tiny):
+    model, start, x, lengths, tokens = tiny
+    with torch.no_grad():
+        weight = model.encoder_embed.out.weight
+        before = weight.clone()
+        weight += 0.3 * torch.randn_like(weight) * weight.std()
+    moved_plain, _ = train.near_the_start(model, start, x, lengths, tokens, torch.tensor([0, 2]), 0.0)
+    moved, _ = train.near_the_start(model, start, x, lengths, tokens, torch.tensor([0, 2]), 5.0)
+    none, _ = train.near_the_start(model, start, x, lengths, tokens, torch.tensor([], dtype=torch.long), 5.0)
+    with torch.no_grad():
+        weight.copy_(before)
+    assert float(moved) > float(moved_plain) + 0.01 and float(none) == pytest.approx(float(moved_plain), rel=1e-5)

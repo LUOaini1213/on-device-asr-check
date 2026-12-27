@@ -7,7 +7,7 @@ import pytest
 
 from asrcheck.mixing import RATE, speech_power
 from asrcheck.scoring import resamples
-from large import data, english, prepare, score
+from large import data, english, judge, prepare, score, sets
 from tune import data as second
 from tune import lists
 from tune.paths import write_json
@@ -25,22 +25,43 @@ def tables():
     speech.table = [{"start": int(s), "length": n, "tokens": [k + 1]} for k, (s, n) in enumerate(zip(np.r_[0, np.cumsum(lengths)[:-1]], lengths))]
     noise = data.Noise.__new__(data.Noise)
     noise.speech = speech
-    noise.tables = {k: [["a", 0, 20000], ["b", 20000, 15000]] for k in ("places", "wind", "points", "made")}
+    noise.tables = {k: [["a", 0, 20000], ["b", 20000, 15000]] for k in ("places", "traffic", "wind", "points", "made")}
+    noise.recipe = data.RECIPES["first"]
     noise.samples = {k: (rng.normal(size=35000) * 800).astype(np.int16) for k in noise.tables}
     return speech, noise
 
 
-def test_noise_lands_at_a_strength_inside_the_range_of_its_kind(tables, monkeypatch):
+def strengths(tables, recipe: str, kind: str, monkeypatch, times: int = 60) -> list[float]:
     speech, noise = tables
     voice = speech.read(1)
     monkeypatch.setattr(data, "SECOND_NOISE", 0.0)
-    for kind, (low, high) in data.RANGES.items():
-        monkeypatch.setattr(data, "KINDS", {kind: 1.0})
-        found = []
-        for seed in range(40):
-            added = noise.add(voice, np.random.default_rng(seed)) - voice
-            found.append(10 * np.log10(speech_power(voice) / np.mean(added.astype(np.float64) ** 2)))
-        assert low - 0.1 <= min(found) < low + 6 and high - 6 < max(found) <= high + 0.1
+    monkeypatch.setattr(noise, "recipe", {"kinds": {kind: 1.0}, "hard": data.RECIPES[recipe]["hard"]})
+    out = []
+    for seed in range(times):
+        added = noise.add(voice, np.random.default_rng(seed)) - voice
+        out.append(10 * np.log10(speech_power(voice) / np.mean(added.astype(np.float64) ** 2)))
+    return out
+
+
+@pytest.mark.parametrize("kind", list(data.KINDS))
+def test_noise_lands_at_a_strength_inside_the_range_of_its_kind(tables, monkeypatch, kind):
+    found, (low, high) = strengths(tables, "first", kind, monkeypatch), data.RANGES[kind]
+    assert low - 0.1 <= min(found) < low + 6 and high - 6 < max(found) <= high + 0.1
+
+
+@pytest.mark.parametrize("kind", list(data.HARD_RANGES))
+def test_the_hard_mixture_draws_six_in_ten_from_the_strong_noise(tables, monkeypatch, kind):
+    found, (low, high) = np.array(strengths(tables, "hard", kind, monkeypatch, 300)), data.HARD_RANGES[kind]
+    wide = data.RANGES[kind]
+    assert found.min() >= min(low, wide[0]) - 0.1 and found.max() <= wide[1] + 0.1
+    by_chance = (high - max(low, wide[0])) / (wide[1] - wide[0])  # share of the wide range that lies in the hard one
+    assert abs(np.mean(found <= high + 0.05) - (0.6 + 0.4 * by_chance)) < 0.09
+
+
+def test_the_mixtures_add_up_and_only_the_hard_one_has_traffic():
+    for recipe in data.RECIPES.values():
+        assert sum(recipe["kinds"].values()) == pytest.approx(1) and set(recipe["kinds"]) <= set(data.HARD_RANGES)
+    assert "traffic" in data.RECIPES["hard"]["kinds"] and "traffic" not in data.RECIPES["first"]["kinds"]
 
 
 def test_about_three_in_ten_sentences_stay_clean(tables):
@@ -52,6 +73,7 @@ def test_about_three_in_ten_sentences_stay_clean(tables):
             now, before = batch["audio"][k, :len(speech.read(i))].astype(np.float64), speech.read(i).astype(np.float64)
             scale = now @ before / (before @ before)
             clean += np.abs(now - scale * before).max() < 1e-3
+            assert batch["noisy"][k] == (np.abs(now - scale * before).max() >= 1e-3)
     assert 24 <= clean <= 48
 
 
@@ -125,7 +147,7 @@ def test_shares_and_ranges_are_the_ones_of_the_design():
     named = {"Places": "places", "Wind": "wind", "Single sounds": "points", "Voices": "voices"}
     rows = re.findall(r"\| (\w[\w ]*) \| (\d+)% \|[^\n]*\| (-?\d+) to \+(\d+) dB \|", text)
     assert {named[n]: int(s) / 100 for n, s, _, _ in rows} == data.KINDS
-    assert {named[n]: (float(a), float(b)) for n, _, a, b in rows} == data.RANGES
+    assert {named[n]: (float(a), float(b)) for n, _, a, b in rows} == {k: data.RANGES[k] for k in data.KINDS}
     assert f"{round(100 * (1 - data.NOISY_SHARE))}% of the sentences stay as they are" in text
     assert "0.75 to 1.33 times" in text and data.SPEED == (0.75, 1.33) and data.SECOND_NOISE == second.SECOND_NOISE
 
@@ -185,3 +207,67 @@ def test_english_sentences_for_training_and_for_counting_are_different():
     count, train = (json.loads((english.LISTS / f"{n}.json").read_text(encoding="utf-8")) for n in ("english", "english_train"))
     assert not {prepare.plain(r["reference"]) for r in count} & {prepare.plain(r["reference"]) for r in train}
     assert not {r["file"] for r in count} & {r["file"] for r in train}
+
+
+# --- second session: the sets and the rules --------------------------------------------------------------------------
+def test_no_sentence_and_no_noise_recording_is_in_two_sets():
+    found = sets.check()
+    assert found["choosing sentences"] == 131 and found["confirming sentences"] == 299 and found["closed sentences"] == 250
+
+
+@pytest.mark.parametrize("place,value", [("TRAINING_PLACES", (*sets.TRAINING_PLACES, "TMETRO")),
+                                         ("STREET", {**sets.STREET, "choosing": (*sets.STREET["choosing"], sets.STREET["closed"][0])}),
+                                         ("STREET", {**sets.STREET, "confirming": sets.STREET["confirming"][:1]})])
+def test_a_shared_or_unlisted_recording_is_noticed(monkeypatch, place, value):
+    monkeypatch.setattr(sets, place, value)
+    with pytest.raises(AssertionError):
+        sets.check()
+
+
+def test_a_sentence_in_two_sets_is_noticed(tmp_path, monkeypatch):
+    for path in sets.LISTS.glob("*.json"):
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    rows, other = (json.loads((tmp_path / f"{n}.json").read_text(encoding="utf-8")) for n in ("choosing", "confirming"))
+    rows[0]["reference"] = other[0]["reference"]
+    write_json(tmp_path / "choosing.json", rows)
+    monkeypatch.setattr(sets, "LISTS", tmp_path)
+    with pytest.raises(AssertionError):
+        sets.check()
+
+
+def small_counts() -> judge.Counts:
+    rows = [{"clip": f"c{k}", "sentence": str(k // 2), "reference": "天气很好"} for k in range(6)]
+    return judge.Counts("choosing", rows)
+
+
+def test_recordings_of_one_sentence_are_drawn_together():
+    counts = small_counts()
+    assert counts.units.tolist() == [8, 8, 8] and counts.draws.shape == (judge.ROUNDS, 3)
+    base = {g: np.array([4.0, 4.0, 4.0]) for g in counts.groups}
+    mine = {g: np.array([4.0, 2.0, 0.0]) for g in counts.groups}
+    r = counts.compare(mine, base)["strong"]
+    assert r["fewer"] == pytest.approx(0.5) and r["points"] == pytest.approx(-6 / 24)
+    assert r["fewer_low"] == pytest.approx(0) and r["fewer_high"] == pytest.approx(1)
+
+
+def result(strong=0.13, high=-0.001, quiet=0.0, mild=0.0) -> dict:
+    return {"strong": {"fewer": strong, "high": high}, "quiet": {"points": quiet}, "mild": {"points": mild}}
+
+
+@pytest.mark.parametrize("change,words,opens", [({}, 49, True), ({"strong": judge.GATE - 0.001}, 49, False), ({"high": 0.001}, 49, False),
+                                                ({"quiet": 0.0031}, 49, False), ({"mild": 0.0031}, 49, False), ({}, 44, False), ({}, 45, True)])
+def test_the_gate_opens_only_when_every_rule_is_kept(change, words, opens):
+    r = result(**change)
+    assert judge.gate(r, judge.limits(r, words, 49)) is opens
+
+
+def test_the_choice_keeps_the_limits_and_prefers_the_simpler_one_when_two_are_alike():
+    def r(strong, quiet=0.0, mild=0.0):
+        return {"strong": {"rate": strong}, "quiet": {"points": quiet}, "mild": {"points": mild}}
+
+    words = dict.fromkeys("abcde", 16)
+    assert judge.pick({"a": r(0.200), "b": r(0.190)}, words) == "b"
+    assert judge.pick({"a": r(0.1908), "b": r(0.190)}, words) == "a"
+    assert judge.pick({"a": r(0.200), "b": r(0.190, quiet=0.004), "c": r(0.191, mild=0.004)}, words) == "a"
+    assert judge.pick({"a": r(0.200), "b": r(0.190)}, {**words, "b": 13}) == "a"
+    assert judge.pick({"a": r(0.200, quiet=0.01)}, words) is None
