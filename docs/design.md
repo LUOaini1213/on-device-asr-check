@@ -664,3 +664,10 @@ the whole way is tried once on purpose with a tiny run: stop, new machine, bring
 26. **One last run: a full pass with the lower rate, 0.00006.** The short trials could not tell 0.0002 and 0.00006 apart (18.55 and 18.65%), and what hurts the long run is the way it moves off from the start, which is slower with the lower
    rate. Shares of 50, 75 and 100% as before. **It replaces the model of point 22 only if it makes at least 0.3 points fewer errors in strong noise** (17.66% or less) and keeps the two limits; the tuning set has been looked at often by now, and
    a smaller lead could be luck. After this run no more is trained for the large model before the new test.
+
+**The free time on the graphics card ended** (28 December 2026, between 3:42 and 4:05)
+
+27. **The run of point 26 was cut off and is lost.** After about 5 hours on two machines the free tier gave no more time and took the machine away. The run had reached at least step 810 of 3,257; no copy of it had been brought home. So its question
+   stays open, and by its own rule **the model of point 22 stays: one pass at 0.0002, half trained and half start weights.** Its 8-bit files had been brought to the laptop before.
+28. **Also lost:** the 32-bit weights of that model (its download had not ended) and the texts of all trials. The figures are kept in [`runs.json`](../results/v3/runs.json), copied from the screen. Mark L4, 8 bits against 32 bits,
+   can therefore only be judged on the tuning set, from the figures there.
