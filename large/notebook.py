@@ -52,7 +52,8 @@ def go(name, command):
 
 def alive(name):
     pid = OUT / f"{name}.pid"
-    return pid.exists() and Path(f"/proc/{pid.read_text().strip()}").exists()
+    state = Path(f"/proc/{pid.read_text().strip()}/stat") if pid.exists() else None
+    return bool(state) and state.exists() and state.read_text().rsplit(")", 1)[1].split()[0] != "Z"  # ended, but not yet cleared away
 
 
 def watch(name, minutes=600, every=1):
