@@ -759,6 +759,12 @@ row, the runs of points 2 to 4 as the change in 16 bits, from which the final an
 
 If the free time ends early, what is at home counts: fewer than four short runs can still be averaged.
 
+**Asking for the card again** (same free account, nothing bought):
+
+| When | Answer |
+|---|---|
+| 28 December 2026, 13:37 | refused: no graphics card, "the usage limit of Colab has been reached" |
+
 ## 37. The gate for the closed test
 
 **The closed test is opened only if a finished 8-bit model makes at least 12.0% fewer errors in strong noise than the published 8-bit file on the confirming set**, the interval of the difference excludes zero, and all three limits are kept there: no noise at
