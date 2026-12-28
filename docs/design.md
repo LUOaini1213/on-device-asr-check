@@ -764,6 +764,7 @@ If the free time ends early, what is at home counts: fewer than four short runs 
 | When | Answer |
 |---|---|
 | 28 December 2026, 13:36 | refused: no graphics card, "the usage limit of Colab has been reached" |
+| 28 December 2026, 18:01 | refused, same message |
 
 ## 37. The gate for the closed test
 
