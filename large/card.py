@@ -282,7 +282,7 @@ def lead(model, table, speech, noise, lessons, batches, fbank, augment) -> float
     return (square - 2 * float((found * b).sum()) + float((found * (a @ found)).sum())) / frames
 
 
-def heard(more: bool) -> dict[str, list[str]]:
+def lists_heard(more: bool) -> dict[str, list[str]]:
     return {group: [r["name"] for r in read_json(DATA / "speech" / f"{name}.json")] for group, name in (("part", "train"), ("more", "more"))[:1 + more]}
 
 
@@ -316,7 +316,7 @@ def train(args) -> None:
             total += sum(speech.table[i]["length"] for i in b) / RATE
         batches = kept
     steps = len(batches) // GOES
-    lessons = Lessons(heard(args.more), speech.table[:speech.mandarin]) if args.distance else None
+    lessons = Lessons(lists_heard(args.more), speech.table[:speech.mandarin]) if args.distance else None
     model, start = small_model()
     model.cuda().train()
     for name, module in model.named_modules():
