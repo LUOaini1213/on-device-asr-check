@@ -1092,3 +1092,22 @@ of the trained weights may keep more. If only such a mix passes, its figures cou
   sentences at 21:59, as planned above; that waits until the run with weight 1.5 is judged.
 - 22:20: other projects on this laptop use the card for a language model. They go first. Training and listening begin only when no such model has been on the card for five minutes, look every 20 seconds, and save and make room when one is loaded. That can stretch the main run over the
   pause on 30 December; the saved state makes that harmless.
+
+## 48. Step 1: the teacher does not help (30 December 2026, 01:45, before the main run)
+
+Choosing set, 32 bits, 48 hours of sound each, of 100 characters. Missing, wrongly written and extra characters are those in strong noise.
+
+| | Errors, strong noise | Missing | Written wrongly | Extra | Errors, no noise | Errors, mild noise | English words right |
+|---|---|---|---|---|---|---|---|
+| The start | 32.96 | 13.19 | 19.07 | 0.70 | 7.72 | 12.11 | 9 |
+| **Without teacher** | **29.80** | 7.09 | 21.68 | 1.03 | **7.25** | **11.14** | 2 |
+| Teacher, weight 0.5 | 29.91 | 7.16 | 21.77 | 0.98 | 7.67 | 11.73 | 2 |
+| Teacher, weight 1.5 | 30.97 | 7.57 | 22.42 | 0.98 | 8.26 | 12.54 | 3 |
+
+- **Question T is answered with no.** Asked for were at least 3.0% fewer errors in strong noise than without the teacher. With weight 0.5 there are 0.4% more (-0.5 to +1.3%), with 1.5 3.9% more (2.8 to 5.1%). Without noise and in mild noise both are worse, and the more so the more the
+  teacher counts.
+- **It does not help with the wrongly written characters** either: 21.8 and 22.4 against 21.7.
+- What this does not say: another way of teaching, for example on speech without labels, was not tried. The two models cut time and characters differently, so making the inner values alike may simply hold the small model back. That is a guess.
+- The run with weight 1.5 was paused twice for memory and the temperature of the card and went on from its saved state.
+
+**So the main run learns from the labels alone:** *small-main*, two passes over the 16 hours and AISHELL-1, 300 hours of sound, everything else as in *small-labels*.
