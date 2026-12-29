@@ -901,6 +901,9 @@ shipped; the 5.0% of comparison 2 is judged there in the same way. Both are repo
 
 **If it is not passed,** the closed test stays closed and the work on the large model ends here.
 
+**The settings so far (29 December, 15:40).** Choosing set, strong noise: published 22.14, with 0.5 21.50, with 1 21.14; *main-1-int8* 19.16, with 0.5 18.83, with 1 18.52. All limits are kept. Both do best with 1, so 1.5 is measured for both. Should
+1.5 be the best by the rule, 2 is measured as well, for the same reason; there it ends.
+
 ## 43. The same setting for the small model (written 29 December 2026 before the small model was listened to with it)
 
 **Question:** does the setting help the 29 MB files of the second version, as published (repaired 8-bit file, 640 ms) and as trained there (*noisy*, 8 bits, 640 ms)? It would cost no size, no time and no training.
