@@ -102,6 +102,11 @@ CHANGES = [
     ("large/blank.py", "assert len(users) == 1", "assert len(users) >= 1", "a number that something else uses is changed"),
     ("large/data.py", '"voices": 0.15}, "hard": 0.6}', '"voices": 0.15}, "hard": 0.1}', "the hard mixture is not hard"),
     ("large/data.py", 'if not r[0].startswith("STRAFFIC")]', "if True]", "the first mixture has street traffic too"),
+    ("large/report.py", "'fewer' if r['fewer'] >= 0 else 'more'", "'fewer'", "more errors are called fewer"),
+    ("large/report.py", 'pct(best[c]["base"])', 'pct(best[c]["rate"])', "the wrong model stands in the column of the best setting"),
+    ("large/kinds.py", '"del": "missing", "sub": "wrong"', '"del": "wrong", "sub": "missing"', "missing and wrong are mixed up"),
+    ("large/card.py", "place += row[\"frames\"]\n", "place += 0\n", "every sentence gets the first lesson"),
+    ("large/card.py", "count = min(count, frames)", "count = frames", "a lesson runs on into the next sentence"),
     ("large/chance.py", "(reached - OTHER_SENTENCES - GOAL)", "(reached - GOAL)", "nothing is taken off for other sentences"),
     ("large/chance.py", "(q - freedom) / scale", "q / scale", "chance counts as a difference between recordings"),
 ]
@@ -119,8 +124,8 @@ def main() -> None:
         def tests_pass(file: str = "") -> tuple[bool, str]:
             # The comparison with the saved results would catch nearly everything. It is left out for the
             # basic modules, so that a small test with a clear name has to do the work.
-            saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py"]
-            skip = [] if file in ("", "summary.py", "report.py", "tune/report.py") else saved
+            saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py", "--ignore=tests/test_large_report.py"]
+            skip = [] if file in ("", "summary.py", "report.py", "tune/report.py", "large/report.py", "large/kinds.py") else saved
             run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy,
                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             failed = [line.split(" ")[1].split(" - ")[0] for line in run.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]
