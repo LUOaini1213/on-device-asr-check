@@ -770,6 +770,11 @@ known (11.1% fewer errors in strong noise than the start, all limits kept) and b
 - The one long pass (point 3) is left out.
 - The gate stays as it is, and only one finished model is measured on the confirming set: the one picked last.
 
+**Changed again, 13:25.** At 13:17 Colab said that the free quota of the day was nearly used up and the machine would end soon. The third short run was not started. The picked trial and the short runs 3 and 5 were averaged at once. At 100% the
+average makes 11.2% fewer errors in strong noise than the start, the trial alone 11.1%: averaging gives nothing worth having here, so more runs of the same kind would not reach the gate. Whatever time is left goes to one trial of another kind,
+*trial-open*: as *trial-first*, same sentences and noise, but the joiner and the two simple projections of the loss learn too (they were frozen until now). The thought: most errors in strong noise are missing characters, and the joiner is what
+weighs "nothing said" against a character. It is an extra trial to prepare a next session. The finished model of this session is chosen without it.
+
 **Asking for the card again** (same free account, nothing bought):
 
 | When | Answer |

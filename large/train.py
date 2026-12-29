@@ -153,6 +153,7 @@ def main() -> None:
     parser.add_argument("--near", type=float, default=0.0, help="weight of staying near the start's output on sentences without noise")
     parser.add_argument("--quarter", type=int, choices=(1, 2, 3, 4), help="only this quarter of the pass")
     parser.add_argument("--eighth", type=int, choices=range(1, 9), help="only this eighth of the pass")
+    parser.add_argument("--open", nargs="*", default=[], choices=FROZEN, help="parts of the text side that learn too")
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY)
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
@@ -189,9 +190,10 @@ def main() -> None:
         if hasattr(module, "name"):
             module.name = name
     set_batch_count(model, SETTLED)
-    for name in FROZEN:
+    frozen = [name for name in FROZEN if name not in args.open]
+    for name in frozen:
         getattr(model, name).requires_grad_(False)
-    optimiser = ScaledAdam(get_parameter_groups_with_lrs(model, lr=args.rate, include_names=True, freeze_modules=FROZEN), lr=args.rate, clipping_scale=2.0)
+    optimiser = ScaledAdam(get_parameter_groups_with_lrs(model, lr=args.rate, include_names=True, freeze_modules=frozen), lr=args.rate, clipping_scale=2.0)
     shares = [group["lr"] / args.rate for group in optimiser.param_groups]
     scaler = torch.amp.GradScaler(DEVICE.type, init_scale=1.0, enabled=DEVICE.type == "cuda")
     fbank = Fbank().to(DEVICE)
@@ -200,7 +202,7 @@ def main() -> None:
 
     step = since = failures = in_mean = 0
     spent, heard, mean = 0.0, 0.0, {k: torch.zeros_like(v) for k, v in start.items()}
-    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels, "recipe": args.recipe, "near": args.near, "quarter": args.quarter, "eighth": args.eighth}
+    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels, "recipe": args.recipe, "near": args.near, "quarter": args.quarter, "eighth": args.eighth, "open": args.open}
     if (folder / "state.pt").exists() and not args.no_save:
         state = torch.load(folder / "state.pt", map_location="cpu", weights_only=False)
         assert state["same"] == same, f"this folder holds a run with other settings: {state['same']}"
