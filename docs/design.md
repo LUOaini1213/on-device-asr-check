@@ -1067,3 +1067,22 @@ arithmetic of the GTX 1650 changes one text in three; in 32 bits the start write
 
 **Begun again at 20:29, before any run was finished.** The first *small-labels* died after a third of its way without a result: the laptop's memory ran out for a moment, and the card with it. Since then a step has four parts of 75 seconds of sound and not three of 100, so that a quarter of
 the card stays free for the screen and the browser; a run that finds no memory begins again from its last saved state. All three runs start anew with this.
+
+## 47. More speech for the main run (written 29 December 2026, 21:15; known so far: the run without teacher of step 1)
+
+**The owner has approved AISHELL-1 for the laptop** (OpenSLR 33, Apache 2.0). `scripts/fetch_aishell.py` reads the archive of 15.6 GB as a stream and keeps, without loss, one recording of each sentence of the training part that is new to the 16 hours and in no open or closed set of
+any version, without the two readers held out since the second version: 106,264 sentences. The archive must have the same sum as the one the large model was trained on. With the 16 hours that is about 145 hours and 114,000 different sentences, fourteen times as many as before.
+
+**The main run waits for this speech.** It is not begun with the 16 hours and restarted: a second start would throw away what the card has done, and the choice between with and without teacher is not made before both runs with the teacher are heard, at about 22:20; the speech should be there before
+that. Then:
+
+- **If the teacher does not help** (section 46, question T), the main run starts at once without it: two passes over everything.
+- **If it helps,** the teacher first has to hear the new sentences, about six to eight hours on the processor beside other work. It begins as soon as the speech is there, whatever the decision. The main run starts when it is finished, at the latest at 05:30 on 30 December; sentences without a lesson then
+  learn from their labels alone. Until then the card makes the main run with the 16 hours (128 hours of sound), as a comparison that shows what more sentences are worth, and as something to fall back on.
+- Rate, recipe of noise, share of English and the mean over the last quarter stay as in section 46. The state is saved every four minutes; on 30 December everything stands still from 10:18 to 12:50.
+
+**English.** The run without teacher keeps 2 of the 9 English words that the start writes in 50 recordings of the choosing set. By the rule of section 36 (at most two words fewer) it could not be chosen. The small model hardly writes English to begin with, and nine words are few, but the rule stays; the mixes with 75, 50 and 25%
+of the trained weights may keep more. If only such a mix passes, its figures count, and the ones without the limit are reported beside them.
+
+**Missing and wrongly written characters** are reported separately in every table from here on, because the large model only gained in the first kind. The question for the teacher is whether it helps with the second. No mark is attached to it.
+
