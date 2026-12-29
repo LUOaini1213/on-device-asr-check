@@ -1111,3 +1111,26 @@ Choosing set, 32 bits, 48 hours of sound each, of 100 characters. Missing, wrong
 - The run with weight 1.5 was paused twice for memory and the temperature of the card and went on from its saved state.
 
 **So the main run learns from the labels alone:** *small-main*, two passes over the 16 hours and AISHELL-1, 300 hours of sound, everything else as in *small-labels*.
+
+## 49. The main run, and two controls (30 December 2026, 05:46; the controls were not begun when this was written)
+
+**The main run is worse than the short run with the 16 hours.** Choosing set, 32 bits, against the start in 32 bits, of 100 characters:
+
+| | Errors, strong noise | Fewer | Missing | Written wrongly | Extra | No noise | Mild noise | English words right |
+|---|---|---|---|---|---|---|---|---|
+| The start | 32.96 | | 13.19 | 19.07 | 0.70 | 7.72 | 12.11 | 9 |
+| *small-labels*, 16 h of speech, 48 h of sound | 29.80 | 9.6% | 7.09 | 21.68 | 1.03 | 7.25 | 11.14 | 2 |
+| *small-main*, 150 h of speech, 300 h of sound, 100% | 31.19 | 5.4% (3.4 to 7.3) | 7.17 | 22.90 | 1.12 | 8.44 | 12.73 | 4 |
+| 75% | 30.38 | 7.8% (6.2 to 9.4) | 7.85 | 21.63 | 0.91 | 7.98 | 12.00 | 5 |
+| 50% | 30.27 | 8.2% (6.9 to 9.5) | 8.73 | 20.73 | 0.80 | 7.69 | 11.65 | 5 |
+| **25%** (picked: the only one that keeps the English limit) | 31.01 | 5.9% (5.0 to 6.8) | 10.21 | 20.05 | 0.74 | 7.50 | 11.58 | 7 |
+
+By the plan the 25% mix is turned into 8 bits and heard once on the confirming set. Mark S1 asks for 15%; that is out of reach.
+
+**Why more speech made it worse** is not known yet. The likely reason: 45% of the 16 hours are FLEURS, and the choosing and confirming sentences are FLEURS too, read for the same collection. Of the 150 hours FLEURS is 5%, the rest is AISHELL-1. So the short run may owe a part of its gain to speech that is like the test, and the long run may
+have moved towards AISHELL-1, as the large model did in its long pass. Two controls, begun after this was written, take the two differences apart. Rate, noise and 48 hours of sound as in *small-labels*:
+
+- ***small-aishell16***: 16 hours of AISHELL-1 alone, no FLEURS, three passes. If its gain is clearly smaller than that of *small-labels*, the likeness of the speech is what counted.
+- ***small-mixed48***: 48 hours drawn from the 150, one pass, 5% FLEURS. If it is about as good as *small-aishell16* and worse than *small-labels*, more different sentences do not make up for it; if it is better than *small-main*, the long training did harm of its own.
+
+They explain; no model is chosen with them, and nothing on the confirming set depends on them.

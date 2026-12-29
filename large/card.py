@@ -331,6 +331,20 @@ def lead(model, table, speech, noise, lessons, batches, fbank, augment) -> float
     return (square - 2 * float((found * b).sum()) + float((found * (a @ found)).sum())) / frames
 
 
+def choose(speech, only: str | None, hours: float | None) -> None:
+    """For the controls: only one corpus, and of it so many hours, drawn with a fixed seed. The sentences with English words stay."""
+    kept = [r for r in speech.table[:speech.mandarin] if not only or r["corpus"] == only]
+    if hours:
+        drawn, total = [], 0.0
+        for k in np.random.default_rng(20261230).permutation(len(kept)):
+            if total >= hours * 3600:
+                break
+            drawn.append(int(k))
+            total += kept[k]["length"] / RATE
+        kept = [kept[k] for k in sorted(drawn)]
+    speech.table, speech.mandarin = kept + speech.table[speech.mandarin:], len(kept)
+
+
 def lists_heard(more: bool) -> dict[str, list[str]]:
     return {group: [r["name"] for r in read_json(DATA / "speech" / f"{name}.json")] for group, name in (("part", "train"), ("more", "more"))[:1 + more]}
 
@@ -353,6 +367,8 @@ def train(args) -> None:
     folder = RUNS / args.name
     folder.mkdir(parents=True, exist_ok=True)
     speech = data.Speech(tokens.encode, english="english_small", more=args.more)
+    if args.only or args.draw:
+        choose(speech, args.only, args.draw)
     noise, passes = data.Noise(speech, args.recipe), 1
     hours = sum(r["length"] for r in speech.table[:speech.mandarin]) / RATE / 3600
     batches = speech.batches(SECONDS, max(passes, int(np.ceil((args.hours or hours) / hours))))
@@ -389,7 +405,7 @@ def train(args) -> None:
         print("distance for a frame before the training:", round(lead(model, table, speech, noise, lessons, taught, fbank, augment), 3), flush=True)
     # The table's numbers are small and the model's values large. A usual step of 0.001 threw the distance from 0.8 to 6.5, so a step is a share of their size.
     other = torch.optim.Adam([{"params": [t], "lr": TABLE_STEP * float(t.detach().square().mean().sqrt())} for t in table.parameters()])
-    same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps, "more": args.more}
+    same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps, "more": args.more, "only": args.only, "draw": args.draw}
     step = in_mean = 0
     mean, heard, spent = {k: torch.zeros_like(v) for k, v in start.items()}, 0.0, 0.0
     latest = folder / "state.pt"
@@ -486,6 +502,8 @@ def main() -> None:
     t.add_argument("--recipe", default="first")
     t.add_argument("--more", action="store_true", help="also the added sentences of AISHELL-1")
     t.add_argument("--clean", action="store_true")
+    t.add_argument("--only", choices=("fleurs", "aishell-1"), help="only this corpus")
+    t.add_argument("--draw", type=float, help="so many hours of the speech, drawn at random")
     t.add_argument("--minutes", type=float, help="stop after so many minutes and keep the state")
     h = kinds.add_parser("hear")
     h.add_argument("name")
