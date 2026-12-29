@@ -1,6 +1,6 @@
 {
  "changes": 89,
- "caught": 88,
+ "caught": 89,
  "details": [
   {
    "file": "textnorm.py",
@@ -509,8 +509,8 @@
   {
    "file": "large/card.py",
    "broken": "a short quiet moment before counts for the five minutes",
-   "caught": false,
-   "by": ""
+   "caught": true,
+   "by": "tests/test_card.py::test_the_card_is_taken_only_after_five_quiet_minutes"
   },
   {
    "file": "large/card.py",
