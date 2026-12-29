@@ -1068,7 +1068,7 @@ arithmetic of the GTX 1650 changes one text in three; in 32 bits the start write
 **Begun again at 20:29, before any run was finished.** The first *small-labels* died after a third of its way without a result: the laptop's memory ran out for a moment, and the card with it. Since then a step has four parts of 75 seconds of sound and not three of 100, so that a quarter of
 the card stays free for the screen and the browser; a run that finds no memory begins again from its last saved state. All three runs start anew with this.
 
-## 47. More speech for the main run (written 29 December 2026, 21:15; known so far: the run without teacher of step 1)
+## 47. More speech for the main run (written 29 December 2026, 21:08; known so far: the run without teacher of step 1)
 
 **The owner has approved AISHELL-1 for the laptop** (OpenSLR 33, Apache 2.0). `scripts/fetch_aishell.py` reads the archive of 15.6 GB as a stream and keeps, without loss, one recording of each sentence of the training part that is new to the 16 hours and in no open or closed set of
 any version, without the two readers held out since the second version: 106,264 sentences. The archive must have the same sum as the one the large model was trained on. With the 16 hours that is about 145 hours and 114,000 different sentences, fourteen times as many as before.
