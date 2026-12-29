@@ -877,3 +877,27 @@ If training mostly teaches the model to write more, taking a fixed amount from t
 noise, published model: 31.2% errors as it is, 28.8% with a penalty of 1, 30.0% with 2; without noise 3.7, 3.9 and 3.7%. So it is measured on the whole choosing set: the published file with 1, the best trained file (*main-1-int8*) with 0.5, then the
 published file with 0.5 and 1.5 and the trained one with 1. This is a check for understanding. It is made on the choosing set only, no model is picked with it, and no mark changes: the marks compare the published file and ours with the same setting,
 as before.
+
+## 42. The last look at the confirming set (written 29 December 2026 while the last pair of section 41 was still running)
+
+**Results known at this point** (choosing set, strong noise): published 22.14%, with 1: 21.14%; *main-1-int8* 19.16%, with 0.5: 18.83%. Not known: published with 0.5, *main-1-int8* with 1.
+
+**The candidate is *main-1-int8* with the setting that is best for it on the choosing set.** The setting is part of the system. The published file gets its own best setting from the same set, by the same rule: of 0, 0.5 and 1 the one with the fewest
+errors in strong noise among those that keep the limits of section 36 against the published file as it is; within 0.1 points the smaller one. If 1 is the best for a file, 1.5 is measured for it too, so that the best one does not lie at the edge.
+The settings that come out are written here and committed before the confirming set is listened to.
+
+**The confirming set has been looked at twice already:** *main-1-int8* reached 10.6% there, the mean of the second session 9.0%. The idea to use the setting came after both looks. The model and the setting are chosen on the choosing set alone, but a
+third look at the same 299 sentences is worth less than a first one: the more often one looks, the easier something passes by luck. So the confirming set is a gate here and not a result; its figures are not to be quoted as the gain. **This is the last
+look.** Whatever comes out, no further large model or setting is measured on it.
+
+Two comparisons, once each:
+
+1. **Against the published file as it is shipped: the gate of section 37, unchanged.** At least 12.0% fewer errors in strong noise, the interval excludes zero, no noise and mild noise at most +0.3 points, at least 30 of 33 English words.
+2. **Against the published file with its best setting.** This is what the training is worth when both get the free setting. **Training is claimed as worth something only with at least 5.0% fewer errors in strong noise and an interval that excludes
+   zero.** The setting alone gives about 4.5% on the choosing set; hours of training must give at least as much again. This comparison does not decide about the closed test, but it is reported next to the first one everywhere.
+
+**If the gate is passed,** the closed test is listened to once, with three systems: the published file as shipped, the published file with its best setting, and the candidate. Fixed now: the marks L1 to L3 of section 30 are judged against the file as
+shipped; the 5.0% of comparison 2 is judged there in the same way. Both are reported whatever comes out, and nothing is changed or measured again afterwards.
+
+**If it is not passed,** the closed test stays closed and the work on the large model ends here.
+
