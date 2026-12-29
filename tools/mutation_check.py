@@ -4,6 +4,7 @@
 """
 import argparse
 import json
+import os
 import queue
 import shutil
 import subprocess
@@ -121,12 +122,17 @@ CHANGES = [
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--jobs", type=int, default=1, help="so many breaks side by side, each in a copy of its own")
-    jobs = parser.parse_args().jobs
+    parser.add_argument("--only", help="only breaks whose file or meaning holds this; nothing is written")
+    args = parser.parse_args()
+    jobs, changes = args.jobs, [c for c in CHANGES if not args.only or args.only in c[0] or args.only in c[3]]
     with tempfile.TemporaryDirectory() as folder:
         copies: queue.Queue = queue.Queue()
         for k in range(jobs):
             shutil.copytree(ROOT, Path(folder) / f"repo-{k}", ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
             copies.put(Path(folder) / f"repo-{k}")
+        # No planted mistake may reach real sounds, models or texts: the working folder is an empty one.
+        (Path(folder) / "empty").mkdir()
+        surroundings = {**os.environ, "ASR_WORK": str(Path(folder) / "empty")}
 
         def where(copy: Path, file: str) -> Path:
             return copy / file if file.startswith(("tune/", "large/")) else copy / "asrcheck" / file
@@ -136,7 +142,7 @@ def main() -> None:
             # basic modules, so that a small test with a clear name has to do the work.
             saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py", "--ignore=tests/test_large_report.py"]
             skip = [] if file in ("", "summary.py", "report.py", "tune/report.py", "large/report.py", "large/kinds.py") else saved
-            run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy,
+            run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy, env=surroundings,
                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             failed = [line.split(" ")[1].split(" - ")[0] for line in run.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]
             assert run.returncode in (0, 1), f"pytest did not run: {run.stdout[-300:]}{run.stderr[-300:]}"
@@ -159,17 +165,18 @@ def main() -> None:
             return {"file": file, "broken": meaning, "caught": not passed, "by": first}
 
         first_copy = copies.queue[0]
-        for file, find, _, _ in CHANGES:
+        for file, find, _, _ in changes:
             found = where(first_copy, file).read_text(encoding="utf-8").count(find)
             assert found == 1, f"{file}: found {found} times: {find}"
         assert tests_pass(first_copy)[0], "the tests must pass before anything is broken"
         with ThreadPoolExecutor(jobs) as pool:
-            results = list(pool.map(one, CHANGES))  # in the order of the list
+            results = list(pool.map(one, changes))  # in the order of the list
         assert all(tests_pass(c)[0] for c in list(copies.queue)), "a break was not taken back"
     caught = sum(r["caught"] for r in results)
-    (ROOT / "results" / "mutation_check.json").write_text(
-        json.dumps({"changes": len(results), "caught": caught, "details": results}, ensure_ascii=False, indent=1) + "\n",
-        encoding="utf-8", newline="\n")
+    if not args.only:
+        (ROOT / "results" / "mutation_check.json").write_text(
+            json.dumps({"changes": len(results), "caught": caught, "details": results}, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8", newline="\n")
     print(f"{caught} of {len(results)} caught")
     sys.exit(caught != len(results))
 

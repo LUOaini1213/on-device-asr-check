@@ -78,14 +78,14 @@ def test_a_packed_recording_comes_back_as_it_was():
 
 def test_the_card_is_taken_only_after_five_quiet_minutes():
     clock, looks = [0.0], []
-    busy = [(0, 400), (520, 700)]  # another program holds a model in these seconds
+    busy = [(0, 350), (520, 740)]  # another program holds a model in these seconds
 
     def look():
         looks.append(clock[0])
         return ["a model"] if any(a <= clock[0] < b for a, b in busy) else []
 
     card.wait_for_the_card(look, lambda: clock[0], lambda s: clock.__setitem__(0, clock[0] + s))
-    assert clock[0] >= 700 + 300 and clock[0] < 700 + 300 + 180 + 60  # free from 400 to 520 was not long enough
+    assert clock[0] >= 740 + 300 and clock[0] < 740 + 300 + 180 + 60  # free from 350 to 520 was not long enough, although it was seen
     assert max(b - a for a, b in zip(looks, looks[1:])) <= 180
 
 

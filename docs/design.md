@@ -1015,6 +1015,11 @@ this to be said; the README now leads with 8.9%.
 - **The bus is a mild noise:** at -5 dB its rumble leaves the voice 7 dB above it in the voice band, against -1 dB in the street. So most of the mean comes from the street.
 - **Not shown:** speech recorded in a real street, a real metro, wind outdoors, whole English sentences, or other microphones.
 
+**A program test later let a fourth model write texts for this set by accident; they were not scored.** On 29 December, 21:27 to 22:01, more than two hours after the result, the mutation check planted the mistake "any system may listen to the closed test". The test that has to notice it called the real
+program, and with its lock taken away that program heard all 1,750 recordings with *average3-1.0-int8*, the averaged model of the second session. The test then failed, as it should, so the mistake counted as caught, and nobody looked at the folder. An independent review found the file by its time. Nobody has read or
+scored the texts, and no choice depends on them. The way was repeated in an isolated copy with a dummy recogniser and led to the same file name and number of lines. No other planted mistake wrote into the real folders. Since then the test cannot reach a real recogniser, and the mutation check runs with an
+empty working folder.
+
 ## 46. The small model with the large one as its teacher, on the laptop (written 29 December 2026, 20:10, before any run that counts)
 
 The large model has passed its test. Now it helps the 29 MB model. This replaces section 39: the work runs on the laptop's own card (GTX 1650, 4 GB), and there is a teacher.
@@ -1163,22 +1168,24 @@ They explain; no model is chosen with them, and nothing on the confirming set de
 
 Choosing set, 32 bits, of 100 characters. All runs use the same start, rate and noise.
 
-| | Speech | FLEURS in it | Sound heard | Errors, strong noise | Fewer than the start | Missing | Written wrongly | Extra | No noise | English words right |
+| | Speech | Sound heard | of it FLEURS | Errors, strong noise | Fewer than the start | Missing | Written wrongly | Extra | No noise | English words right |
 |---|---|---|---|---|---|---|---|---|---|---|
 | The start | | | | 32.96 | | 13.19 | 19.07 | 0.70 | 7.72 | 9 |
-| *small-labels* | 16 h | 45% | 48 h | **29.80** | **9.6%** | 7.09 | 21.68 | 1.03 | **7.25** | 2 |
-| *small-aishell16* | 16 h | none | 48 h | 31.74 | 3.7% (2.1 to 5.3) | 7.40 | 23.34 | 1.00 | 8.40 | 2 |
-| *small-mixed48* | 48 h | 5% | 48 h | 31.20 | 5.3% (3.7 to 7.0) | 7.35 | 22.88 | 0.98 | 7.98 | 3 |
-| *small-main*, 100% | 150 h | 5% | 300 h | 31.19 | 5.4% (3.4 to 7.3) | 7.17 | 22.90 | 1.12 | 8.44 | 4 |
+| *small-labels* | 16 h | 48 h | 22.4 h, 47% | **29.80** | **9.6%** | 7.09 | 21.68 | 1.03 | **7.25** | 2 |
+| *small-aishell16* | 16 h | 48 h | 1.1 h, 2% | 31.74 | 3.7% (2.1 to 5.3) | 7.40 | 23.34 | 1.00 | 8.40 | 2 |
+| *small-mixed48* | 48 h | 48 h | 3.3 h, 7% | 31.20 | 5.3% (3.7 to 7.0) | 7.35 | 22.88 | 0.98 | 7.98 | 3 |
+| *small-main*, 100% | 150 h | 300 h | 21.1 h, 7% | 31.19 | 5.4% (3.4 to 7.3) | 7.17 | 22.90 | 1.12 | 8.44 | 4 |
 
-- **The likeness of the speech counts most.** Without FLEURS the same amount of speech and training gains 3.7% instead of 9.6%: 6.5% more errors than *small-labels* (5.0 to 8.1). So more than half of the gain of *small-labels* on these sentences comes from having practised with speech of the same collection.
-  Without noise the runs with little or no FLEURS are even worse than the start.
-- **More different sentences help a little:** 48 hours drawn from the 150 make 1.7% fewer errors than 16 hours of AISHELL-1 (0.7 to 2.7).
-- **More training helps nothing:** 300 hours of sound are as good as 48 (31.19 and 31.20).
-- **This also touches the second version.** Its training speech was the same 16 hours and its test was FLEURS. The gain it reports, 6%, is a gain on speech like that of its training; on other speech it is probably smaller. Its own control (the same training without noise) showed that the noise is needed, not
+**No run was quite without FLEURS.** Section 49 calls *small-aishell16* "AISHELL-1 alone, no FLEURS". That overlooked the 112 recordings with English words, which are FLEURS and come round in every 40th batch of every run: 1.1 of 48 hours. The shares above are counted from the batches.
+
+- **The gain depends largely on FLEURS.** With as much speech and training but almost without FLEURS it is 3.7% instead of 9.6%: 6.5% more errors than *small-labels* (5.0 to 8.1). Two reasons are possible and are not told apart here: FLEURS resembles the test sentences, or the published model had
+  already been trained on AISHELL-1 and could learn less from it. Without noise *small-aishell16* (+0.68 points, 0.23 to 1.15) and *small-main* (+0.72, 0.25 to 1.25) are worse than the start; *small-mixed48* is not clearly worse (+0.26, -0.15 to +0.68).
+- *small-mixed48* makes 1.7% fewer errors than *small-aishell16* (0.7 to 2.7), but it also heard 2.2 hours more of FLEURS, so the cause is open.
+- **More training did not help here:** 300 hours of sound are as good as 48 (31.19 and 31.20).
+- **This also touches the second version.** Its training speech was the same 16 hours and its test was FLEURS. The gain it reports, 6%, probably depends largely on FLEURS as well. No other collection was tested in noise. Its own control (the same training without noise) showed that the noise is needed, not
   that the gain carries over to other speech.
-- **The large model's result is not touched in the same way:** its closed test comes from a collection (THCHS-30) that was not in its training.
-- Each run was made once. The differences between runs hold for other sentences of this kind, not for other seeds.
+- **The large model:** our training of it held no THCHS-30, the collection of its closed test. Whether the published model already knew that collection is unknown.
+- Each run was made once, with one learning rate. The intervals hold for other sentences of this kind, not for other seeds.
 
 **The work on the small model ends here.** S1 is missed, the teacher does not help, more speech from one collection does not help, and in every run the characters written wrongly become more. No small model of this version is kept as a result; the file of the second version stays the small one, with the
 limit named above. What could still help is speech from many collections, or speech really spoken in noise. Neither is on this computer.

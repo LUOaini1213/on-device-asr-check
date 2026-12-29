@@ -5,8 +5,9 @@ that runs without a server. In strong street, metro and wind noise it makes <!--
 <!-- =v2.trained_than_published.interval -->4 to 8<!-- / -->%), measured once on the closed test of version 2, 199 sentences that nothing was tuned on. <!-- =v2.goal -->The goal set before was 15%, so it was missed.<!-- / --> The noise was mixed in by computer: nobody spoke in a real
 street for this test.
 
-**Expect less on other speech.** 45% of the training speech comes from FLEURS, the collection the test sentences are from too. When the training was repeated in version 3, with as much speech but without FLEURS, the gain fell from <!-- =v3.repeat.small-labels -->9.6%<!-- / --> to <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->. These two figures are from the choosing sentences, also FLEURS, and not from the
-closed test, and each of the two runs was made once ([more](#can-the-large-model-teach-the-small-one)).
+**This gain probably depends largely on FLEURS.** 45% of the training speech comes from that collection, and the test sentences do too. When the training was repeated in version 3 with as much speech but almost without FLEURS (2%), the gain fell from <!-- =v3.repeat.small-labels -->9.6%<!-- / --> to <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->.
+FLEURS may help because it resembles the test, or because the published model already knew AISHELL-1, the other collection. No other collection was tested in noise. These two figures are from the choosing sentences, also FLEURS, and not from the closed test, and each of the two
+runs was made once ([more](#can-the-large-model-teach-the-small-one)).
 
 - **It helps in the street and on the metro, not in wind.** Against the published model: street <!-- =v2.trained_minus_published.street_strong -->-4.6 points (-5.8 to -3.5)<!-- / -->, metro
   <!-- =v2.trained_minus_published.metro_strong -->-1.4 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
@@ -72,7 +73,8 @@ same sentences, same order and settings, only no noise. In strong noise the nois
 | H | Against the 199 MB file, strong noise | at most +1.0 points | -1.0 points (-2.0 to -0.1) | passed |
 <!-- /v2-marks -->
 
-Mark A is from the closed test, whose sentences come from FLEURS like 45% of the training speech. On the choosing sentences of version 3 a repeat of the training gained <!-- =v3.repeat.small-labels -->9.6%<!-- / -->, and <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / --> without FLEURS (one run each). So the 6.3% should not be expected on other speech.
+Mark A is from the closed test, whose sentences come from FLEURS like 45% of the training speech. On the choosing sentences of version 3 a repeat of the training gained <!-- =v3.repeat.small-labels -->9.6%<!-- / -->, and <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / --> almost without FLEURS (one run each). So the 6.3% probably depend
+largely on FLEURS; no other collection was tested in noise.
 
 Points are percentage points of wrong characters. <!-- =v2.marks.sentence -->4 of 8 marks were passed; missed: A, C, E, F.<!-- / --> "Published model" means the published weights compressed here, which is the harder
 opponent: the publisher's own compressed file makes far more errors. The size limits were written for a model with 22.6 million weights; the one that won the choice has
@@ -304,21 +306,22 @@ The program is in [`large`](large), the plan with every change in [`docs/design.
 **No, not in the way tried here.** The published small model was trained again on the laptop, with noise as before. In some runs its last inner values also had to come near those of the large model, which heard the same sentence without noise. The more this counted, the worse the result. Errors per 100 characters on the choosing sentences:
 
 <!-- v3-small -->
-| Small model, 32-bit | Hours of speech | FLEURS in it | Hours heard | Errors, strong noise | Missing | Written wrongly | Extra | Errors, no noise |
+| Small model, 32-bit | Hours of speech | Hours heard | of these FLEURS | Errors, strong noise | Missing | Written wrongly | Extra | Errors, no noise |
 |---|---|---|---|---|---|---|---|---|
 | The published small model |  |  |  | 33.0 | 13.2 | 19.1 | 0.7 | 7.7 |
-| 16 hours of version 2 | 16 | 45% | 48 | 29.8 | 7.1 | 21.7 | 1.0 | 7.2 |
-| The same, with the large model as a teacher | 16 | 45% | 48 | 29.9 | 7.2 | 21.8 | 1.0 | 7.7 |
-| The same, the teacher counts three times as much | 16 | 45% | 48 | 31.0 | 7.6 | 22.4 | 1.0 | 8.3 |
-| Control: no FLEURS | 16 | none | 48 | 31.7 | 7.4 | 23.3 | 1.0 | 8.4 |
-| Control: more different sentences | 48 | 5% | 48 | 31.2 | 7.3 | 22.9 | 1.0 | 8.0 |
-| Main run: all of the speech | 150 | 5% | 300 | 31.2 | 7.2 | 22.9 | 1.1 | 8.4 |
+| 16 hours of version 2 | 16 | 48 | 47% | 29.8 | 7.1 | 21.7 | 1.0 | 7.2 |
+| The same, with the large model as a teacher | 16 | 48 | 47% | 29.9 | 7.2 | 21.8 | 1.0 | 7.7 |
+| The same, the teacher counts three times as much | 16 | 48 | 47% | 31.0 | 7.6 | 22.4 | 1.0 | 8.3 |
+| Control: FLEURS only in the English sentences | 16 | 48 | 2% | 31.7 | 7.4 | 23.3 | 1.0 | 8.4 |
+| Control: more different sentences | 48 | 48 | 7% | 31.2 | 7.3 | 22.9 | 1.0 | 8.0 |
+| Main run: all of the speech | 150 | 300 | 7% | 31.2 | 7.2 | 22.9 | 1.1 | 8.4 |
 <!-- /v3-small -->
 
-- **More speech did not help either.** 150 hours are worse than the 16 hours of version 2. The control runs show why: 45% of the 16 hours come from FLEURS, the collection of the test sentences. Without FLEURS most of the gain is gone.
-- **So the gain of version 2 is partly a gain on speech like its own training.** Its test sentences are from FLEURS too. On other speech it is probably smaller. The test of the large model does not have this weakness: its sentences come from a collection that was not in the training.
+- **More speech did not help either** (one run, one learning rate): 150 hours gave <!-- =v3.main.more -->4.7%<!-- / --> more errors than 16. With FLEURS cut from 47% to 2% of what was heard, the gain falls from <!-- =v3.repeat.small-labels -->9.6%<!-- / --> to <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->. FLEURS may help because it resembles the test, or because the
+  published model already knew AISHELL-1.
+- **So version 2's gain probably depends largely on FLEURS.** No other collection was tested in noise. Our training of the large model held no THCHS-30, its test collection; whether the published model knew it is unknown.
 - **In every run fewer characters are missing and more are written wrongly.**
-- The best mix by the rule set before (a quarter of the main run's weights, 8-bit) makes <!-- =v3.small.strong.fewer -->5.4%<!-- / --> fewer errors in strong noise than the published small file (<!-- =v3.small.strong.interval -->4.5 to 6.2<!-- / -->%), <!-- =v3.small.strong.base -->32.4<!-- / --> to <!-- =v3.small.strong.rate -->30.7<!-- / --> on 299 sentences. The goal was 15%, so it was missed, and the closed test was not opened for it.
+- The best mix by the rule set before (a quarter of the main run's weights, 8-bit) makes <!-- =v3.small.strong.fewer -->5.4%<!-- / --> fewer errors in strong noise than the published small file (<!-- =v3.small.strong.interval -->4.5 to 6.2<!-- / -->%), <!-- =v3.small.strong.base -->32.4<!-- / --> to <!-- =v3.small.strong.rate -->30.7<!-- / --> on 299 sentences. It gets <!-- =v3.small.english -->14<!-- / --> English words right instead of <!-- =v3.small.english.base -->20<!-- / -->. The goal was 15%, so it was missed, and the closed test was not opened for it.
   The small file of version 2 stays the one on the page.
 
 ## Version 1 in short
@@ -374,7 +377,7 @@ downloads and 20 GB of disk. The run with 16 passes is not one of the steps: it 
 ## 中文摘要
 
 在一台笔记本的显卡上，拿别人公开的一个小型流式语音识别模型，用带噪声的语音接着训练，再压缩，放进不需要服务器的网页；噪声是用电脑混进真人朗读里的，不是在真实街头录的。
-在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。这个 6% 来自第二版的封闭测试；训练语音有 45% 和测试句同出一个语料库（FLEURS），换成别的语音，好处可能更小：第三版在选型用的句子上（不是封闭测试）重做训练，去掉 FLEURS 以后，少错的比例从 <!-- =v3.repeat.small-labels -->9.6%<!-- / --> 降到 <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->，两次训练各只做了一遍。
+在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。这个 6% 来自第二版的封闭测试；训练语音有 45% 和测试句同出一个语料库（FLEURS），这个好处很可能主要靠它。第三版在选型用的句子上（也是 FLEURS，不是封闭测试）重做训练，几乎不用 FLEURS（只占 2%）时，少错的比例从 <!-- =v3.repeat.small-labels -->9.6%<!-- / --> 降到 <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->，两次训练各只做了一遍。原因可能是 FLEURS 和测试句相像，也可能是原模型早就学过另一个语料库 AISHELL-1；没有在带噪声的其他语料上测过。
 同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因很可能是模型把训练录音背下来了，当时以为缺的是更多不同的句子和朗读的人，第三版加了八倍多的语音，没有变好。训练后的模型也不再写英文单词和字母，原模型会写。
 原发布者的 8 位压缩文件在这里的测试中丢了很多准确度（32 位文件没有问题），不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；很可能是其中一张表的取整造成的，换一种方式压缩以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
 第三版接着训练一个大模型 X-ASR（169 MB）。在 250 句全新的朗读句和 11 段没用过的噪声录音上只测了一次：两边都用各自最好的解码设置时，强噪声下的字符错误率比原模型低 <!-- =v3.worth.strong.fewer -->8.9%<!-- / -->，略低于事先定的 10%；和原发布文件的默认设置比，低 <!-- =v3.closed.strong.fewer -->12.2%<!-- / -->，这里面有一部分是解码设置带来的。后一种比法是模型没通过测试前的检查以后、打开测试以前才改定的。漏写的字明显变少，写错的字没有变少。这次测试里没有地铁录音，用公交车噪声代替；风声来自录音室里的风扇。
