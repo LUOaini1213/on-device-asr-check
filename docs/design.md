@@ -914,6 +914,25 @@ shipped; the 5.0% of comparison 2 is judged there in the same way. Both are repo
 Every value keeps the limits. **The candidate is *main-1-int8* with 1; the published file gets 1.5.** On the choosing set the candidate makes 16.3% fewer errors than the file as shipped (14.0 to 18.6) and 11.3% fewer than the file with its best setting
 (8.9 to 13.7).
 
+**The answer (29 December, 17:32).** Confirming set, 8 bits, once:
+
+| | Published as shipped | Published with 1.5 | *main-1-int8* with 1 | Against the file as shipped | Against the file with 1.5 |
+|---|---|---|---|---|---|
+| **Strong noise** | 24.01 | 22.76 | **20.74** | **13.6% fewer (11.3 to 16.1)** | **8.9% fewer (7.0 to 10.8)** |
+| Street, strong | 39.07 | 36.47 | 33.18 | 15.1% (12.7 to 17.4) | 9.0% (7.0 to 11.2) |
+| Metro, strong | 21.23 | 20.83 | 19.29 | 9.1% (3.1 to 15.2) | 7.4% (2.4 to 12.2) |
+| Wind, strong | 11.72 | 10.98 | 9.74 | 16.9% (12.8 to 21.0) | 11.3% (7.9 to 14.7) |
+| No noise | 4.17 | 4.06 | 3.95 | -0.21 points | -0.10 points |
+| Mild noise | 6.17 | 6.50 | 6.05 | -0.12 points | -0.45 points |
+| English words right, of the published file's 33 | 33 | 32 | 31 | | |
+
+- **The gate is passed:** 13.6% against the 12.0% that were asked for, the interval excludes zero, all limits are kept. On the 100 sentences no choice about X-ASR was made on: 12.8% (9.3 to 16.1).
+- **The training itself is worth 8.9%,** more than the 5.0% set before.
+- **The setting alone** gives the published file 5.2% (3.2 to 7.3) in strong noise, but it costs something in mild noise: +0.33 points (0.09 to 0.57), over the limit of 0.3, most of it on the metro (+0.97). The trained file with its setting is also a
+  little worse on the metro in mild noise than the file as shipped, by 0.48 points (-0.41 to 1.50), which may be chance.
+- This was the third look at these sentences, and it is a gate. The gain to quote is the one of the closed test.
+- The two halves of a run tidied up at the same moment and one ended with an error after the texts were written. All 2,236 texts are there, and 24 recordings heard again gave the same text.
+
 ## 43. The same setting for the small model (written 29 December 2026 before the small model was listened to with it)
 
 **Question:** does the setting help the 29 MB files of the second version, as published (repaired 8-bit file, 640 ms) and as trained there (*noisy*, 8 bits, 640 ms)? It would cost no size, no time and no training.

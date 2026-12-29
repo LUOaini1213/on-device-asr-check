@@ -78,7 +78,7 @@ def main() -> None:
         if len(rows) == len(recordings(args.set)):
             path.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
             for p in parts:
-                p.unlink()
+                p.unlink(missing_ok=True)  # the other half may be tidying up at the same moment
     print(args.name, args.set, "part", mine + 1, "of", of, "done", flush=True)
 
 
