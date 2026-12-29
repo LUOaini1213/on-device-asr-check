@@ -980,3 +980,21 @@ file gets were right, on the choosing set 16 of 16. The untouched start, exporte
 **Afterwards** everything is reported as it comes out, also by street junction, pedestrian areas, bus, constant and varying wind. Nothing is changed, chosen or measured again on these sentences. A run that is interrupted goes on where it stopped; that is not a second look, because
 nothing is judged before all texts are there.
 
+## 45. The closed test: the result (29 December 2026, 19:01, judged once)
+
+| Wrong characters in percent | Published as shipped | Published with 1.5 | *main-1-int8* with 1 | Against the file as shipped | Against the file with 1.5 |
+|---|---|---|---|---|---|
+| **Strong noise** | 21.03 | 20.25 | **18.46** | **12.2% fewer (10.0 to 14.5)** | **8.9% fewer (6.8 to 11.1)** |
+| Street, strong | 40.02 | 37.91 | 34.48 | 13.9% (11.1 to 16.8) | 9.1% (6.4 to 12.0) |
+| Bus, strong | 11.00 | 11.13 | 10.20 | 7.3% (3.0 to 11.4) | 8.4% (3.8 to 12.7) |
+| Wind, strong | 12.07 | 11.72 | 10.70 | 11.3% (7.5 to 15.0) | 8.7% (4.9 to 12.5) |
+| No noise | 5.85 | 6.01 | 5.42 | -0.43 points (-0.74 to -0.11) | -0.59 points |
+| Mild noise | 6.93 | 6.83 | 6.63 | -0.30 points (-0.59 to +0.05) | -0.19 points |
+
+**All marks fixed in section 44 are passed:** L1, L2, the limit in mild noise, L3, and the least gain of the training itself. L4 and L5 could not be judged here (section 44).
+
+- **What each part gave:** the setting alone takes 3.7% (2.2 to 5.2) of the errors in strong noise from the published file. Training and setting together take 12.2%. With the best setting on both sides the training is worth 8.9%.
+- **By place, strong noise, against the file as shipped:** pedestrian areas 55.6 to 46.8, 15.8% fewer; street junction 24.1 to 21.8, 9.2% (3.2 to 16.1); constant wind 12.6%; varying wind 10.1%. Against the file with 1.5 the gain at the junction, 4.9% (-1.3 to 12.2), may be chance.
+- **The bus is a mild noise:** at -5 dB its rumble leaves the voice 7 dB above it in the voice band, against -1 dB in the street. So most of the mean comes from the street.
+- **Not shown:** speech recorded in a real street, a real metro, wind outdoors, whole English sentences, or other microphones.
+

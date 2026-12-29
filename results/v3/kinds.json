@@ -1,0 +1,26 @@
+{
+ "published": {
+  "right": 0.78433,
+  "missing": 0.1215,
+  "wrong": 0.09417,
+  "extra": 0.00569
+ },
+ "published-blank1.5": {
+  "right": 0.80064,
+  "missing": 0.07594,
+  "wrong": 0.12341,
+  "extra": 0.0094
+ },
+ "main-1-int8": {
+  "right": 0.81488,
+  "missing": 0.0829,
+  "wrong": 0.10222,
+  "extra": 0.00651
+ },
+ "main-1-int8-blank1": {
+  "right": 0.82354,
+  "missing": 0.05882,
+  "wrong": 0.11764,
+  "extra": 0.00879
+ }
+}
