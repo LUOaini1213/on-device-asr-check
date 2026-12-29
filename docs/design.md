@@ -1009,3 +1009,53 @@ nothing is judged before all texts are there.
 - **The bus is a mild noise:** at -5 dB its rumble leaves the voice 7 dB above it in the voice band, against -1 dB in the street. So most of the mean comes from the street.
 - **Not shown:** speech recorded in a real street, a real metro, wind outdoors, whole English sentences, or other microphones.
 
+## 46. The small model with the large one as its teacher, on the laptop (written 29 December 2026, 20:15, before any run that counts)
+
+The large model has passed its test. Now it helps the 29 MB model. This replaces section 39: the work runs on the laptop's own card (GTX 1650, 4 GB), and there is a teacher.
+
+**Two questions**
+
+- **A.** Does the small model reach the marks set in section 30? **S1:** at least 15% fewer errors in strong noise than the published small file, and the interval excludes zero. **S2:** without noise at most 0.5 points more. Both stay as they are.
+- **T.** Is the teacher worth anything? **Only if the same run with the teacher makes at least 3.0% fewer errors in strong noise on the choosing set than the run without it, and the interval of the difference excludes zero.** Otherwise the answer is no, and the run
+  without the teacher goes on.
+
+**What the teacher does.** The large model (*main-1-int8*) hears every training sentence without noise, in the steps in which it runs live. Its last values before the text side, 512 numbers 25 times a second, are turned into 128 that keep 93.5% of their spread. The small
+model hears the same sentence with noise. Beside the usual loss on the labels, its own last values have to come near the teacher's through one linear table. The labels stay the human ones. Texts by the teacher would be worse than those: it gets about 4% of AISHELL wrong.
+In the first session, learning from inner values made the *large* model worse. Here teacher and pupil are different models, the labels stay the main aim, and a run without the teacher decides.
+
+**Speech:** the 16.0 hours of the second version, 9,510 recordings of 8,025 different sentences (FLEURS 7.2 h, AISHELL-1 8.8 h), the only training speech approved for the laptop. **If the owner approves all of AISHELL-1 for the laptop,** its sentences are added as in
+section 24 (about 140 hours, more than 100,000 different sentences), and step 2 runs on them. Noise and mixture as in the best runs of the large model (*first*). Every 40th batch holds sentences with English words, 112 recordings, with the labels
+of the published small model itself.
+
+**Steps**
+
+1. **Three runs of 48 hours of sound** (three passes), same start, sentences, order, noise and rate (0.0005, the best of the second version): *small-labels* without teacher, *small-taught* with weight 0.5 for the teacher, *small-taught-more* with 1.5. The stronger one is
+   there because nobody knows the right weight. If both help, the better one by the rule of section 36 is taken.
+2. **The main run** with what won: 128 hours of sound on the 16 hours (eight passes, as in the second version), or two passes over all sentences if AISHELL-1 is approved. Its mean over the last quarter is mixed with the start: 100, 75, 50 and 25%.
+3. **8 bits, repaired,** 640 ms, as in the second version. Once on the confirming set, against the published small file. **The closed test is asked for only if S1 and S2 are both met there.** No small model has heard it, and no choice was made on it. If they are not met, it stays closed for
+   the small model and the figures of the confirming set are reported.
+
+Choices are made in 32 bits on the choosing set against the start in 32 bits, by the rule of section 36. 93 of its 131 sentences served the second version for tuning.
+
+**What to expect.** With the 16 hours alone S1 will probably be missed. The second version's model, trained on the same sentences, makes 10.0% fewer errors than the published small file on the choosing set and 6.3% fewer on its own test, and it had learned its recordings by heart. The teacher may
+help against that; how much is not known. More different sentences are the better bet.
+
+**Time,** from a trial on the card with everything in it (noise, teacher, all parts of the model on the card, 3.1 of 4 GB): 93 to 96 seconds of sound per second.
+
+| | Card | Processor |
+|---|---|---|
+| Teacher listens to the 16 hours | | about 1.5 h, two processes |
+| Three runs of 48 h | 1.6 h | |
+| Main run, 128 h | 1.4 h | |
+| Listening, 8 bits, confirming set | 0.6 h | 0.5 h |
+| **All with the 16 hours** | **about 4.5 h by the clock** | |
+| In addition with AISHELL-1: fetching | | about 1 h |
+| Teacher listens to 140 hours | | 5 to 8 h |
+| Main run, two passes, 310 h, instead of 128 h | 3.3 h | |
+| **All with AISHELL-1** | **about 11 to 13 h by the clock** | |
+
+**Pauses.** The full state is saved every ten minutes. A guard pauses everything when less than 1.5 GB of memory is free and on 30 December from 10:18 to 12:50; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
+
+**Two faults found before this plan was fixed,** both by listening with the start first. The file with the start's weights was a stand-in from an earlier test of the program and held the second version's trained model: it wrote no English and was 11% too good in strong noise. And the 16-bit
+arithmetic of the GTX 1650 changes one text in three; in 32 bits the start writes the same text as the published file for 40 of 40 recordings. `python -m large.card start` checks both.
+

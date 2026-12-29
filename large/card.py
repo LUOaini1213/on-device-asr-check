@@ -33,6 +33,7 @@ FRAMES = 25  # a second
 CARD_SHARE = 0.80  # of the 4 GB; above that Windows begins to swap
 SECONDS = 100.0  # of sound with the padding in one go; three of them make a step
 GOES = 3
+TABLE_STEP = 0.002
 HEAR_SECONDS = 100.0  # in 32 bits: the 16-bit arithmetic of a GTX 1650 changes one text in three
 
 
@@ -243,28 +244,27 @@ def check_start(count: int = 40) -> None:
     assert same >= 0.95 * count, "this is not the published small model"
 
 
-def lead(model, table, speech, lessons, batches, fbank):
-    """The table from the small model's 256 last numbers to the teacher's 128, by least squares on some sentences without noise."""
+def lead(model, table, speech, noise, lessons, batches, fbank, augment) -> float:
+    """The table from the small model's 256 last numbers to the teacher's 128, by least squares on some batches as they come in training: with noise,
+    and with the parts of the values that the model hides at random while it learns. Returns the distance that is left for a frame."""
     import torch
 
-    a, b = torch.zeros(257, 257, dtype=torch.float64), torch.zeros(257, SIZE, dtype=torch.float64)
-    model.eval()
-    with torch.inference_mode():
-        for rows in batches:
-            sounds = [speech.read(i) for i in rows]
-            audio = torch.zeros(len(rows), max(map(len, sounds)))
-            for k, s in enumerate(sounds):
-                audio[k, :len(s)] = torch.from_numpy(s)
-            encoded, _ = model.forward_encoder(*fbank(audio.cuda(), torch.tensor([len(s) for s in sounds]).cuda()))
+    from large import data
+
+    a, b, square, frames = torch.zeros(257, 257, dtype=torch.float64), torch.zeros(257, SIZE, dtype=torch.float64), 0.0, 0
+    with torch.no_grad():
+        for k, rows in enumerate(batches):
+            batch = data.make_batch(speech, noise, rows, 10**6 + k)
+            x, lengths = fbank(torch.from_numpy(batch["audio"]).cuda(), torch.from_numpy(batch["samples"]).cuda())
+            encoded, _ = model.forward_encoder(augment(x, feature_lens=lengths.cpu()), lengths)
             want, mask = lessons.batch(rows, encoded.shape[1])
             x = encoded.float().cpu()[torch.from_numpy(mask)].double()
-            x = torch.cat([x, torch.ones(len(x), 1, dtype=torch.float64)], dim=1)
-            a, b = a + x.T @ x, b + x.T @ torch.from_numpy(want[mask]).double()
-    found = torch.linalg.solve(a + 1e-3 * a.diagonal().mean() * torch.eye(257, dtype=torch.float64), b).float()
-    with torch.no_grad():
-        table.weight.copy_(found[:256].T)
-        table.bias.copy_(found[256])
-    model.train()
+            x, y = torch.cat([x, torch.ones(len(x), 1, dtype=torch.float64)], dim=1), torch.from_numpy(want[mask]).double()
+            a, b, square, frames = a + x.T @ x, b + x.T @ y, square + float((y**2).sum()), frames + len(y)
+        found = torch.linalg.solve(a + 1e-3 * a.diagonal().mean() * torch.eye(257, dtype=torch.float64), b)
+        table.weight.copy_(found[:256].T.float())
+        table.bias.copy_(found[256].float())
+    return (square - 2 * float((found * b).sum()) + float((found * (a @ found)).sum())) / frames
 
 
 def train(args) -> None:
@@ -311,14 +311,16 @@ def train(args) -> None:
           "every part of the model on the card;", f"{lessons.missing} without a lesson" if lessons else "no teacher", flush=True)
     fbank = Fbank().cuda()
     table = torch.nn.Linear(256, SIZE).cuda()
-    if lessons:
-        lead(model, table, speech, lessons, [b for b in batches if max(b) < speech.mandarin][:40], fbank)
     groups = get_parameter_groups_with_lrs(model, lr=args.rate, include_names=True)
     optimiser = ScaledAdam(groups, lr=args.rate, clipping_scale=2.0)
-    other = torch.optim.Adam(table.parameters(), lr=1e-3)
     shares = [g["lr"] / args.rate for g in optimiser.param_groups]
     # Stretching the time would move the small model's frames away from the teacher's, so it is left out in every run, also in the ones without teacher.
     augment = SpecAugment(time_warp_factor=0, num_frame_masks=10, features_mask_size=27, num_feature_masks=2, frames_mask_size=100, max_frames_mask_fraction=0.15, p=0.9)
+    if lessons and not (folder / "state.pt").exists():
+        taught = [b for b in batches if sum(i in lessons.where for i in b) > len(b) // 2][:60]
+        print("distance for a frame before the training:", round(lead(model, table, speech, noise, lessons, taught, fbank, augment), 3), flush=True)
+    # The table's numbers are small and the model's values large. A usual step of 0.001 threw the distance from 0.8 to 6.5, so a step is a share of their size.
+    other = torch.optim.Adam([{"params": [t], "lr": TABLE_STEP * float(t.detach().square().mean().sqrt())} for t in table.parameters()])
     same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps}
     step = in_mean = 0
     mean, heard, spent = {k: torch.zeros_like(v) for k, v in start.items()}, 0.0, 0.0
