@@ -341,6 +341,7 @@ def test_only_the_blank_is_lowered_and_by_the_given_amount():
 
 
 def test_a_bias_with_a_second_user_is_refused():
+    pytest.importorskip("onnx")
     from large.blank import lower
 
     with pytest.raises(AssertionError, match="2 places"):

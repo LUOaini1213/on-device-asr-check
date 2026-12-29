@@ -1,12 +1,12 @@
 {
- "changes": 46,
- "caught": 46,
+ "changes": 87,
+ "caught": 87,
  "details": [
   {
    "file": "textnorm.py",
    "broken": "200 and 两百 no longer match",
    "caught": true,
-   "by": "tests/test_textnorm.py::test_two_ways_to_write_the_same_spoken_number_are_one"
+   "by": "tests/test_large.py::test_numbers_and_words_count_as_the_same_sentence"
   },
   {
    "file": "textnorm.py",
@@ -54,7 +54,7 @@
    "file": "scoring.py",
    "broken": "short clips weigh too much",
    "caught": true,
-   "by": "tests/test_scoring.py::test_rate_weighs_long_sentences_more"
+   "by": "tests/test_large.py::test_the_table_gives_differences_in_points_and_shares_with_their_intervals"
   },
   {
    "file": "mixing.py",
@@ -277,6 +277,252 @@
    "broken": "the README hides a missed mark",
    "caught": true,
    "by": "tests/test_tune_report.py::test_readme_figures_come_from_the_summary"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "almost no sentence stays clean",
+   "caught": true,
+   "by": "tests/test_large.py::test_about_three_in_ten_sentences_stay_clean"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "a restart hears other noise",
+   "caught": true,
+   "by": "tests/test_large.py::test_a_batch_is_the_same_after_a_restart_and_differs_from_the_next"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "the noise is one sample too short",
+   "caught": true,
+   "by": "tests/test_large.py::test_noise_lands_at_a_strength_inside_the_range_of_its_kind[places]"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "all noise is as weak as voices",
+   "caught": true,
+   "by": "tests/test_large.py::test_noise_lands_at_a_strength_inside_the_range_of_its_kind[places]"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "gusts are twice as strong",
+   "caught": true,
+   "by": "tests/test_large.py::test_gusts_change_the_loudness_slowly_and_by_at_most_twelve_decibels"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "every pass has the same order",
+   "caught": true,
+   "by": "tests/test_large.py::test_three_passes_hold_every_sentence_three_times_in_another_order"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "English comes at another place",
+   "caught": true,
+   "by": "tests/test_large.py::test_every_fortieth_batch_has_english_words"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "a batch grows too long for the card",
+   "caught": true,
+   "by": "tests/test_large.py::test_every_sentence_is_heard_once_and_no_batch_is_too_long"
+  },
+  {
+   "file": "large/prepare.py",
+   "broken": "2000 and 两千 are two sentences",
+   "caught": true,
+   "by": "tests/test_large.py::test_numbers_and_words_count_as_the_same_sentence"
+  },
+  {
+   "file": "large/prepare.py",
+   "broken": "the new test may be in the training",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_published_texts_cover_all_tuning_sentences_and_the_new_test_is_apart"
+  },
+  {
+   "file": "large/prepare.py",
+   "broken": "K歌 becomes 歌",
+   "caught": true,
+   "by": "tests/test_large.py::test_aishell3_lines[SSB00050003.wav\\tK"
+  },
+  {
+   "file": "large/english.py",
+   "broken": "every English word counts as right",
+   "caught": true,
+   "by": "tests/test_large.py::test_only_english_words_of_the_sentence_count_as_right"
+  },
+  {
+   "file": "large/score.py",
+   "broken": "points are shown as a share",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_table_gives_differences_in_points_and_shares_with_their_intervals"
+  },
+  {
+   "file": "large/score.py",
+   "broken": "strong noise is the mean of everything",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_table_gives_differences_in_points_and_shares_with_their_intervals"
+  },
+  {
+   "file": "large/sets.py",
+   "broken": "a noise recording may be in two sets",
+   "caught": true,
+   "by": "tests/test_large.py::test_a_shared_or_unlisted_recording_is_noticed[TRAINING_PLACES-value0]"
+  },
+  {
+   "file": "large/sets.py",
+   "broken": "a mix may use a recording of another set",
+   "caught": true,
+   "by": "tests/test_large.py::test_a_shared_or_unlisted_recording_is_noticed[STREET-value2]"
+  },
+  {
+   "file": "large/sets.py",
+   "broken": "a sentence may be in two sets",
+   "caught": true,
+   "by": "tests/test_large.py::test_a_sentence_in_two_sets_is_noticed"
+  },
+  {
+   "file": "large/judge.py",
+   "broken": "the interval draws one sentence only",
+   "caught": true,
+   "by": "tests/test_large.py::test_recordings_of_one_sentence_are_drawn_together"
+  },
+  {
+   "file": "large/judge.py",
+   "broken": "the gate ignores the interval",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_gate_opens_only_when_every_rule_is_kept[change2-49-False]"
+  },
+  {
+   "file": "large/judge.py",
+   "broken": "mild noise is not looked at",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_gate_opens_only_when_every_rule_is_kept[change4-49-False]"
+  },
+  {
+   "file": "large/judge.py",
+   "broken": "English may be lost",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_gate_opens_only_when_every_rule_is_kept[change5-44-False]"
+  },
+  {
+   "file": "large/judge.py",
+   "broken": "of two alike the more involved one is taken",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_choice_keeps_the_limits_and_prefers_the_simpler_one_when_two_are_alike"
+  },
+  {
+   "file": "large/judge.py",
+   "broken": "a recipe that loses English can be picked",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_choice_keeps_the_limits_and_prefers_the_simpler_one_when_two_are_alike"
+  },
+  {
+   "file": "large/blank.py",
+   "broken": "the blank becomes more likely",
+   "caught": true,
+   "by": "tests/test_large.py::test_only_the_blank_is_lowered_and_by_the_given_amount"
+  },
+  {
+   "file": "large/closed.py",
+   "broken": "the closed test can be judged again",
+   "caught": true,
+   "by": "tests/test_closed.py::test_the_whole_way_with_made_up_sounds_and_only_once"
+  },
+  {
+   "file": "large/closed.py",
+   "broken": "the training is judged against the file as shipped",
+   "caught": true,
+   "by": "tests/test_closed.py::test_each_mark_can_be_missed_alone[shipped6-best6-missed6]"
+  },
+  {
+   "file": "large/closed.py",
+   "broken": "mild noise is not looked at",
+   "caught": true,
+   "by": "tests/test_closed.py::test_each_mark_can_be_missed_alone[shipped3-best3-missed3]"
+  },
+  {
+   "file": "large/closed.py",
+   "broken": "every noise has the same strength",
+   "caught": true,
+   "by": "tests/test_closed.py::test_the_whole_way_with_made_up_sounds_and_only_once"
+  },
+  {
+   "file": "large/live.py",
+   "broken": "any system may listen to the closed test",
+   "caught": true,
+   "by": "tests/test_closed.py::test_no_other_system_may_listen_to_the_closed_test[arguments0]"
+  },
+  {
+   "file": "large/blank.py",
+   "broken": "every character is lowered, so nothing changes",
+   "caught": true,
+   "by": "tests/test_large.py::test_only_the_blank_is_lowered_and_by_the_given_amount"
+  },
+  {
+   "file": "large/blank.py",
+   "broken": "a number that something else uses is changed",
+   "caught": true,
+   "by": "tests/test_large.py::test_a_bias_with_a_second_user_is_refused"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "the hard mixture is not hard",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_hard_mixture_draws_six_in_ten_from_the_strong_noise[places]"
+  },
+  {
+   "file": "large/data.py",
+   "broken": "the first mixture has street traffic too",
+   "caught": true,
+   "by": "tests/test_large.py::test_street_traffic_is_a_kind_of_its_own_and_not_among_the_places"
+  },
+  {
+   "file": "large/report.py",
+   "broken": "more errors are called fewer",
+   "caught": true,
+   "by": "tests/test_large_report.py::test_a_missed_mark_and_more_errors_are_said"
+  },
+  {
+   "file": "large/report.py",
+   "broken": "the wrong model stands in the column of the best setting",
+   "caught": true,
+   "by": "tests/test_large_report.py::test_the_readme_holds_the_stored_figures"
+  },
+  {
+   "file": "large/report.py",
+   "broken": "the older wording of the goal is judged against the file as shipped",
+   "caught": true,
+   "by": "tests/test_large_report.py::test_the_readme_holds_the_stored_figures"
+  },
+  {
+   "file": "large/kinds.py",
+   "broken": "missing and wrong are mixed up",
+   "caught": true,
+   "by": "tests/test_large_report.py::test_the_stored_texts_give_the_closed_result"
+  },
+  {
+   "file": "large/card.py",
+   "broken": "every sentence gets the first lesson",
+   "caught": true,
+   "by": "tests/test_card.py::test_a_sentence_left_out_of_the_training_does_not_shift_the_lessons"
+  },
+  {
+   "file": "large/card.py",
+   "broken": "a lesson runs on into the next sentence",
+   "caught": true,
+   "by": "tests/test_card.py::test_each_sentence_gets_its_own_frames_and_the_rest_is_masked"
+  },
+  {
+   "file": "large/chance.py",
+   "broken": "nothing is taken off for other sentences",
+   "caught": true,
+   "by": "tests/test_large.py::test_the_chance_rises_with_the_gain_and_falls_when_recordings_differ_more"
+  },
+  {
+   "file": "large/chance.py",
+   "broken": "chance counts as a difference between recordings",
+   "caught": true,
+   "by": "tests/test_large.py::test_recordings_that_only_differ_by_chance_show_no_spread_of_their_own"
   }
  ]
 }
