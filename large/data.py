@@ -2,6 +2,7 @@
 
 As before, everything random is drawn from the seed and the number of the batch, so an interrupted run goes on with the same numbers.
 """
+import io
 import queue
 import threading
 
@@ -32,9 +33,21 @@ GAIN = second.GAIN
 ENGLISH_EVERY = 40  # every 40th batch holds sentences with English words
 
 
+def unpack(flac: np.ndarray, row: dict) -> np.ndarray:
+    import soundfile
+
+    sound = soundfile.read(io.BytesIO(flac[row["place"]:row["place"] + row["bytes"]].tobytes()), dtype="int16")[0]
+    assert len(sound) == row["length"], row["name"]
+    return sound.astype(np.float32) / 32768
+
+
 class Speech:
-    def __init__(self, encode, english: str = "english"):
+    def __init__(self, encode, english: str = "english", more: bool = False):
+        """more: also the sentences of AISHELL-1 that were added for the laptop (scripts/fetch_aishell.py), kept as FLAC."""
         table = read_json(DATA / "speech" / "train.json")
+        if more:
+            table += read_json(DATA / "speech" / "more.json")
+            self.flac = np.memmap(DATA / "speech" / "more.flac", dtype=np.uint8, mode="r")
         for row in table:
             row["tokens"] = encode(row["text"])
         self.table = [row for row in table if row["tokens"]]
@@ -45,6 +58,8 @@ class Speech:
 
     def read(self, i: int) -> np.ndarray:
         row = self.table[i]
+        if "bytes" in row:
+            return unpack(self.flac, row)
         samples = self.samples["train" if i < self.mandarin else "english"]
         return samples[row["start"]:row["start"] + row["length"]].astype(np.float32) / 32768
 

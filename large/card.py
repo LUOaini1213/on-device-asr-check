@@ -118,15 +118,21 @@ def by_length(table: list[dict], size: int) -> list[list[int]]:
     return [order[k:k + size] for k in range(0, len(order), size)]
 
 
-def teacher(part: int, of: int, size: int = 8) -> None:
-    from large.data import Speech
+def teacher(part: int, of: int, more: bool = False, size: int = 8) -> None:
+    """more: the sentences of AISHELL-1 that were added for the laptop, in files of their own."""
+    from large.data import unpack
 
-    table, samples = read_json(DATA / "speech" / "train.json"), np.memmap(DATA / "speech" / "train.pcm", dtype=np.int16, mode="r")
-    sound = lambda i: Speech.read(type("S", (), {"table": table, "mandarin": len(table), "samples": {"train": samples}})(), i)  # noqa: E731
+    table = read_json(DATA / "speech" / ("more.json" if more else "train.json"))
+    samples = np.memmap(DATA / "speech" / "more.flac", dtype=np.uint8, mode="r") if more else np.memmap(DATA / "speech" / "train.pcm", dtype=np.int16, mode="r")
+
+    def sound(i: int) -> np.ndarray:
+        row = table[i]
+        return unpack(samples, row) if more else samples[row["start"]:row["start"] + row["length"]].astype(np.float32) / 32768
+
     model = Teacher()
     FOLDER.mkdir(parents=True, exist_ok=True)
     if not (FOLDER / "turn.npz").exists():
-        assert part == 0, "the first process works out the turn to 128 numbers; start it alone first"
+        assert part == 0 and not more, "the first process works out the turn to 128 numbers; start it alone first"
         some = np.random.default_rng(7).choice(len(table), 160, replace=False)
         values = np.concatenate([v for k in range(0, 160, size) for v in model.values([sound(int(i)) for i in some[k:k + size]])]).astype(np.float64)
         middle = values.mean(0)
@@ -137,7 +143,7 @@ def teacher(part: int, of: int, size: int = 8) -> None:
         if of > 1:
             return
     turn = np.load(FOLDER / "turn.npz")
-    path, began, heard = FOLDER / f"part-{part}", time.time(), 0.0
+    path, began, heard = FOLDER / f"{'more' if more else 'part'}-{part}", time.time(), 0.0
     done = [json.loads(line) for line in path.with_suffix(".jsonl").read_text().splitlines()] if path.with_suffix(".jsonl").exists() else []
     have, place = {r["i"] for r in done}, sum(r["frames"] for r in done)
     with path.with_suffix(".f16").open("r+b" if done else "wb") as out, path.with_suffix(".jsonl").open("a", encoding="utf-8") as index:
@@ -164,19 +170,20 @@ def teacher(part: int, of: int, size: int = 8) -> None:
 class Lessons:
     """The teacher's numbers for each training sentence.
 
-    names: the recordings in the order in which the teacher heard them. table: the recordings in the order of the training. The two differ, because the training
-    leaves out sentences with a character the model does not know, so a lesson is looked up by the name of its recording.
+    heard: for each group of files the names of the recordings in the order in which the teacher heard them. table: the recordings in the order of the training. The
+    two differ, because the training leaves out sentences with a character the model does not know, so a lesson is looked up by the name of its recording.
     """
 
-    def __init__(self, names: list[str], table: list[dict]):
-        assert len(set(names)) == len(names), "a recording is there twice"
-        found, place_of = {}, {name: i for i, name in enumerate(names)}
-        for path in sorted(FOLDER.glob("part-*.jsonl")):
-            values, place = np.memmap(path.with_suffix(".f16"), dtype=np.float16, mode="r").reshape(-1, SIZE), 0
-            for row in map(json.loads, path.read_text().splitlines()):
-                found[row["i"]] = (values, place, row["frames"])
-                place += row["frames"]
-        self.where = {k: found[place_of[r["name"]]] for k, r in enumerate(table) if place_of.get(r["name"]) in found}
+    def __init__(self, heard: dict[str, list[str]], table: list[dict]):
+        found = {}
+        for group, names in heard.items():
+            assert len(set(names)) == len(names) and not set(names) & set(found), "a recording is there twice"
+            for path in sorted(FOLDER.glob(f"{group}-*.jsonl")):
+                values, place = np.memmap(path.with_suffix(".f16"), dtype=np.float16, mode="r").reshape(-1, SIZE), 0
+                for row in map(json.loads, path.read_text().splitlines()):
+                    found[names[row["i"]]] = (values, place, row["frames"])
+                    place += row["frames"]
+        self.where = {k: found[r["name"]] for k, r in enumerate(table) if r["name"] in found}
         for k, (_, _, frames) in self.where.items():
             assert abs(frames - table[k]["length"] / RATE * FRAMES) < 1.5, f"the lesson of {table[k]['name']} has another length"
         self.missing = len(table) - len(self.where)
@@ -275,6 +282,10 @@ def lead(model, table, speech, noise, lessons, batches, fbank, augment) -> float
     return (square - 2 * float((found * b).sum()) + float((found * (a @ found)).sum())) / frames
 
 
+def heard(more: bool) -> dict[str, list[str]]:
+    return {group: [r["name"] for r in read_json(DATA / "speech" / f"{name}.json")] for group, name in (("part", "train"), ("more", "more"))[:1 + more]}
+
+
 def train(args) -> None:
     import torch
 
@@ -292,7 +303,7 @@ def train(args) -> None:
     torch.cuda.set_per_process_memory_fraction(CARD_SHARE)
     folder = RUNS / args.name
     folder.mkdir(parents=True, exist_ok=True)
-    speech = data.Speech(tokens.encode, english="english_small")
+    speech = data.Speech(tokens.encode, english="english_small", more=args.more)
     noise, passes = data.Noise(speech, args.recipe), 1
     hours = sum(r["length"] for r in speech.table[:speech.mandarin]) / RATE / 3600
     batches = speech.batches(SECONDS, max(passes, int(np.ceil((args.hours or hours) / hours))))
@@ -305,7 +316,7 @@ def train(args) -> None:
             total += sum(speech.table[i]["length"] for i in b) / RATE
         batches = kept
     steps = len(batches) // GOES
-    lessons = Lessons([r["name"] for r in read_json(DATA / "speech" / "train.json")], speech.table[:speech.mandarin]) if args.distance else None
+    lessons = Lessons(heard(args.more), speech.table[:speech.mandarin]) if args.distance else None
     model, start = small_model()
     model.cuda().train()
     for name, module in model.named_modules():
@@ -329,7 +340,7 @@ def train(args) -> None:
         print("distance for a frame before the training:", round(lead(model, table, speech, noise, lessons, taught, fbank, augment), 3), flush=True)
     # The table's numbers are small and the model's values large. A usual step of 0.001 threw the distance from 0.8 to 6.5, so a step is a share of their size.
     other = torch.optim.Adam([{"params": [t], "lr": TABLE_STEP * float(t.detach().square().mean().sqrt())} for t in table.parameters()])
-    same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps}
+    same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps, "more": args.more}
     step = in_mean = 0
     mean, heard, spent = {k: torch.zeros_like(v) for k, v in start.items()}, 0.0, 0.0
     latest = folder / "state.pt"
@@ -417,12 +428,14 @@ def main() -> None:
     kinds.add_parser("start")
     t = kinds.add_parser("teacher")
     t.add_argument("--part", nargs=2, type=int, default=(0, 1))
+    t.add_argument("--more", action="store_true", help="the added sentences of AISHELL-1")
     t = kinds.add_parser("train")
     t.add_argument("name")
     t.add_argument("--rate", type=float, required=True)
     t.add_argument("--hours", type=float, help="of sound to hear; without it one pass")
     t.add_argument("--distance", type=float, default=0.0, help="weight of coming near the teacher")
     t.add_argument("--recipe", default="first")
+    t.add_argument("--more", action="store_true", help="also the added sentences of AISHELL-1")
     t.add_argument("--clean", action="store_true")
     t.add_argument("--minutes", type=float, help="stop after so many minutes and keep the state")
     h = kinds.add_parser("hear")
@@ -444,7 +457,7 @@ def main() -> None:
         {"labels": lambda _: small.labels(), "start": lambda _: check_start(), "hear": small.hear}[args.what](args)
     else:
         try:
-            {"speech": lambda _: speech(), "check": lambda _: check(), "teacher": lambda a: teacher(*a.part), "train": train}[args.what](args)
+            {"speech": lambda _: speech(), "check": lambda _: check(), "teacher": lambda a: teacher(*a.part, more=a.more), "train": train}[args.what](args)
         except RuntimeError as error:  # other programs took the memory; the runner begins again from the last state
             if "out of memory" not in str(error) and "not enough memory" not in str(error):
                 raise
