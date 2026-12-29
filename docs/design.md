@@ -871,7 +871,7 @@ What this says:
 - **What is learned is mostly to write more.** In strong noise on the choosing set missing characters go from 11.8 to 7.7%, wrong ones from 9.3 to 10.9%; right ones only from 78.9 to 81.4%.
 - **Not answered:** nearness to the start (left out for lack of time), and the metro, which is in no choosing set and gains least.
 
-## 41. How much of the gain is a matter of one setting? (written 14:10, after a pilot of 80 recordings)
+## 41. How much of the gain is a matter of one setting? (written 14:04, after a pilot of 80 recordings)
 
 If training mostly teaches the model to write more, taking a fixed amount from the value of "nothing said" (`blank_penalty` in sherpa-onnx) could do part of the same without any training. A pilot on 40 recordings in strong street noise and 40 without
 noise, published model: 31.2% errors as it is, 28.8% with a penalty of 1, 30.0% with 2; without noise 3.7, 3.9 and 3.7%. So it is measured on the whole choosing set: the published file with 1, the best trained file (*main-1-int8*) with 0.5, then the
