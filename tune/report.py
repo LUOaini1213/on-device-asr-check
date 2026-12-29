@@ -70,7 +70,7 @@ def mark_table(s: dict) -> list[list[str]]:
         return f"{fine(mark)}, {verdict(mark['errors_passed'])}; {mark['megabytes']:.1f} MB, {verdict(mark['size_passed'])}"
 
     return [["", "Question, fixed before training", "Needed", "Measured", ""],
-            ["A", "Trained against published model, strong noise", "15% fewer errors, interval without zero",
+            ["A", "Trained against published model, strong noise (closed test, FLEURS sentences like 45% of the training speech)", "15% fewer errors, interval without zero",
              f"{pct(m['A']['share'])} fewer ({span(m['A']['low'], m['A']['high'])}); {points(m['A']['gap_points'])} points ({span(m['A']['gap_low'], m['A']['gap_high'])})", verdict(m["A"]["passed"])],
             ["B", "Is it the noise? 8 passes with against 8 passes without", "fewer errors, interval without zero", gap(m["B"]), verdict(m["B"]["passed"])],
             ["C", "No harm without noise", "at most +0.5 points", fine(m["C"]), verdict(m["C"]["passed"])],

@@ -1,12 +1,15 @@
 """Break the code on purpose, one place at a time, and check that a test goes red each time.
 
-    python tools/mutation_check.py      # about a minute; writes results/mutation_check.json
+    python tools/mutation_check.py --jobs 5     # five side by side; writes results/mutation_check.json
 """
+import argparse
 import json
+import queue
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,6 +111,7 @@ CHANGES = [
     ("large/kinds.py", '"del": "missing", "sub": "written wrongly"', '"del": "written wrongly", "sub": "missing"', "missing and wrong are mixed up"),
     ("large/card.py", "place += row[\"frames\"]\n", "place += 0\n", "every sentence gets the first lesson"),
     ("large/card.py", "            free_since = None\n            if not said", "            if not said", "a short quiet moment before counts for the five minutes"),
+    ("large/card.py", 'if not only or r["corpus"] == only', "if True", "the control without FLEURS has FLEURS in it"),
     ("large/card.py", "count = min(count, frames)", "count = frames", "a lesson runs on into the next sentence"),
     ("large/chance.py", "(reached - OTHER_SENTENCES - GOAL)", "(reached - GOAL)", "nothing is taken off for other sentences"),
     ("large/chance.py", "(q - freedom) / scale", "q / scale", "chance counts as a difference between recordings"),
@@ -115,15 +119,19 @@ CHANGES = [
 
 
 def main() -> None:
-    results = []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--jobs", type=int, default=1, help="so many breaks side by side, each in a copy of its own")
+    jobs = parser.parse_args().jobs
     with tempfile.TemporaryDirectory() as folder:
-        copy = Path(folder) / "repo"
-        shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
+        copies: queue.Queue = queue.Queue()
+        for k in range(jobs):
+            shutil.copytree(ROOT, Path(folder) / f"repo-{k}", ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
+            copies.put(Path(folder) / f"repo-{k}")
 
-        def where(file: str) -> Path:
+        def where(copy: Path, file: str) -> Path:
             return copy / file if file.startswith(("tune/", "large/")) else copy / "asrcheck" / file
 
-        def tests_pass(file: str = "") -> tuple[bool, str]:
+        def tests_pass(copy: Path, file: str = "") -> tuple[bool, str]:
             # The comparison with the saved results would catch nearly everything. It is left out for the
             # basic modules, so that a small test with a clear name has to do the work.
             saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py", "--ignore=tests/test_large_report.py"]
@@ -131,20 +139,33 @@ def main() -> None:
             run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy,
                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             failed = [line.split(" ")[1].split(" - ")[0] for line in run.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]
+            assert run.returncode in (0, 1), f"pytest did not run: {run.stdout[-300:]}{run.stderr[-300:]}"
             return run.returncode == 0, failed[0] if failed else ""
 
-        for file, find, _, _ in CHANGES:
-            found = where(file).read_text(encoding="utf-8").count(find)
-            assert found == 1, f"{file}: found {found} times: {find}"
-        assert tests_pass()[0], "the tests must pass before anything is broken"
-        for file, find, put, meaning in CHANGES:
-            path = where(file)
-            original = path.read_text(encoding="utf-8")
-            path.write_text(original.replace(find, put), encoding="utf-8", newline="\n")
-            passed, first = tests_pass(file)
-            path.write_text(original, encoding="utf-8", newline="\n")
-            results.append({"file": file, "broken": meaning, "caught": not passed, "by": first})
+        def one(change: tuple[str, str, str, str]) -> dict:
+            file, find, put, meaning = change
+            copy = copies.get()
+            try:
+                path = where(copy, file)
+                original = path.read_text(encoding="utf-8")
+                path.write_text(original.replace(find, put), encoding="utf-8", newline="\n")
+                try:
+                    passed, first = tests_pass(copy, file)
+                finally:
+                    path.write_text(original, encoding="utf-8", newline="\n")
+            finally:
+                copies.put(copy)
             print("caught" if not passed else "MISSED", "-", meaning, "-", first, flush=True)
+            return {"file": file, "broken": meaning, "caught": not passed, "by": first}
+
+        first_copy = copies.queue[0]
+        for file, find, _, _ in CHANGES:
+            found = where(first_copy, file).read_text(encoding="utf-8").count(find)
+            assert found == 1, f"{file}: found {found} times: {find}"
+        assert tests_pass(first_copy)[0], "the tests must pass before anything is broken"
+        with ThreadPoolExecutor(jobs) as pool:
+            results = list(pool.map(one, CHANGES))  # in the order of the list
+        assert all(tests_pass(c)[0] for c in list(copies.queue)), "a break was not taken back"
     caught = sum(r["caught"] for r in results)
     (ROOT / "results" / "mutation_check.json").write_text(
         json.dumps({"changes": len(results), "caught": caught, "details": results}, ensure_ascii=False, indent=1) + "\n",

@@ -2,8 +2,11 @@
 
 A small speech model that writes while you talk was trained further on noisy speech, on the graphics card of one laptop, compressed, and put into a web page
 that runs without a server. In strong street, metro and wind noise it makes <!-- =v2.trained_than_published -->6%<!-- / --> fewer errors than the model it started from (95% interval
-<!-- =v2.trained_than_published.interval -->4 to 8<!-- / -->%), measured once on 199 sentences that nothing was tuned on. <!-- =v2.goal -->The goal set before was 15%, so it was missed.<!-- / --> The noise was mixed in by computer: nobody spoke in a real
+<!-- =v2.trained_than_published.interval -->4 to 8<!-- / -->%), measured once on the closed test of version 2, 199 sentences that nothing was tuned on. <!-- =v2.goal -->The goal set before was 15%, so it was missed.<!-- / --> The noise was mixed in by computer: nobody spoke in a real
 street for this test.
+
+**Expect less on other speech.** 45% of the training speech comes from FLEURS, the collection the test sentences are from too. When the training was repeated in version 3, with as much speech but without FLEURS, the gain fell from <!-- =v3.repeat.small-labels -->9.6%<!-- / --> to <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->. These two figures are from the choosing sentences, also FLEURS, and not from the
+closed test, and each of the two runs was made once ([more](#can-the-large-model-teach-the-small-one)).
 
 - **It helps in the street and on the metro, not in wind.** Against the published model: street <!-- =v2.trained_minus_published.street_strong -->-4.6 points (-5.8 to -3.5)<!-- / -->, metro
   <!-- =v2.trained_minus_published.metro_strong -->-1.4 points (-2.6 to -0.4)<!-- / -->, wind <!-- =v2.trained_minus_published.wind_strong -->+0.1 points (-0.6 to 0.8)<!-- / -->. Without added noise the trained model is slightly worse, <!-- =v2.trained_minus_published.quiet -->+0.5 points (-0.2 to 1.2)<!-- / -->.
@@ -59,7 +62,7 @@ same sentences, same order and settings, only no noise. In strong noise the nois
 <!-- v2-marks -->
 |  | Question, fixed before training | Needed | Measured |  |
 |---|---|---|---|---|
-| A | Trained against published model, strong noise | 15% fewer errors, interval without zero | 6.3% fewer (4.3 to 8.2); -2.0 points (-2.6 to -1.3) | **missed** |
+| A | Trained against published model, strong noise (closed test, FLEURS sentences like 45% of the training speech) | 15% fewer errors, interval without zero | 6.3% fewer (4.3 to 8.2); -2.0 points (-2.6 to -1.3) | **missed** |
 | B | Is it the noise? 8 passes with against 8 passes without | fewer errors, interval without zero | -2.3 points (-2.8 to -1.8) | passed |
 | C | No harm without noise | at most +0.5 points | +0.52 points (-0.22 to 1.24) | **missed** |
 | D | No forgetting: 500 AISHELL-1 sentences | at most +1.0 points | +0.65 points (0.19 to 1.10) | passed |
@@ -68,6 +71,8 @@ same sentences, same order and settings, only no noise. In strong noise the nois
 | G | Noise filter in front | at least 1 point fewer in strong noise, quiet at most +0.5 | -1.4 points (-1.8 to -1.0); quiet 0.0 (-0.2 to 0.2) | passed |
 | H | Against the 199 MB file, strong noise | at most +1.0 points | -1.0 points (-2.0 to -0.1) | passed |
 <!-- /v2-marks -->
+
+Mark A is from the closed test, whose sentences come from FLEURS like 45% of the training speech. On the choosing sentences of version 3 a repeat of the training gained <!-- =v3.repeat.small-labels -->9.6%<!-- / -->, and <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / --> without FLEURS (one run each). So the 6.3% should not be expected on other speech.
 
 Points are percentage points of wrong characters. <!-- =v2.marks.sentence -->4 of 8 marks were passed; missed: A, C, E, F.<!-- / --> "Published model" means the published weights compressed here, which is the harder
 opponent: the publisher's own compressed file makes far more errors. The size limits were written for a model with 22.6 million weights; the one that won the choice has
@@ -101,7 +106,7 @@ it is slightly worse. So the practice itself costs a little, and the noise has t
 **Next step:** more different sentences and readers, and a teacher. All of the training part of [AISHELL-1](https://www.openslr.org/33/) has <!-- =v2.next.sentences -->113,737<!-- / --> different sentences by 340 readers, of which this run used
 <!-- =v2.next.used -->6,831<!-- / -->; [AISHELL-3](https://www.openslr.org/93/) would add more. Both are Apache 2.0. A larger public model (X-ASR, Apache 2.0) would hear the clean sound while the small one hears the same
 sound with noise and learns from the transcript and from the larger model together. This needs a new test that nobody has used; the 199 sentences here then become
-development material.
+development material. **Version 3 has tried both, and [neither helped](#can-the-large-model-teach-the-small-one).**
 
 ## Making it small
 
@@ -369,8 +374,8 @@ downloads and 20 GB of disk. The run with 16 passes is not one of the steps: it 
 ## 中文摘要
 
 在一台笔记本的显卡上，拿别人公开的一个小型流式语音识别模型，用带噪声的语音接着训练，再压缩，放进不需要服务器的网页；噪声是用电脑混进真人朗读里的，不是在真实街头录的。
-在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。
-同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因很可能是模型把训练录音背下来了，缺的是更多不同的句子和朗读的人。训练后的模型也不再写英文单词和字母，原模型会写。
+在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。这个 6% 来自第二版的封闭测试；训练语音有 45% 和测试句同出一个语料库（FLEURS），换成别的语音，好处可能更小：第三版在选型用的句子上（不是封闭测试）重做训练，去掉 FLEURS 以后，少错的比例从 <!-- =v3.repeat.small-labels -->9.6%<!-- / --> 降到 <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->，两次训练各只做了一遍。
+同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因很可能是模型把训练录音背下来了，当时以为缺的是更多不同的句子和朗读的人，第三版加了八倍多的语音，没有变好。训练后的模型也不再写英文单词和字母，原模型会写。
 原发布者的 8 位压缩文件在这里的测试中丢了很多准确度（32 位文件没有问题），不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；很可能是其中一张表的取整造成的，换一种方式压缩以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
 第三版接着训练一个大模型 X-ASR（169 MB）。在 250 句全新的朗读句和 11 段没用过的噪声录音上只测了一次：两边都用各自最好的解码设置时，强噪声下的字符错误率比原模型低 <!-- =v3.worth.strong.fewer -->8.9%<!-- / -->，略低于事先定的 10%；和原发布文件的默认设置比，低 <!-- =v3.closed.strong.fewer -->12.2%<!-- / -->，这里面有一部分是解码设置带来的。后一种比法是模型没通过测试前的检查以后、打开测试以前才改定的。漏写的字明显变少，写错的字没有变少。这次测试里没有地铁录音，用公交车噪声代替；风声来自录音室里的风扇。
 网页能播放带噪录音，让原模型和训练后的模型同时出字，也能用麦克风，声音不离开浏览器；更大的模型仍然更准，X-ASR（<!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB）强噪声下错 <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / -->。

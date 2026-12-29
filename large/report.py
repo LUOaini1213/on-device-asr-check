@@ -128,6 +128,9 @@ def figures(s: dict) -> dict[str, str]:
     out |= {"street.share": pct(saved["street_strong"] / sum(saved.values()), 0), "pedestrian.after": number(s["closed"]["by recording place"]["pedestrian areas"][closed.SHIPPED]["rate"])}
     for c, r in s["small"]["result"].items():
         out |= {f"small.{c}.fewer": pct(abs(r["fewer"])), f"small.{c}.interval": span(r["fewer_low"], r["fewer_high"]), f"small.{c}.base": number(r["base"]), f"small.{c}.rate": number(r["rate"])}
+    for name in SMALL_RUNS:
+        if name != "small-start":
+            out[f"repeat.{name}"] = pct(s["choosing"][f"{name}-against-small-start"]["result"]["strong"]["fewer"])
     for name in ("main-1-int8", "average3-1.0-int8"):
         out[f"missed.{name}"] = pct(s["missed"][name]["result"]["strong"]["fewer"])
     passed = list(s["closed"]["marks"].values())
