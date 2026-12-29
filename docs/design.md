@@ -759,6 +759,17 @@ row, the runs of points 2 to 4 as the change in 16 bits, from which the final an
 
 If the free time ends early, what is at home counts: fewer than four short runs can still be averaged.
 
+**Changed during the session, 29 December, 12:41.** At 12:39 Colab showed that this machine may last up to one more hour. In the order above only one of the four short runs would have fitted. The change was written when the first trial was
+known (11.1% fewer errors in strong noise than the start, all limits kept) and before the second was finished:
+
+- *trial-near* is left out. It costs a quarter of an hour, and nearness makes every run slower by about two fifths. Whether it helps stays open.
+- Point 2 becomes **short runs of an eighth of the speech** (about 24 hours of sound, 407 steps) with the picked mixture, in the order 3, 5, 7, then 2, 4, then 6, 8, then 1. The first trials heard the beginning of the pass, so parts from
+  elsewhere come first. Every finished run counts, however many there will be.
+- After each group the picked trial and all short runs so far are averaged, each counted once. The average is mixed with the start at 100, 125, 150, 75 and 50%. More than 100% goes on in the averaged direction: averaging removes what is
+  different by chance in each run, and with it a part of the way. The rule for the choice stays; if two are within 0.1 points, the one named first is taken.
+- The one long pass (point 3) is left out.
+- The gate stays as it is, and only one finished model is measured on the confirming set: the one picked last.
+
 **Asking for the card again** (same free account, nothing bought):
 
 | When | Answer |

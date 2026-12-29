@@ -152,6 +152,7 @@ def main() -> None:
     parser.add_argument("--recipe", default="first", choices=("first", "hard"), help="the mixture of noise, large/data.py")
     parser.add_argument("--near", type=float, default=0.0, help="weight of staying near the start's output on sentences without noise")
     parser.add_argument("--quarter", type=int, choices=(1, 2, 3, 4), help="only this quarter of the pass")
+    parser.add_argument("--eighth", type=int, choices=range(1, 9), help="only this eighth of the pass")
     parser.add_argument("--save-every", type=int, default=SAVE_EVERY)
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
@@ -163,8 +164,9 @@ def main() -> None:
     speech = Speech(lambda text: encode(text, pieces))
     noise, batches = Noise(speech, args.recipe), speech.batches(args.batch, args.passes)
     first = 0
-    if args.quarter:  # numbers of the batches stay as they are in the whole pass, and so do sentences and noise
-        first, end = ((args.quarter - 1 + k) * len(batches) // 4 for k in (0, 1))
+    if args.quarter or args.eighth:  # numbers of the batches stay as they are in the whole pass, and so do sentences and noise
+        number, of = (args.quarter, 4) if args.quarter else (args.eighth, 8)
+        first, end = ((number - 1 + k) * len(batches) // of for k in (0, 1))
         batches = batches[:end]
     steps = min(args.steps or len(batches), len(batches) - first)
     print(len(speech.table), "sentences,", speech.left_out, "left out,", len(batches), "batches,", steps, "steps", flush=True)
@@ -198,7 +200,7 @@ def main() -> None:
 
     step = since = failures = in_mean = 0
     spent, heard, mean = 0.0, 0.0, {k: torch.zeros_like(v) for k, v in start.items()}
-    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels, "recipe": args.recipe, "near": args.near, "quarter": args.quarter}
+    same = {"rate": args.rate, "batch": args.batch, "steps": steps, "passes": args.passes, "teach": args.teach, "labels": args.labels, "recipe": args.recipe, "near": args.near, "quarter": args.quarter, "eighth": args.eighth}
     if (folder / "state.pt").exists() and not args.no_save:
         state = torch.load(folder / "state.pt", map_location="cpu", weights_only=False)
         assert state["same"] == same, f"this folder holds a run with other settings: {state['same']}"
@@ -297,7 +299,8 @@ def main() -> None:
             keep()
             since_log["time"] = time.time()
     if not args.no_save:
-        keep()
+        if args.save_every <= steps:  # a short run that never saved its full state on the way does not need it at the end
+            keep()
         save(folder / "last.pt", {"model": {k: v.detach().float().cpu() for k, v in model.state_dict().items()}})
         parts = [torch.load(p, map_location="cpu", weights_only=True) for p in (folder / f"part-{k}.pt" for k in (PARTS - 1, PARTS)) if p.exists()]
         if parts:  # the weights that count: the mean over the last quarter of the run
