@@ -1134,3 +1134,27 @@ have moved towards AISHELL-1, as the large model did in its long pass. Two contr
 - ***small-mixed48***: 48 hours drawn from the 150, one pass, 5% FLEURS. If it is about as good as *small-aishell16* and worse than *small-labels*, more different sentences do not make up for it; if it is better than *small-main*, the long training did harm of its own.
 
 They explain; no model is chosen with them, and nothing on the confirming set depends on them.
+
+## 50. The small model on the confirming set (30 December 2026, 06:05, heard once)
+
+8 bits, 640 ms, 29.2 MB both. Published small file against *small-main* at 25%:
+
+| Errors of 100 characters | Published | *small-main*, 25% | Fewer | In points |
+|---|---|---|---|---|
+| **Strong noise** | 32.42 | 30.68 | **5.4% (4.5 to 6.2)** | -1.74 |
+| Street, strong | 48.78 | 45.66 | 6.4% (5.3 to 7.6) | -3.13 |
+| Metro, strong | 29.72 | 28.42 | 4.4% (2.9 to 5.8) | -1.30 |
+| Wind, strong | 18.77 | 17.98 | 4.2% (2.5 to 6.0) | -0.79 |
+| Mild noise | 13.19 | 12.66 | 4.1% (2.5 to 5.6) | -0.54 |
+| No noise | 8.93 | 8.77 | 1.8% (-1.0 to 4.5) | -0.16 |
+
+| Strong noise, of 100 characters | Right | Missing | Written wrongly | Extra |
+|---|---|---|---|---|
+| Published | 68.5 | 14.1 | 17.4 | 1.0 |
+| *small-main*, 25% | 70.3 | 11.2 | 18.5 | 1.0 |
+
+- **S1 is missed:** 5.4% fewer errors, 15% were asked for. **S2 is met:** without noise 0.16 points fewer.
+- **The closed test stays closed for the small model.**
+- Unlike the second version's model this one does not lose anywhere: it gains in all three noises, wind included, in mild noise and a little without noise. It is a small gain, bought by keeping three quarters of the published weights.
+- English words right: 14 against 20. In 8 bits on the choosing set 5 against 13, more than two words fewer; in 32 bits, where the choice was made, it was 7 against 9.
+- As before only the missing characters get fewer. More are written wrongly.
