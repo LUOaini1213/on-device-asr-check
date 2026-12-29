@@ -11,7 +11,7 @@ import sys
 from asrcheck.report import markdown, pct, points, span
 from asrcheck.sampling import ROOT
 from large import closed, kinds
-from large.judge import RESULTS, Counts
+from large.judge import RESULTS, Counts, right_words
 from tune.paths import read_json
 
 README = ROOT / "README.md"
@@ -21,13 +21,17 @@ RUNS = {"start": ("The start, no training", "0"), "trial-first": ("Short trial",
         "trial-open": ("The same, and the last part of the model learns too", "15"), "short-3": ("Other speech", "24"), "short-5": ("Other speech again", "24"),
         "average3-1.0": ("Mean of three of these runs", "63")}
 SETTINGS = ("0", "0.5", "1", "1.5", "2")
-KINDS = {"published": "Published, as shipped", "published-blank1.5": "Published, setting 1.5", "main-1-int8": "Trained further", "main-1-int8-blank1": "Trained further, setting 1"}
+KINDS = {"published": "Published, as shipped", "published-blank1.5": "Published, setting 1.5", "main-1-int8-blank1": "Trained further, setting 1"}
 
 
 def results() -> dict:
     choosing = {p.stem: read_json(p) for p in sorted((RESULTS / "choosing").glob("*.json"))}
     return {"closed": read_json(RESULTS / "closed" / "result.json"), "confirming": read_json(RESULTS / "confirming" / "main-1-int8-blank1.json"),
-            "confirming, best": read_json(RESULTS / "confirming" / "main-1-int8-blank1-against-published-blank1.5.json"), "choosing": choosing, "kinds": read_json(RESULTS / "kinds.json")}
+            "confirming, best": read_json(RESULTS / "confirming" / "main-1-int8-blank1-against-published-blank1.5.json"), "choosing": choosing, "missed": {n: read_json(RESULTS / "confirming" / f"{n}.json") for n in ("main-1-int8", "average3-1.0-int8")}, "kinds": read_json(RESULTS / "kinds.json")}
+
+
+def number(value: float) -> str:
+    return f"{100 * value:.1f}"
 
 
 def fewer(r: dict) -> str:
@@ -41,29 +45,32 @@ def gap(r: dict) -> str:
 
 def closed_table(s: dict) -> list[list[str]]:
     shipped, best = s["closed"]["against the file as shipped"], s["closed"]["against the file with its best setting"]
-    rows = [["Wrong characters", "Published, as shipped", "Published, setting 1.5", "**Trained further, setting 1**", "Points against as shipped", "Errors against as shipped", "Errors against setting 1.5"]]
+    rows = [["Errors per 100 characters", "Published, setting 1.5", "**Trained further, setting 1**", "**Best setting on both sides**", "Published, as shipped", "Against the file as shipped", "The same in points"]]
     for c, label in CONDITIONS.items():
-        rows.append([label, pct(shipped[c]["base"]), pct(best[c]["base"]), f"**{pct(shipped[c]['rate'])}**", gap(shipped[c]), fewer(shipped[c]), fewer(best[c])])
+        rows.append([label, number(best[c]["base"]), f"**{number(shipped[c]['rate'])}**", fewer(best[c]), number(shipped[c]["base"]), fewer(shipped[c]), gap(shipped[c])])
     return rows
 
 
 def mark_table(s: dict) -> list[list[str]]:
     a, b, passed = s["closed"]["against the file as shipped"], s["closed"]["against the file with its best setting"], list(s["closed"]["marks"].values())
-    said = [("L1", "Strong noise, against the published file as shipped", "at least 10% fewer errors, interval without zero", fewer(a["strong"])),
+    said = [("L1", "The goal as worded on 29 December, before the test was opened: against the published file as shipped", "at least 10% fewer errors, interval without zero", fewer(a["strong"])),
             ("L2", "No harm without noise", "at most +0.3 points", f"{gap(a['quiet'])} points"),
             ("", "No harm in mild noise", "at most +0.3 points", f"{gap(a['mild'])} points"),
             ("L3", "Strong wind alone (extra)", "fewer errors, interval without zero", fewer(a["wind_strong"])),
             ("", "Is the training itself worth it? Against the published file with its own best setting", "at least 5% fewer errors, interval without zero", fewer(b["strong"]))]
     assert len(said) == len(passed)
-    return [["", "Question, fixed before the test was opened", "Needed", "Measured", ""], *([*row, "passed" if ok else "**missed**"] for row, ok in zip(said, passed))]
+    older = b["strong"]["fewer"] >= closed.GOAL and b["strong"]["high"] < 0
+    return [["", "Question", "Needed", "Measured", ""],
+            ["", "**The goal as it was first worded: the same treatment for both files, here the best setting for each**", "at least 10% fewer errors, interval without zero", fewer(b["strong"]), "passed" if older else "**missed**"],
+            *([*row, "passed" if ok else "**missed**"] for row, ok in zip(said, passed))]
 
 
 def run_table(s: dict) -> list[list[str]]:
-    rows = [["Run", "Hours of speech heard", "Wrong characters in strong noise", "Errors against the start"]]
+    rows = [["Run", "Hours of speech heard", "Errors per 100 characters in strong noise", "Against the start"]]
     base = s["choosing"]["trial-first"]["result"]["strong"]["base"]
     for name, (label, hours) in RUNS.items():
         r = None if name == "start" else s["choosing"][name]["result"]["strong"]
-        rows.append([label, hours, pct(r["rate"] if r else base), fewer(r) if r else ""])
+        rows.append([label, hours, number(r["rate"] if r else base), fewer(r) if r else ""])
     return rows
 
 
@@ -74,13 +81,14 @@ def setting_table(s: dict) -> list[list[str]]:
         for x in SETTINGS:
             key = name if x == "0" else f"{name}-blank{x}"
             found = s["choosing"][key]["result"]["strong"]["rate"] if key in s["choosing"] else s["choosing"]["main-1-int8"]["result"]["strong"]["base"] if key == "published" else None
-            row.append(pct(found) if found else "not measured")
+            row.append(number(found) if found else "not measured")
         rows.append(row)
     return rows
 
 
 def kind_table(s: dict) -> list[list[str]]:
-    return [["Characters in strong noise", "Right", "Missing", "Wrong", "Extra"], *([label, *(pct(s["kinds"][k][x]) for x in ("right", "missing", "wrong", "extra"))] for k, label in KINDS.items())]
+    kinds_of = ("right", "missing", "written wrongly", "extra")
+    return [["Of 100 characters in strong noise, closed test", "Right", "Missing", "Written wrongly", "Extra"], *([label, *(number(s["kinds"]["closed"][k][x]) for x in kinds_of)] for k, label in KINDS.items())]
 
 
 TABLES = {"v3-closed": closed_table, "v3-marks": mark_table, "v3-runs": run_table, "v3-setting": setting_table, "v3-kinds": kind_table}
@@ -97,9 +105,14 @@ def figures(s: dict) -> dict[str, str]:
     for part, both in s["closed"]["by recording place"].items():
         r = both[closed.SHIPPED]
         out[f"place.{part.replace(' ', '_')}"] = f"{pct(r['base'])} to {pct(r['rate'])}, {fewer(r)}"
-    for system, row in s["kinds"].items():
-        for kind, v in row.items():
-            out[f"kinds.{system}.{kind}"] = pct(v)
+    for name, systems in s["kinds"].items():
+        for system, row in systems.items():
+            for kind, v in row.items():
+                out[f"kinds.{name}.{system}.{kind.replace(' ', '_')}"] = number(v)
+    saved = {c: -named["closed"][c]["points"] for c in ("street_strong", "bus_strong", "wind_strong")}
+    out |= {"street.share": pct(saved["street_strong"] / sum(saved.values()), 0), "pedestrian.after": number(s["closed"]["by recording place"]["pedestrian areas"][closed.SHIPPED]["rate"])}
+    for name in ("main-1-int8", "average3-1.0-int8"):
+        out[f"missed.{name}"] = pct(s["missed"][name]["result"]["strong"]["fewer"])
     passed = list(s["closed"]["marks"].values())
     out |= {"marks.passed": str(sum(passed)), "marks.all": str(len(passed)), "english": f"{s['confirming']['english_right']} of the {s['confirming']['english_right_base']}"}
     return {f"v3.{k}": v for k, v in out.items()}
@@ -111,14 +124,31 @@ def fill(text: str, s: dict) -> str:
     return re.sub(r"<!-- =(v3\.[\w.+-]+) -->.*?<!-- / -->", lambda m: f"<!-- ={m[1]} -->{values[m[1]]}<!-- / -->", text, flags=re.S)
 
 
-def again() -> None:
-    """The closed result once more from the stored texts. This is a check of the arithmetic, not another look with another model."""
+def recount(name: str, counts: Counts, seen: dict) -> int:
+    """Every stored result of an open set once more from the stored texts."""
+    files = sorted((RESULTS / name).glob("*.json"))
+    for path in files:
+        kept = read_json(path)
+        system, base = path.stem.split("-against-")[0], kept["base"]
+        for s in (system, base):
+            if s not in seen:
+                seen[s] = (counts.errors(s), right_words(name, s))
+        for group, r in counts.compare(seen[system][0], seen[base][0]).items():
+            assert all(abs(r[k] - kept["result"][group][k]) < 1e-9 for k in r), f"{path.name}, {group}: another figure"
+        assert (kept["english_right"], kept["english_right_base"]) == (seen[system][1], seen[base][1]), f"{path.name}: another count of English words"
+    return len(files)
+
+
+def again(open_sets: bool = True) -> None:
+    """All results once more from the stored texts. For the closed test this is a check of the arithmetic, not another look with another model."""
+    if open_sets:
+        print({name: recount(name, Counts(name), {}) for name in ("choosing", "confirming")}, "stored results of the open sets counted again", flush=True)
     kept, counts = read_json(RESULTS / "closed" / "result.json"), Counts("closed")
     for key, mine, base in (("against the file as shipped", closed.OURS, closed.SHIPPED), ("against the file with its best setting", closed.OURS, closed.BEST),
                             ("the setting alone, published file", closed.BEST, closed.SHIPPED)):
         for group, r in counts.compare(counts.errors(mine), counts.errors(base)).items():
             assert all(abs(r[k] - kept[key][group][k]) < 1e-9 for k in r), f"{key}, {group}: another figure"
-    assert kinds.kinds() == read_json(RESULTS / "kinds.json"), "results/v3/kinds.json is not what the stored texts give"
+    assert kinds.both() == read_json(RESULTS / "kinds.json"), "results/v3/kinds.json is not what the stored texts give"
 
 
 def main() -> None:
