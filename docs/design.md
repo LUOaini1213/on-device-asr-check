@@ -1060,7 +1060,7 @@ help against that; how much is not known. More different sentences are the bette
 | Main run, two passes, 310 h, instead of 128 h | 3.3 h | |
 | **All with AISHELL-1** | **about 11 to 13 h by the clock** | |
 
-**Pauses.** The full state is saved every four minutes (first planned: ten). A guard pauses everything when less than 1.5 GB of memory is free and on 30 December from 10:18 to 12:50; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
+**Pauses.** The full state is saved every four minutes (first planned: ten). A guard pauses everything when less than 1.5 GB of memory is free and while the laptop is needed for something else; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
 
 **Two faults found before this plan was fixed,** both by listening with the start first. The file with the start's weights was a stand-in from an earlier test of the program and held the second version's trained model: it wrote no English and was 11% too good in strong noise. And the 16-bit
 arithmetic of the GTX 1650 changes one text in three; in 32 bits the start writes the same text as the published file for 40 of 40 recordings. `python -m large.card start` checks both.
@@ -1079,10 +1079,16 @@ that. Then:
 - **If the teacher does not help** (section 46, question T), the main run starts at once without it: two passes over everything.
 - **If it helps,** the teacher first has to hear the new sentences, about six to eight hours on the processor beside other work. It begins as soon as the speech is there, whatever the decision. The main run starts when it is finished, at the latest at 05:30 on 30 December; sentences without a lesson then
   learn from their labels alone. Until then the card makes the main run with the 16 hours (128 hours of sound), as a comparison that shows what more sentences are worth, and as something to fall back on.
-- Rate, recipe of noise, share of English and the mean over the last quarter stay as in section 46. The state is saved every four minutes; on 30 December everything stands still from 10:18 to 12:50.
+- Rate, recipe of noise, share of English and the mean over the last quarter stay as in section 46. The state is saved every four minutes; everything stands still while the laptop is needed for something else.
 
 **English.** The run without teacher keeps 2 of the 9 English words that the start writes in 50 recordings of the choosing set. By the rule of section 36 (at most two words fewer) it could not be chosen. The small model hardly writes English to begin with, and nine words are few, but the rule stays; the mixes with 75, 50 and 25%
 of the trained weights may keep more. If only such a mix passes, its figures count, and the ones without the limit are reported beside them.
 
 **Missing and wrongly written characters** are reported separately in every table from here on, because the large model only gained in the first kind. The question for the teacher is whether it helps with the second. No mark is attached to it.
 
+**During the evening, 29 December.**
+
+- 21:41: *small-taught* (weight 0.5) is no better than *small-labels*: 0.4% more errors in strong noise (-1.3 to +0.5% fewer), 0.42 points more without noise and 0.59 more in mild noise; wrongly written characters 21.8 against 21.7. So the teacher did not begin with the new
+  sentences at 21:59, as planned above; that waits until the run with weight 1.5 is judged.
+- 22:20: other projects on this laptop use the card for a language model. They go first. Training and listening begin only when no such model has been on the card for five minutes, look every 20 seconds, and save and make room when one is loaded. That can stretch the main run over the
+  pause on 30 December; the saved state makes that harmless.

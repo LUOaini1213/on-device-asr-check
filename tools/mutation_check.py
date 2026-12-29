@@ -107,6 +107,7 @@ CHANGES = [
     ("large/report.py", 'older = b["strong"]["fewer"]', 'older = a["strong"]["fewer"]', "the older wording of the goal is judged against the file as shipped"),
     ("large/kinds.py", '"del": "missing", "sub": "written wrongly"', '"del": "written wrongly", "sub": "missing"', "missing and wrong are mixed up"),
     ("large/card.py", "place += row[\"frames\"]\n", "place += 0\n", "every sentence gets the first lesson"),
+    ("large/card.py", "            free_since = None\n            if not said", "            if not said", "a short quiet moment before counts for the five minutes"),
     ("large/card.py", "count = min(count, frames)", "count = frames", "a lesson runs on into the next sentence"),
     ("large/chance.py", "(reached - OTHER_SENTENCES - GOAL)", "(reached - GOAL)", "nothing is taken off for other sentences"),
     ("large/chance.py", "(q - freedom) / scale", "q / scale", "chance counts as a difference between recordings"),
