@@ -33,6 +33,7 @@ FRAMES = 25  # a second
 CARD_SHARE = 0.80  # of the 4 GB; above that Windows begins to swap
 SECONDS = 100.0  # of sound with the padding in one go; three of them make a step
 GOES = 3
+HEAR_SECONDS = 150.0
 
 
 # --- speech and teacher, on the processor -----------------------------------------------------------------------------
@@ -246,6 +247,8 @@ def lead(model, table, speech, lessons, batches, fbank):
 
 def train(args) -> None:
     import torch
+
+    import tune.model  # noqa: F401  puts stand-ins where the package wants tools that are not here; it has to come first
     from atdataset import SpecAugment
     from zipformer.modules.optim import ScaledAdam
     from zipformer.utils.utils import get_parameter_groups_with_lrs
@@ -403,6 +406,8 @@ def main() -> None:
 
         torch.cuda.set_per_process_memory_fraction(CARD_SHARE)
         small.build = lambda chunks, left: small_model(chunks, left)[0]  # the package builds the same tables as the publisher's code, which needs Linux
+        whole = small.texts
+        small.texts = lambda model, clips, numbers=False: whole(model, clips, batch_seconds=HEAR_SECONDS, numbers=numbers)
         small.labels() if args.what == "labels" else small.hear(args)
     else:
         {"speech": lambda _: speech(), "check": lambda _: check(), "teacher": lambda a: teacher(*a.part), "train": train}[args.what](args)

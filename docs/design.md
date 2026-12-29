@@ -946,6 +946,17 @@ tuned on 93 of the 131 sentences of the choosing set, with other noise recording
 
 **No confirming and no closed set is touched for it** before this is reported and the next step is agreed.
 
+**The answer (29 December, 19:50): no help worth having.** Choosing set, 8 bits, wrong characters in strong noise in percent:
+
+| Setting | 0 | 0.5 | 1 | 1.5 | 2 |
+|---|---|---|---|---|---|
+| Published small file | 33.24 | 32.98 | 32.92 | 33.13 | 33.43 |
+| Small file trained in the second version | 29.92 | 29.93 | 30.17 | 30.49 | 31.09 |
+
+For the published file 0.5 is the best by the rule: 0.26 points (0.16 to 0.36) or 0.8% fewer errors. The interval excludes zero, so by the words above it counts as a help, but it is too small to matter; already at 1 it breaks the limit without noise (+0.39 points) and loses 2 of 13 English words. The trained file is best without the setting. So the small files stay
+as they are. In strong noise the published large file leaves out more characters (12.2%) than it gets wrong (9.4%); the published small one gets more wrong (19.3%) than it leaves out (13.2%), and the trained one far more (22.5% against 6.3%).
+That may be why the setting has little to give here.
+
 ## 44. How the closed test is opened (written and committed on 29 December 2026 before any of its sounds was on the laptop)
 
 The gate is passed (section 42), and the owner has approved the two downloads: THCHS-30 (OpenSLR 18, Apache 2.0) and eight CHiME-3 background recordings (Zenodo 23571516, CC BY 4.0). `scripts/fetch_closed.py` reads the archive of 6.5 GB as a stream and
