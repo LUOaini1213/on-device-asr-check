@@ -1,7 +1,7 @@
 """The publisher's own code for X-ASR, used as it is, and the public training state.
 
     python -m large.public state C:/some/pretrained.pt     # takes weights and settings out of the 2.56 GB training state
-    python -m large.public base C:/some/pretrained.pt      # the 639 MB base file becomes the start; the training state is kept as state.pt
+    python -m large.public base C:/some/pretrained.pt      # the 639 MB base file becomes the start
 
 The code is fetched at a fixed commit (scripts/fetch_xasr.py). Two folders have to be known:
 XASR_CODE, the publisher's folder "zipformer", and ICEFALL, a copy of the icefall repository.
@@ -22,7 +22,12 @@ TOKENS = CODE.parent / "data" / "lang_5000" / "tokens.txt"
 START = MODELS / "xasr" / "start.pt"
 SHAPE = ("num_encoder_layers", "downsampling_factor", "feedforward_dim", "num_heads", "encoder_dim", "query_head_dim", "value_head_dim",
          "pos_head_dim", "pos_dim", "encoder_unmasked_dim", "cnn_module_kernel", "decoder_dim", "joiner_dim", "causal")
-BASE_STEPS = {"chunk_size": "8,24,48,96,-1", "left_context_frames": "96,128,256,-1"}  # X-ASR-zh-en/zipformer/README.md
+# The base file holds weights only. Its settings: the shape stored in the publisher's training state (streaming_exp/pretrained.pt, which has the same
+# tables), and the steps from the publisher's README (X-ASR-zh-en/zipformer/README.md).
+BASE = dict(num_encoder_layers="2,2,4,5,4,2", downsampling_factor="1,2,4,8,4,2", feedforward_dim="512,768,1536,2048,1536,768", num_heads="4,4,4,8,4,4",
+            encoder_dim="192,256,512,768,512,256", query_head_dim="32", value_head_dim="12", pos_head_dim="4", pos_dim=48,
+            encoder_unmasked_dim="192,192,256,320,256,192", cnn_module_kernel="31,31,15,15,15,31", decoder_dim=512, joiner_dim=512, causal=True,
+            chunk_size="8,24,48,96,-1", left_context_frames="96,128,256,-1", vocab_size=5000, context_size=2)
 SETTLED = 100000.0  # tells the model that its early training phase, with its extra dropout, is over
 
 
@@ -50,15 +55,12 @@ def take_out(path) -> None:
 
 
 def take_base(path) -> None:
-    """The publisher's base file has weights but no settings. Its shape is that of the training state; its steps are in the publisher's README."""
-    other = START.with_name("state.pt")
-    if not other.exists():
-        START.rename(other)
-    settings = {**torch.load(other, map_location="cpu", weights_only=True)["settings"], **BASE_STEPS}
+    """The publisher's base file becomes the start. Loading it strictly shows that every table fits the shape above."""
     state = read(path)
     print("the file holds", {k: type(v).__name__ for k, v in state.items()} if len(state) < 20 else f"{len(state)} tables")
     model = {k: v.float().clone() for k, v in state.get("model", state).items()}
-    torch.save({"model": model, "settings": {k: v for k, v in settings.items() if k in (*SHAPE, *BASE_STEPS, "vocab_size", "context_size")}}, START)
+    START.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"model": model, "settings": BASE}, START)
     load(START)
     print(len(model), "tables,", round(sum(v.numel() for v in model.values()) / 1e6, 2), "million weights, fit the model")
 

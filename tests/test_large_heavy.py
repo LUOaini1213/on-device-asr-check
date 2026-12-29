@@ -131,3 +131,12 @@ def test_eight_bits_for_each_row_keep_nearly_all_of_the_movement(tmp_path, monke
     keep.unpack(tmp_path / "c.pt", tmp_path / "back.pt")
     back = torch.load(tmp_path / "back.pt")["model"]
     assert all((back[k] - now[k]).abs().max() < 2e-5 for k in now)
+
+
+def test_the_base_file_brings_no_settings_so_all_of_them_are_in_the_code():
+    """On a new machine there is no training state to copy them from; the setup of 29 December stopped there."""
+    pytest.importorskip("k2")
+    from large import public
+
+    assert set(public.SHAPE) <= set(public.BASE)
+    assert {"chunk_size", "left_context_frames", "vocab_size", "context_size"} <= set(public.BASE)
