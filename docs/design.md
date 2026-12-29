@@ -1009,7 +1009,7 @@ nothing is judged before all texts are there.
 - **The bus is a mild noise:** at -5 dB its rumble leaves the voice 7 dB above it in the voice band, against -1 dB in the street. So most of the mean comes from the street.
 - **Not shown:** speech recorded in a real street, a real metro, wind outdoors, whole English sentences, or other microphones.
 
-## 46. The small model with the large one as its teacher, on the laptop (written 29 December 2026, 20:15, before any run that counts)
+## 46. The small model with the large one as its teacher, on the laptop (written 29 December 2026, 20:10, before any run that counts)
 
 The large model has passed its test. Now it helps the 29 MB model. This replaces section 39: the work runs on the laptop's own card (GTX 1650, 4 GB), and there is a teacher.
 
