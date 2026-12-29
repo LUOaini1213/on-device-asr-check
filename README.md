@@ -292,7 +292,29 @@ After 15 hours of noisy speech the gain stops growing. None of the later ideas g
 **The trained model is not published.** The licence of X-ASR, Apache 2.0, would allow it, together with the licence text, a note that the weights were changed, and the names of the sources.
 
 The program is in [`large`](large), the plan with every change in [`docs/design.md`](docs/design.md) from section 22, what the models of this section wrote in [`results/v3/texts`](results/v3/texts), and the sources in
-[`docs/sources_v3.md`](docs/sources_v3.md). `python -m large.report --check` counts all figures of this section again from the stored texts. Still under way, without a result: the large model as a teacher of the small one (design, section 46).
+[`docs/sources_v3.md`](docs/sources_v3.md). `python -m large.report --check` counts all figures of this section again from the stored texts.
+
+### Can the large model teach the small one?
+
+**No, not in the way tried here.** The published small model was trained again on the laptop, with noise as before. In some runs its last inner values also had to come near those of the large model, which heard the same sentence without noise. The more this counted, the worse the result. Errors per 100 characters on the choosing sentences:
+
+<!-- v3-small -->
+| Small model, 32-bit | Hours of speech | FLEURS in it | Hours heard | Errors, strong noise | Missing | Written wrongly | Extra | Errors, no noise |
+|---|---|---|---|---|---|---|---|---|
+| The published small model |  |  |  | 33.0 | 13.2 | 19.1 | 0.7 | 7.7 |
+| 16 hours of version 2 | 16 | 45% | 48 | 29.8 | 7.1 | 21.7 | 1.0 | 7.2 |
+| The same, with the large model as a teacher | 16 | 45% | 48 | 29.9 | 7.2 | 21.8 | 1.0 | 7.7 |
+| The same, the teacher counts three times as much | 16 | 45% | 48 | 31.0 | 7.6 | 22.4 | 1.0 | 8.3 |
+| Control: no FLEURS | 16 | none | 48 | 31.7 | 7.4 | 23.3 | 1.0 | 8.4 |
+| Control: more different sentences | 48 | 5% | 48 | 31.2 | 7.3 | 22.9 | 1.0 | 8.0 |
+| Main run: all of the speech | 150 | 5% | 300 | 31.2 | 7.2 | 22.9 | 1.1 | 8.4 |
+<!-- /v3-small -->
+
+- **More speech did not help either.** 150 hours are worse than the 16 hours of version 2. The control runs show why: 45% of the 16 hours come from FLEURS, the collection of the test sentences. Without FLEURS most of the gain is gone.
+- **So the gain of version 2 is partly a gain on speech like its own training.** Its test sentences are from FLEURS too. On other speech it is probably smaller. The test of the large model does not have this weakness: its sentences come from a collection that was not in the training.
+- **In every run fewer characters are missing and more are written wrongly.**
+- The best mix by the rule set before (a quarter of the main run's weights, 8-bit) makes <!-- =v3.small.strong.fewer -->5.4%<!-- / --> fewer errors in strong noise than the published small file (<!-- =v3.small.strong.interval -->4.5 to 6.2<!-- / -->%), <!-- =v3.small.strong.base -->32.4<!-- / --> to <!-- =v3.small.strong.rate -->30.7<!-- / --> on 299 sentences. The goal was 15%, so it was missed, and the closed test was not opened for it.
+  The small file of version 2 stays the one on the page.
 
 ## Version 1 in short
 

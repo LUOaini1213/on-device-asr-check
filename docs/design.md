@@ -1158,3 +1158,27 @@ They explain; no model is chosen with them, and nothing on the confirming set de
 - Unlike the second version's model this one does not lose anywhere: it gains in all three noises, wind included, in mild noise and a little without noise. It is a small gain, bought by keeping three quarters of the published weights.
 - English words right: 14 against 20. In 8 bits on the choosing set 5 against 13, more than two words fewer; in 32 bits, where the choice was made, it was 7 against 9.
 - As before only the missing characters get fewer. More are written wrongly.
+
+## 51. The two controls, and the end of the small model's work (30 December 2026, 07:00)
+
+Choosing set, 32 bits, of 100 characters. All runs use the same start, rate and noise.
+
+| | Speech | FLEURS in it | Sound heard | Errors, strong noise | Fewer than the start | Missing | Written wrongly | Extra | No noise | English words right |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The start | | | | 32.96 | | 13.19 | 19.07 | 0.70 | 7.72 | 9 |
+| *small-labels* | 16 h | 45% | 48 h | **29.80** | **9.6%** | 7.09 | 21.68 | 1.03 | **7.25** | 2 |
+| *small-aishell16* | 16 h | none | 48 h | 31.74 | 3.7% (2.1 to 5.3) | 7.40 | 23.34 | 1.00 | 8.40 | 2 |
+| *small-mixed48* | 48 h | 5% | 48 h | 31.20 | 5.3% (3.7 to 7.0) | 7.35 | 22.88 | 0.98 | 7.98 | 3 |
+| *small-main*, 100% | 150 h | 5% | 300 h | 31.19 | 5.4% (3.4 to 7.3) | 7.17 | 22.90 | 1.12 | 8.44 | 4 |
+
+- **The likeness of the speech counts most.** Without FLEURS the same amount of speech and training gains 3.7% instead of 9.6%: 6.5% more errors than *small-labels* (5.0 to 8.1). So more than half of the gain of *small-labels* on these sentences comes from having practised with speech of the same collection.
+  Without noise the runs with little or no FLEURS are even worse than the start.
+- **More different sentences help a little:** 48 hours drawn from the 150 make 1.7% fewer errors than 16 hours of AISHELL-1 (0.7 to 2.7).
+- **More training helps nothing:** 300 hours of sound are as good as 48 (31.19 and 31.20).
+- **This also touches the second version.** Its training speech was the same 16 hours and its test was FLEURS. The gain it reports, 6%, is a gain on speech like that of its training; on other speech it is probably smaller. Its own control (the same training without noise) showed that the noise is needed, not
+  that the gain carries over to other speech.
+- **The large model's result is not touched in the same way:** its closed test comes from a collection (THCHS-30) that was not in its training.
+- Each run was made once. The differences between runs hold for other sentences of this kind, not for other seeds.
+
+**The work on the small model ends here.** S1 is missed, the teacher does not help, more speech from one collection does not help, and in every run the characters written wrongly become more. No small model of this version is kept as a result; the file of the second version stays the small one, with the
+limit named above. What could still help is speech from many collections, or speech really spoken in noise. Neither is on this computer.
