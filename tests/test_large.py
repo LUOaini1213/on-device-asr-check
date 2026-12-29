@@ -310,3 +310,38 @@ def test_the_stored_mixes_keep_strength_and_length():
         assert len(rows) == len(clips) * (len(sets.CONDITIONS[name]) - 1)
         assert {(r["condition"].split("_")[0], r["snr_db"]) for r in rows} == {(n, db) for n in {c.split("_")[0] for c in sets.CONDITIONS[name][1:]}
                                                                              for db in noises.LEVELS[n].values()}
+
+
+# --- the setting for "nothing said" ------------------------------------------------------------------------------------
+def last_layer(shared: bool = False):
+    """A file that ends like the small model: weights, a bias, log-softmax."""
+    onnx = pytest.importorskip("onnx")
+    from onnx import TensorProto, helper, numpy_helper
+
+    weights = numpy_helper.from_array(np.eye(4, dtype=np.float32), "w")
+    bias = numpy_helper.from_array(np.array([0.5, -0.25, 0.0, 1.0], dtype=np.float32), "b")
+    nodes = [helper.make_node("MatMul", ["x", "w"], ["m"]), helper.make_node("Add", ["b", "m"], ["a"]), helper.make_node("LogSoftmax", ["a"], ["log_probs"], axis=-1)]
+    outputs = [helper.make_tensor_value_info("log_probs", TensorProto.FLOAT, [None, 4])]
+    if shared:
+        nodes.insert(0, helper.make_node("Add", ["x", "b"], ["other"], name="second user"))
+    graph = helper.make_graph(nodes, "g", [helper.make_tensor_value_info("x", TensorProto.FLOAT, [None, 4])], outputs, [weights, bias])
+    return onnx.ModelProto.FromString(helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)], ir_version=8).SerializeToString())
+
+
+def test_only_the_blank_is_lowered_and_by_the_given_amount():
+    runtime = pytest.importorskip("onnxruntime")
+    from large.blank import BLANK, lower
+
+    x = np.random.default_rng(2).normal(size=(50, 4)).astype(np.float32)
+    before, after = (runtime.InferenceSession(m.SerializeToString()).run(None, {"x": x})[0] for m in (last_layer(), lower(last_layer(), 1.5)))
+    assert BLANK == 0
+    np.testing.assert_allclose((after[:, :1] - after[:, 1:]) - (before[:, :1] - before[:, 1:]), -1.5, atol=1e-5)
+    np.testing.assert_allclose(after[:, 1:2] - after[:, 2:], before[:, 1:2] - before[:, 2:], atol=1e-5)
+    assert (after.argmax(1) == 0).sum() < (before.argmax(1) == 0).sum()
+
+
+def test_a_bias_with_a_second_user_is_refused():
+    from large.blank import lower
+
+    with pytest.raises(AssertionError, match="2 places"):
+        lower(last_layer(shared=True), 1.0)

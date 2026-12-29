@@ -901,3 +901,16 @@ shipped; the 5.0% of comparison 2 is judged there in the same way. Both are repo
 
 **If it is not passed,** the closed test stays closed and the work on the large model ends here.
 
+## 43. The same setting for the small model (written 29 December 2026 before the small model was listened to with it)
+
+**Question:** does the setting help the 29 MB files of the second version, as published (repaired 8-bit file, 640 ms) and as trained there (*noisy*, 8 bits, 640 ms)? It would cost no size, no time and no training.
+
+**How:** the small model is a CTC model, for which sherpa-onnx has no such setting when it streams. The amount is taken from the one number in the last layer that belongs to "nothing said" (`large/blank.py`). The file keeps its size and runs in every
+program that ran it before.
+
+**What is measured:** the choosing set only, one thread, each file with 0, 0.5, 1, 1.5 and 2; if 2 is the best for a file, 2.5 and 3 too. The best amount is picked by the rule of section 36, each file against itself without the setting. **It counts as
+a help only if the interval of its gain in strong noise excludes zero.** Then the four files are set side by side. The second version was
+tuned on 93 of the 131 sentences of the choosing set, with other noise recordings. So its trained file may look a little better here than on new sentences; the published file is not touched by that. This is noted beside the result.
+
+**No confirming and no closed set is touched for it** before this is reported and the next step is agreed.
+

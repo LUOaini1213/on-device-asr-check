@@ -105,13 +105,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("set", choices=(*sets.SETS, "gate", "pick"))
     parser.add_argument("systems", nargs="+")
-    parser.add_argument("--base", default="published")
+    parser.add_argument("--base", help="start when picking, otherwise published")
     parser.add_argument("--keep", action="store_true")
     args = parser.parse_args()
     name = {"gate": "confirming", "pick": "choosing"}.get(args.set, args.set)
     counts = Counts(name)
     if args.set == "pick":
-        start = args.base if args.base != "published" else "start"
+        start = args.base or "start"
         base, base_words = counts.errors(start), right_words(name, start)
         results = {s: counts.compare(counts.errors(s), base) for s in args.systems}
         words = {s: right_words(name, s) for s in args.systems}
@@ -120,6 +120,7 @@ def main() -> None:
                   f"mild {100 * r['mild']['points']:+.2f}, English {words[s]} of {base_words}")
         print("PICKED", pick(results, words, base_words))
         return
+    args.base = args.base or "published"
     base, base_words = counts.errors(args.base), right_words(name, args.base)
     for system in args.systems:
         result = counts.compare(counts.errors(system), base)
@@ -136,7 +137,7 @@ def main() -> None:
         if args.set == "gate":
             print("  the closed test may be opened:", gate(result, allowed))
         if args.keep:
-            write_json(RESULTS / name / f"{system}.json", {"base": args.base, "result": result, "english_right": words, "english_right_base": base_words, "limits": allowed})
+            write_json(RESULTS / name / (f"{system}.json" if args.base == "published" else f"{system}-against-{args.base}.json"), {"base": args.base, "result": result, "english_right": words, "english_right_base": base_words, "limits": allowed})
             folder = RESULTS / "texts" / name
             folder.mkdir(parents=True, exist_ok=True)
             for s in (system, args.base):

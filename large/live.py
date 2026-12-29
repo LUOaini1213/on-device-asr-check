@@ -18,6 +18,30 @@ from tune import listen
 from tune.paths import MODELS, read_json
 
 OWN = MODELS / "own" / "v3"
+SMALL = {"small-published": MODELS / "own" / "published-640.int8-repaired.onnx", "small-trained": MODELS / "own" / "noisy-640.int8-repaired.onnx"}
+
+
+def engine_of(name: str, blank: float = 0.0):
+    """The published large file, one of ours, or one of the two small CTC files of the second version. blank: see large/blank.py."""
+    if name in SMALL:
+        path = SMALL[name]
+        if blank:
+            import onnx
+
+            from large.blank import lower
+
+            path = OWN / f"{name}-blank{blank:g}.onnx"
+            if not path.exists():
+                onnx.save(lower(onnx.load(SMALL[name]), blank), path)
+        return listen.load("ctc", path)
+    model = listen.XASR if name == "published" else OWN / name
+    engine = listen.load("transducer", model)
+    if blank:
+        import sherpa_onnx
+
+        engine.recogniser = sherpa_onnx.OnlineRecognizer.from_transducer(**listen.parts(model), num_threads=listen.THREADS, decoding_method="greedy_search",
+                                                                         blank_penalty=blank)
+    return engine
 
 
 def recordings(name: str = "tuning") -> list:
@@ -42,13 +66,7 @@ def main() -> None:
     mine, of = args.part
     out = path if of == 1 else path.with_suffix(f".{mine}")
     done = {(r["condition"], r["clip"]) for p in {path, out} if p.exists() for r in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
-    model = listen.XASR if args.name == "published" else OWN / args.name
-    engine = listen.load("transducer", model)
-    if args.blank:
-        import sherpa_onnx
-
-        engine.recogniser = sherpa_onnx.OnlineRecognizer.from_transducer(**listen.parts(model), num_threads=listen.THREADS, decoding_method="greedy_search",
-                                                                         blank_penalty=args.blank)
+    engine = engine_of(args.name, args.blank)
     with out.open("a", encoding="utf-8", newline="\n") as f:
         for k, (condition, clip, sound) in enumerate(recordings(args.set)):
             if k % of == mine and (condition, clip) not in done:
