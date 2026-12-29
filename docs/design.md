@@ -1054,8 +1054,10 @@ help against that; how much is not known. More different sentences are the bette
 | Main run, two passes, 310 h, instead of 128 h | 3.3 h | |
 | **All with AISHELL-1** | **about 11 to 13 h by the clock** | |
 
-**Pauses.** The full state is saved every ten minutes. A guard pauses everything when less than 1.5 GB of memory is free and on 30 December from 10:18 to 12:50; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
+**Pauses.** The full state is saved every four minutes (first planned: ten). A guard pauses everything when less than 1.5 GB of memory is free and on 30 December from 10:18 to 12:50; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
 
 **Two faults found before this plan was fixed,** both by listening with the start first. The file with the start's weights was a stand-in from an earlier test of the program and held the second version's trained model: it wrote no English and was 11% too good in strong noise. And the 16-bit
 arithmetic of the GTX 1650 changes one text in three; in 32 bits the start writes the same text as the published file for 40 of 40 recordings. `python -m large.card start` checks both.
 
+**Begun again at 20:29, before any run was finished.** The first *small-labels* died after a third of its way without a result: the laptop's memory ran out for a moment, and the card with it. Since then a step has four parts of 75 seconds of sound and not three of 100, so that a quarter of
+the card stays free for the screen and the browser; a run that finds no memory begins again from its last saved state. All three runs start anew with this.

@@ -9,7 +9,7 @@
 The teacher is the finished 8-bit file of the large model and runs on the processor. Its values just before the text side (512 numbers, 25 times a
 second) are turned into 128 and kept. The small model hears the same sentence with noise, and its own last values, through one table, should come
 out like the teacher's without noise. The labels stay the first aim.
-A run saves its full state every ten minutes, ends itself when the file PAUSE is there, and the same command goes on.
+A run saves its full state every four minutes, ends itself when the file PAUSE is there, and the same command goes on.
 """
 import argparse
 import io
@@ -25,14 +25,14 @@ from asrcheck.mixing import RATE
 from tune.paths import DATA, MODELS, WORK, read_json, write_json
 
 SIZE = 128
-SAVE_MINUTES = 10
+SAVE_MINUTES = 4
 PAUSE = WORK / "PAUSE"
 TEACHER = MODELS / "own" / "v3" / "main-1-int8"
 FOLDER = DATA / "teacher"
 FRAMES = 25  # a second
-CARD_SHARE = 0.80  # of the 4 GB; above that Windows begins to swap
-SECONDS = 100.0  # of sound with the padding in one go; three of them make a step
-GOES = 3
+CARD_SHARE = 0.75  # of the 4 GB; the browser and the screen need some, and above that Windows begins to swap
+SECONDS = 75.0  # of sound with the padding in one go; four of them make a step
+GOES = 4
 TABLE_STEP = 0.002
 HEAR_SECONDS = 100.0  # in 32 bits: the 16-bit arithmetic of a GTX 1650 changes one text in three
 
@@ -435,7 +435,13 @@ def main() -> None:
         small.texts = lambda model, clips, numbers=False: whole(model, clips, batch_seconds=HEAR_SECONDS, numbers=numbers, half=False)
         {"labels": lambda _: small.labels(), "start": lambda _: check_start(), "hear": small.hear}[args.what](args)
     else:
-        {"speech": lambda _: speech(), "check": lambda _: check(), "teacher": lambda a: teacher(*a.part), "train": train}[args.what](args)
+        try:
+            {"speech": lambda _: speech(), "check": lambda _: check(), "teacher": lambda a: teacher(*a.part), "train": train}[args.what](args)
+        except RuntimeError as error:  # other programs took the memory; the runner begins again from the last state
+            if "out of memory" not in str(error) and "not enough memory" not in str(error):
+                raise
+            print("no memory:", str(error).splitlines()[0][:160], flush=True)
+            sys.exit(4)
 
 
 if __name__ == "__main__":
