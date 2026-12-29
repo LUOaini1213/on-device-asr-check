@@ -16,3 +16,4 @@ jobs:
       - run: python -m pytest -q
       - run: python -m asrcheck.summary --check
       - run: python -m tune.score --check
+      - run: python -m large.report --check

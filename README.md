@@ -14,6 +14,8 @@ street for this test.
   any added noise. The likely cause is the rounding of one table; compressed in another way, the same weights get
   <!-- =v2.published-int8.quiet -->9.1%<!-- / --> wrong at the same size. That difference is larger than the gain from the training.
 - **The training took something away:** the published model writes English words and letters, the trained one no longer does.
+- **A large model could be improved more.** [Version 3](#version-3-a-large-model) trained X-ASR (169 MB) further and changed one setting: <!-- =v3.closed.strong.fewer -->12.2%<!-- / --> fewer errors in strong noise than its published file
+  (<!-- =v3.closed.strong.interval -->10.0 to 14.5<!-- / -->%), goal 10%. The training alone is worth <!-- =v3.worth.strong.fewer -->8.9%<!-- / -->.
 - **Larger models are still better.** X-ASR, <!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB against <!-- =v2.trained-int8.mb -->29<!-- / --> MB here, gets <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / --> wrong in strong noise and <!-- =v2.xasr-480-int8.quiet -->4.2%<!-- / --> without.
 
 ![Share of wrong characters for the published model, the control and the trained model](docs/trained.svg)
@@ -21,9 +23,10 @@ street for this test.
 **Try it:** [`docs/live`](docs/live/index.html) plays noisy test recordings and lets both models write at the same time, in your browser, also from your
 microphone. Sound never leaves the page. See [how to open it](#the-page).
 
-**Two versions.** Version 1 compared five published models in noise and trained nothing; it has [its own page](docs/first_version.md) and a
-[summary below](#version-1-in-short). Version 2, the rest of this page, takes one small model and tries to improve it. Its plan and pass marks were committed
-before the training ([`docs/design.md`](docs/design.md), from section 11).
+**Three versions.** Version 1 compared five published models in noise and trained nothing; it has [its own page](docs/first_version.md) and a
+[summary below](#version-1-in-short). Version 2, most of this page, takes one small model and tries to improve it. Version 3 trains a [large model of
+169 MB](#version-3-a-large-model) further; there the goal was reached: <!-- =v3.closed.strong.fewer -->12.2%<!-- / --> fewer errors in strong noise. Plans and pass marks were committed before each training
+([`docs/design.md`](docs/design.md), from section 11 and from section 22).
 
 ## Results
 
@@ -186,6 +189,98 @@ python -m http.server 8000 --directory docs  # then open http://localhost:8000/l
 - The texts were written with one thread, the timings taken with two. With two threads the 8-bit files write some sentences differently; the error rates checked moved by at most 0.2 points.
 - FLEURS does not name its readers, so a reader of the tuning sentences may also be in the test.
 
+## Version 3: a large model
+
+[X-ASR](https://huggingface.co/GilgameshWind/X-ASR-zh-en) writes Mandarin and English while you talk. It has 160 million weights, 169 MB in 8 bits, and is about six times the size of the small model above. It
+was trained further on public Mandarin speech with street, bus, place and wind noise mixed in, on the free graphics card of Google Colab. Then one setting was changed that needs no training.
+
+**In strong noise the result makes <!-- =v3.closed.strong.fewer -->12.2%<!-- / --> fewer errors than the published file (95% interval <!-- =v3.closed.strong.interval -->10.0 to 14.5<!-- / -->%): <!-- =v3.closed.strong.base -->21.0%<!-- / --> wrong characters become <!-- =v3.closed.strong.rate -->18.5%<!-- / -->.** It was measured once, on 250 sentences and 11 noise
+recordings that had no part in training or in any choice. The goal, fixed before, was 10%. Without added noise the model is not worse (<!-- =v3.closed.quiet.points -->-0.4 points (-0.7 to -0.1)<!-- / -->).
+
+<!-- v3-closed -->
+| Wrong characters | Published, as shipped | Published, setting 1.5 | **Trained further, setting 1** | Points against as shipped | Errors against as shipped | Errors against setting 1.5 |
+|---|---|---|---|---|---|---|
+| **Strong noise, mean of the three** | 21.0% | 20.3% | **18.5%** | -2.57 (-3.15 to -2.04) | 12.2% fewer (10.0 to 14.5) | 8.9% fewer (6.8 to 11.1) |
+| Street, strong | 40.0% | 37.9% | **34.5%** | -5.55 (-6.97 to -4.23) | 13.9% fewer (11.1 to 16.8) | 9.1% fewer (6.4 to 12.0) |
+| Bus, strong | 11.0% | 11.1% | **10.2%** | -0.80 (-1.31 to -0.31) | 7.3% fewer (3.0 to 11.4) | 8.4% fewer (3.8 to 12.7) |
+| Wind, strong | 12.1% | 11.7% | **10.7%** | -1.37 (-1.89 to -0.86) | 11.3% fewer (7.5 to 15.0) | 8.7% fewer (4.9 to 12.5) |
+| Mild noise, mean of the three | 6.9% | 6.8% | **6.6%** | -0.30 (-0.59 to 0.05) | 4.3% fewer (-0.7 to 8.4) | 2.8% fewer (-1.6 to 6.6) |
+| No noise added | 5.9% | 6.0% | **5.4%** | -0.43 (-0.74 to -0.11) | 7.4% fewer (1.9 to 12.7) | 9.8% fewer (4.2 to 15.3) |
+<!-- /v3-closed -->
+
+Brackets hold 95% intervals; points are percentage points of wrong characters. All files are 8-bit and hear the same sound.
+
+**Training and setting both count.** Speech recognisers of this kind decide many times a second between a character and "nothing said". In loud noise they choose "nothing said" too often. The setting takes a fixed
+amount from it (`blank_penalty` in sherpa-onnx). It is free, so the published file gets its best value too, 1.5; the trained file uses 1. Both were chosen on other sentences. Then:
+
+- the setting alone takes away <!-- =v3.setting.strong.fewer -->3.7%<!-- / --> (<!-- =v3.setting.strong.interval -->2.2 to 5.2<!-- / -->) of the published file's errors in strong noise;
+- with the best setting on both sides, the training is still worth <!-- =v3.worth.strong.fewer -->8.9%<!-- / --> (<!-- =v3.worth.strong.interval -->6.8 to 11.1<!-- / -->).
+
+How the setting was chosen, wrong characters in strong noise on the choosing sentences:
+
+<!-- v3-setting -->
+| Setting: taken from "nothing said" | 0 | 0.5 | 1 | 1.5 | 2 |
+|---|---|---|---|---|---|
+| Published | 22.1% | 21.5% | 21.1% | 20.9% | 21.3% |
+| Trained further | 19.2% | 18.8% | 18.5% | 18.6% | not measured |
+<!-- /v3-setting -->
+
+<!-- v3-marks -->
+|  | Question, fixed before the test was opened | Needed | Measured |  |
+|---|---|---|---|---|
+| L1 | Strong noise, against the published file as shipped | at least 10% fewer errors, interval without zero | 12.2% fewer (10.0 to 14.5) | passed |
+| L2 | No harm without noise | at most +0.3 points | -0.43 (-0.74 to -0.11) points | passed |
+|  | No harm in mild noise | at most +0.3 points | -0.30 (-0.59 to 0.05) points | passed |
+| L3 | Strong wind alone (extra) | fewer errors, interval without zero | 11.3% fewer (7.5 to 15.0) | passed |
+|  | Is the training itself worth it? Against the published file with its own best setting | at least 5% fewer errors, interval without zero | 8.9% fewer (6.8 to 11.1) | passed |
+<!-- /v3-marks -->
+
+**What the training teaches is partly to guess.** Fewer characters are missing, but more are wrong. The table is from the sentences used for choosing:
+
+<!-- v3-kinds -->
+| Characters in strong noise | Right | Missing | Wrong | Extra |
+|---|---|---|---|---|
+| Published, as shipped | 78.4% | 12.2% | 9.4% | 0.6% |
+| Published, setting 1.5 | 80.1% | 7.6% | 12.3% | 0.9% |
+| Trained further | 81.5% | 8.3% | 10.2% | 0.7% |
+| Trained further, setting 1 | 82.4% | 5.9% | 11.8% | 0.9% |
+<!-- /v3-kinds -->
+
+### What did not help
+
+After 15 hours of noisy speech the gain stops growing. None of the later ideas got further (wrong characters on the choosing sentences, 32-bit weights):
+
+<!-- v3-runs -->
+| Run | Hours of speech heard | Wrong characters in strong noise | Errors against the start |
+|---|---|---|---|
+| The start, no training | 0 | 21.7% |  |
+| Short trial | 15 | 19.3% | 11.1% fewer (9.0 to 13.2) |
+| The same with harder noise | 15 | 19.4% | 10.9% fewer (8.8 to 13.1) |
+| The same, and the last part of the model learns too | 15 | 19.5% | 10.4% fewer (8.2 to 12.5) |
+| Other speech | 24 | 19.3% | 11.2% fewer (9.1 to 13.3) |
+| Other speech again | 24 | 19.3% | 11.2% fewer (9.0 to 13.4) |
+| Mean of three of these runs | 63 | 19.3% | 11.2% fewer (9.1 to 13.4) |
+<!-- /v3-runs -->
+
+- One long pass over 190 hours in the first session was too much of it. Used whole it took away only about 4% of the errors on the sentences used then, half as many as a short trial; it probably drifted towards the training speech. Mixed half and
+  half with the published weights it gave the model shown here, with about 10% fewer. The averaged model of the second session reached 9.0% on the check before the test and was not used.
+- Copying the published model's inner values on clean sound made the model worse.
+- The setting does nothing useful for the small model of version 2.
+
+### What the figures do not show
+
+- The noise was mixed in by computer. Nobody spoke in a real street, and people speak louder there.
+- There was no second metro recording, so buses stand in for the metro. At the same measured loudness a bus covers the voice much less than a street does, so the street decides most of the mean.
+- Wind came from a fan in a sound booth, not from outdoors.
+- At the street junction the gain over the published file with its best setting is small and may be chance. The gain is clearest among many people talking (<!-- =v3.place.pedestrian_areas -->55.6% to 46.8%, 15.8% fewer (12.7 to 19.0)<!-- / --> against the file as shipped).
+- X-ASR may have heard these public sentences in its own training. The comparison is fair, because both sides started from the same weights; the error rates themselves say little about new speech.
+- English words inside Mandarin sentences were counted on other sentences: <!-- =v3.english -->31 of the 33<!-- / --> words that the published file gets were still right. Whole English sentences were not tested.
+- The 32-bit weights of the final model were lost when the free time on Colab ended. Only its 8-bit file exists, and it is not in this repository. So 8 against 32 bits could not be compared.
+
+Before the test the model had to pass a check on 299 other sentences, with at least 12% fewer errors; it got <!-- =v3.gate.strong.fewer -->13.6%<!-- / --> (<!-- =v3.gate.strong.interval -->11.3 to 16.1<!-- / -->). Two earlier tries at this check had failed, with 10.6% and 9.0%.
+The program is in [`large`](large), the plan with every change in [`docs/design.md`](docs/design.md) from section 22, what every model wrote in [`results/v3`](results/v3), and the sources in
+[`docs/sources_v3.md`](docs/sources_v3.md). `python -m large.report --check` works all figures of this section out again from the stored texts.
+
 ## Version 1 in short
 
 Five published models heard 100 other sentences, as recorded and with street and metro noise. The compressed streaming Zipformer (<!-- =zipformer-int8.mb -->199<!-- / --> MB) got
@@ -217,12 +312,14 @@ downloads and 20 GB of disk. The run with 16 passes is not one of the steps: it 
 | [`docs/sources_v2.md`](docs/sources_v2.md) | every download of version 2 with licence, size and hash |
 | [`tune`](tune) | version 2: lists, noise, training, export, compression, scoring |
 | [`asrcheck`](asrcheck) | version 1, and the text rules and scores both versions use |
+| [`large`](large), [`results/v3`](results/v3) | version 3: training of the large model, sets, the closed test, all its texts and figures |
 | [`results/v2`](results/v2) | lists, choices on the tuning set, what every model wrote, all figures |
 
 ## Sources and licences
 
 - **Speech:** Google FLEURS, Mandarin (Conneau et al., 2022), [CC BY 4.0](https://huggingface.co/datasets/google/fleurs); AISHELL-1 (Bu et al., 2017),
-  [Apache 2.0](https://www.openslr.org/33/), "free for academic use" by its description. The sentences in `results` and `docs` come from them and keep their licences.
+  [Apache 2.0](https://www.openslr.org/33/), "free for academic use" by its description; for version 3 also [AISHELL-3](https://www.openslr.org/93/) (Shi et al., 2020) and
+  [THCHS-30](https://www.openslr.org/18/) (Wang, Zhang and Zhang, 2015), Apache 2.0. The sentences in `results` and `docs` come from them and keep their licences.
 - **Noise:** [DEMAND](https://zenodo.org/records/1227121) (Thiemann, Ito and Vincent, 2013), [CHiME-3 background noise](https://zenodo.org/records/23571516) (Barker et al.,
   2015) and [phone wind](https://zenodo.org/records/6687982) (Yang, 2022), CC BY 4.0; [SLR28 point noises](https://www.openslr.org/28/), Apache 2.0;
   [Wind Noise Database](https://www.iks.rwth-aachen.de/forschung/tools-downloads/databases/wind-noise-database/) (RWTH Aachen University, Nelke, 2014), MIT.
@@ -240,4 +337,5 @@ downloads and 20 GB of disk. The run with 16 passes is not one of the steps: it 
 在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。
 同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因很可能是模型把训练录音背下来了，缺的是更多不同的句子和朗读的人。训练后的模型也不再写英文单词和字母，原模型会写。
 原发布者的 8 位压缩文件在这里的测试中丢了很多准确度（32 位文件没有问题），不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；很可能是其中一张表的取整造成的，换一种方式压缩以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
+第三版改练一个大模型 X-ASR（169 MB），再调一个解码设置：在 250 句全新的句子、11 段没用过的噪声录音上只测了一次，强噪声下的错字比原发布文件少 <!-- =v3.closed.strong.fewer -->12.2%<!-- / -->（事先定的目标是 10%，达到了）；两边都用各自最好的设置时，训练本身仍少错 <!-- =v3.worth.strong.fewer -->8.9%<!-- / -->。漏字明显变少，但写错的字变多。这次测试里没有地铁录音，用公交车噪声代替；风声来自录音室里的风扇。
 网页能播放带噪录音，让原模型和训练后的模型同时出字，也能用麦克风，声音不离开浏览器；更大的模型仍然更准，X-ASR（<!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB）强噪声下错 <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / -->。
