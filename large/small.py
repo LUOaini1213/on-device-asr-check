@@ -58,7 +58,8 @@ def collapse(best: list[int]) -> list[int]:
 
 
 @torch.inference_mode()
-def texts(model, clips: list[np.ndarray], batch_seconds: float = 600.0, numbers: bool = False) -> list:
+def texts(model, clips: list[np.ndarray], batch_seconds: float = 600.0, numbers: bool = False, half: bool = True) -> list:
+    """half: 16-bit arithmetic, right on a T4 and wrong on a GTX 1650, where one text in three changes."""
     fbank, order, out = Fbank().to(DEVICE), np.argsort([len(c) for c in clips]), [""] * len(clips)
     k = 0
     while k < len(order):
@@ -71,7 +72,7 @@ def texts(model, clips: list[np.ndarray], batch_seconds: float = 600.0, numbers:
         for j, i in enumerate(rows):
             audio[j, :len(clips[i])] = clips[i]
         x, lengths = fbank(torch.from_numpy(audio).to(DEVICE), torch.from_numpy(samples).to(DEVICE))
-        with torch.amp.autocast(DEVICE.type, dtype=torch.float16, enabled=DEVICE.type == "cuda"):
+        with torch.amp.autocast(DEVICE.type, dtype=torch.float16, enabled=half and DEVICE.type == "cuda"):
             encoded, frames = model.forward_encoder(x, lengths)
             best = model.ctc_output(encoded).argmax(-1).cpu()
         for i, row, n in zip(rows, best, frames.tolist()):

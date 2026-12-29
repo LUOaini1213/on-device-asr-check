@@ -33,7 +33,7 @@ FRAMES = 25  # a second
 CARD_SHARE = 0.80  # of the 4 GB; above that Windows begins to swap
 SECONDS = 100.0  # of sound with the padding in one go; three of them make a step
 GOES = 3
-HEAR_SECONDS = 150.0
+HEAR_SECONDS = 100.0  # in 32 bits: the 16-bit arithmetic of a GTX 1650 changes one text in three
 
 
 # --- speech and teacher, on the processor -----------------------------------------------------------------------------
@@ -221,6 +221,28 @@ def small_model(chunks: str | None = None, left: str | None = None):
     return model, {k: v.clone() for k, v in model.state_dict().items()}
 
 
+def check_start(count: int = 40) -> None:
+    """Is the start really the published small model? The same recordings, quiet and in strong noise, on the card and in the published 32-bit file.
+    On 29 December a file with the second version's trained weights lay in its place; only its missing English gave it away."""
+    from asrcheck.mixing import read
+    from asrcheck.scoring import count as errors
+    from asrcheck.textnorm import normalise
+    from large import small
+    from large.sets import recordings
+    from tune import listen
+    from tune.model import ONNX
+
+    rows = [r for r in recordings("choosing") if r[0] in ("quiet", "street_strong", "english")]
+    rows = [rows[i] for i in sorted(np.random.default_rng(11).choice(len(rows), count, replace=False))]
+    sounds = [read(p).astype(np.float32) for _, _, p in rows]
+    engine = listen.load("ctc", ONNX["small2026"])
+    published = [normalise(engine.transcribe(s)["text"]) for s in sounds]
+    mine = [normalise(t) for t in small.texts(small_model(str(small.STEP), str(small.LEFT))[0].cuda().eval(), sounds)]
+    same, apart = sum(a == b for a, b in zip(mine, published)), sum(errors(a, b)["errors"] for a, b in zip(published, mine))
+    print("same text for", same, "of", count, "- characters apart:", apart, "of", sum(map(len, published)))
+    assert same >= 0.95 * count, "this is not the published small model"
+
+
 def lead(model, table, speech, lessons, batches, fbank):
     """The table from the small model's 256 last numbers to the teacher's 128, by least squares on some sentences without noise."""
     import torch
@@ -382,6 +404,7 @@ def main() -> None:
     kinds.add_parser("speech")
     kinds.add_parser("check")
     kinds.add_parser("labels")
+    kinds.add_parser("start")
     t = kinds.add_parser("teacher")
     t.add_argument("--part", nargs=2, type=int, default=(0, 1))
     t = kinds.add_parser("train")
@@ -399,7 +422,7 @@ def main() -> None:
     h.add_argument("--share", type=float, default=1.0)
     h.add_argument("--save")
     args = parser.parse_args()
-    if args.what in ("labels", "hear"):
+    if args.what in ("labels", "hear", "start"):
         import torch
 
         from large import small
@@ -407,8 +430,8 @@ def main() -> None:
         torch.cuda.set_per_process_memory_fraction(CARD_SHARE)
         small.build = lambda chunks, left: small_model(chunks, left)[0]  # the package builds the same tables as the publisher's code, which needs Linux
         whole = small.texts
-        small.texts = lambda model, clips, numbers=False: whole(model, clips, batch_seconds=HEAR_SECONDS, numbers=numbers)
-        small.labels() if args.what == "labels" else small.hear(args)
+        small.texts = lambda model, clips, numbers=False: whole(model, clips, batch_seconds=HEAR_SECONDS, numbers=numbers, half=False)
+        {"labels": lambda _: small.labels(), "start": lambda _: check_start(), "hear": small.hear}[args.what](args)
     else:
         {"speech": lambda _: speech(), "check": lambda _: check(), "teacher": lambda a: teacher(*a.part), "train": train}[args.what](args)
 
