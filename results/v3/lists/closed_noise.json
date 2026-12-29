@@ -1,0 +1,42 @@
+[
+ {
+  "file": "BGD_150203_010_PED.CH5.wav",
+  "bytes": 58027820,
+  "md5": "cc67fb38cc97450d90875d0d603787de"
+ },
+ {
+  "file": "BGD_150203_020_PED.CH5.wav",
+  "bytes": 57802796,
+  "md5": "88908da748615ea58e175521e055f02e"
+ },
+ {
+  "file": "BGD_150204_010_BUS.CH5.wav",
+  "bytes": 32276012,
+  "md5": "a579c83f1ac7d6cfaba823f3800d3154"
+ },
+ {
+  "file": "BGD_150204_020_BUS.CH5.wav",
+  "bytes": 61739564,
+  "md5": "6389a7f3f19653637eddec1b758217f2"
+ },
+ {
+  "file": "BGD_150204_030_BUS.CH5.wav",
+  "bytes": 91709228,
+  "md5": "029c8e0d6885d40a3b4819945abd8179"
+ },
+ {
+  "file": "BGD_150204_040_BUS.CH5.wav",
+  "bytes": 33561644,
+  "md5": "b450ab5277213f73dd41fbda055bc958"
+ },
+ {
+  "file": "BGD_150205_030_PED.CH5.wav",
+  "bytes": 57987116,
+  "md5": "840975b01e9f32997a5a143392cb8584"
+ },
+ {
+  "file": "BGD_150211_040_PED.CH5.wav",
+  "bytes": 61721132,
+  "md5": "06492ef7f977166a4a2e854e73467de3"
+ }
+]

@@ -1,0 +1,2252 @@
+[
+ {
+  "clip": "thchs-000",
+  "file": "D11_750",
+  "reader": "D11",
+  "sentence": 750,
+  "reference": "东北军的一些爱国将士马占山李杜唐聚伍苏炳艾邓铁梅等也奋起抗战",
+  "seconds": 10.42,
+  "sha256": "de514d1ef7b7dc64"
+ },
+ {
+  "clip": "thchs-001",
+  "file": "D8_751",
+  "reader": "D8",
+  "sentence": 751,
+  "reference": "王英汉被枪毙后部分余孽深藏起来几次围捕均未抓获",
+  "seconds": 6.44,
+  "sha256": "9e2c886f20e5a8d1"
+ },
+ {
+  "clip": "thchs-002",
+  "file": "D4_752",
+  "reader": "D4",
+  "sentence": 752,
+  "reference": "他们走到四马路一家茶食铺里阿九说要熏鱼他给买了又给转儿买了饼干",
+  "seconds": 7.94,
+  "sha256": "a5ef196becbd1847"
+ },
+ {
+  "clip": "thchs-003",
+  "file": "D8_753",
+  "reader": "D8",
+  "sentence": 753,
+  "reference": "几天来人们说军嫂赞军嫂学军嫂也赞誉千千万万为军嫂作出奉献的人们",
+  "seconds": 8.06,
+  "sha256": "6c47411b337bb531"
+ },
+ {
+  "clip": "thchs-004",
+  "file": "D8_754",
+  "reader": "D8",
+  "sentence": 754,
+  "reference": "由太原市南郊区寇庄村农民投资数百万元建设的平阳集贸市场因管理等诸方面的原因已停业一年",
+  "seconds": 11.44,
+  "sha256": "a257e221132c1817"
+ },
+ {
+  "clip": "thchs-005",
+  "file": "D6_755",
+  "reader": "D6",
+  "sentence": 755,
+  "reference": "吉隆坡郊外一座十二层公寓十一日下午突然倒塌将五十多名房客困在里面",
+  "seconds": 7.31,
+  "sha256": "d997761532f51f74"
+ },
+ {
+  "clip": "thchs-006",
+  "file": "D6_756",
+  "reader": "D6",
+  "sentence": 756,
+  "reference": "选一本好书使你罹小恙而顿愈处逆境而不馁昌如夏花春草盛若锦缎烈火",
+  "seconds": 10.38,
+  "sha256": "8d9d43ddbfaec549"
+ },
+ {
+  "clip": "thchs-007",
+  "file": "D13_757",
+  "reader": "D13",
+  "sentence": 757,
+  "reference": "这封信写于公元一六五四年是郑成功写给在清初东渡日本的中国高僧隐元隆琦的",
+  "seconds": 8.62,
+  "sha256": "20e7dcb76df3d808"
+ },
+ {
+  "clip": "thchs-008",
+  "file": "D21_758",
+  "reader": "D21",
+  "sentence": 758,
+  "reference": "一九九三年二月二十三日上午四川省安岳县岳源乡五村彭家姑嫂五人进城购置衣服",
+  "seconds": 11.1,
+  "sha256": "1b0791c380bdf296"
+ },
+ {
+  "clip": "thchs-009",
+  "file": "D6_759",
+  "reader": "D6",
+  "sentence": 759,
+  "reference": "为保留印第安人的文化科克扎克在他住的房子旁边建了一个印第安文化博物馆",
+  "seconds": 7.69,
+  "sha256": "7b6e9c10a94fadfc"
+ },
+ {
+  "clip": "thchs-010",
+  "file": "D12_760",
+  "reader": "D12",
+  "sentence": 760,
+  "reference": "由老办法种玉米改为地膜玉米和肥球育苗八亩产粮两千五百公斤一年脱贫",
+  "seconds": 8.25,
+  "sha256": "5a9f4c18337e92f9"
+ },
+ {
+  "clip": "thchs-011",
+  "file": "D32_761",
+  "reader": "D32",
+  "sentence": 761,
+  "reference": "可两眼发黑双手松软我只好挂着一档往前蹭气得跟在我后面的汽车一个劲按喇叭",
+  "seconds": 8.88,
+  "sha256": "ff9caa93df6d006b"
+ },
+ {
+  "clip": "thchs-012",
+  "file": "D7_762",
+  "reader": "D7",
+  "sentence": 762,
+  "reference": "客户专买名气大的药厂的双黄连口服液同样药品庆安制药厂降价销售却无人问津",
+  "seconds": 10.31,
+  "sha256": "86feae875145bc55"
+ },
+ {
+  "clip": "thchs-013",
+  "file": "D6_763",
+  "reader": "D6",
+  "sentence": 763,
+  "reference": "这个电站设计安装五台机组总装机容量两百万千瓦年平均发电量五十九亿度",
+  "seconds": 8.44,
+  "sha256": "2e864b66e47da8dc"
+ },
+ {
+  "clip": "thchs-014",
+  "file": "D7_764",
+  "reader": "D7",
+  "sentence": 764,
+  "reference": "乔与她山西相恋共同返城养老育儿又双双面临待业窘迫",
+  "seconds": 8.94,
+  "sha256": "0b863ff5c6fa1c9b"
+ },
+ {
+  "clip": "thchs-015",
+  "file": "D12_765",
+  "reader": "D12",
+  "sentence": 765,
+  "reference": "在根据地爹娘们还想叫女儿抢着坐花轿唢呐和锣鼓从夜晚一直吹到天明",
+  "seconds": 7.69,
+  "sha256": "fd9e8ecab875e761"
+ },
+ {
+  "clip": "thchs-016",
+  "file": "D21_766",
+  "reader": "D21",
+  "sentence": 766,
+  "reference": "宁夏拥有四千多万亩草场其羊羔肉滩羊皮沙毛山羊驰名中外羊毛羊绒及皮张是宁夏的大宗出口商品",
+  "seconds": 13.64,
+  "sha256": "ed8e44fa062b5ab3"
+ },
+ {
+  "clip": "thchs-017",
+  "file": "D12_767",
+  "reader": "D12",
+  "sentence": 767,
+  "reference": "由于苏联崩溃华沙条约组织解体东西方对立格局瓦解了力量平衡也被破坏了",
+  "seconds": 8.43,
+  "sha256": "e6049adb95bcba76"
+ },
+ {
+  "clip": "thchs-018",
+  "file": "D21_768",
+  "reader": "D21",
+  "sentence": 768,
+  "reference": "其中有些人原本与陈曲澜关系不错找他软磨硬泡要求不看僧面看佛面",
+  "seconds": 9.73,
+  "sha256": "60f3989c6d3604a3"
+ },
+ {
+  "clip": "thchs-019",
+  "file": "D21_769",
+  "reader": "D21",
+  "sentence": 769,
+  "reference": "鸿渐进门只见母亲坐在吃饭的旧圆桌侧面抱着阿凶喂他奶粉阿丑在旁吵闹",
+  "seconds": 10.91,
+  "sha256": "376d05aa71df2388"
+ },
+ {
+  "clip": "thchs-020",
+  "file": "D6_770",
+  "reader": "D6",
+  "sentence": 770,
+  "reference": "一九六二年十一月厄立特里亚议会通过决议与埃塞俄比亚合并成为埃的一个省",
+  "seconds": 7.69,
+  "sha256": "6aee267091563670"
+ },
+ {
+  "clip": "thchs-021",
+  "file": "D11_771",
+  "reader": "D11",
+  "sentence": 771,
+  "reference": "郑恩波的刘绍棠传用浓墨重彩活生生地刻画出刘绍棠的为文和为人",
+  "seconds": 7.56,
+  "sha256": "63af80945a064e1a"
+ },
+ {
+  "clip": "thchs-022",
+  "file": "D7_772",
+  "reader": "D7",
+  "sentence": 772,
+  "reference": "其中匈牙利为三十五亿美元捷克为二十五亿美元波兰为二十五亿美元俄罗斯达二十亿美元",
+  "seconds": 9.75,
+  "sha256": "92aad7a55d20d281"
+ },
+ {
+  "clip": "thchs-023",
+  "file": "D11_773",
+  "reader": "D11",
+  "sentence": 773,
+  "reference": "台湾婴幼儿营养专家还与厦门市同行就婴幼儿的生长发育进行专题探讨",
+  "seconds": 7.63,
+  "sha256": "a454a138da0c1798"
+ },
+ {
+  "clip": "thchs-024",
+  "file": "D31_774",
+  "reader": "D31",
+  "sentence": 774,
+  "reference": "像张王村八十年代四百户拥有耕牛七百多头而今五百五十多农户仅拥有耕牛十一头",
+  "seconds": 8.56,
+  "sha256": "03282b1ded755c91"
+ },
+ {
+  "clip": "thchs-025",
+  "file": "D6_775",
+  "reader": "D6",
+  "sentence": 775,
+  "reference": "看羊狗跑前跑后一只惊飞的山雀惹得它汪汪汪咬几声嗡嗡嗡的在山间回荡",
+  "seconds": 8.88,
+  "sha256": "5b986906889caa54"
+ },
+ {
+  "clip": "thchs-026",
+  "file": "D7_776",
+  "reader": "D7",
+  "sentence": 776,
+  "reference": "承运人有权要求托运人填写航空货运单托运人有权要求承运人接受该航空货运单",
+  "seconds": 10.5,
+  "sha256": "f75677e509cecbce"
+ },
+ {
+  "clip": "thchs-027",
+  "file": "D8_777",
+  "reader": "D8",
+  "sentence": 777,
+  "reference": "随后江主席由阿莫林外长陪同乘车前往市内纳翁旅馆下榻",
+  "seconds": 6.62,
+  "sha256": "c44a5be1b0182829"
+ },
+ {
+  "clip": "thchs-028",
+  "file": "D4_778",
+  "reader": "D4",
+  "sentence": 778,
+  "reference": "全国煤炭订货会纪律严明不受外界干扰因而也成为一个高效率的会",
+  "seconds": 9.56,
+  "sha256": "b44e2aa087d17404"
+ },
+ {
+  "clip": "thchs-029",
+  "file": "D4_779",
+  "reader": "D4",
+  "sentence": 779,
+  "reference": "当然他们不像鳄鱼那样吞下石块当做压舱石而是磨成粉以后才服用",
+  "seconds": 8.94,
+  "sha256": "cdade93472d40821"
+ },
+ {
+  "clip": "thchs-030",
+  "file": "D4_780",
+  "reader": "D4",
+  "sentence": 780,
+  "reference": "刀光枪影白骨如麻我仿佛听到五十年前三十万冤魂的呐喊痛贯心肝",
+  "seconds": 8.88,
+  "sha256": "879ff1eb2c7b61b1"
+ },
+ {
+  "clip": "thchs-031",
+  "file": "D7_781",
+  "reader": "D7",
+  "sentence": 781,
+  "reference": "不仅要宣传少生还要宣传晚婚晚育优生优育宣传生男生女都一样",
+  "seconds": 8.38,
+  "sha256": "16a513fbe5099af8"
+ },
+ {
+  "clip": "thchs-032",
+  "file": "D13_782",
+  "reader": "D13",
+  "sentence": 782,
+  "reference": "七我国培育出首株抗病毒转基因小麦为小麦抗病育种奠定了坚实基础",
+  "seconds": 8.12,
+  "sha256": "c01d0f02926a8375"
+ },
+ {
+  "clip": "thchs-033",
+  "file": "D12_783",
+  "reader": "D12",
+  "sentence": 783,
+  "reference": "天空一些云忙走月亮陷进云围时云和烟样和煤山样快要燃烧似地",
+  "seconds": 7.5,
+  "sha256": "4da8a88e1cb5bdb0"
+ },
+ {
+  "clip": "thchs-034",
+  "file": "D13_784",
+  "reader": "D13",
+  "sentence": 784,
+  "reference": "越往森林里走光色越来越暗远远传来熊猫党人的相互呼唤她也呵呵地大声作答",
+  "seconds": 9.73,
+  "sha256": "f4be84d1a52e9ae0"
+ },
+ {
+  "clip": "thchs-035",
+  "file": "D13_785",
+  "reader": "D13",
+  "sentence": 785,
+  "reference": "北京丰台区农民自己花钱筹办万佛延寿寺迎春庙会吸引了区内六十支秧歌队参赛",
+  "seconds": 9.11,
+  "sha256": "3556270281ff6be8"
+ },
+ {
+  "clip": "thchs-036",
+  "file": "D32_786",
+  "reader": "D32",
+  "sentence": 786,
+  "reference": "在市场竞争中企业在战略上应以市场为中心在运营上应以财务为中心但一切工作都要靠人去做",
+  "seconds": 10.62,
+  "sha256": "04afd94c613507bb"
+ },
+ {
+  "clip": "thchs-037",
+  "file": "D13_787",
+  "reader": "D13",
+  "sentence": 787,
+  "reference": "与此同时欧美澳等国众多华侨应征入伍开赴欧亚各战场同德意日法西斯浴血奋战",
+  "seconds": 10.54,
+  "sha256": "1e2520c554110d97"
+ },
+ {
+  "clip": "thchs-038",
+  "file": "D12_788",
+  "reader": "D12",
+  "sentence": 788,
+  "reference": "我研究过您您的长寿得利于您特别健康的人格文学修养和豁达幽默",
+  "seconds": 7.5,
+  "sha256": "c7ed83fc924059b4"
+ },
+ {
+  "clip": "thchs-039",
+  "file": "D7_789",
+  "reader": "D7",
+  "sentence": 789,
+  "reference": "飞机穿过云层眼下一片云海有时透过稀薄的云雾依稀可见南国葱绿的群山大地",
+  "seconds": 10.0,
+  "sha256": "dc50beba06d677dd"
+ },
+ {
+  "clip": "thchs-040",
+  "file": "D11_790",
+  "reader": "D11",
+  "sentence": 790,
+  "reference": "周谷城费孝通王照华匡亚明臧克家罗竹风吴富恒等名人学者为本书顾问",
+  "seconds": 8.87,
+  "sha256": "f42e575b4fca9d8a"
+ },
+ {
+  "clip": "thchs-041",
+  "file": "D7_791",
+  "reader": "D7",
+  "sentence": 791,
+  "reference": "这是由北京林业大学王斌瑞教授带领的专题组用八年时间精细雕琢过的黄土高坡",
+  "seconds": 9.81,
+  "sha256": "0810e288768fda42"
+ },
+ {
+  "clip": "thchs-042",
+  "file": "D8_792",
+  "reader": "D8",
+  "sentence": 792,
+  "reference": "带着诸多疑问迎着和煦的春风我们走访了圆明园遗址",
+  "seconds": 5.44,
+  "sha256": "4f7383a8b8c4a097"
+ },
+ {
+  "clip": "thchs-043",
+  "file": "D32_793",
+  "reader": "D32",
+  "sentence": 793,
+  "reference": "我们拍摄了三望冲的远景和近景特别拍摄了从三望冲伸延而出的这条蜿蜒泥泞的小路",
+  "seconds": 10.44,
+  "sha256": "7c1277a80f45a0cd"
+ },
+ {
+  "clip": "thchs-044",
+  "file": "D12_794",
+  "reader": "D12",
+  "sentence": 794,
+  "reference": "除中文外还将制作英日等外文版软盘以方便海外用户",
+  "seconds": 6.08,
+  "sha256": "38002f0db4aee73f"
+ },
+ {
+  "clip": "thchs-045",
+  "file": "D4_795",
+  "reader": "D4",
+  "sentence": 795,
+  "reference": "我请求你们给我安排二十五个失学儿童或穷困学生我将尽我所能供他们完成学业",
+  "seconds": 8.5,
+  "sha256": "deaf128c0a7d253e"
+ },
+ {
+  "clip": "thchs-046",
+  "file": "D7_796",
+  "reader": "D7",
+  "sentence": 796,
+  "reference": "她是一株秀美挺拔昂扬的木棉树因为拥有橡树的爱情和高远的天空显得格外迷人",
+  "seconds": 9.75,
+  "sha256": "057ded7228aa96b8"
+ },
+ {
+  "clip": "thchs-047",
+  "file": "D13_797",
+  "reader": "D13",
+  "sentence": 797,
+  "reference": "许书祥四段和王磊五段也有上佳表现将王元和华以刚两位八段淘汰出局",
+  "seconds": 9.11,
+  "sha256": "5eb272c683634dea"
+ },
+ {
+  "clip": "thchs-048",
+  "file": "D6_798",
+  "reader": "D6",
+  "sentence": 798,
+  "reference": "为了练好四百米障碍这个课目梁永葆一有空就泡在障碍场攀高墙绕木桩钻铁丝网过独木桥",
+  "seconds": 9.75,
+  "sha256": "9937a8a131c63906"
+ },
+ {
+  "clip": "thchs-049",
+  "file": "D21_799",
+  "reader": "D21",
+  "sentence": 799,
+  "reference": "墓群位于西藏山南地区琼结县琼结河南岸背山临水墓制完备",
+  "seconds": 9.67,
+  "sha256": "f8ea3e0f0122c809"
+ },
+ {
+  "clip": "thchs-050",
+  "file": "D4_800",
+  "reader": "D4",
+  "sentence": 800,
+  "reference": "听老外勤员说有的女人日子冷清禁不住欲火如焚常在暗中与男外勤员寻欢作乐",
+  "seconds": 10.19,
+  "sha256": "22f0e20be5fd002c"
+ },
+ {
+  "clip": "thchs-051",
+  "file": "D8_801",
+  "reader": "D8",
+  "sentence": 801,
+  "reference": "红砖灰瓦绿树掩映村周围是阳光下一望无际的田野和果园好一派田园风光",
+  "seconds": 8.94,
+  "sha256": "7b4eed90619473d5"
+ },
+ {
+  "clip": "thchs-052",
+  "file": "D12_802",
+  "reader": "D12",
+  "sentence": 802,
+  "reference": "我披着我粗糙原始大红大绿的羊毛披肩擦去了口红歪在靠背椅里一支接一支抽烟",
+  "seconds": 8.37,
+  "sha256": "fdb1ec18a67dee7e"
+ },
+ {
+  "clip": "thchs-053",
+  "file": "D6_803",
+  "reader": "D6",
+  "sentence": 803,
+  "reference": "一九八二年夏黄胄先生约我去藻鉴堂画画恰逢中国画研究院的院庆",
+  "seconds": 7.56,
+  "sha256": "f79149d8ac605def"
+ },
+ {
+  "clip": "thchs-054",
+  "file": "D8_804",
+  "reader": "D8",
+  "sentence": 804,
+  "reference": "要帮穷村走上富裕领导要有重心富村要有爱心穷村要有信心",
+  "seconds": 7.12,
+  "sha256": "88632490fc01a1df"
+ },
+ {
+  "clip": "thchs-055",
+  "file": "D6_805",
+  "reader": "D6",
+  "sentence": 805,
+  "reference": "根据这项协议俄罗斯出口古巴的石油由委内瑞拉供应而委出口德国的石油由俄国提供",
+  "seconds": 8.75,
+  "sha256": "611a1fc209e2c731"
+ },
+ {
+  "clip": "thchs-056",
+  "file": "D11_806",
+  "reader": "D11",
+  "sentence": 806,
+  "reference": "倘若他只是运筹帷幄之才惯于坐镇中军帐员工也未必就会像今天这样感佩拥戴",
+  "seconds": 9.92,
+  "sha256": "2b0a691d484fe73d"
+ },
+ {
+  "clip": "thchs-057",
+  "file": "D21_807",
+  "reader": "D21",
+  "sentence": 807,
+  "reference": "这里的数指算术推而广之也只包括天文历算五行一类玄妙的知识",
+  "seconds": 9.86,
+  "sha256": "bc6f38a9a4b5e395"
+ },
+ {
+  "clip": "thchs-058",
+  "file": "D31_808",
+  "reader": "D31",
+  "sentence": 808,
+  "reference": "农业银行江北区支行证券业务部业务员徐岳林以贷谋私受贿三十一万元",
+  "seconds": 9.56,
+  "sha256": "9448230d72d0d7e6"
+ },
+ {
+  "clip": "thchs-059",
+  "file": "D11_809",
+  "reader": "D11",
+  "sentence": 809,
+  "reference": "同时粉状饲料也已被颗粒状所替代而我国农村仍在使用营养价值较低的混合饲料",
+  "seconds": 8.62,
+  "sha256": "592aea0a9e62c003"
+ },
+ {
+  "clip": "thchs-060",
+  "file": "D4_810",
+  "reader": "D4",
+  "sentence": 810,
+  "reference": "短途客车和部分卧铺不满员也不等于铁路运力不再紧张铁路建设步伐丝毫不可放慢",
+  "seconds": 10.06,
+  "sha256": "e106d5476c70f179"
+ },
+ {
+  "clip": "thchs-061",
+  "file": "D12_811",
+  "reader": "D12",
+  "sentence": 811,
+  "reference": "运用这种仪器新华医院又抢救了两例胃癌和十二指肠溃疡大量涌血病人均获得成功",
+  "seconds": 7.87,
+  "sha256": "73f94cef6e7db60e"
+ },
+ {
+  "clip": "thchs-062",
+  "file": "D21_812",
+  "reader": "D21",
+  "sentence": 812,
+  "reference": "天津机场当地也抓住这一有利时机在机场附近开办了民贸市场经营各种国产轻纺产品生意十分火爆",
+  "seconds": 12.9,
+  "sha256": "67f805e5158ca157"
+ },
+ {
+  "clip": "thchs-063",
+  "file": "D32_813",
+  "reader": "D32",
+  "sentence": 813,
+  "reference": "那天上午半阴下午放晴可是到了晚上饮酒赏月时却又浮云满天未能赏玩",
+  "seconds": 9.25,
+  "sha256": "061b43cb822f7961"
+ },
+ {
+  "clip": "thchs-064",
+  "file": "D12_814",
+  "reader": "D12",
+  "sentence": 814,
+  "reference": "散文是颇具魅力的一种文体因其在语言文采与构思和意境上的讲求散文又有美文之称",
+  "seconds": 8.06,
+  "sha256": "2826cf2162549f03"
+ },
+ {
+  "clip": "thchs-065",
+  "file": "D6_815",
+  "reader": "D6",
+  "sentence": 815,
+  "reference": "一九二二年六月英国第二支珠峰登山队中的七名搬运工在北坳葬身于雪崩中",
+  "seconds": 7.81,
+  "sha256": "0cf3c02e9918c402"
+ },
+ {
+  "clip": "thchs-066",
+  "file": "D32_816",
+  "reader": "D32",
+  "sentence": 816,
+  "reference": "原因很简单我太业余了而且长年浸淫于理论和书本而产生的思路往往与现实相悖",
+  "seconds": 10.06,
+  "sha256": "aaef6b373df0da49"
+ },
+ {
+  "clip": "thchs-067",
+  "file": "D21_817",
+  "reader": "D21",
+  "sentence": 817,
+  "reference": "他骑上云南呈贡训练基地的一辆国产三轮摩托揉一揉发红的双眼启动机器",
+  "seconds": 9.98,
+  "sha256": "49e59234b1bfedac"
+ },
+ {
+  "clip": "thchs-068",
+  "file": "D6_818",
+  "reader": "D6",
+  "sentence": 818,
+  "reference": "由王震王首道贺炳炎廖汉生王恩茂等八人组成军政委员会以王首道为书记",
+  "seconds": 9.19,
+  "sha256": "fee65332bb3a21d2"
+ },
+ {
+  "clip": "thchs-069",
+  "file": "D11_819",
+  "reader": "D11",
+  "sentence": 819,
+  "reference": "已经快一点钟了刘力还没回家舒云看着空空如也的家心里略微有点惆怅",
+  "seconds": 7.87,
+  "sha256": "dee68f40df57a7e0"
+ },
+ {
+  "clip": "thchs-070",
+  "file": "D31_820",
+  "reader": "D31",
+  "sentence": 820,
+  "reference": "汉正街一改往日沸沸扬扬的喧闹情景街两旁的三千多个摊棚静静地躺在那里养息",
+  "seconds": 9.06,
+  "sha256": "016c42181972a1b4"
+ },
+ {
+  "clip": "thchs-071",
+  "file": "D4_821",
+  "reader": "D4",
+  "sentence": 821,
+  "reference": "陈慕华吕正操夏衍应邀担任此次活动的总顾问陈荒煤担任评委会主任",
+  "seconds": 8.69,
+  "sha256": "fa099f967f10c7f8"
+ },
+ {
+  "clip": "thchs-072",
+  "file": "D13_822",
+  "reader": "D13",
+  "sentence": 822,
+  "reference": "艾森豪威尔图书馆设在堪萨斯州馆里不少展品是外国领导人赠送给艾森豪威尔的礼品",
+  "seconds": 8.93,
+  "sha256": "49b547871119b54f"
+ },
+ {
+  "clip": "thchs-073",
+  "file": "D12_823",
+  "reader": "D12",
+  "sentence": 823,
+  "reference": "五月的一天下大雨阳台上漏进许多雨水可又没有排水洞只好一盆盆往外端",
+  "seconds": 7.03,
+  "sha256": "edfac4e07d9164c3"
+ },
+ {
+  "clip": "thchs-074",
+  "file": "D32_824",
+  "reader": "D32",
+  "sentence": 824,
+  "reference": "一九五零年八月中央人民政府政务院颁布了保障发明权与专利权暂行条例",
+  "seconds": 9.19,
+  "sha256": "4c0918bcea235a29"
+ },
+ {
+  "clip": "thchs-075",
+  "file": "D32_825",
+  "reader": "D32",
+  "sentence": 825,
+  "reference": "另外在用草酸洗墨水迹后要多用清水洗几遍不让多余的草酸留在衣服上",
+  "seconds": 9.88,
+  "sha256": "d7985a922ed7ddcf"
+ },
+ {
+  "clip": "thchs-076",
+  "file": "D4_826",
+  "reader": "D4",
+  "sentence": 826,
+  "reference": "那枝杨少爷从朝鲜带回来的毛笔让小姐给扔进字纸篓里我娘一时没察觉给丢了",
+  "seconds": 10.38,
+  "sha256": "405b0a39f094f035"
+ },
+ {
+  "clip": "thchs-077",
+  "file": "D21_827",
+  "reader": "D21",
+  "sentence": 827,
+  "reference": "已历一千七八百年今天仍然苍郁葱茏槎桠虬曲蔚蔚然如群龙上腾之状",
+  "seconds": 10.42,
+  "sha256": "ffa76c472132b807"
+ },
+ {
+  "clip": "thchs-078",
+  "file": "D8_828",
+  "reader": "D8",
+  "sentence": 828,
+  "reference": "待再经若干岁月又当化为烟埃并纪念也从人间消去而我的事也就完毕了",
+  "seconds": 9.06,
+  "sha256": "ddfdd81a1be2b7c0"
+ },
+ {
+  "clip": "thchs-079",
+  "file": "D32_829",
+  "reader": "D32",
+  "sentence": 829,
+  "reference": "和血一样有无数无声的激情与世界浑然一体曾经历史养活又孕育美丽的明天",
+  "seconds": 10.38,
+  "sha256": "2f99c22df057c915"
+ },
+ {
+  "clip": "thchs-080",
+  "file": "D12_830",
+  "reader": "D12",
+  "sentence": 830,
+  "reference": "王玉林揣着钱到砖瓦厂买砖一起去的村干部找厂长嘀咕一阵厂长决定给优惠价",
+  "seconds": 6.62,
+  "sha256": "26b8d8e6bce6b332"
+ },
+ {
+  "clip": "thchs-081",
+  "file": "D6_831",
+  "reader": "D6",
+  "sentence": 831,
+  "reference": "而另一位因艾滋病丧命的爵士乐大师也可以因最佳纯音乐演奏奖而含笑九泉了",
+  "seconds": 8.38,
+  "sha256": "0a196d9122418b7c"
+ },
+ {
+  "clip": "thchs-082",
+  "file": "D31_832",
+  "reader": "D31",
+  "sentence": 832,
+  "reference": "经营人员未经旅行社同意不得披露使用或者允许他人使用其所掌握的旅行社商业秘密",
+  "seconds": 7.69,
+  "sha256": "294e9cef16b67ed5"
+ },
+ {
+  "clip": "thchs-083",
+  "file": "D6_833",
+  "reader": "D6",
+  "sentence": 833,
+  "reference": "若能运广长舌将众人脑筋中爱国机关拨动则虽压制不许其爱国恐不可得",
+  "seconds": 8.06,
+  "sha256": "34c51b775387005e"
+ },
+ {
+  "clip": "thchs-084",
+  "file": "D31_834",
+  "reader": "D31",
+  "sentence": 834,
+  "reference": "这种办法往往使创利越多的银行留成比例相对越小亏损越多的银行留成比例相对越大",
+  "seconds": 8.44,
+  "sha256": "7000d3ce0c0e7b81"
+ },
+ {
+  "clip": "thchs-085",
+  "file": "D31_835",
+  "reader": "D31",
+  "sentence": 835,
+  "reference": "此外与汽车相关的非运输从业人员也达二万多人年可增收五千万元以上",
+  "seconds": 8.0,
+  "sha256": "0cee1fc1e14133f9"
+ },
+ {
+  "clip": "thchs-086",
+  "file": "D6_836",
+  "reader": "D6",
+  "sentence": 836,
+  "reference": "他们与省市有关科研单位挂钩运用科学饲养方法猪场变敞门散养为封闭饲养",
+  "seconds": 8.44,
+  "sha256": "9e7174714f235c5e"
+ },
+ {
+  "clip": "thchs-087",
+  "file": "D21_837",
+  "reader": "D21",
+  "sentence": 837,
+  "reference": "有的诗用了脚韵多数诗不用韵仍然有一种温柔婉转的音乐诉诸读者的听觉",
+  "seconds": 9.42,
+  "sha256": "416e1463ed27f1cd"
+ },
+ {
+  "clip": "thchs-088",
+  "file": "D21_838",
+  "reader": "D21",
+  "sentence": 838,
+  "reference": "何勰二话没说立即交了一千五百元的押金又为洛桑卓玛买来了全套新衣服和住院用品",
+  "seconds": 9.67,
+  "sha256": "d099f0e5688a725e"
+ },
+ {
+  "clip": "thchs-089",
+  "file": "D31_839",
+  "reader": "D31",
+  "sentence": 839,
+  "reference": "案发后案犯各携部分赃款分散逃匿被告曾文彬陈少文窝藏赃款六十余万元",
+  "seconds": 9.81,
+  "sha256": "ff3110e668be6d7d"
+ },
+ {
+  "clip": "thchs-090",
+  "file": "D4_840",
+  "reader": "D4",
+  "sentence": 840,
+  "reference": "每天清晨山东大汉都带我去定向标志前转一圈不外乎调呀试呀擦呀修呀的",
+  "seconds": 9.38,
+  "sha256": "fc454c6cf1e702b9"
+ },
+ {
+  "clip": "thchs-091",
+  "file": "D4_841",
+  "reader": "D4",
+  "sentence": 841,
+  "reference": "收购要约发出后主要要约条件改变的收购要约人应当立即通知所有受要约人",
+  "seconds": 9.62,
+  "sha256": "709f9c9c4a3525e2"
+ },
+ {
+  "clip": "thchs-092",
+  "file": "D32_842",
+  "reader": "D32",
+  "sentence": 842,
+  "reference": "监管区域为大窑湾港区大连新港港区大连金州区金石滩国家旅游度假区",
+  "seconds": 10.31,
+  "sha256": "60dfca55b89c51bb"
+ },
+ {
+  "clip": "thchs-093",
+  "file": "D31_843",
+  "reader": "D31",
+  "sentence": 843,
+  "reference": "除育蔬菜外还可育烤烟西瓜稻谷等农作物秧苗生长期提前一个月左右",
+  "seconds": 7.19,
+  "sha256": "750c3faf62f2be31"
+ },
+ {
+  "clip": "thchs-094",
+  "file": "D13_844",
+  "reader": "D13",
+  "sentence": 844,
+  "reference": "鱼木寨民俗风情别具一格开寨门婚娶打三朝等十分热闹哭嫁跳丧既热闹又奇特",
+  "seconds": 9.55,
+  "sha256": "08a4a4201ce91190"
+ },
+ {
+  "clip": "thchs-095",
+  "file": "D7_845",
+  "reader": "D7",
+  "sentence": 845,
+  "reference": "九月一日用铁管打死拉那娃丽母子的一名准尉在宿舍被人枪杀灭口",
+  "seconds": 8.94,
+  "sha256": "2a5f09712211c430"
+ },
+ {
+  "clip": "thchs-096",
+  "file": "D4_846",
+  "reader": "D4",
+  "sentence": 846,
+  "reference": "我得的越少对联盟越有好处因为他们认为我或许会给新晋球员开下恶例",
+  "seconds": 8.94,
+  "sha256": "64d7a173f97e2059"
+ },
+ {
+  "clip": "thchs-097",
+  "file": "D13_847",
+  "reader": "D13",
+  "sentence": 847,
+  "reference": "中国队首先出场的是赖亚文孙悦李艳吴咏梅崔咏梅和何琦这也是首选阵容",
+  "seconds": 8.31,
+  "sha256": "63da84b0ca587469"
+ },
+ {
+  "clip": "thchs-098",
+  "file": "D4_848",
+  "reader": "D4",
+  "sentence": 848,
+  "reference": "他们从山区到平原从根据地到敌占区经常把出扰的敌人炸得人仰马翻血肉横飞",
+  "seconds": 9.5,
+  "sha256": "851c5af1b6efdca8"
+ },
+ {
+  "clip": "thchs-099",
+  "file": "D6_849",
+  "reader": "D6",
+  "sentence": 849,
+  "reference": "望子成龙望女成凤的父母亲爷爷奶奶外公外婆只要孩子听话总是有求必应",
+  "seconds": 9.06,
+  "sha256": "14d2d190d6f05f77"
+ },
+ {
+  "clip": "thchs-100",
+  "file": "D12_850",
+  "reader": "D12",
+  "sentence": 850,
+  "reference": "谁知这辉煌楼宇竟是明洪武年间修城所剩之木建成故曰余木楼后改为光岳楼",
+  "seconds": 7.77,
+  "sha256": "a834e5ee97168d2f"
+ },
+ {
+  "clip": "thchs-101",
+  "file": "D8_851",
+  "reader": "D8",
+  "sentence": 851,
+  "reference": "贪污挪用捐赠赈灾款物是触犯法律行为要按照刑法第一百二十六条规定严肃处理",
+  "seconds": 9.19,
+  "sha256": "bbf7abf7a45f5a23"
+ },
+ {
+  "clip": "thchs-102",
+  "file": "D11_852",
+  "reader": "D11",
+  "sentence": 852,
+  "reference": "此次救援物资包括药品医疗器械营养品卫生清洁用品以及其他救灾物品等",
+  "seconds": 10.66,
+  "sha256": "67d131ec519069d7"
+ },
+ {
+  "clip": "thchs-103",
+  "file": "D11_853",
+  "reader": "D11",
+  "sentence": 853,
+  "reference": "农民圈地养猪挖塘养鱼开山种果封山育林从单一种养向立体养殖生态农业迈进",
+  "seconds": 11.35,
+  "sha256": "c5e159b513ef6b01"
+ },
+ {
+  "clip": "thchs-104",
+  "file": "D11_854",
+  "reader": "D11",
+  "sentence": 854,
+  "reference": "利生经营的体育用品包罗万象小到游泳耳塞大至大型体育器械可以说应有尽有",
+  "seconds": 12.28,
+  "sha256": "e7e4442feef5dd5b"
+ },
+ {
+  "clip": "thchs-105",
+  "file": "D7_855",
+  "reader": "D7",
+  "sentence": 855,
+  "reference": "他们不因循守旧不唯唯诺诺敢于奋斗也敢于理解要奋斗就会有牺牲的奋斗观",
+  "seconds": 9.0,
+  "sha256": "a0fc4524f386d95c"
+ },
+ {
+  "clip": "thchs-106",
+  "file": "D21_856",
+  "reader": "D21",
+  "sentence": 856,
+  "reference": "近来医学家又发现银耳多糖有抗肿瘤的作用这将为银耳生产开创更为广阔的前景",
+  "seconds": 10.23,
+  "sha256": "7f0aaad9a34374cc"
+ },
+ {
+  "clip": "thchs-107",
+  "file": "D32_857",
+  "reader": "D32",
+  "sentence": 857,
+  "reference": "谈到第二阶段淘汰赛王大勇希望先碰瑞法德等欧洲队因为他很熟悉这些队",
+  "seconds": 9.88,
+  "sha256": "d6f73f182024df24"
+ },
+ {
+  "clip": "thchs-108",
+  "file": "D7_858",
+  "reader": "D7",
+  "sentence": 858,
+  "reference": "隆冬在山西运城地区尊村引黄灌区的田野上一派热气腾腾的繁忙景象",
+  "seconds": 9.69,
+  "sha256": "fc793010c00bcca2"
+ },
+ {
+  "clip": "thchs-109",
+  "file": "D32_859",
+  "reader": "D32",
+  "sentence": 859,
+  "reference": "风雷交加的严寒里我军英勇拚杀有四个营攻入包头城内同敌军展开白刃巷战",
+  "seconds": 10.56,
+  "sha256": "432572e92f6e4672"
+ },
+ {
+  "clip": "thchs-110",
+  "file": "D11_860",
+  "reader": "D11",
+  "sentence": 860,
+  "reference": "截至今年五月全区粮棉油收购企业共挪用回笼资金三千四百五十万元用于附营业务",
+  "seconds": 10.04,
+  "sha256": "6de56220306b6bc4"
+ },
+ {
+  "clip": "thchs-111",
+  "file": "D8_861",
+  "reader": "D8",
+  "sentence": 861,
+  "reference": "第二要把经济手段和恰当的行政手段结合起来加以运用特别要注意运用好经济手段",
+  "seconds": 8.19,
+  "sha256": "b26855d8a86cd26a"
+ },
+ {
+  "clip": "thchs-112",
+  "file": "D13_862",
+  "reader": "D13",
+  "sentence": 862,
+  "reference": "毛振元闻讯赶来安慰说别着急学校虽穷但就是砸锅卖铁也要为蔡老师治好病",
+  "seconds": 8.49,
+  "sha256": "891b2eb342ea2343"
+ },
+ {
+  "clip": "thchs-113",
+  "file": "D32_863",
+  "reader": "D32",
+  "sentence": 863,
+  "reference": "一个数万人的大企业藏龙卧虎要让能人脱颖而出为企业发展贡献才华",
+  "seconds": 9.31,
+  "sha256": "369ff99ff714b94b"
+ },
+ {
+  "clip": "thchs-114",
+  "file": "D31_864",
+  "reader": "D31",
+  "sentence": 864,
+  "reference": "走出这一步对绍丝印的领导层来说既要有远见卓识更要有魄力和勇气",
+  "seconds": 7.44,
+  "sha256": "f67e7e23aedf501b"
+ },
+ {
+  "clip": "thchs-115",
+  "file": "D21_865",
+  "reader": "D21",
+  "sentence": 865,
+  "reference": "分行业情况是农业运输邮电通信业投资增长较快而能源工业投资增速放慢",
+  "seconds": 10.6,
+  "sha256": "f7527cabff57bdd5"
+ },
+ {
+  "clip": "thchs-116",
+  "file": "D21_866",
+  "reader": "D21",
+  "sentence": 866,
+  "reference": "明代的沈周诗书画均自成一家尤工于画与唐寅文征明仇英并称明之四大家",
+  "seconds": 13.58,
+  "sha256": "e077748dd7fbc6b0"
+ },
+ {
+  "clip": "thchs-117",
+  "file": "D4_867",
+  "reader": "D4",
+  "sentence": 867,
+  "reference": "到辽北访问看到成片的高粱正晒红米在秋阳白云下摇曳如同向我招手",
+  "seconds": 9.81,
+  "sha256": "16393ae58cf7267c"
+ },
+ {
+  "clip": "thchs-118",
+  "file": "D12_868",
+  "reader": "D12",
+  "sentence": 868,
+  "reference": "奥地利二十五日授予奥中友协名誉会长香港环球轮船公司董事长苏海文罗斯托恩勋章",
+  "seconds": 8.15,
+  "sha256": "d1d4f7ec188a5343"
+ },
+ {
+  "clip": "thchs-119",
+  "file": "D11_869",
+  "reader": "D11",
+  "sentence": 869,
+  "reference": "他运用遇险先安心的心理学原理告诉飞行员只要按仪表飞行完全可以安全落地",
+  "seconds": 9.55,
+  "sha256": "6b5b6844b23df4b2"
+ },
+ {
+  "clip": "thchs-120",
+  "file": "D4_870",
+  "reader": "D4",
+  "sentence": 870,
+  "reference": "洗前先将一篮鲜花瓣撒在水面然后跳进花水中沐浴并用花瓣擦搓全身以求吉祥幸福",
+  "seconds": 11.75,
+  "sha256": "21ac435809d562ab"
+ },
+ {
+  "clip": "thchs-121",
+  "file": "D31_871",
+  "reader": "D31",
+  "sentence": 871,
+  "reference": "结果可想而知地雷越埋越多越埋越乱越埋越广这山连着那山这片接着那片",
+  "seconds": 9.12,
+  "sha256": "94f53968713b3ec5"
+ },
+ {
+  "clip": "thchs-122",
+  "file": "D11_872",
+  "reader": "D11",
+  "sentence": 872,
+  "reference": "这两种新型探测仪器是由淮南矿业学院和长沙旭华仪表厂共同研制成功的",
+  "seconds": 8.31,
+  "sha256": "accd329a66909c78"
+ },
+ {
+  "clip": "thchs-123",
+  "file": "D13_873",
+  "reader": "D13",
+  "sentence": 873,
+  "reference": "花卉的产销网络从近郊扩展到省内从省内扩展到省外从省外扩展到国外",
+  "seconds": 7.07,
+  "sha256": "b192ef32ff86e8fb"
+ },
+ {
+  "clip": "thchs-124",
+  "file": "D11_874",
+  "reader": "D11",
+  "sentence": 874,
+  "reference": "由於镯子尺寸比手腕稍大而会往上滑因此能完全隐没在袖子里",
+  "seconds": 7.69,
+  "sha256": "eec92dcb692f6f45"
+ },
+ {
+  "clip": "thchs-125",
+  "file": "D7_875",
+  "reader": "D7",
+  "sentence": 875,
+  "reference": "我就这样游注意手臂推水时别太猛两腿后蹬时也要用劲均匀你总喜欢用力过猛",
+  "seconds": 10.5,
+  "sha256": "b2523d5d76a190cb"
+ },
+ {
+  "clip": "thchs-126",
+  "file": "D12_876",
+  "reader": "D12",
+  "sentence": 876,
+  "reference": "税务机关按规定依据存根联收税自然被窑厂钻了空子窑厂以此偷税五万元",
+  "seconds": 7.71,
+  "sha256": "6072278e07cce772"
+ },
+ {
+  "clip": "thchs-127",
+  "file": "D13_877",
+  "reader": "D13",
+  "sentence": 877,
+  "reference": "此间普遍认为公决比大选更重要围绕宪法公决的争论也比竞选本身更尖锐复杂",
+  "seconds": 7.44,
+  "sha256": "64275d5a2b7053d3"
+ },
+ {
+  "clip": "thchs-128",
+  "file": "D31_878",
+  "reader": "D31",
+  "sentence": 878,
+  "reference": "当他与官兵吃完除夕夜的饺子检查完油库安全措施的落实又不顾疲劳连夜下山",
+  "seconds": 8.94,
+  "sha256": "9a133ad2835116fa"
+ },
+ {
+  "clip": "thchs-129",
+  "file": "D7_879",
+  "reader": "D7",
+  "sentence": 879,
+  "reference": "富裕了奋斗不辍广空后军械厂用创业精神建厂育人",
+  "seconds": 7.5,
+  "sha256": "27c3febb47f292d8"
+ },
+ {
+  "clip": "thchs-130",
+  "file": "D4_880",
+  "reader": "D4",
+  "sentence": 880,
+  "reference": "因此笼统地说女人怎样怎样比说男人怎样怎样要有把握些",
+  "seconds": 6.62,
+  "sha256": "13eea1cf7c0e5c82"
+ },
+ {
+  "clip": "thchs-131",
+  "file": "D11_881",
+  "reader": "D11",
+  "sentence": 881,
+  "reference": "大概迨至明清之际月饼才越制越精吃月饼之风也就逐渐盛行起来",
+  "seconds": 9.11,
+  "sha256": "2fe64bade545b2ab"
+ },
+ {
+  "clip": "thchs-132",
+  "file": "D12_882",
+  "reader": "D12",
+  "sentence": 882,
+  "reference": "企业发行企业债券所筹资金应当按照审批机关批准的用途用于本企业的生产经营",
+  "seconds": 7.26,
+  "sha256": "102dd1e72f87c1ee"
+ },
+ {
+  "clip": "thchs-133",
+  "file": "D32_883",
+  "reader": "D32",
+  "sentence": 883,
+  "reference": "他侧侧头又从左边吹看她睫毛好像墙头草一样左右摇摆随他玩弄真好玩",
+  "seconds": 10.44,
+  "sha256": "5a52f2445f4b7246"
+ },
+ {
+  "clip": "thchs-134",
+  "file": "D13_884",
+  "reader": "D13",
+  "sentence": 884,
+  "reference": "靠卖大碗茶起家后老尹更着迷于洋溢在茶馆中的那浓郁的文化味了",
+  "seconds": 7.19,
+  "sha256": "219760c20e38cb40"
+ },
+ {
+  "clip": "thchs-135",
+  "file": "D13_885",
+  "reader": "D13",
+  "sentence": 885,
+  "reference": "女性腰部以上特别肥胖者易患乳腺癌腰围与臀围差别不大者患癌率比一般妇女高六倍",
+  "seconds": 9.73,
+  "sha256": "fefe8cd8a888d076"
+ },
+ {
+  "clip": "thchs-136",
+  "file": "D13_886",
+  "reader": "D13",
+  "sentence": 886,
+  "reference": "而盖亚盖亚却持相反的态度所以奥恩将军也对他怀恨在心",
+  "seconds": 6.51,
+  "sha256": "78db8749cd2a11fd"
+ },
+ {
+  "clip": "thchs-137",
+  "file": "D31_887",
+  "reader": "D31",
+  "sentence": 887,
+  "reference": "自从企业推行厂长负责制以来有的企业越办越红火但也有的企业却给办垮了",
+  "seconds": 8.56,
+  "sha256": "3bdd6ad42dc2dfbc"
+ },
+ {
+  "clip": "thchs-138",
+  "file": "D7_888",
+  "reader": "D7",
+  "sentence": 888,
+  "reference": "携巨款潜逃国外的重大诈骗犯吴加升六月九日被中国公安人员从新加坡押解回国",
+  "seconds": 10.19,
+  "sha256": "76298e24bdc9ed67"
+ },
+ {
+  "clip": "thchs-139",
+  "file": "D6_889",
+  "reader": "D6",
+  "sentence": 889,
+  "reference": "干革命搞建设都要有一批勇于思考勇于探索勇于创新的闯将",
+  "seconds": 6.75,
+  "sha256": "da202c51183fab6a"
+ },
+ {
+  "clip": "thchs-140",
+  "file": "D11_890",
+  "reader": "D11",
+  "sentence": 890,
+  "reference": "靠人民群众挖道沟白天敌伪军压制老百姓填平夜晚群众自动挖通",
+  "seconds": 8.93,
+  "sha256": "7ac516ca98e51aa6"
+ },
+ {
+  "clip": "thchs-141",
+  "file": "D6_891",
+  "reader": "D6",
+  "sentence": 891,
+  "reference": "那水既然能够养育天马为什么就不能养人严密的推理之中隐含着热烈的梦幻",
+  "seconds": 7.75,
+  "sha256": "49f97ec1189f6528"
+ },
+ {
+  "clip": "thchs-142",
+  "file": "D4_892",
+  "reader": "D4",
+  "sentence": 892,
+  "reference": "好容易盼来一位望望这一片荒芜又扭身而去",
+  "seconds": 6.31,
+  "sha256": "2d39584e04251967"
+ },
+ {
+  "clip": "thchs-143",
+  "file": "D31_893",
+  "reader": "D31",
+  "sentence": 893,
+  "reference": "朋友们看我跳舞入了迷戏称我老玩闹老伴见我跳舞上了瘾骂我神经病",
+  "seconds": 8.12,
+  "sha256": "74d11ffe426556fb"
+ },
+ {
+  "clip": "thchs-144",
+  "file": "D13_894",
+  "reader": "D13",
+  "sentence": 894,
+  "reference": "由于检测早孕因子可以确诊超早孕需做人工流产的孕妇可免受手术之苦",
+  "seconds": 8.06,
+  "sha256": "73c863046ede9651"
+ },
+ {
+  "clip": "thchs-145",
+  "file": "D32_895",
+  "reader": "D32",
+  "sentence": 895,
+  "reference": "下雨时节大家都慌忙上山去挖笋又到沟里捉田鸡无奈没有油常常吃得胃酸",
+  "seconds": 9.88,
+  "sha256": "6cf596d452430595"
+ },
+ {
+  "clip": "thchs-146",
+  "file": "D13_896",
+  "reader": "D13",
+  "sentence": 896,
+  "reference": "展望一九九六年权衡澳门内外诸多有利因素与不利因素有利因素尚占有力地位",
+  "seconds": 8.74,
+  "sha256": "6ac840e8c7420043"
+ },
+ {
+  "clip": "thchs-147",
+  "file": "D32_897",
+  "reader": "D32",
+  "sentence": 897,
+  "reference": "其后略略好转又埋怨医院的种种不便想写点什么手边偏没有适宜的资料",
+  "seconds": 10.19,
+  "sha256": "623c4ee57292d345"
+ },
+ {
+  "clip": "thchs-148",
+  "file": "D21_898",
+  "reader": "D21",
+  "sentence": 898,
+  "reference": "如今他名传四方声播四海养蝎技术广为流传优良蝎种源源不断输送到千家万户",
+  "seconds": 12.65,
+  "sha256": "f97b3d511282b66d"
+ },
+ {
+  "clip": "thchs-149",
+  "file": "D11_899",
+  "reader": "D11",
+  "sentence": 899,
+  "reference": "它缘起于我国肿瘤冷冻外科专家祈前军创造发明的恶性肿瘤体外冷冻法与冷冻抗癌疫苗",
+  "seconds": 10.73,
+  "sha256": "40585793cbd397ae"
+ },
+ {
+  "clip": "thchs-150",
+  "file": "D11_900",
+  "reader": "D11",
+  "sentence": 900,
+  "reference": "保定市岩棉厂电缆电线厂和木横担厂的胶合板分厂原是连年亏损的停产半停产企业",
+  "seconds": 9.36,
+  "sha256": "79f6c5d3be34fcfb"
+ },
+ {
+  "clip": "thchs-151",
+  "file": "D4_901",
+  "reader": "D4",
+  "sentence": 901,
+  "reference": "有的职员为饱私囊外出采购货物以次充优弄虚作假坑了公司也坑了边疆百姓",
+  "seconds": 8.62,
+  "sha256": "21167eb5dab1196c"
+ },
+ {
+  "clip": "thchs-152",
+  "file": "D31_902",
+  "reader": "D31",
+  "sentence": 902,
+  "reference": "寝园位于河南永城县芒砀山汉梁王陵区由河南省文物研究所等单位发掘",
+  "seconds": 8.81,
+  "sha256": "391f498d29c1b57a"
+ },
+ {
+  "clip": "thchs-153",
+  "file": "D11_903",
+  "reader": "D11",
+  "sentence": 903,
+  "reference": "祖母绿矿床是由含铍的花岗岩岩浆与富含铬贫二氧化硅的超基性岩相互作用而形成的",
+  "seconds": 9.86,
+  "sha256": "8bd9835861a8bd4d"
+ },
+ {
+  "clip": "thchs-154",
+  "file": "D21_904",
+  "reader": "D21",
+  "sentence": 904,
+  "reference": "由购物导报社与北京雅梦婷装饰公司联合创办的红玫瑰优惠券专利将于七月下旬在京推出",
+  "seconds": 11.78,
+  "sha256": "d6fab2c430f93103"
+ },
+ {
+  "clip": "thchs-155",
+  "file": "D12_905",
+  "reader": "D12",
+  "sentence": 905,
+  "reference": "抓住了转业转岗培训就抓住了市场就业的重点这已越来越成为人们的共识",
+  "seconds": 6.46,
+  "sha256": "6cc9ca9659af47de"
+ },
+ {
+  "clip": "thchs-156",
+  "file": "D32_906",
+  "reader": "D32",
+  "sentence": 906,
+  "reference": "其物由棉而纱而布其事由农而工而商而金融其地由海疆而中州行将进规西北",
+  "seconds": 10.44,
+  "sha256": "cf64502f03e6baca"
+ },
+ {
+  "clip": "thchs-157",
+  "file": "D13_907",
+  "reader": "D13",
+  "sentence": 907,
+  "reference": "起音叉作用的触角合着拍节而振动向听神经传递最使雄蚊感兴趣的声音信息",
+  "seconds": 7.32,
+  "sha256": "ad4dda0608af5a53"
+ },
+ {
+  "clip": "thchs-158",
+  "file": "D31_908",
+  "reader": "D31",
+  "sentence": 908,
+  "reference": "假日偶有朋友约访我们也多商定于某茶馆践约既省家人应酬又得舒心环境",
+  "seconds": 8.62,
+  "sha256": "e4ba0f38b5332525"
+ },
+ {
+  "clip": "thchs-159",
+  "file": "D6_909",
+  "reader": "D6",
+  "sentence": 909,
+  "reference": "同时也解决了人工抛秧均匀度差的问题抛秧机抛出的秧苗落田均匀有利于防病使抛秧技术充分发挥作用",
+  "seconds": 10.88,
+  "sha256": "df0a61fcb84be12d"
+ },
+ {
+  "clip": "thchs-160",
+  "file": "D13_910",
+  "reader": "D13",
+  "sentence": 910,
+  "reference": "在河南省临颍县提起县公安局局长钮遂长人们无不称赞而犯罪分子则闻风丧胆",
+  "seconds": 8.43,
+  "sha256": "1cbb5a5812cc8b4e"
+ },
+ {
+  "clip": "thchs-161",
+  "file": "D11_911",
+  "reader": "D11",
+  "sentence": 911,
+  "reference": "歌舞剧月牙五更被专家们誉为艺术精品受到国内外观众青睐久演不衰",
+  "seconds": 10.79,
+  "sha256": "c278a02c106a0162"
+ },
+ {
+  "clip": "thchs-162",
+  "file": "D21_912",
+  "reader": "D21",
+  "sentence": 912,
+  "reference": "三月二十八日日军突入台儿庄西北角台儿庄守军组织敢死队同日军展开了肉搏战",
+  "seconds": 10.85,
+  "sha256": "802ec0453d84c007"
+ },
+ {
+  "clip": "thchs-163",
+  "file": "D21_913",
+  "reader": "D21",
+  "sentence": 913,
+  "reference": "这些对话或杂话有长有短有雅有俗有哲有理有学有识可也有荤有素",
+  "seconds": 11.59,
+  "sha256": "b48f5b0827a37c93"
+ },
+ {
+  "clip": "thchs-164",
+  "file": "D32_914",
+  "reader": "D32",
+  "sentence": 914,
+  "reference": "商检人员随机开箱抽样检验发现十五片中有十二片为劣质板",
+  "seconds": 9.44,
+  "sha256": "4f57f19c6ccf4c46"
+ },
+ {
+  "clip": "thchs-165",
+  "file": "D8_915",
+  "reader": "D8",
+  "sentence": 915,
+  "reference": "除了付给教师们工资外戴维森自己则获取一年八千英镑的收入",
+  "seconds": 6.38,
+  "sha256": "9ac9614fca404256"
+ },
+ {
+  "clip": "thchs-166",
+  "file": "D7_916",
+  "reader": "D7",
+  "sentence": 916,
+  "reference": "柏林爱乐乐团早期规定只招收日耳曼人认为日耳曼人生性平稳务实易于合作",
+  "seconds": 9.94,
+  "sha256": "c5b5672d4501b9cf"
+ },
+ {
+  "clip": "thchs-167",
+  "file": "D11_917",
+  "reader": "D11",
+  "sentence": 917,
+  "reference": "你要我有了爱情才结婚可是我就没有哇也找不到哇叫我怎么办",
+  "seconds": 9.86,
+  "sha256": "7249e88ec61979da"
+ },
+ {
+  "clip": "thchs-168",
+  "file": "D6_918",
+  "reader": "D6",
+  "sentence": 918,
+  "reference": "目前的排水泵房可保证一年的降雨量集中在一天内倾盆而下也不会将厂区淹掉",
+  "seconds": 7.69,
+  "sha256": "a757a9c21755594c"
+ },
+ {
+  "clip": "thchs-169",
+  "file": "D11_919",
+  "reader": "D11",
+  "sentence": 919,
+  "reference": "这一年北京邮票厂因印白求恩这套邮票而获印刷奖",
+  "seconds": 7.69,
+  "sha256": "9350b66871667f5f"
+ },
+ {
+  "clip": "thchs-170",
+  "file": "D32_920",
+  "reader": "D32",
+  "sentence": 920,
+  "reference": "飞蛾类多在夜间活动喜欢在光亮处聚集因此民谚有飞蛾扑火自烧身的说法",
+  "seconds": 12.56,
+  "sha256": "43eb16c9d3c42856"
+ },
+ {
+  "clip": "thchs-171",
+  "file": "D12_921",
+  "reader": "D12",
+  "sentence": 921,
+  "reference": "进行椎管注射静脉注射等应是很严格很慎重的因为万一用错药就很难挽回",
+  "seconds": 7.35,
+  "sha256": "23fccdffb4166c96"
+ },
+ {
+  "clip": "thchs-172",
+  "file": "D6_922",
+  "reader": "D6",
+  "sentence": 922,
+  "reference": "旅游业是西班牙主要外汇收入来源之一同时也为西班牙创造了大量的就业机会",
+  "seconds": 7.5,
+  "sha256": "f77c13c1669f2306"
+ },
+ {
+  "clip": "thchs-173",
+  "file": "D8_923",
+  "reader": "D8",
+  "sentence": 923,
+  "reference": "望眼欲穿的孩子日夜思盼着能见到病愈归来的妈妈盼啊盼盼回来的竟是一个永远不会说话的冰凉骨灰盒",
+  "seconds": 10.44,
+  "sha256": "845785acaedd0c29"
+ },
+ {
+  "clip": "thchs-174",
+  "file": "D8_924",
+  "reader": "D8",
+  "sentence": 924,
+  "reference": "总而言之无论哪里人吃一碗蛇和猫或者蛙和鳝鱼于幸福的家庭是决不会有损伤的",
+  "seconds": 9.0,
+  "sha256": "ce0324c8eca13983"
+ },
+ {
+  "clip": "thchs-175",
+  "file": "D32_925",
+  "reader": "D32",
+  "sentence": 925,
+  "reference": "在省公安厅发现这个问题并一再向洪永林提出警告时洪永林仍置若罔闻变本加厉",
+  "seconds": 11.0,
+  "sha256": "c8fee6621e46ab05"
+ },
+ {
+  "clip": "thchs-176",
+  "file": "D31_926",
+  "reader": "D31",
+  "sentence": 926,
+  "reference": "法院判决连英每月付嘉儿一百元抚养费嘉儿的医药费和教育费两人共同负担",
+  "seconds": 7.94,
+  "sha256": "4a5a232eb8d825be"
+ },
+ {
+  "clip": "thchs-177",
+  "file": "D31_927",
+  "reader": "D31",
+  "sentence": 927,
+  "reference": "二婶因熬不下苦日子把不满三周岁的男孩丁玉帅甩给丁效增也远走他乡",
+  "seconds": 8.25,
+  "sha256": "f5f1249f03d890bd"
+ },
+ {
+  "clip": "thchs-178",
+  "file": "D13_928",
+  "reader": "D13",
+  "sentence": 928,
+  "reference": "这架飞机是从日内瓦飞往伊瓦格的飞机在将要到达伊瓦格时撞在安弟斯山上",
+  "seconds": 8.31,
+  "sha256": "425aebee02a6ee45"
+ },
+ {
+  "clip": "thchs-179",
+  "file": "D8_929",
+  "reader": "D8",
+  "sentence": 929,
+  "reference": "矿与矿采区与采区班组与班组之间的劳动竞赛热火朝天地在全局展开",
+  "seconds": 7.62,
+  "sha256": "e2d796fb526d9584"
+ },
+ {
+  "clip": "thchs-180",
+  "file": "D8_930",
+  "reader": "D8",
+  "sentence": 930,
+  "reference": "去年农民育四百亩辣椒苗因连绵阴雨烂秧损失三万元乡里全部赔偿",
+  "seconds": 8.38,
+  "sha256": "86a5aaeaba93fa46"
+ },
+ {
+  "clip": "thchs-181",
+  "file": "D31_931",
+  "reader": "D31",
+  "sentence": 931,
+  "reference": "小房子的门闭着窗上门上都撑着牙白的帘儿并没有花影因为阳光不足",
+  "seconds": 7.75,
+  "sha256": "9223ad4d391006bb"
+ },
+ {
+  "clip": "thchs-182",
+  "file": "D6_932",
+  "reader": "D6",
+  "sentence": 932,
+  "reference": "有位挺有名的作家说小时侯妹妹饿得哭外面突然传来薯啊薯啊的叫卖声那是卖白薯的来了",
+  "seconds": 9.44,
+  "sha256": "d00d7fe7f7d8ac04"
+ },
+ {
+  "clip": "thchs-183",
+  "file": "D21_933",
+  "reader": "D21",
+  "sentence": 933,
+  "reference": "作为儒将楷模的岳飞也跻身于湖滨安息世代张扬着治国平天下的教义",
+  "seconds": 9.3,
+  "sha256": "ddd4e0af9b6cec44"
+ },
+ {
+  "clip": "thchs-184",
+  "file": "D7_934",
+  "reader": "D7",
+  "sentence": 934,
+  "reference": "运动员村必须用铁栏杆围起来有武装警卫站岗以保证运动员绝对安全",
+  "seconds": 9.12,
+  "sha256": "fd9c62d403754e26"
+ },
+ {
+  "clip": "thchs-185",
+  "file": "D21_935",
+  "reader": "D21",
+  "sentence": 935,
+  "reference": "据报载去年某住宅区曾有女房客从高层楼宇扔下用过的月经纸天女散花般飘飘而下",
+  "seconds": 11.97,
+  "sha256": "f06bf6dda1aafb58"
+ },
+ {
+  "clip": "thchs-186",
+  "file": "D8_936",
+  "reader": "D8",
+  "sentence": 936,
+  "reference": "一到盛夏腥味甚浓鱼儿暴躁师生远去偶有来者也是在春分时节秋雨之后",
+  "seconds": 8.56,
+  "sha256": "dea2e4afa7a8ce56"
+ },
+ {
+  "clip": "thchs-187",
+  "file": "D8_937",
+  "reader": "D8",
+  "sentence": 937,
+  "reference": "海口市公安局刑侦处五月十二日将顶风抢劫作案的六名歹徒一网打尽并当场缴获一批赃款赃物",
+  "seconds": 9.5,
+  "sha256": "8b19621958a412ab"
+ },
+ {
+  "clip": "thchs-188",
+  "file": "D32_938",
+  "reader": "D32",
+  "sentence": 938,
+  "reference": "招标文件中所列工程量有误差时应当允许中标价格作相应调整",
+  "seconds": 9.5,
+  "sha256": "1cda0c965a615f94"
+ },
+ {
+  "clip": "thchs-189",
+  "file": "D11_939",
+  "reader": "D11",
+  "sentence": 939,
+  "reference": "然而我们应该有却还没有一个严密完整的外来人口管理条例和机构",
+  "seconds": 8.37,
+  "sha256": "780baa9321db52b0"
+ },
+ {
+  "clip": "thchs-190",
+  "file": "D4_940",
+  "reader": "D4",
+  "sentence": 940,
+  "reference": "我当时有点昏头想就和他分手算了哪怕登个报纸征婚也行我连稿子都准备好了",
+  "seconds": 8.31,
+  "sha256": "e74eea36347bacdb"
+ },
+ {
+  "clip": "thchs-191",
+  "file": "D32_941",
+  "reader": "D32",
+  "sentence": 941,
+  "reference": "在梨树农村养猪有一定的基础不少村镇养猪也有一定规模会养猪多养猪快养猪的能手也很多",
+  "seconds": 13.06,
+  "sha256": "b6854c9c6e502244"
+ },
+ {
+  "clip": "thchs-192",
+  "file": "D7_942",
+  "reader": "D7",
+  "sentence": 942,
+  "reference": "其林石之实与云雾之虚相映成气势给人以雄阳之感胸襟为之而阔情怀为之激荡",
+  "seconds": 11.94,
+  "sha256": "5e03aedf12a39f22"
+ },
+ {
+  "clip": "thchs-193",
+  "file": "D13_943",
+  "reader": "D13",
+  "sentence": 943,
+  "reference": "至于岭南文化的形成则是南越土著文化同中原文化周边文化及海洋文化融合的结果",
+  "seconds": 8.87,
+  "sha256": "c70c475c15fe8f97"
+ },
+ {
+  "clip": "thchs-194",
+  "file": "D32_944",
+  "reader": "D32",
+  "sentence": 944,
+  "reference": "还有的中间夹杂石莹像断而不乱之冰纹其旋转圈丝凡几十重而次第不乱",
+  "seconds": 9.69,
+  "sha256": "3072dc88c6cbf1fb"
+ },
+ {
+  "clip": "thchs-195",
+  "file": "D6_945",
+  "reader": "D6",
+  "sentence": 945,
+  "reference": "此外鲨鱼鱼龙和海豚尽管外貌上很相似都善长游泳有人把它们归属鱼类",
+  "seconds": 8.81,
+  "sha256": "97613f6b4e0a73ca"
+ },
+ {
+  "clip": "thchs-196",
+  "file": "D31_946",
+  "reader": "D31",
+  "sentence": 946,
+  "reference": "利用滚装船可以用卡车或牵引车把货物从工厂直接送到收货地点实现门到门运输",
+  "seconds": 8.62,
+  "sha256": "9b38311075337046"
+ },
+ {
+  "clip": "thchs-197",
+  "file": "D11_947",
+  "reader": "D11",
+  "sentence": 947,
+  "reference": "女队员有莫慧兰吉利雅奎媛媛刘旋毛燕玲乔娅毕文静和叶琳琳",
+  "seconds": 11.04,
+  "sha256": "30b5b41f41460aa0"
+ },
+ {
+  "clip": "thchs-198",
+  "file": "D21_948",
+  "reader": "D21",
+  "sentence": 948,
+  "reference": "值此化若故去一周年之际我写此小文追忆我们交往的几件事以寄哀思",
+  "seconds": 9.86,
+  "sha256": "0e392ed685d6c0a7"
+ },
+ {
+  "clip": "thchs-199",
+  "file": "D31_949",
+  "reader": "D31",
+  "sentence": 949,
+  "reference": "由于该衫具有变温特性所以它亦被用来制作手套袜子毛毯以及儿童玩具",
+  "seconds": 7.06,
+  "sha256": "3a593682db8e193f"
+ },
+ {
+  "clip": "thchs-200",
+  "file": "D7_950",
+  "reader": "D7",
+  "sentence": 950,
+  "reference": "西周王最后一个王是周幽王他宠爱妃子褒姒废掉申后引起申后父亲申侯的不满",
+  "seconds": 9.69,
+  "sha256": "d32fe2584b805a43"
+ },
+ {
+  "clip": "thchs-201",
+  "file": "D31_951",
+  "reader": "D31",
+  "sentence": 951,
+  "reference": "日本不仅否认侵略战争而且还进而宣扬侵略有理论侵略有功论",
+  "seconds": 6.56,
+  "sha256": "35f2299eafae02cf"
+ },
+ {
+  "clip": "thchs-202",
+  "file": "D8_952",
+  "reader": "D8",
+  "sentence": 952,
+  "reference": "因而他的演奏质朴而洒脱音色及韵律如行云流水般舒畅而醇美",
+  "seconds": 7.06,
+  "sha256": "4e6a42e05a614e7e"
+ },
+ {
+  "clip": "thchs-203",
+  "file": "D12_953",
+  "reader": "D12",
+  "sentence": 953,
+  "reference": "医院太平间老工人吴永源患哮喘病咳嗽挺厉害非得动手给咽了气的李润五换衣服",
+  "seconds": 8.06,
+  "sha256": "715e3fcc44a72c95"
+ },
+ {
+  "clip": "thchs-204",
+  "file": "D8_954",
+  "reader": "D8",
+  "sentence": 954,
+  "reference": "他突然有疯狂的渴望渴望毁灭人类毁灭自己毁灭知识友谊爱情毁灭一切",
+  "seconds": 8.94,
+  "sha256": "0dd0b36454db4a88"
+ },
+ {
+  "clip": "thchs-205",
+  "file": "D12_955",
+  "reader": "D12",
+  "sentence": 955,
+  "reference": "他解释说种子胚芽靠内胚乳供养而内胚乳通常只能发挥一半功能",
+  "seconds": 7.05,
+  "sha256": "ad3fcc81d1552867"
+ },
+ {
+  "clip": "thchs-206",
+  "file": "D7_956",
+  "reader": "D7",
+  "sentence": 956,
+  "reference": "单人操作每十五次下压后立即连续吹两口气双人抢救每按压五次吹一口气",
+  "seconds": 9.94,
+  "sha256": "c8e6635fd484dcaa"
+ },
+ {
+  "clip": "thchs-207",
+  "file": "D7_957",
+  "reader": "D7",
+  "sentence": 957,
+  "reference": "相传晋朝松江人张翰在洛阳做官因想念家乡隽物菰菜莼羹鲈鱼脍而告老还乡",
+  "seconds": 10.12,
+  "sha256": "00f21664f0ac1426"
+ },
+ {
+  "clip": "thchs-208",
+  "file": "D32_958",
+  "reader": "D32",
+  "sentence": 958,
+  "reference": "其种植的红富士苹果以色泽艳丽果质细脆汁多味美和极耐贮运而享誉海内外",
+  "seconds": 11.62,
+  "sha256": "d7ef78bc98c959b6"
+ },
+ {
+  "clip": "thchs-209",
+  "file": "D21_959",
+  "reader": "D21",
+  "sentence": 959,
+  "reference": "山顶有舍身崖中午以后往往可以见到水蒸气折射而成的五色光环称为佛光",
+  "seconds": 10.48,
+  "sha256": "4acb953de4b795b1"
+ },
+ {
+  "clip": "thchs-210",
+  "file": "D8_960",
+  "reader": "D8",
+  "sentence": 960,
+  "reference": "俄方坚持塞瓦斯托波尔基地由俄舰队单独使用乌方则坚持塞市基地由双方军队共同驻扎",
+  "seconds": 9.75,
+  "sha256": "2939ba1a2df65ae3"
+ },
+ {
+  "clip": "thchs-211",
+  "file": "D7_961",
+  "reader": "D7",
+  "sentence": 961,
+  "reference": "通常一轮转换周期不超过一个月而品种更迭最频繁时一个月有二十四天天天在调整",
+  "seconds": 10.38,
+  "sha256": "96a5377be1e70fa3"
+ },
+ {
+  "clip": "thchs-212",
+  "file": "D4_962",
+  "reader": "D4",
+  "sentence": 962,
+  "reference": "经查明莫勇继共非法印刷图书一百五十四种近二百零四万册非法经营额达二百二十八万多元",
+  "seconds": 10.5,
+  "sha256": "e605f9c3fb3720fc"
+ },
+ {
+  "clip": "thchs-213",
+  "file": "D21_963",
+  "reader": "D21",
+  "sentence": 963,
+  "reference": "同舍生皆披绮绣戴朱缨宝饰之帽腰白玉之环左佩刀右备容臭烨然若神人",
+  "seconds": 11.84,
+  "sha256": "2526f1dde5a0ec52"
+ },
+ {
+  "clip": "thchs-214",
+  "file": "D12_964",
+  "reader": "D12",
+  "sentence": 964,
+  "reference": "家住焦东矿家属院的申老虎由于所在企业效益不佳加上长年患病医疗费已花去二万多元生活极度困难",
+  "seconds": 10.53,
+  "sha256": "9a4bd51677473841"
+ },
+ {
+  "clip": "thchs-215",
+  "file": "D7_965",
+  "reader": "D7",
+  "sentence": 965,
+  "reference": "由于宇宙空间环境险恶因此返回舱都做成密封式使乘员与宇宙空间环境完全隔绝",
+  "seconds": 10.62,
+  "sha256": "b3e92fef0cdd3b21"
+ },
+ {
+  "clip": "thchs-216",
+  "file": "D13_966",
+  "reader": "D13",
+  "sentence": 966,
+  "reference": "我只是要您知道我爱您如果有下辈子我仍愿意做您儿子",
+  "seconds": 7.07,
+  "sha256": "059dc7a7c828fd69"
+ },
+ {
+  "clip": "thchs-217",
+  "file": "D8_967",
+  "reader": "D8",
+  "sentence": 967,
+  "reference": "为了使生育按计划进行就要运用医学科学的原理采取各种避孕节育的措施",
+  "seconds": 8.0,
+  "sha256": "242db6806e1aa11d"
+ },
+ {
+  "clip": "thchs-218",
+  "file": "D6_968",
+  "reader": "D6",
+  "sentence": 968,
+  "reference": "他走到屋角脸盆架旁把脸盆哐啷一声扔在一摞脸盆上",
+  "seconds": 5.5,
+  "sha256": "ce62f3ecd8c7fe00"
+ },
+ {
+  "clip": "thchs-219",
+  "file": "D4_969",
+  "reader": "D4",
+  "sentence": 969,
+  "reference": "在女子一百米自由泳决赛中我国泳坛女杰乐靖宜以五十四秒五十的成绩折桂",
+  "seconds": 9.06,
+  "sha256": "785217c2e53fdf67"
+ },
+ {
+  "clip": "thchs-220",
+  "file": "D31_970",
+  "reader": "D31",
+  "sentence": 970,
+  "reference": "太平年月千金之赠不算慷慨困难时候一饭之邀就令人感到温暖如春了",
+  "seconds": 8.75,
+  "sha256": "5c3b9376413b729d"
+ },
+ {
+  "clip": "thchs-221",
+  "file": "D31_971",
+  "reader": "D31",
+  "sentence": 971,
+  "reference": "最后森怪送狗弟小嘟她则开车把鸡头桑尼载回桑尼位在南港车站附近的偏僻宿舍",
+  "seconds": 8.12,
+  "sha256": "ae47db7e0c2892dc"
+ },
+ {
+  "clip": "thchs-222",
+  "file": "D32_972",
+  "reader": "D32",
+  "sentence": 972,
+  "reference": "亚洲是亚细亚洲的简称位于东半球的东北部东临太平洋南接印度洋北濒北冰洋",
+  "seconds": 10.88,
+  "sha256": "3d7ea7cd3bce84cb"
+ },
+ {
+  "clip": "thchs-223",
+  "file": "D12_973",
+  "reader": "D12",
+  "sentence": 973,
+  "reference": "建筑业是东阳的传统优势卢宅肃雍堂是明代民宅的典范现为国家重点文物保护单位",
+  "seconds": 8.75,
+  "sha256": "f13a0468d3c02b65"
+ },
+ {
+  "clip": "thchs-224",
+  "file": "D31_974",
+  "reader": "D31",
+  "sentence": 974,
+  "reference": "国务院出于安全考虑没有透露谁将前往喀布尔也不透露这位外交官将从何地出发",
+  "seconds": 7.88,
+  "sha256": "de3e7cc281adbf9d"
+ },
+ {
+  "clip": "thchs-225",
+  "file": "D4_975",
+  "reader": "D4",
+  "sentence": 975,
+  "reference": "于是课堂上拚命演算数学题而将语文政治等丢到一边终于未能进高校大门",
+  "seconds": 9.38,
+  "sha256": "ba1562a867d8e4d4"
+ },
+ {
+  "clip": "thchs-226",
+  "file": "D21_976",
+  "reader": "D21",
+  "sentence": 976,
+  "reference": "这次大规模武装冲突是由于坤沙部队上月抢占佤族四百英亩罂粟地而引起的",
+  "seconds": 9.3,
+  "sha256": "71da2d44259dc553"
+ },
+ {
+  "clip": "thchs-227",
+  "file": "D7_977",
+  "reader": "D7",
+  "sentence": 977,
+  "reference": "二漏用多用单词中的字母或者将单词中字母的顺序搞错将相似的字母印错",
+  "seconds": 9.75,
+  "sha256": "5ce3d8bbb6817ac5"
+ },
+ {
+  "clip": "thchs-228",
+  "file": "D6_978",
+  "reader": "D6",
+  "sentence": 978,
+  "reference": "第二次鸦片战争初期科尔沁亲王僧格林沁曾经率领蒙古马队痛击英法侵略军",
+  "seconds": 8.12,
+  "sha256": "f7f8b83489935733"
+ },
+ {
+  "clip": "thchs-229",
+  "file": "D6_979",
+  "reader": "D6",
+  "sentence": 979,
+  "reference": "在我家黑黢黢的楼前她像夜行的猫一样双目炯炯发光上身挺得笔直步履矫健",
+  "seconds": 8.44,
+  "sha256": "6d261923fb356bac"
+ },
+ {
+  "clip": "thchs-230",
+  "file": "D11_980",
+  "reader": "D11",
+  "sentence": 980,
+  "reference": "正因为此斯诺曾感触颇深地说鲁迅虽身材瘦弱矮小但和鲁迅在一起你必须仰视着去领会那崇高的思想",
+  "seconds": 12.62,
+  "sha256": "3ed6b92005eee568"
+ },
+ {
+  "clip": "thchs-231",
+  "file": "D7_981",
+  "reader": "D7",
+  "sentence": 981,
+  "reference": "韩电位于西北电网末端其安全生产对该电网稳定运行有重要意义",
+  "seconds": 9.25,
+  "sha256": "b2c468856a869472"
+ },
+ {
+  "clip": "thchs-232",
+  "file": "D7_982",
+  "reader": "D7",
+  "sentence": 982,
+  "reference": "如果下到谷底顿觉寒气袭人抬头四顾阴森森的土壁确有群魔压顶的惊心动魄之感",
+  "seconds": 9.75,
+  "sha256": "e08681c76dff2c7c"
+ },
+ {
+  "clip": "thchs-233",
+  "file": "D8_983",
+  "reader": "D8",
+  "sentence": 983,
+  "reference": "女人的声音突然戛然而止愣头愣脑停在关空中划出一道痕非子迎头撞上",
+  "seconds": 7.88,
+  "sha256": "cb2dca44ff2d6550"
+ },
+ {
+  "clip": "thchs-234",
+  "file": "D4_984",
+  "reader": "D4",
+  "sentence": 984,
+  "reference": "早稻播种和育秧的天气条件有利与否与这一期间的日平均温度阴雨日数密切相关",
+  "seconds": 11.06,
+  "sha256": "161044234e827e82"
+ },
+ {
+  "clip": "thchs-235",
+  "file": "D12_985",
+  "reader": "D12",
+  "sentence": 985,
+  "reference": "有经验的教员说不怕学员调皮捣蛋就怕学员像我舅舅这样耍死狗",
+  "seconds": 7.32,
+  "sha256": "d0b48a7517524a61"
+ },
+ {
+  "clip": "thchs-236",
+  "file": "D4_986",
+  "reader": "D4",
+  "sentence": 986,
+  "reference": "六年来神池道情剧团台上为矿工认真演出台下义务慰问老矿工",
+  "seconds": 9.75,
+  "sha256": "7ea7a1f96e20b2dc"
+ },
+ {
+  "clip": "thchs-237",
+  "file": "D13_987",
+  "reader": "D13",
+  "sentence": 987,
+  "reference": "从鸦片战争到清政府垮台仅对外赔款一项累计将近白银十三亿两",
+  "seconds": 7.19,
+  "sha256": "fe793d22131350b3"
+ },
+ {
+  "clip": "thchs-238",
+  "file": "D31_988",
+  "reader": "D31",
+  "sentence": 988,
+  "reference": "一群如火球的娃娃便滚动进场每人持两朵大黄花飞舞似风吹花圃静立若菊园吐香",
+  "seconds": 11.06,
+  "sha256": "d404beeee6aa7d8d"
+ },
+ {
+  "clip": "thchs-239",
+  "file": "D12_989",
+  "reader": "D12",
+  "sentence": 989,
+  "reference": "就在那阴沟旁边却高高下下放着几盆花也有夹竹桃也有常青的盆栽",
+  "seconds": 7.36,
+  "sha256": "4f6ef6debb24cb3a"
+ },
+ {
+  "clip": "thchs-240",
+  "file": "D4_990",
+  "reader": "D4",
+  "sentence": 990,
+  "reference": "昔日的高母村七百口人仅光棍汉就有二百多庄户人穷得连个称盐打油的钱也没有",
+  "seconds": 9.19,
+  "sha256": "5a66804a45ca588e"
+ },
+ {
+  "clip": "thchs-241",
+  "file": "D13_991",
+  "reader": "D13",
+  "sentence": 991,
+  "reference": "发射约二十分钟后飞行样机打开降落伞溅落在北纬二十八度五十一分东经一百四十三度四十分的太平洋海面上",
+  "seconds": 11.47,
+  "sha256": "8efccafdeacf7399"
+ },
+ {
+  "clip": "thchs-242",
+  "file": "D8_992",
+  "reader": "D8",
+  "sentence": 992,
+  "reference": "山东省烟台奥尔呼斯药业有限公司近日研制成功外用降血压新药利压平霜",
+  "seconds": 8.25,
+  "sha256": "903542227bf14614"
+ },
+ {
+  "clip": "thchs-243",
+  "file": "D21_993",
+  "reader": "D21",
+  "sentence": 993,
+  "reference": "另外外贸物资运输量将有较大的增长冶炼物资和西部原油运输量也有一定增长",
+  "seconds": 10.17,
+  "sha256": "3134acf35bef1060"
+ },
+ {
+  "clip": "thchs-244",
+  "file": "D12_994",
+  "reader": "D12",
+  "sentence": 994,
+  "reference": "授勋仪式今天在扎伊尔外交部举行恩科吕法将军代表蒙博托向安国政授勋",
+  "seconds": 8.11,
+  "sha256": "7f4bc6ca53bb8a1e"
+ },
+ {
+  "clip": "thchs-245",
+  "file": "D12_995",
+  "reader": "D12",
+  "sentence": 995,
+  "reference": "杭城某丝织厂一位沈姓姑娘怀揣一千多元钱来到濮院选购羊毛衫",
+  "seconds": 6.65,
+  "sha256": "b4bd4732ef822de5"
+ },
+ {
+  "clip": "thchs-246",
+  "file": "D13_996",
+  "reader": "D13",
+  "sentence": 996,
+  "reference": "他认为无论是脑血栓还是脑溢血均为颅内血液循环障碍脑组织受损所致",
+  "seconds": 8.74,
+  "sha256": "764671eac1831063"
+ },
+ {
+  "clip": "thchs-247",
+  "file": "D32_997",
+  "reader": "D32",
+  "sentence": 997,
+  "reference": "非洲葡语国家包括安哥拉莫桑比克几内亚比绍佛得角圣多美和普林西比五国",
+  "seconds": 12.62,
+  "sha256": "4e6e4e6b8a59b1d6"
+ },
+ {
+  "clip": "thchs-248",
+  "file": "D8_998",
+  "reader": "D8",
+  "sentence": 998,
+  "reference": "它的外形特征是头中等大鼻梁多微隆眼大明亮耳较短厚颈细前胸宽广蹄小而质坚",
+  "seconds": 11.5,
+  "sha256": "35f3a0097be691f3"
+ },
+ {
+  "clip": "thchs-249",
+  "file": "D8_999",
+  "reader": "D8",
+  "sentence": 999,
+  "reference": "国务委员兼国务院秘书长罗干民政部部长多吉才让也一同前往延安看望人民群众",
+  "seconds": 8.06,
+  "sha256": "b858c2496a37a8ae"
+ }
+]

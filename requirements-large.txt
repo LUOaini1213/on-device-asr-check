@@ -1,0 +1,17 @@
+# For training and exporting the large model on Linux with an NVIDIA card (Python 3.11), in an environment of its own. large/colab/install.sh uses it.
+# First: torch==2.7.1 torchaudio==2.7.1 from https://download.pytorch.org/whl/cu126
+#        k2==1.24.4.dev20261124+cuda12.6.torch2.7.1 from https://k2-fsa.github.io/k2/cuda.html
+# The package "zipformer" of requirements-train.txt must not be here: the publisher's code has a file of the same name.
+kaldialign==0.12.0
+lhotse==2.0.1
+numpy==1.26.4
+onnx==1.24.0
+onnxruntime==1.29.0
+opencc-python-reimplemented==0.1.7
+pypinyin==0.56.0
+sentencepiece==0.2.3
+sherpa-onnx==2.0.4
+soxr==1.2.0
+scipy
+soundfile
+tensorboard==2.22.0

@@ -67,6 +67,49 @@ CHANGES = [
     ("tune/score.py", '"passed": errors_ok and size_ok}', '"passed": errors_ok or size_ok}', "one half of a mark is enough"),
     ("tune/score.py", 'gain["points"] <= -LIMITS["G"][0]', 'gain["points"] <= LIMITS["G"][0]', "a filter that makes things worse passes"),
     ("tune/report.py", 'return "passed" if passed else "**missed**"', 'return "passed"', "the README hides a missed mark"),
+    ("large/data.py", "NOISY_SHARE = 0.7", "NOISY_SHARE = 0.95", "almost no sentence stays clean"),
+    ("large/data.py", 'np.random.default_rng([SEED, 1, number])', 'np.random.default_rng()', "a restart hears other noise"),
+    ("large/data.py", "speed = rng.uniform(*SPEED)", "speed, noise = rng.uniform(*SPEED), None; length = length - 1", "the noise is one sample too short"),
+    ("large/data.py", "/ 10 ** (rng.uniform(*strength) / 10))", "/ 10 ** (rng.uniform(*RANGES['voices']) / 10))", "all noise is as weak as voices"),
+    ("large/data.py", "rng.uniform(-GUST / 2, GUST / 2, points)", "rng.uniform(-GUST, GUST, points)", "gusts are twice as strong"),
+    ("large/data.py", "seconds, 1000 * k))", "seconds, 0))", "every pass has the same order"),
+    ("large/data.py", "len(out) % ENGLISH_EVERY == ENGLISH_EVERY - 1", "len(out) % ENGLISH_EVERY == 1", "English comes at another place"),
+    ("large/data.py", "longest_then * (len(batch) + 1) > seconds", "longest * len(batch) > seconds", "a batch grows too long for the card"),
+    ("large/prepare.py", 'return "".join(normalise(text))', 'return text', "2000 and 两千 are two sentences"),
+    ("large/prepare.py", 'return out | {plain(c["reference"]) for c in read_json(LISTS / "test.json")}', "return out", "the new test may be in the training"),
+    ("large/prepare.py", "return name, text if clean and text else None", "return name, text or None", "K歌 becomes 歌"),
+    ("large/english.py", "min(n, want.get(w, 0))", "min(n, 1)", "every English word counts as right"),
+    ("large/score.py", "1 - a.sum() / b.sum()", "(b - a).sum() / units.sum()", "points are shown as a share"),
+    ("large/score.py", '{"strong": STRONG, "seven": CONDITIONS}', '{"strong": CONDITIONS, "seven": CONDITIONS}', "strong noise is the mean of everything"),
+    ("large/sets.py", 'assert not sets[a] & sets[b], f"in {a} and in {b}: {sets[a] & sets[b]}"', "pass", "a noise recording may be in two sets"),
+    ("large/sets.py", 'assert used <= sets[name], f"{name} uses {used - sets[name]}"', "pass", "a mix may use a recording of another set"),
+    ("large/sets.py", 'assert not said[a] & said[b], f"a sentence is in {a} and in {b}"', "pass", "a sentence may be in two sets"),
+    ("large/judge.py", "np.random.default_rng(SEED).integers(0, len(self.sentences), (ROUNDS, len(self.sentences)))",
+     "np.random.default_rng(SEED).integers(0, 1, (ROUNDS, len(self.sentences)))", "the interval draws one sentence only"),
+    ("large/judge.py", 'result["strong"]["fewer"] >= GATE and result["strong"]["high"] < 0', 'result["strong"]["fewer"] >= GATE', "the gate ignores the interval"),
+    ("large/judge.py", '"mild noise": result["mild"]["points"] <= MILD_LIMIT', '"mild noise": result["quiet"]["points"] <= MILD_LIMIT', "mild noise is not looked at"),
+    ("large/judge.py", '"English": words >= ENGLISH_SHARE * base_words', '"English": words >= 0', "English may be lost"),
+    ("large/judge.py", 'return next(n for n in kept if results[n]["strong"]["rate"] <= best + SAME)', 'return next(n for n in reversed(kept) if results[n]["strong"]["rate"] <= best + SAME)',
+     "of two alike the more involved one is taken"),
+    ("large/judge.py", 'words[n] >= base_words - ENGLISH_LOSS]', 'words[n] >= 0]', "a recipe that loses English can be picked"),
+    ("large/blank.py", "bias[BLANK] -= amount", "bias[BLANK] += amount", "the blank becomes more likely"),
+    ("large/closed.py", 'assert not target.exists(), "the closed test has been judged already"', "", "the closed test can be judged again"),
+    ("large/closed.py", 'best["strong"]["fewer"] >= WORTH and best["strong"]["high"] < 0', 'shipped["strong"]["fewer"] >= WORTH', "the training is judged against the file as shipped"),
+    ("large/closed.py", 'shipped["mild"]["points"] <= MILD_LIMIT', 'shipped["quiet"]["points"] <= MILD_LIMIT', "mild noise is not looked at"),
+    ("large/closed.py", "add_noise(voice, piece, db)", "add_noise(voice, piece, 5)", "every noise has the same strength"),
+    ("large/live.py", 'assert (args.name, args.blank) in SYSTEMS', 'assert (args.name, args.blank) in SYSTEMS or args.name', "any system may listen to the closed test"),
+    ("large/blank.py", "bias[BLANK] -= amount", "bias -= amount", "every character is lowered, so nothing changes"),
+    ("large/blank.py", "assert len(users) == 1", "assert len(users) >= 1", "a number that something else uses is changed"),
+    ("large/data.py", '"voices": 0.15}, "hard": 0.6}', '"voices": 0.15}, "hard": 0.1}', "the hard mixture is not hard"),
+    ("large/data.py", 'if not r[0].startswith("STRAFFIC")]', "if True]", "the first mixture has street traffic too"),
+    ("large/report.py", "'fewer' if r['fewer'] >= 0 else 'more'", "'fewer'", "more errors are called fewer"),
+    ("large/report.py", 'number(best[c]["base"])', 'number(best[c]["rate"])', "the wrong model stands in the column of the best setting"),
+    ("large/report.py", 'older = b["strong"]["fewer"]', 'older = a["strong"]["fewer"]', "the older wording of the goal is judged against the file as shipped"),
+    ("large/kinds.py", '"del": "missing", "sub": "written wrongly"', '"del": "written wrongly", "sub": "missing"', "missing and wrong are mixed up"),
+    ("large/card.py", "place += row[\"frames\"]\n", "place += 0\n", "every sentence gets the first lesson"),
+    ("large/card.py", "count = min(count, frames)", "count = frames", "a lesson runs on into the next sentence"),
+    ("large/chance.py", "(reached - OTHER_SENTENCES - GOAL)", "(reached - GOAL)", "nothing is taken off for other sentences"),
+    ("large/chance.py", "(q - freedom) / scale", "q / scale", "chance counts as a difference between recordings"),
 ]
 
 
@@ -77,13 +120,13 @@ def main() -> None:
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", ".venv", "data", "models", "work", "audio", "__pycache__", ".pytest_cache"))
 
         def where(file: str) -> Path:
-            return copy / file if file.startswith("tune/") else copy / "asrcheck" / file
+            return copy / file if file.startswith(("tune/", "large/")) else copy / "asrcheck" / file
 
         def tests_pass(file: str = "") -> tuple[bool, str]:
             # The comparison with the saved results would catch nearly everything. It is left out for the
             # basic modules, so that a small test with a clear name has to do the work.
-            saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py"]
-            skip = [] if file in ("", "summary.py", "report.py", "tune/report.py") else saved
+            saved = ["--ignore=tests/test_report.py", "--ignore=tests/test_tune_report.py", "--ignore=tests/test_large_report.py"]
+            skip = [] if file in ("", "summary.py", "report.py", "tune/report.py", "large/report.py", "large/kinds.py") else saved
             run = subprocess.run([sys.executable, "-B", "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *skip], cwd=copy,
                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
             failed = [line.split(" ")[1].split(" - ")[0] for line in run.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]

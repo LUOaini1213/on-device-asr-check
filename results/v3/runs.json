@@ -1,0 +1,364 @@
+{
+ "about": "Tuning set, 292 sentences, 32-bit weights on the graphics card, percent of the characters. Copied from what large.score and large.hear printed on the rented machine; the texts themselves were still there when the free time on it ended and are lost. Texts of the published file and of the 8-bit file of the chosen model are kept in results/v3/texts.",
+ "rates": {
+  "start": {
+   "quiet": 3.98,
+   "street_mild": 6.21,
+   "street_strong": 31.94,
+   "metro_mild": 6.06,
+   "metro_strong": 17.57,
+   "wind_mild": 5.08,
+   "wind_strong": 10.57,
+   "aishell": 4.98,
+   "strong": 20.03,
+   "seven": 11.63,
+   "english_written": 81,
+   "english_right": 49
+  },
+  "trial-0.0006": {
+   "quiet": 3.89,
+   "street_mild": 6.55,
+   "street_strong": 29.94,
+   "metro_mild": 6.36,
+   "metro_strong": 17.98,
+   "wind_mild": 4.99,
+   "wind_strong": 9.75,
+   "aishell": 4.1,
+   "strong": 19.22,
+   "seven": 11.35,
+   "english_written": 76,
+   "english_right": 48
+  },
+  "trial-0.0002": {
+   "quiet": 3.73,
+   "street_mild": 6.27,
+   "street_strong": 28.79,
+   "metro_mild": 6.51,
+   "metro_strong": 16.92,
+   "wind_mild": 4.87,
+   "wind_strong": 9.94,
+   "aishell": 4.57,
+   "strong": 18.55,
+   "seven": 11.0,
+   "english_written": 80,
+   "english_right": 46
+  },
+  "trial-0.00006": {
+   "quiet": 3.79,
+   "street_mild": 6.2,
+   "street_strong": 29.06,
+   "metro_mild": 6.04,
+   "metro_strong": 16.87,
+   "wind_mild": 4.95,
+   "wind_strong": 10.02,
+   "aishell": 5.19,
+   "strong": 18.65,
+   "seven": 10.99,
+   "english_written": 80,
+   "english_right": 45
+  },
+  "main-1-1.0": {
+   "quiet": 3.78,
+   "street_mild": 6.56,
+   "street_strong": 29.54,
+   "metro_mild": 5.69,
+   "metro_strong": 18.46,
+   "wind_mild": 4.86,
+   "wind_strong": 9.74,
+   "aishell": 3.55,
+   "strong": 19.25,
+   "seven": 11.23,
+   "english_written": 84,
+   "english_right": 50
+  },
+  "main-1-0.75": {
+   "quiet": 3.7,
+   "street_mild": 6.48,
+   "street_strong": 28.29,
+   "metro_mild": 5.38,
+   "metro_strong": 16.96,
+   "wind_mild": 4.84,
+   "wind_strong": 9.46,
+   "aishell": 3.69,
+   "strong": 18.24,
+   "seven": 10.73,
+   "english_written": 84,
+   "english_right": 49
+  },
+  "main-1-0.5": {
+   "quiet": 3.78,
+   "street_mild": 6.28,
+   "street_strong": 28.33,
+   "metro_mild": 6.24,
+   "metro_strong": 16.31,
+   "wind_mild": 4.89,
+   "wind_strong": 9.25,
+   "aishell": 4.3,
+   "strong": 17.96,
+   "seven": 10.72,
+   "english_written": 82,
+   "english_right": 48
+  },
+  "main-1-0.25": {
+   "quiet": 3.84,
+   "street_mild": 5.97,
+   "street_strong": 29.49,
+   "metro_mild": 5.6,
+   "metro_strong": 16.95,
+   "wind_mild": 4.9,
+   "wind_strong": 9.67,
+   "aishell": 4.85,
+   "strong": 18.71,
+   "seven": 10.92,
+   "english_written": 81,
+   "english_right": 48
+  },
+  "teach-only": {
+   "quiet": 4.28,
+   "street_mild": 7.09,
+   "street_strong": 35.9,
+   "metro_mild": 6.64,
+   "metro_strong": 21.0,
+   "wind_mild": 5.59,
+   "wind_strong": 13.01,
+   "aishell": 5.73,
+   "strong": 23.31,
+   "seven": 13.36,
+   "english_written": 83,
+   "english_right": 49
+  },
+  "teach-labels": {
+   "quiet": 3.79,
+   "street_mild": 6.24,
+   "street_strong": 29.77,
+   "metro_mild": 6.01,
+   "metro_strong": 17.24,
+   "wind_mild": 5.03,
+   "wind_strong": 10.61,
+   "aishell": 4.91,
+   "strong": 19.21,
+   "seven": 11.24,
+   "english_written": 83,
+   "english_right": 49
+  }
+ },
+ "difference_to_start": {
+  "trial-0.0006": {
+   "quiet": {
+    "points": -0.09,
+    "low": -0.3,
+    "high": 0.13
+   },
+   "strong": {
+    "points": -0.8,
+    "low": -1.34,
+    "high": -0.28
+   }
+  },
+  "trial-0.0002": {
+   "quiet": {
+    "points": -0.25,
+    "low": -0.46,
+    "high": -0.04
+   },
+   "strong": {
+    "points": -1.47,
+    "low": -1.96,
+    "high": -1.0
+   }
+  },
+  "trial-0.00006": {
+   "quiet": {
+    "points": -0.18,
+    "low": -0.36,
+    "high": -0.01
+   },
+   "strong": {
+    "points": -1.38,
+    "low": -1.77,
+    "high": -1.01
+   }
+  },
+  "main-1-1.0": {
+   "quiet": {
+    "points": -0.19,
+    "low": -0.43,
+    "high": 0.04
+   },
+   "street_strong": {
+    "points": -2.39,
+    "low": -3.45,
+    "high": -1.38
+   },
+   "metro_strong": {
+    "points": 0.89,
+    "low": -0.43,
+    "high": 2.23
+   },
+   "wind_strong": {
+    "points": -0.83,
+    "low": -1.5,
+    "high": -0.15
+   },
+   "strong": {
+    "points": -0.78,
+    "low": -1.39,
+    "high": -0.18
+   }
+  },
+  "main-1-0.75": {
+   "quiet": {
+    "points": -0.28,
+    "low": -0.49,
+    "high": -0.07
+   },
+   "street_strong": {
+    "points": -3.65,
+    "low": -4.59,
+    "high": -2.69
+   },
+   "metro_strong": {
+    "points": -0.61,
+    "low": -1.76,
+    "high": 0.43
+   },
+   "wind_strong": {
+    "points": -1.11,
+    "low": -1.67,
+    "high": -0.6
+   },
+   "strong": {
+    "points": -1.79,
+    "low": -2.31,
+    "high": -1.28
+   }
+  },
+  "main-1-0.5": {
+   "quiet": {
+    "points": -0.19,
+    "low": -0.38,
+    "high": -0.02
+   },
+   "street_strong": {
+    "points": -3.61,
+    "low": -4.49,
+    "high": -2.75
+   },
+   "metro_strong": {
+    "points": -1.26,
+    "low": -2.44,
+    "high": -0.25
+   },
+   "wind_strong": {
+    "points": -1.32,
+    "low": -1.86,
+    "high": -0.85
+   },
+   "strong": {
+    "points": -2.07,
+    "low": -2.57,
+    "high": -1.6
+   }
+  },
+  "main-1-0.25": {
+   "quiet": {
+    "points": -0.14,
+    "low": -0.28,
+    "high": -0.01
+   },
+   "street_strong": {
+    "points": -2.44,
+    "low": -3.11,
+    "high": -1.78
+   },
+   "metro_strong": {
+    "points": -0.62,
+    "low": -1.49,
+    "high": 0.12
+   },
+   "wind_strong": {
+    "points": -0.9,
+    "low": -1.31,
+    "high": -0.52
+   },
+   "strong": {
+    "points": -1.32,
+    "low": -1.72,
+    "high": -0.95
+   }
+  },
+  "teach-only": {
+   "quiet": {
+    "points": 0.3,
+    "low": -0.08,
+    "high": 0.79
+   },
+   "strong": {
+    "points": 3.28,
+    "low": 2.61,
+    "high": 4.01
+   }
+  },
+  "teach-labels": {
+   "quiet": {
+    "points": -0.18,
+    "low": -0.37,
+    "high": 0.0
+   },
+   "strong": {
+    "points": -0.82,
+    "low": -1.28,
+    "high": -0.38
+   }
+  }
+ },
+ "strong_street_noise_by_kind": {
+  "start": {
+   "wrong": 13.2,
+   "missing": 18.0,
+   "extra": 0.8
+  },
+  "trial-0.0002": {
+   "wrong": 16.0,
+   "missing": 11.8,
+   "extra": 0.9
+  },
+  "main-1-1.0": {
+   "wrong": 17.1,
+   "missing": 11.3,
+   "extra": 1.2
+  },
+  "main-1-0.5": {
+   "wrong": 15.2,
+   "missing": 12.2,
+   "extra": 0.9
+  }
+ },
+ "training": {
+  "card": "Tesla T4, free tier",
+  "batch_seconds": 240,
+  "trial": {
+   "steps": 250,
+   "hours_of_sound": 14.9,
+   "minutes": "8 to 10"
+  },
+  "main-1": {
+   "rate": 0.0002,
+   "steps": 3257,
+   "hours_of_sound": 194,
+   "minutes": 82.6,
+   "sound_per_second": "144 to 157",
+   "memory_gb": 9.3,
+   "loss_per_character": {
+    "200": 0.802,
+    "600": 0.6445,
+    "1000": 0.7479,
+    "1400": 0.6796,
+    "2200": 0.5659,
+    "2600": 0.5738,
+    "3000": 0.5392,
+    "3200": 0.6165
+   }
+  }
+ }
+}

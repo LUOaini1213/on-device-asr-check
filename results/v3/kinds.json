@@ -1,0 +1,60 @@
+{
+ "choosing": {
+  "published": {
+   "right": 0.78433,
+   "missing": 0.1215,
+   "written wrongly": 0.09417,
+   "extra": 0.00569
+  },
+  "published-blank1.5": {
+   "right": 0.80064,
+   "missing": 0.07594,
+   "written wrongly": 0.12341,
+   "extra": 0.0094
+  },
+  "main-1-int8": {
+   "right": 0.81488,
+   "missing": 0.0829,
+   "written wrongly": 0.10222,
+   "extra": 0.00651
+  },
+  "main-1-int8-blank1": {
+   "right": 0.82354,
+   "missing": 0.05882,
+   "written wrongly": 0.11764,
+   "extra": 0.00879
+  },
+  "small-published": {
+   "right": 0.67528,
+   "missing": 0.13192,
+   "written wrongly": 0.19281,
+   "extra": 0.00765
+  },
+  "small-trained": {
+   "right": 0.71229,
+   "missing": 0.06325,
+   "written wrongly": 0.22445,
+   "extra": 0.01147
+  }
+ },
+ "closed": {
+  "published": {
+   "right": 0.79135,
+   "missing": 0.09668,
+   "written wrongly": 0.11197,
+   "extra": 0.00164
+  },
+  "published-blank1.5": {
+   "right": 0.80295,
+   "missing": 0.05617,
+   "written wrongly": 0.14088,
+   "extra": 0.00549
+  },
+  "main-1-int8-blank1": {
+   "right": 0.81898,
+   "missing": 0.04162,
+   "written wrongly": 0.1394,
+   "extra": 0.00357
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "all": {
+  "fleurs": {
+   "sentences": 1158,
+   "hours": 3.33
+  },
+  "aishell-1": {
+   "sentences": 110943,
+   "hours": 139.63
+  },
+  "aishell-3": {
+   "sentences": 49391,
+   "hours": 46.74
+  }
+ },
+ "left out": {
+  "a character the model does not know": 2992,
+  "used before or in a tuning or test list": 11294
+ }
+}
