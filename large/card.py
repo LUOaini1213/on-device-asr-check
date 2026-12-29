@@ -162,16 +162,24 @@ def teacher(part: int, of: int, size: int = 8) -> None:
 
 
 class Lessons:
-    """The teacher's numbers for each training sentence."""
+    """The teacher's numbers for each training sentence.
 
-    def __init__(self, count: int):
-        self.where, self.files = {}, []
+    names: the recordings in the order in which the teacher heard them. table: the recordings in the order of the training. The two differ, because the training
+    leaves out sentences with a character the model does not know, so a lesson is looked up by the name of its recording.
+    """
+
+    def __init__(self, names: list[str], table: list[dict]):
+        assert len(set(names)) == len(names), "a recording is there twice"
+        found, place_of = {}, {name: i for i, name in enumerate(names)}
         for path in sorted(FOLDER.glob("part-*.jsonl")):
             values, place = np.memmap(path.with_suffix(".f16"), dtype=np.float16, mode="r").reshape(-1, SIZE), 0
             for row in map(json.loads, path.read_text().splitlines()):
-                self.where[row["i"]] = (values, place, row["frames"])
+                found[row["i"]] = (values, place, row["frames"])
                 place += row["frames"]
-        self.missing = count - len(self.where)
+        self.where = {k: found[place_of[r["name"]]] for k, r in enumerate(table) if place_of.get(r["name"]) in found}
+        for k, (_, _, frames) in self.where.items():
+            assert abs(frames - table[k]["length"] / RATE * FRAMES) < 1.5, f"the lesson of {table[k]['name']} has another length"
+        self.missing = len(table) - len(self.where)
 
     def batch(self, rows: list[int], frames: int) -> tuple[np.ndarray, np.ndarray]:
         """Numbers and a mask, both cut or filled up to the frames of the small model."""
@@ -297,7 +305,7 @@ def train(args) -> None:
             total += sum(speech.table[i]["length"] for i in b) / RATE
         batches = kept
     steps = len(batches) // GOES
-    lessons = Lessons(speech.mandarin) if args.distance else None
+    lessons = Lessons([r["name"] for r in read_json(DATA / "speech" / "train.json")], speech.table[:speech.mandarin]) if args.distance else None
     model, start = small_model()
     model.cuda().train()
     for name, module in model.named_modules():

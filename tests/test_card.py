@@ -7,6 +7,9 @@ import pytest
 from large import card
 
 
+NAMES = ["a", "b", "c", "d", "e"]
+
+
 @pytest.fixture
 def folder(tmp_path, monkeypatch):
     monkeypatch.setattr(card, "FOLDER", tmp_path)
@@ -18,7 +21,7 @@ def folder(tmp_path, monkeypatch):
 
 
 def test_each_sentence_gets_its_own_frames_and_the_rest_is_masked(folder):
-    lessons = card.Lessons(5)
+    lessons = card.Lessons(NAMES, [{"name": n, "length": 640 * f} for n, f in zip(NAMES, (2, 9, 5, 9, 3))])
     assert lessons.missing == 2
     values, mask = lessons.batch([2, 1, 4], 4)
     assert mask.tolist() == [[True] * 4, [False] * 4, [True, True, True, False]]
@@ -32,3 +35,15 @@ def test_the_processes_share_all_sentences_and_none_twice():
     assert sorted(i for g in groups for i in g) == list(range(103))
     longest = [max(table[i]["length"] for i in g) for g in groups]
     assert longest == sorted(longest)
+
+
+def test_a_sentence_left_out_of_the_training_does_not_shift_the_lessons(folder):
+    """On 29 December the lessons were counted over all sentences and the training over those it keeps."""
+    lessons = card.Lessons(NAMES, [{"name": n, "length": 640 * f} for n, f in (("a", 2), ("c", 5), ("e", 3))])
+    values, mask = lessons.batch([0, 1, 2], 2)
+    assert values[:, 0, 0].tolist() == [0, 20, 40] and mask.all() and lessons.missing == 0
+
+
+def test_a_lesson_of_another_length_is_refused(folder):
+    with pytest.raises(AssertionError, match="another length"):
+        card.Lessons(NAMES, [{"name": "c", "length": 640 * 9}])
