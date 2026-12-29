@@ -946,3 +946,37 @@ tuned on 93 of the 131 sentences of the choosing set, with other noise recording
 
 **No confirming and no closed set is touched for it** before this is reported and the next step is agreed.
 
+## 44. How the closed test is opened (written and committed on 29 December 2026 before any of its sounds was on the laptop)
+
+The gate is passed (section 42), and the owner has approved the two downloads: THCHS-30 (OpenSLR 18, Apache 2.0) and eight CHiME-3 background recordings (Zenodo 23571516, CC BY 4.0). `scripts/fetch_closed.py` reads the archive of 6.5 GB as a stream and
+keeps only the 250 sentences; each is checked against the sum that was stored when the list was drawn.
+
+**Own phone recordings are not waited for.** There are none yet, and the owner decided not to delay the test for them. So a bus stands in for the metro, and wind from a fan for wind outdoors, as section 28 says. Recordings that come later cannot enter this
+test any more; they would make a new one.
+
+**Three systems, once each, 8 bits, one thread:** the published file as shipped; the published file with the setting 1.5; *main-1-int8* with 1. `large.live` lets no other system in, and `large.closed judge` runs only once.
+
+**Noise:** each sentence gets one recording and one place in it for each noise, the same for both strengths.
+
+- Street, +5 and -5 dB: half of the sentences the fifth street recording of CHiME-3 (`BGD_150212_050_STR`), the other half one of the four pedestrian areas.
+- Bus, +5 and -5 dB: one of the four CHiME-3 bus recordings.
+- Wind, -5 and -15 dB: half constant, half varying wind of the Aachen booth, first microphone, 10 cm.
+
+"Strong noise" is the mean of street, bus and wind at the lower level, "mild noise" the mean at the higher one. Score, text rules and intervals as before (5,000 rounds, whole sentences).
+
+**Marks, fixed now:**
+
+| | Passed if |
+|---|---|
+| L1 | at least 10% fewer errors in strong noise than the published file as shipped, and the interval of the difference excludes zero |
+| L2 | without noise at most 0.3 points more errors than the file as shipped |
+| Limit | in mild noise at most 0.3 points more errors than the file as shipped |
+| L3 (extra) | fewer errors in strong wind alone, and the interval excludes zero |
+| The training itself | at least 5.0% fewer errors in strong noise than the published file with 1.5, and the interval excludes zero |
+
+**What cannot be judged here:** L4 (8 against 32 bits), because the 32-bit weights of this model were lost when the first session was cut off; L5 (English), because this set has no English words: on the confirming set 31 of the 33 words that the published
+file gets were right, on the choosing set 16 of 16. The untouched start, exported here (section 29, number 2), is left out for the same reason as L4: its weights are not on the laptop. On the choosing set it was 1.8% better than the published file in strong noise, in 32 bits.
+
+**Afterwards** everything is reported as it comes out, also by street junction, pedestrian areas, bus, constant and varying wind. Nothing is changed, chosen or measured again on these sentences. A run that is interrupted goes on where it stopped; that is not a second look, because
+nothing is judged before all texts are there.
+

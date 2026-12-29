@@ -37,7 +37,7 @@ class Counts:
     """Wrong characters by condition and sentence. rows: the list of the set."""
 
     def __init__(self, name: str, rows: list[dict] | None = None):
-        self.name, self.rows = name, rows or read_json(sets.LISTS / f"{name}.json")
+        self.name, self.rows = name, rows or read_json(sets.path_of(name))
         self.said = {c["clip"]: normalise(c["reference"]) for c in self.rows}
         self.sentences = sorted({c["sentence"] for c in self.rows}, key=int)
         place = {s: i for i, s in enumerate(self.sentences)}

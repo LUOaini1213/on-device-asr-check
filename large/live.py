@@ -55,11 +55,15 @@ def recordings(name: str = "tuning") -> list:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
-    parser.add_argument("--set", default="tuning", choices=("tuning", *sets.SETS))
+    parser.add_argument("--set", default="tuning", choices=("tuning", *sets.SETS, "closed"))
     parser.add_argument("--part", nargs=2, type=int, default=(0, 1))
     parser.add_argument("--blank", type=float, default=0.0, help="taken from the value of 'nothing said' before the largest one is chosen")
     args = parser.parse_args()
     assert listen.THREADS == 1, "texts that are compared are written with one thread"
+    if args.set == "closed":
+        from large.closed import SYSTEMS
+
+        assert (args.name, args.blank) in SYSTEMS, "the closed test is opened for three systems only"
     folder = TEXTS.with_name(args.set)
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / (f"{args.name}-blank{args.blank:g}.jsonl" if args.blank else f"{args.name}.jsonl")

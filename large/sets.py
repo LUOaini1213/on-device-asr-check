@@ -34,7 +34,13 @@ CLOSED_CHIME = ("BGD_150203_010_PED", "BGD_150203_020_PED", "BGD_150205_030_PED"
                 "BGD_150204_010_BUS", "BGD_150204_020_BUS", "BGD_150204_030_BUS", "BGD_150204_040_BUS")
 TRAINING_PLACES = (*noises.PLACES, "STRAFFIC")
 PHONE_SESSIONS_CHOOSING = ("001", "008", "011", "014", "018", "032")
-CONDITIONS = {"choosing": ("quiet", "street_mild", "street_strong", "wind_mild", "wind_strong"), "confirming": noises.CONDITIONS}
+CONDITIONS = {"choosing": ("quiet", "street_mild", "street_strong", "wind_mild", "wind_strong"), "confirming": noises.CONDITIONS,
+              "closed": ("quiet", "street_mild", "street_strong", "bus_mild", "bus_strong", "wind_mild", "wind_strong")}
+
+
+def path_of(name: str):
+    """The list of the closed set was drawn first and is called test.json."""
+    return LISTS / ("test.json" if name == "closed" else f"{name}.json")
 
 
 def strong(name: str) -> tuple[str, ...]:
@@ -152,8 +158,10 @@ def mix(name: str) -> None:
 
 def recordings(name: str) -> list:
     """(condition, clip, sound file), and the sentences with English words that belong to the same part of FLEURS."""
-    clips = [c["clip"] for c in read_json(LISTS / f"{name}.json")]
+    clips = [c["clip"] for c in read_json(path_of(name))]
     out = [(c, k, AUDIO / name / c / f"{k}.wav") for c in CONDITIONS[name] for k in clips]
+    if name == "closed":  # no sentences with English words
+        return out
     return out + [("english", r["clip"], AUDIO / "english" / f"{r['clip']}.wav") for r in read_json(LISTS / "english.json") if r["part"] == SETS[name]]
 
 
