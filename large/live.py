@@ -3,6 +3,7 @@
     python -m large.live main-1-int8                          # the folder ASR_WORK/models/own/v3/main-1-int8, set "tuning" of the first session
     python -m large.live main-1-int8 --set choosing
     python -m large.live published --set confirming --part 0 2   # the first of two halves, to use two processors
+    python -m large.live published --set choosing --blank 1      # "nothing said" gets 1 less in every step; the texts are called published-blank1
 
 Texts go where large.hear puts them, so large.score and large.judge read both. Finished recordings are skipped.
 """
@@ -32,15 +33,22 @@ def main() -> None:
     parser.add_argument("name")
     parser.add_argument("--set", default="tuning", choices=("tuning", *sets.SETS))
     parser.add_argument("--part", nargs=2, type=int, default=(0, 1))
+    parser.add_argument("--blank", type=float, default=0.0, help="taken from the value of 'nothing said' before the largest one is chosen")
     args = parser.parse_args()
     assert listen.THREADS == 1, "texts that are compared are written with one thread"
     folder = TEXTS.with_name(args.set)
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{args.name}.jsonl"
+    path = folder / (f"{args.name}-blank{args.blank:g}.jsonl" if args.blank else f"{args.name}.jsonl")
     mine, of = args.part
     out = path if of == 1 else path.with_suffix(f".{mine}")
     done = {(r["condition"], r["clip"]) for p in {path, out} if p.exists() for r in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
-    engine = listen.load("transducer", listen.XASR if args.name == "published" else OWN / args.name)
+    model = listen.XASR if args.name == "published" else OWN / args.name
+    engine = listen.load("transducer", model)
+    if args.blank:
+        import sherpa_onnx
+
+        engine.recogniser = sherpa_onnx.OnlineRecognizer.from_transducer(**listen.parts(model), num_threads=listen.THREADS, decoding_method="greedy_search",
+                                                                         blank_penalty=args.blank)
     with out.open("a", encoding="utf-8", newline="\n") as f:
         for k, (condition, clip, sound) in enumerate(recordings(args.set)):
             if k % of == mine and (condition, clip) not in done:

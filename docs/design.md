@@ -781,7 +781,7 @@ weighs "nothing said" against a character. It is an extra trial to prepare a nex
 |---|---|
 | 28 December 2026, 13:36 | refused: no graphics card, "the usage limit of Colab has been reached" |
 | 28 December 2026, 18:01 | refused, same message |
-| 29 December 2026, 11:36 | granted, T4 |
+| 29 December 2026, 11:36 | granted, T4; closed by hand at 13:38. From 12:39 Colab gave a remaining time (one hour, 40 minutes at 13:04), at 13:17 it said the end was near, at 13:35 that the quota was used up |
 
 ## 37. The gate for the closed test
 
@@ -833,3 +833,47 @@ training, not for a choice, not for confirming.
 - **After it:** 8 bits, repaired as in the second version, 640 ms, once on the confirming set. Marks S1 (at least 15% fewer errors than the published small model) and S2 stay. In the second version 6% was reached. The gate for the closed test is set
   for the small model in the same way before that session, when its first confirming figures are there.
 - **Program:** `large/small.py`. The small model is built with the same public code as the large one: all 629 tables fit, and with the weights of the second version it writes the same text as the stored outputs for 20 of 20 recordings.
+
+## 40. Results of the second session (29 December 2026)
+
+Two hours of a T4 instead of five. Setup took 48 minutes, training ran from 12:26 to 13:33 at about 110 to 140 seconds of sound per second. All trained weights and all texts are at home.
+
+**Choosing set, 32 bits, against the untouched start** (errors in strong noise 21.73%, no noise 3.16%, mild 4.93%, 16 English words right):
+
+| Run | Sound heard | Strong noise | Fewer errors | No noise | Mild | English |
+|---|---|---|---|---|---|---|
+| trial-first | 15 h | 19.32 | 11.1% (9.0 to 13.2) | -0.15 | -0.28 | 16 |
+| trial-hard, harder noise | 15 h | 19.36 | 10.9% (8.8 to 13.1) | -0.16 | -0.13 | 16 |
+| short-3 | 24 h | 19.29 | 11.2% (9.1 to 13.3) | -0.15 | -0.18 | 16 |
+| short-5 | 24 h | 19.31 | 11.2% (9.0 to 13.4) | -0.11 | -0.22 | 16 |
+| trial-open, the joiner learns too | 15 h | 19.47 | 10.4% (8.2 to 12.5) | -0.15 | -0.22 | 16 |
+| **mean of trial-first, short-3, short-5, 100%** | | 19.29 | 11.2% (9.1 to 13.4) | -0.10 | -0.26 | 16 |
+| the same, 125% | | 19.43 | 10.6% (8.0 to 13.2) | -0.10 | -0.12 | 15 |
+| the same, 75% | | 19.38 | 10.8% (8.9 to 12.8) | -0.12 | -0.28 | 16 |
+| the same, 50% | | 19.84 | 8.7% (7.2 to 10.3) | -0.07 | -0.23 | 16 |
+
+By the rule of section 36 the mean at 100% is the model of this session.
+
+**In 8 bits against the published file:**
+
+| | Strong noise | Fewer errors | No noise | Mild | English |
+|---|---|---|---|---|---|
+| Choosing set | 22.14 -> 19.44 | 12.2% (10.0 to 14.4) | -0.15 | -0.17 | 16 of 16 |
+| **Confirming set** | 24.01 -> 21.85 | **9.0% (6.4 to 11.6)** | -0.08 | -0.02 | 33 of 33 |
+
+On the confirming set: street 12.6%, metro 1.6% (-5.7 to +8.8), wind 10.5%. The 100 sentences never used for a choice about X-ASR: 6.4% (2.3 to 10.2), the other 199: 10.3% (7.0 to 13.4).
+
+**The gate asks for 12.0%. It is not passed, and the closed test stays closed.** The model of the first session did a little better on both sets (13.4% and 10.6%); it stays the best one.
+
+What this says:
+
+- **Fifteen hours of noisy speech give all there is to get with this material.** Harder noise, more speech, averaging and a learning joiner all end between 10.4 and 11.2%. The differences between them are smaller than their uncertainty.
+- **What is learned is mostly to write more.** In strong noise on the choosing set missing characters go from 11.8 to 7.7%, wrong ones from 9.3 to 10.9%; right ones only from 78.9 to 81.4%.
+- **Not answered:** nearness to the start (left out for lack of time), and the metro, which is in no choosing set and gains least.
+
+## 41. How much of the gain is a matter of one setting? (written 14:10, after a pilot of 80 recordings)
+
+If training mostly teaches the model to write more, taking a fixed amount from the value of "nothing said" (`blank_penalty` in sherpa-onnx) could do part of the same without any training. A pilot on 40 recordings in strong street noise and 40 without
+noise, published model: 31.2% errors as it is, 28.8% with a penalty of 1, 30.0% with 2; without noise 3.7, 3.9 and 3.7%. So it is measured on the whole choosing set: the published file with 1, the best trained file (*main-1-int8*) with 0.5, then the
+published file with 0.5 and 1.5 and the trained one with 1. This is a check for understanding. It is made on the choosing set only, no model is picked with it, and no mark changes: the marks compare the published file and ours with the same setting,
+as before.
