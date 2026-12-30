@@ -1,0 +1,32 @@
+{
+ "system": "main-1-int8-blank1",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0575,
+   "load_by_others_pct": 4.7
+  },
+  {
+   "time_per_audio_second": 0.0561,
+   "load_by_others_pct": 2.1
+  },
+  {
+   "time_per_audio_second": 0.0557,
+   "load_by_others_pct": 1.5
+  }
+ ],
+ "provisional": false,
+ "first_character_s": 0.87,
+ "first_character_waiting_s": 0.85,
+ "memory_added_mb": {
+  "after_load": 282,
+  "after_use": 312,
+  "peak": 496
+ },
+ "memory_loaded_once_mb": {
+  "after_load": 254,
+  "after_use": 269,
+  "peak": 274
+ }
+}

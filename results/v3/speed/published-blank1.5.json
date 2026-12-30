@@ -1,0 +1,32 @@
+{
+ "system": "published-blank1.5",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0585,
+   "load_by_others_pct": 6.6
+  },
+  {
+   "time_per_audio_second": 0.0595,
+   "load_by_others_pct": 8.3
+  },
+  {
+   "time_per_audio_second": 0.0559,
+   "load_by_others_pct": 3.4
+  }
+ ],
+ "provisional": false,
+ "first_character_s": 0.94,
+ "first_character_waiting_s": 0.91,
+ "memory_added_mb": {
+  "after_load": 273,
+  "after_use": 308,
+  "peak": 492
+ },
+ "memory_loaded_once_mb": {
+  "after_load": 254,
+  "after_use": 268,
+  "peak": 273
+ }
+}

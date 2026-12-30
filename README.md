@@ -284,6 +284,24 @@ After 15 hours of noisy speech the gain stops growing. None of the later ideas g
 - Copying the published model's inner values on clean sound made the model worse.
 - The setting does nothing useful for the small model of version 2.
 
+### Speed and memory
+
+<!-- v3-speed -->
+| Laptop processor, two threads | Computing for one second of sound, three passes | Used by other programs meanwhile | First character after | Memory after use | Highest memory |
+|---|---|---|---|---|---|
+| Published, as shipped | 0.062 to 0.063 s | 5 to 10% | 0.96 s | 269 MB | 274 MB |
+| Published, setting 1.5 | 0.056 to 0.059 s | 3 to 8% | 0.94 s | 308 MB | 492 MB |
+| Trained further, setting 1 | 0.056 to 0.058 s | 2 to 5% | 0.87 s | 312 MB | 496 MB |
+<!-- /v3-speed -->
+
+**After the training the model is about as fast as before.** It computes <!-- =v3.speed.main-1-int8-blank1 -->0.056<!-- / --> seconds for one second of sound. The published file as shipped took <!-- =v3.speed.published -->0.063<!-- / --> here, but <!-- =v3.speed.version2 -->0.055<!-- / --> [in version 2](#making-it-small), when the laptop was quieter. So the differences
+in computing time come more from the other programs than from the training. Each system heard 20 sentences without added noise on the processor of one laptop, and runs in which other programs used more than 10% were repeated. "First character" is counted from
+the start of the voice and includes the wait for sound. Memory is what the model adds to the Python program.
+
+With a setting the highest memory is nearly twice as high. The setting is not the reason: the program here loads the file a second time to change it. Loaded once with its setting, the trained model takes <!-- =v3.speed.once.after_use -->269<!-- / --> MB after use and <!-- =v3.speed.once.peak -->274<!-- / --> MB at most.
+
+Nothing was measured on a phone or an earphone. Power use was not measured either.
+
 ### What the figures do not show
 
 - **Real noise.** The noise was mixed in by computer. Nobody spoke in a real street, and people speak louder there.
@@ -299,7 +317,7 @@ After 15 hours of noisy speech the gain stops growing. None of the later ideas g
 **The trained model is not published.** The licence of X-ASR, Apache 2.0, would allow it, together with the licence text, a note that the weights were changed, and the names of the sources.
 
 The program is in [`large`](large), the plan with every change in [`docs/design.md`](docs/design.md) from section 22, what the models of this section wrote in [`results/v3/texts`](results/v3/texts), and the sources in
-[`docs/sources_v3.md`](docs/sources_v3.md). `python -m large.report --check` counts all figures of this section again from the stored texts.
+[`docs/sources_v3.md`](docs/sources_v3.md). `python -m large.report --check` counts all figures of this section again from the stored texts. Times and memory cannot be counted again; they are compared with [what was measured](results/v3/speed).
 
 ### Can the large model teach the small one?
 
@@ -380,5 +398,5 @@ downloads and 20 GB of disk. The run with 16 passes is not one of the steps: it 
 在 199 句没有参与任何调整的新句子上，街道、地铁、大风三种强噪声下的错字比原模型少 <!-- =v2.trained_than_published -->6%<!-- / -->（95% 区间 <!-- =v2.trained_than_published.interval.zh -->4% 到 8%<!-- / -->）；事先定的目标是少 15%，没有达到。街道和地铁有好处，大风没有，不加噪声时略差一点。这个 6% 来自第二版的封闭测试；训练语音有 45% 和测试句同出一个语料库（FLEURS），这个好处很可能主要靠它。第三版在选型用的句子上（也是 FLEURS，不是封闭测试）重做训练，几乎不用 FLEURS（只占 2%）时，少错的比例从 <!-- =v3.repeat.small-labels -->9.6%<!-- / --> 降到 <!-- =v3.repeat.small-aishell16 -->3.7%<!-- / -->，两次训练各只做了一遍。原因可能是 FLEURS 和测试句相像，也可能是原模型早就学过另一个语料库 AISHELL-1；没有在带噪声的其他语料上测过。
 同样的训练不加噪声，强噪声下错字率是 <!-- =v2.control-int8.strong -->31.7%<!-- / -->，加噪声是 <!-- =v2.noisy-8-int8.strong -->29.4%<!-- / -->，所以好处来自噪声；训练时间加倍没有更好（<!-- =v2.noisy-16-int8.strong -->30.0%<!-- / -->）。在开发数据上查到的原因很可能是模型把训练录音背下来了，当时以为缺的是更多不同的句子和朗读的人，第三版加了八倍多的语音，没有变好。训练后的模型也不再写英文单词和字母，原模型会写。
 原发布者的 8 位压缩文件在这里的测试中丢了很多准确度（32 位文件没有问题），不加噪声也错 <!-- =v2.publisher-int8.quiet -->23.1%<!-- / -->；很可能是其中一张表的取整造成的，换一种方式压缩以后，同样的权重只错 <!-- =v2.published-int8.quiet -->9.1%<!-- / -->，文件一样大。
-第三版接着训练一个大模型 X-ASR（169 MB）。在 250 句全新的朗读句和 11 段没用过的噪声录音上只测了一次：两边都用各自最好的解码设置时，强噪声下的字符错误率比原模型低 <!-- =v3.worth.strong.fewer -->8.9%<!-- / -->，略低于事先定的 10%；和原发布文件的默认设置比，低 <!-- =v3.closed.strong.fewer -->12.2%<!-- / -->，这里面有一部分是解码设置带来的。后一种比法是模型没通过测试前的检查以后、打开测试以前才改定的。漏写的字明显变少，写错的字没有变少。这次测试里没有地铁录音，用公交车噪声代替；风声来自录音室里的风扇。
+第三版接着训练一个大模型 X-ASR（169 MB）。在 250 句全新的朗读句和 11 段没用过的噪声录音上只测了一次：两边都用各自最好的解码设置时，强噪声下的字符错误率比原模型低 <!-- =v3.worth.strong.fewer -->8.9%<!-- / -->，略低于事先定的 10%；和原发布文件的默认设置比，低 <!-- =v3.closed.strong.fewer -->12.2%<!-- / -->，这里面有一部分是解码设置带来的。后一种比法是模型没通过测试前的检查以后、打开测试以前才改定的。漏写的字明显变少，写错的字没有变少。这次测试里没有地铁录音，用公交车噪声代替；风声来自录音室里的风扇。训练以后速度和原来差不多：在笔记本的处理器上用两个线程，一秒声音大约要算 <!-- =v3.speed.main-1-int8-blank1 -->0.056<!-- / --> 秒，和第二版在电脑更空闲时量到的原发布文件（<!-- =v3.speed.version2 -->0.055<!-- / --> 秒）差不多；没有在手机或耳机上量过，耗电也没有量。
 网页能播放带噪录音，让原模型和训练后的模型同时出字，也能用麦克风，声音不离开浏览器；更大的模型仍然更准，X-ASR（<!-- =v2.xasr-480-int8.mb -->169<!-- / --> MB）强噪声下错 <!-- =v2.xasr-480-int8.strong -->22.6%<!-- / -->。
