@@ -1,0 +1,27 @@
+{
+ "system": "published",
+ "clips": 20,
+ "audio_s": 222.1,
+ "passes": [
+  {
+   "time_per_audio_second": 0.0618,
+   "load_by_others_pct": 5.3
+  },
+  {
+   "time_per_audio_second": 0.0631,
+   "load_by_others_pct": 7.9
+  },
+  {
+   "time_per_audio_second": 0.0629,
+   "load_by_others_pct": 9.8
+  }
+ ],
+ "provisional": false,
+ "first_character_s": 0.96,
+ "first_character_waiting_s": 0.94,
+ "memory_added_mb": {
+  "after_load": 254,
+  "after_use": 269,
+  "peak": 274
+ }
+}

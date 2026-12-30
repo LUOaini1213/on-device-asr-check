@@ -7,6 +7,7 @@ Blocks stand between <!-- v3-name --> and <!-- /v3-name -->, single figures betw
 """
 import re
 import sys
+from statistics import median
 
 from asrcheck.report import markdown, pct, points, span
 from asrcheck.sampling import ROOT
@@ -28,7 +29,8 @@ def results() -> dict:
     choosing = {p.stem: read_json(p) for p in sorted((RESULTS / "choosing").glob("*.json"))}
     return {"closed": read_json(RESULTS / "closed" / "result.json"), "confirming": read_json(RESULTS / "confirming" / "main-1-int8-blank1.json"),
             "confirming, best": read_json(RESULTS / "confirming" / "main-1-int8-blank1-against-published-blank1.5.json"), "choosing": choosing, "missed": {n: read_json(RESULTS / "confirming" / f"{n}.json") for n in ("main-1-int8", "average3-1.0-int8")}, "kinds": read_json(RESULTS / "kinds.json"),
-            "small": read_json(RESULTS / "confirming" / "small-main-25-against-small-published.json")}
+            "small": read_json(RESULTS / "confirming" / "small-main-25-against-small-published.json"),
+            "speed": {name: read_json(RESULTS / "speed" / f"{name}.json") for name in KINDS}, "speed, version 2": read_json(RESULTS.parent / "v2" / "speed" / "xasr-480-int8.json")}
 
 
 def number(value: float) -> str:
@@ -107,7 +109,16 @@ def small_table(s: dict) -> list[list[str]]:
     return rows
 
 
-TABLES = {"v3-small": small_table, "v3-closed": closed_table, "v3-marks": mark_table, "v3-runs": run_table, "v3-setting": setting_table, "v3-kinds": kind_table}
+def speed_table(s: dict) -> list[list[str]]:
+    rows = [["Laptop processor, two threads", "Computing for one second of sound, three passes", "Used by other programs meanwhile", "First character after", "Memory after use", "Highest memory"]]
+    for name, label in KINDS.items():
+        m = s["speed"][name]
+        took, others, memory = [p["time_per_audio_second"] for p in m["passes"]], [p["load_by_others_pct"] for p in m["passes"]], m["memory_added_mb"]
+        rows.append([label, f"{min(took):.3f} to {max(took):.3f} s", f"{min(others):.0f} to {max(others):.0f}%", f"{m['first_character_s']:.2f} s", f"{memory['after_use']} MB", f"{memory['peak']} MB"])
+    return rows
+
+
+TABLES = {"v3-speed": speed_table, "v3-small": small_table, "v3-closed": closed_table, "v3-marks": mark_table, "v3-runs": run_table, "v3-setting": setting_table, "v3-kinds": kind_table}
 
 
 def figures(s: dict) -> dict[str, str]:
@@ -136,6 +147,9 @@ def figures(s: dict) -> dict[str, str]:
             out[f"repeat.{name}"] = pct(s["choosing"][f"{name}-against-small-start"]["result"]["strong"]["fewer"])
     for name in ("main-1-int8", "average3-1.0-int8"):
         out[f"missed.{name}"] = pct(s["missed"][name]["result"]["strong"]["fewer"])
+    for name, m in {**s["speed"], "version2": s["speed, version 2"]}.items():
+        out[f"speed.{name}"] = f"{median(p['time_per_audio_second'] for p in m['passes']):.3f}"
+    out |= {f"speed.once.{k}": str(v) for k, v in s["speed"]["main-1-int8-blank1"]["memory_loaded_once_mb"].items()}
     passed = list(s["closed"]["marks"].values())
     out |= {"marks.passed": str(sum(passed)), "marks.all": str(len(passed)), "english": f"{s['confirming']['english_right']} of the {s['confirming']['english_right_base']}"}
     return {f"v3.{k}": v for k, v in out.items()}

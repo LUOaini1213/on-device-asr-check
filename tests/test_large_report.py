@@ -44,3 +44,34 @@ def test_a_model_that_was_not_measured_shows_no_figure(stored):
     table = report.setting_table(stored)
     assert table[2][-1] == "not measured" and table[1][1] == "22.1"
     assert closed.WORTH == 0.05 and closed.GOAL == 0.10
+
+
+def test_a_wrong_speed_or_memory_figure_is_noticed(stored):
+    """Every row, and every single figure of this part, is changed once by hand in the README."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    found = re.search(r"<!-- v3-speed -->\n(.*?)<!-- /v3-speed -->", text, flags=re.S)
+    table = found[1]
+    rows = [[cell.strip() for cell in line.split("|")[2:-1]] for line in table.splitlines()[2:]]
+    assert len(rows) == 3
+    for system, cells in zip(("published", "published-blank1.5", "main-1-int8-blank1"), rows):
+        m = stored["speed"][system]
+        took, others = (sorted(p[k] for p in m["passes"]) for k in ("time_per_audio_second", "load_by_others_pct"))
+        assert m["system"] == system and len(took) == 3 and others[-1] <= 10  # "were repeated"
+        shown = [float(x) for cell in cells for x in re.findall(r"[\d.]+", cell)]
+        assert shown == pytest.approx([took[0], took[-1], round(others[0]), round(others[-1]), m["first_character_s"], m["memory_added_mb"]["after_use"], m["memory_added_mb"]["peak"]], abs=0.00051)
+    spots = [m.start(1) for m in re.finditer(r"<!-- =v3\.speed\.[\w.-]+ -->(\d)", text)] + [found.start(1) + m.start(1) for m in re.finditer(r"\| (\d)", table)]
+    assert len(spots) == 7 + 15
+    for at in spots:
+        wrong = text[:at] + str((int(text[at]) + 1) % 10) + text[at + 1:]
+        assert report.fill(wrong, stored) == text != wrong
+
+
+def test_what_is_said_about_speed_and_memory(stored):
+    published, best, ours = (stored["speed"][n] for n in ("published", "published-blank1.5", "main-1-int8-blank1"))
+    earlier = stored["speed, version 2"]
+    took = {m["system"]: sorted(p["time_per_audio_second"] for p in m["passes"])[1] for m in (published, best, ours, earlier)}
+    assert abs(took[ours["system"]] / took[earlier["system"]] - 1) < 0.05 and all(abs(took[ours["system"]] / t - 1) < 0.15 for t in took.values())  # "about as fast"
+    assert max(p["load_by_others_pct"] for p in earlier["passes"]) < min(p["load_by_others_pct"] for p in published["passes"])  # "when the laptop was quieter"
+    for m in (best, ours):  # "nearly twice as high", and not because of the setting
+        assert 1.6 < m["memory_added_mb"]["peak"] / published["memory_added_mb"]["peak"] < 2
+        assert abs(m["memory_loaded_once_mb"]["peak"] / published["memory_added_mb"]["peak"] - 1) < 0.1
