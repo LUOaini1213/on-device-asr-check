@@ -1,6 +1,6 @@
 {
- "changes": 87,
- "caught": 87,
+ "changes": 89,
+ "caught": 89,
  "details": [
   {
    "file": "textnorm.py",
@@ -505,6 +505,18 @@
    "broken": "every sentence gets the first lesson",
    "caught": true,
    "by": "tests/test_card.py::test_a_sentence_left_out_of_the_training_does_not_shift_the_lessons"
+  },
+  {
+   "file": "large/card.py",
+   "broken": "a short quiet moment before counts for the five minutes",
+   "caught": true,
+   "by": "tests/test_card.py::test_the_card_is_taken_only_after_five_quiet_minutes"
+  },
+  {
+   "file": "large/card.py",
+   "broken": "the control without FLEURS has FLEURS in it",
+   "caught": true,
+   "by": "tests/test_card.py::test_the_controls_draw_one_corpus_and_keep_the_english_sentences"
   },
   {
    "file": "large/card.py",

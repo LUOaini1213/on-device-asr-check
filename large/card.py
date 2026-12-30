@@ -10,6 +10,7 @@ The teacher is the finished 8-bit file of the large model and runs on the proces
 second) are turned into 128 and kept. The small model hears the same sentence with noise, and its own last values, through one table, should come
 out like the teacher's without noise. The labels stay the first aim.
 A run saves its full state every four minutes, ends itself when the file PAUSE is there, and the same command goes on.
+Exit codes: 0 finished, 3 paused, 4 no memory, 5 the time given is over; after 3, 4 and 5 the same command goes on from the saved state.
 """
 import argparse
 import io
@@ -35,6 +36,54 @@ SECONDS = 75.0  # of sound with the padding in one go; four of them make a step
 GOES = 4
 TABLE_STEP = 0.002
 HEAR_SECONDS = 100.0  # in 32 bits: the 16-bit arithmetic of a GTX 1650 changes one text in three
+
+
+# --- sharing the card -------------------------------------------------------------------------------------------------
+def loaded(address: str = "http://127.0.0.1:11434/api/ps") -> list[str]:
+    """The language models that Ollama holds at the moment. They belong to other programs on this laptop, and those go first."""
+    import urllib.request
+
+    try:
+        with urllib.request.urlopen(address, timeout=5) as reply:
+            return [m["name"] for m in json.load(reply)["models"] if m.get("size_vram", 1)]  # one that runs on the processor alone is no reason to wait
+    except OSError:
+        return []  # Ollama does not run
+
+
+def wait_for_the_card(look=loaded, now=time.time, sleep=time.sleep, quiet: float = 300.0) -> None:
+    """Returns when no other model has been loaded for five minutes. While one is there it looks again every three minutes, otherwise every half minute."""
+    free_since, said = None, False
+    while free_since is None or now() - free_since < quiet:
+        others = look() or (["nobody, but the file PAUSE is there"] if PAUSE.exists() else [])
+        if others:
+            free_since = None
+            if not said:
+                print(time.strftime("%H:%M:%S"), "waits for", ", ".join(others), flush=True)
+                said = True
+        elif free_since is None:
+            free_since = now()
+        sleep(180 if others else 30)
+    print(time.strftime("%H:%M:%S"), "the card is free", flush=True)
+
+
+class Watch:
+    """Looks every 20 seconds, beside the work, whether another program has loaded a model."""
+
+    def __init__(self, stop_at_once: bool = False):
+        import threading
+
+        self.others, self.stop_at_once = [], stop_at_once
+        threading.Thread(target=self.look, daemon=True).start()
+
+    def look(self) -> None:
+        import os
+
+        while not self.others:
+            time.sleep(20)
+            self.others = loaded()
+        if self.stop_at_once:  # listening keeps nothing that would have to be saved
+            print(time.strftime("%H:%M:%S"), "gives the card to", ", ".join(self.others), flush=True)
+            os._exit(3)
 
 
 # --- speech and teacher, on the processor -----------------------------------------------------------------------------
@@ -282,6 +331,20 @@ def lead(model, table, speech, noise, lessons, batches, fbank, augment) -> float
     return (square - 2 * float((found * b).sum()) + float((found * (a @ found)).sum())) / frames
 
 
+def choose(speech, only: str | None, hours: float | None) -> None:
+    """For the controls: only one corpus, and of it so many hours, drawn with a fixed seed. The sentences with English words stay."""
+    kept = [r for r in speech.table[:speech.mandarin] if not only or r["corpus"] == only]
+    if hours:
+        drawn, total = [], 0.0
+        for k in np.random.default_rng(20261230).permutation(len(kept)):
+            if total >= hours * 3600:
+                break
+            drawn.append(int(k))
+            total += kept[k]["length"] / RATE
+        kept = [kept[k] for k in sorted(drawn)]
+    speech.table, speech.mandarin = kept + speech.table[speech.mandarin:], len(kept)
+
+
 def lists_heard(more: bool) -> dict[str, list[str]]:
     return {group: [r["name"] for r in read_json(DATA / "speech" / f"{name}.json")] for group, name in (("part", "train"), ("more", "more"))[:1 + more]}
 
@@ -304,6 +367,8 @@ def train(args) -> None:
     folder = RUNS / args.name
     folder.mkdir(parents=True, exist_ok=True)
     speech = data.Speech(tokens.encode, english="english_small", more=args.more)
+    if args.only or args.draw:
+        choose(speech, args.only, args.draw)
     noise, passes = data.Noise(speech, args.recipe), 1
     hours = sum(r["length"] for r in speech.table[:speech.mandarin]) / RATE / 3600
     batches = speech.batches(SECONDS, max(passes, int(np.ceil((args.hours or hours) / hours))))
@@ -340,7 +405,7 @@ def train(args) -> None:
         print("distance for a frame before the training:", round(lead(model, table, speech, noise, lessons, taught, fbank, augment), 3), flush=True)
     # The table's numbers are small and the model's values large. A usual step of 0.001 threw the distance from 0.8 to 6.5, so a step is a share of their size.
     other = torch.optim.Adam([{"params": [t], "lr": TABLE_STEP * float(t.detach().square().mean().sqrt())} for t in table.parameters()])
-    same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps, "more": args.more}
+    same = {"rate": args.rate, "distance": args.distance, "recipe": args.recipe, "steps": steps, "more": args.more, "only": args.only, "draw": args.draw}
     step = in_mean = 0
     mean, heard, spent = {k: torch.zeros_like(v) for k, v in start.items()}, 0.0, 0.0
     latest = folder / "state.pt"
@@ -360,7 +425,7 @@ def train(args) -> None:
         save(latest, dict(same=same, model=model.state_dict(), optimiser=optimiser.state_dict(), table=table.state_dict(), other=other.state_dict(), step=step, in_mean=in_mean,
                           mean=mean, heard=heard, spent=spent + time.time() - began))
 
-    seen = {"loss": 0.0, "pieces": 0, "far": 0.0, "frames": 0, "sound": 0.0, "time": time.time()}
+    seen, watch = {"loss": 0.0, "pieces": 0, "far": 0.0, "frames": 0, "sound": 0.0, "time": time.time()}, Watch()
     for number, batch in data.stream(speech, noise, batches, step * GOES, steps * GOES, noisy_share=0.0 if args.clean else data.NOISY_SHARE):
         value = int(np.random.default_rng([data.SEED, 4, number]).integers(2**31))
         random.seed(value)
@@ -405,15 +470,15 @@ def train(args) -> None:
             log.flush()
             print(row, flush=True)
             seen = {"loss": 0.0, "pieces": 0, "far": 0.0, "frames": 0, "sound": 0.0, "time": now}
-        if time.time() - saved > 60 * SAVE_MINUTES or PAUSE.exists() or (args.minutes and time.time() - began > 60 * args.minutes):
+        if time.time() - saved > 60 * SAVE_MINUTES or PAUSE.exists() or watch.others or (args.minutes and time.time() - began > 60 * args.minutes):
             keep()
             saved = time.time()
-            if PAUSE.exists():
-                print("paused at step", step, flush=True)
+            if PAUSE.exists() or watch.others:
+                print(time.strftime("%H:%M:%S"), "paused at step", step, *(["gives the card to", ", ".join(watch.others)] if watch.others else []), flush=True)
                 sys.exit(3)
             if args.minutes and time.time() - began > 60 * args.minutes:
                 print("the time given is over at step", step, flush=True)
-                return
+                sys.exit(5)
     save(folder / "mean.pt", {"model": mean, "samples": in_mean})
     latest.unlink(missing_ok=True)
     print("finished after", round((spent + time.time() - began) / 60, 1), "minutes", flush=True)
@@ -437,6 +502,8 @@ def main() -> None:
     t.add_argument("--recipe", default="first")
     t.add_argument("--more", action="store_true", help="also the added sentences of AISHELL-1")
     t.add_argument("--clean", action="store_true")
+    t.add_argument("--only", choices=("fleurs", "aishell-1"), help="only this corpus")
+    t.add_argument("--draw", type=float, help="so many hours of the speech, drawn at random")
     t.add_argument("--minutes", type=float, help="stop after so many minutes and keep the state")
     h = kinds.add_parser("hear")
     h.add_argument("name")
@@ -445,7 +512,10 @@ def main() -> None:
     h.add_argument("--share", type=float, default=1.0)
     h.add_argument("--save")
     args = parser.parse_args()
+    if args.what in ("labels", "hear", "start", "train"):
+        wait_for_the_card()
     if args.what in ("labels", "hear", "start"):
+        Watch(stop_at_once=True)
         import torch
 
         from large import small

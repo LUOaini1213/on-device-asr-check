@@ -27,7 +27,8 @@ KINDS = {"published": "Published, as shipped", "published-blank1.5": "Published,
 def results() -> dict:
     choosing = {p.stem: read_json(p) for p in sorted((RESULTS / "choosing").glob("*.json"))}
     return {"closed": read_json(RESULTS / "closed" / "result.json"), "confirming": read_json(RESULTS / "confirming" / "main-1-int8-blank1.json"),
-            "confirming, best": read_json(RESULTS / "confirming" / "main-1-int8-blank1-against-published-blank1.5.json"), "choosing": choosing, "missed": {n: read_json(RESULTS / "confirming" / f"{n}.json") for n in ("main-1-int8", "average3-1.0-int8")}, "kinds": read_json(RESULTS / "kinds.json")}
+            "confirming, best": read_json(RESULTS / "confirming" / "main-1-int8-blank1-against-published-blank1.5.json"), "choosing": choosing, "missed": {n: read_json(RESULTS / "confirming" / f"{n}.json") for n in ("main-1-int8", "average3-1.0-int8")}, "kinds": read_json(RESULTS / "kinds.json"),
+            "small": read_json(RESULTS / "confirming" / "small-main-25-against-small-published.json")}
 
 
 def number(value: float) -> str:
@@ -91,7 +92,22 @@ def kind_table(s: dict) -> list[list[str]]:
     return [["Of 100 characters in strong noise, closed test", "Right", "Missing", "Written wrongly", "Extra"], *([label, *(number(s["kinds"]["closed"][k][x]) for x in kinds_of)] for k, label in KINDS.items())]
 
 
-TABLES = {"v3-closed": closed_table, "v3-marks": mark_table, "v3-runs": run_table, "v3-setting": setting_table, "v3-kinds": kind_table}
+# hours of speech, share of FLEURS in what was heard (every 40th batch holds FLEURS sentences with English words, in every run), hours heard
+SMALL_RUNS = {"small-start": ("The published small model", "", "", ""), "small-labels": ("16 hours of version 2", "16", "47%", "48"), "small-taught": ("The same, with the large model as a teacher", "16", "47%", "48"),
+              "small-taught-more": ("The same, the teacher counts three times as much", "16", "47%", "48"), "small-aishell16": ("Control: FLEURS only in the English sentences", "16", "2%", "48"),
+              "small-mixed48": ("Control: more different sentences", "48", "7%", "48"), "small-main-1.0": ("Main run: all of the speech", "150", "7%", "300")}
+
+
+def small_table(s: dict) -> list[list[str]]:
+    rows = [["Small model, 32-bit", "Hours of speech", "Hours heard", "of these FLEURS", "Errors, strong noise", "Missing", "Written wrongly", "Extra", "Errors, no noise"]]
+    base = s["choosing"]["small-labels-against-small-start"]["result"]
+    for name, (label, speech, share, heard) in SMALL_RUNS.items():
+        r, k = None if name == "small-start" else s["choosing"][f"{name}-against-small-start"]["result"], s["kinds"]["choosing"][name]
+        rows.append([label, speech, heard, share, *(number(r[c]["rate"] if r else base[c]["base"]) for c in ("strong",)), *(number(k[x]) for x in ("missing", "written wrongly", "extra")), number(r["quiet"]["rate"] if r else base["quiet"]["base"])])
+    return rows
+
+
+TABLES = {"v3-small": small_table, "v3-closed": closed_table, "v3-marks": mark_table, "v3-runs": run_table, "v3-setting": setting_table, "v3-kinds": kind_table}
 
 
 def figures(s: dict) -> dict[str, str]:
@@ -111,6 +127,13 @@ def figures(s: dict) -> dict[str, str]:
                 out[f"kinds.{name}.{system}.{kind.replace(' ', '_')}"] = number(v)
     saved = {c: -named["closed"][c]["points"] for c in ("street_strong", "bus_strong", "wind_strong")}
     out |= {"street.share": pct(saved["street_strong"] / sum(saved.values()), 0), "pedestrian.after": number(s["closed"]["by recording place"]["pedestrian areas"][closed.SHIPPED]["rate"])}
+    for c, r in s["small"]["result"].items():
+        out |= {f"small.{c}.fewer": pct(abs(r["fewer"])), f"small.{c}.interval": span(r["fewer_low"], r["fewer_high"]), f"small.{c}.base": number(r["base"]), f"small.{c}.rate": number(r["rate"])}
+    out["main.more"] = pct(-s["choosing"]["small-main-1.0-against-small-labels"]["result"]["strong"]["fewer"])
+    out |= {"small.english": str(s["small"]["english_right"]), "small.english.base": str(s["small"]["english_right_base"])}
+    for name in SMALL_RUNS:
+        if name != "small-start":
+            out[f"repeat.{name}"] = pct(s["choosing"][f"{name}-against-small-start"]["result"]["strong"]["fewer"])
     for name in ("main-1-int8", "average3-1.0-int8"):
         out[f"missed.{name}"] = pct(s["missed"][name]["result"]["strong"]["fewer"])
     passed = list(s["closed"]["marks"].values())

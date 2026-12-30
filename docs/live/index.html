@@ -69,6 +69,7 @@ are loaded, switch off your network and go on. Where the two model files are mis
 <ul>
 <li>Text appears in steps of 640 milliseconds, because both models listen in pieces of that length.</li>
 <li>Do not expect a big difference. Over 199 sentences in strong noise the trained model makes about <span id="fewer">a few</span>% fewer errors, and many sentences come out the same or worse. It helps in the street and on the metro, not in wind.</li>
+<li>The gain probably depends largely on FLEURS: 45% of the training speech comes from that collection, and those 199 test sentences do too. In a later repeat almost without FLEURS (2%) the gain fell from 9.6% to 3.7%, measured on other FLEURS sentences and with one run each. No other collection was tested in noise.</li>
 <li>Eight recordings prove nothing. The figures from 199 sentences in seven conditions are in the <a href="https://github.com/LUOaini1213/on-device-asr-check#readme">project description</a>.</li>
 <li>The live text can differ by a character from the saved text of the scoring run: the engine in the browser rounds a little differently.</li>
 <li>The times are measured on your device, in one thread, while the page is running. They are not a benchmark.</li>

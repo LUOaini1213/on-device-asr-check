@@ -18,11 +18,12 @@ from tune import listen
 from tune.paths import MODELS, read_json
 
 OWN = MODELS / "own" / "v3"
-SMALL = {"small-published": MODELS / "own" / "published-640.int8-repaired.onnx", "small-trained": MODELS / "own" / "noisy-640.int8-repaired.onnx"}
+SMALL = {"small-published": MODELS / "own" / "published-640.int8-repaired.onnx", "small-trained": MODELS / "own" / "noisy-640.int8-repaired.onnx",
+         "small-main-25": MODELS / "own" / "small-main-25-640.int8-repaired.onnx"}  # the last one: section 49, 25% of the weights of the main run
 
 
 def engine_of(name: str, blank: float = 0.0):
-    """The published large file, one of ours, or one of the two small CTC files of the second version. blank: see large/blank.py."""
+    """The published large file, one of ours, or a small CTC file, of the second version or of the laptop runs. blank: see large/blank.py."""
     if name in SMALL:
         path = SMALL[name]
         if blank:

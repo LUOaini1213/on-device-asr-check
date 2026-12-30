@@ -12,7 +12,7 @@ from large import sets
 from large.judge import RESULTS, Counts, texts_of
 from tune.paths import read_json, write_json
 
-SYSTEMS = {"choosing": ("published", "published-blank1.5", "main-1-int8", "main-1-int8-blank1", "small-published", "small-trained"),
+SYSTEMS = {"choosing": ("published", "published-blank1.5", "main-1-int8", "main-1-int8-blank1", "small-published", "small-trained", "small-start", "small-labels", "small-taught", "small-taught-more", "small-aishell16", "small-mixed48", "small-main-1.0"),
            "closed": ("published", "published-blank1.5", "main-1-int8-blank1")}
 NAMES = {"ok": "right", "del": "missing", "sub": "written wrongly", "ins": "extra"}
 

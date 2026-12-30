@@ -1015,6 +1015,11 @@ this to be said; the README now leads with 8.9%.
 - **The bus is a mild noise:** at -5 dB its rumble leaves the voice 7 dB above it in the voice band, against -1 dB in the street. So most of the mean comes from the street.
 - **Not shown:** speech recorded in a real street, a real metro, wind outdoors, whole English sentences, or other microphones.
 
+**A program test later let a fourth model write texts for this set by accident; they were not scored.** On 29 December, 21:27 to 22:01, more than two hours after the result, the mutation check planted the mistake "any system may listen to the closed test". The test that has to notice it called the real
+program, and with its lock taken away that program heard all 1,750 recordings with *average3-1.0-int8*, the averaged model of the second session. The test then failed, as it should, so the mistake counted as caught, and nobody looked at the folder. An independent review found the file by its time. Nobody has read or
+scored the texts, and no choice depends on them. The way was repeated in an isolated copy with a dummy recogniser and led to the same file name and number of lines. No other planted mistake wrote into the real folders. Since then the test cannot reach a real recogniser, and the mutation check runs with an
+empty working folder.
+
 ## 46. The small model with the large one as its teacher, on the laptop (written 29 December 2026, 20:10, before any run that counts)
 
 The large model has passed its test. Now it helps the 29 MB model. This replaces section 39: the work runs on the laptop's own card (GTX 1650, 4 GB), and there is a teacher.
@@ -1060,7 +1065,7 @@ help against that; how much is not known. More different sentences are the bette
 | Main run, two passes, 310 h, instead of 128 h | 3.3 h | |
 | **All with AISHELL-1** | **about 11 to 13 h by the clock** | |
 
-**Pauses.** The full state is saved every four minutes (first planned: ten). A guard pauses everything when less than 1.5 GB of memory is free and on 30 December from 10:18 to 12:50; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
+**Pauses.** The full state is saved every four minutes (first planned: ten). A guard pauses everything when less than 1.5 GB of memory is free and while the laptop is needed for something else; the runs go on by themselves. Tried for real on the card: paused at step 16, went on at step 16.
 
 **Two faults found before this plan was fixed,** both by listening with the start first. The file with the start's weights was a stand-in from an earlier test of the program and held the second version's trained model: it wrote no English and was 11% too good in strong noise. And the 16-bit
 arithmetic of the GTX 1650 changes one text in three; in 32 bits the start writes the same text as the published file for 40 of 40 recordings. `python -m large.card start` checks both.
@@ -1079,10 +1084,108 @@ that. Then:
 - **If the teacher does not help** (section 46, question T), the main run starts at once without it: two passes over everything.
 - **If it helps,** the teacher first has to hear the new sentences, about six to eight hours on the processor beside other work. It begins as soon as the speech is there, whatever the decision. The main run starts when it is finished, at the latest at 05:30 on 30 December; sentences without a lesson then
   learn from their labels alone. Until then the card makes the main run with the 16 hours (128 hours of sound), as a comparison that shows what more sentences are worth, and as something to fall back on.
-- Rate, recipe of noise, share of English and the mean over the last quarter stay as in section 46. The state is saved every four minutes; on 30 December everything stands still from 10:18 to 12:50.
+- Rate, recipe of noise, share of English and the mean over the last quarter stay as in section 46. The state is saved every four minutes; everything stands still while the laptop is needed for something else.
 
 **English.** The run without teacher keeps 2 of the 9 English words that the start writes in 50 recordings of the choosing set. By the rule of section 36 (at most two words fewer) it could not be chosen. The small model hardly writes English to begin with, and nine words are few, but the rule stays; the mixes with 75, 50 and 25%
 of the trained weights may keep more. If only such a mix passes, its figures count, and the ones without the limit are reported beside them.
 
 **Missing and wrongly written characters** are reported separately in every table from here on, because the large model only gained in the first kind. The question for the teacher is whether it helps with the second. No mark is attached to it.
 
+**During the evening, 29 December.**
+
+- 21:41: *small-taught* (weight 0.5) is no better than *small-labels*: 0.4% more errors in strong noise (-1.3 to +0.5% fewer), 0.42 points more without noise and 0.59 more in mild noise; wrongly written characters 21.8 against 21.7. So the teacher did not begin with the new
+  sentences at 21:59, as planned above; that waits until the run with weight 1.5 is judged.
+- 22:20: other projects on this laptop use the card for a language model. They go first. Training and listening begin only when no such model has been on the card for five minutes, look every 20 seconds, and save and make room when one is loaded. That can stretch the main run over the
+  pause on 30 December; the saved state makes that harmless.
+
+## 48. Step 1: the teacher does not help (30 December 2026, 01:45, before the main run)
+
+Choosing set, 32 bits, 48 hours of sound each, of 100 characters. Missing, wrongly written and extra characters are those in strong noise.
+
+| | Errors, strong noise | Missing | Written wrongly | Extra | Errors, no noise | Errors, mild noise | English words right |
+|---|---|---|---|---|---|---|---|
+| The start | 32.96 | 13.19 | 19.07 | 0.70 | 7.72 | 12.11 | 9 |
+| **Without teacher** | **29.80** | 7.09 | 21.68 | 1.03 | **7.25** | **11.14** | 2 |
+| Teacher, weight 0.5 | 29.91 | 7.16 | 21.77 | 0.98 | 7.67 | 11.73 | 2 |
+| Teacher, weight 1.5 | 30.97 | 7.57 | 22.42 | 0.98 | 8.26 | 12.54 | 3 |
+
+- **Question T is answered with no.** Asked for were at least 3.0% fewer errors in strong noise than without the teacher. With weight 0.5 there are 0.4% more (-0.5 to +1.3%), with 1.5 3.9% more (2.8 to 5.1%). Without noise and in mild noise both are worse, and the more so the more the
+  teacher counts.
+- **It does not help with the wrongly written characters** either: 21.8 and 22.4 against 21.7.
+- What this does not say: another way of teaching, for example on speech without labels, was not tried. The two models cut time and characters differently, so making the inner values alike may simply hold the small model back. That is a guess.
+- The run with weight 1.5 was paused twice for memory and the temperature of the card and went on from its saved state.
+
+**So the main run learns from the labels alone:** *small-main*, two passes over the 16 hours and AISHELL-1, 300 hours of sound, everything else as in *small-labels*.
+
+## 49. The main run, and two controls (30 December 2026, 05:46; the controls were not begun when this was written)
+
+**The main run is worse than the short run with the 16 hours.** Choosing set, 32 bits, against the start in 32 bits, of 100 characters:
+
+| | Errors, strong noise | Fewer | Missing | Written wrongly | Extra | No noise | Mild noise | English words right |
+|---|---|---|---|---|---|---|---|---|
+| The start | 32.96 | | 13.19 | 19.07 | 0.70 | 7.72 | 12.11 | 9 |
+| *small-labels*, 16 h of speech, 48 h of sound | 29.80 | 9.6% | 7.09 | 21.68 | 1.03 | 7.25 | 11.14 | 2 |
+| *small-main*, 150 h of speech, 300 h of sound, 100% | 31.19 | 5.4% (3.4 to 7.3) | 7.17 | 22.90 | 1.12 | 8.44 | 12.73 | 4 |
+| 75% | 30.38 | 7.8% (6.2 to 9.4) | 7.85 | 21.63 | 0.91 | 7.98 | 12.00 | 5 |
+| 50% | 30.27 | 8.2% (6.9 to 9.5) | 8.73 | 20.73 | 0.80 | 7.69 | 11.65 | 5 |
+| **25%** (picked: the only one that keeps the English limit) | 31.01 | 5.9% (5.0 to 6.8) | 10.21 | 20.05 | 0.74 | 7.50 | 11.58 | 7 |
+
+By the plan the 25% mix is turned into 8 bits and heard once on the confirming set. Mark S1 asks for 15%; that is out of reach.
+
+**Why more speech made it worse** is not known yet. The likely reason: 45% of the 16 hours are FLEURS, and the choosing and confirming sentences are FLEURS too, read for the same collection. Of the 150 hours FLEURS is 5%, the rest is AISHELL-1. So the short run may owe a part of its gain to speech that is like the test, and the long run may
+have moved towards AISHELL-1, as the large model did in its long pass. Two controls, begun after this was written, take the two differences apart. Rate, noise and 48 hours of sound as in *small-labels*:
+
+- ***small-aishell16***: 16 hours of AISHELL-1 alone, no FLEURS, three passes. If its gain is clearly smaller than that of *small-labels*, the likeness of the speech is what counted.
+- ***small-mixed48***: 48 hours drawn from the 150, one pass, 5% FLEURS. If it is about as good as *small-aishell16* and worse than *small-labels*, more different sentences do not make up for it; if it is better than *small-main*, the long training did harm of its own.
+
+They explain; no model is chosen with them, and nothing on the confirming set depends on them.
+
+## 50. The small model on the confirming set (30 December 2026, 06:05, heard once)
+
+8 bits, 640 ms, 29.2 MB both. Published small file against *small-main* at 25%:
+
+| Errors of 100 characters | Published | *small-main*, 25% | Fewer | In points |
+|---|---|---|---|---|
+| **Strong noise** | 32.42 | 30.68 | **5.4% (4.5 to 6.2)** | -1.74 |
+| Street, strong | 48.78 | 45.66 | 6.4% (5.3 to 7.6) | -3.13 |
+| Metro, strong | 29.72 | 28.42 | 4.4% (2.9 to 5.8) | -1.30 |
+| Wind, strong | 18.77 | 17.98 | 4.2% (2.5 to 6.0) | -0.79 |
+| Mild noise | 13.19 | 12.66 | 4.1% (2.5 to 5.6) | -0.54 |
+| No noise | 8.93 | 8.77 | 1.8% (-1.0 to 4.5) | -0.16 |
+
+| Strong noise, of 100 characters | Right | Missing | Written wrongly | Extra |
+|---|---|---|---|---|
+| Published | 68.5 | 14.1 | 17.4 | 1.0 |
+| *small-main*, 25% | 70.3 | 11.2 | 18.5 | 1.0 |
+
+- **S1 is missed:** 5.4% fewer errors, 15% were asked for. **S2 is met:** without noise 0.16 points fewer.
+- **The closed test stays closed for the small model.**
+- Unlike the second version's model this one does not lose anywhere: it gains in all three noises, wind included, in mild noise and a little without noise. It is a small gain, bought by keeping three quarters of the published weights.
+- English words right: 14 against 20. In 8 bits on the choosing set 5 against 13, more than two words fewer; in 32 bits, where the choice was made, it was 7 against 9.
+- As before only the missing characters get fewer. More are written wrongly.
+
+## 51. The two controls, and the end of the small model's work (30 December 2026, 07:00)
+
+Choosing set, 32 bits, of 100 characters. All runs use the same start, rate and noise.
+
+| | Speech | Sound heard | of it FLEURS | Errors, strong noise | Fewer than the start | Missing | Written wrongly | Extra | No noise | English words right |
+|---|---|---|---|---|---|---|---|---|---|---|
+| The start | | | | 32.96 | | 13.19 | 19.07 | 0.70 | 7.72 | 9 |
+| *small-labels* | 16 h | 48 h | 22.4 h, 47% | **29.80** | **9.6%** | 7.09 | 21.68 | 1.03 | **7.25** | 2 |
+| *small-aishell16* | 16 h | 48 h | 1.1 h, 2% | 31.74 | 3.7% (2.1 to 5.3) | 7.40 | 23.34 | 1.00 | 8.40 | 2 |
+| *small-mixed48* | 48 h | 48 h | 3.3 h, 7% | 31.20 | 5.3% (3.7 to 7.0) | 7.35 | 22.88 | 0.98 | 7.98 | 3 |
+| *small-main*, 100% | 150 h | 300 h | 21.1 h, 7% | 31.19 | 5.4% (3.4 to 7.3) | 7.17 | 22.90 | 1.12 | 8.44 | 4 |
+
+**No run was quite without FLEURS.** Section 49 calls *small-aishell16* "AISHELL-1 alone, no FLEURS". That overlooked the 112 recordings with English words, which are FLEURS and come round in every 40th batch of every run: 1.1 of 48 hours. The shares above are counted from the batches.
+
+- **The gain depends largely on FLEURS.** With as much speech and training but almost without FLEURS it is 3.7% instead of 9.6%: 6.5% more errors than *small-labels* (5.0 to 8.1). Two reasons are possible and are not told apart here: FLEURS resembles the test sentences, or the published model had
+  already been trained on AISHELL-1 and could learn less from it. Without noise *small-aishell16* (+0.68 points, 0.23 to 1.15) and *small-main* (+0.72, 0.25 to 1.25) are worse than the start; *small-mixed48* is not clearly worse (+0.26, -0.15 to +0.68).
+- *small-mixed48* makes 1.7% fewer errors than *small-aishell16* (0.7 to 2.7), but it also heard 2.2 hours more of FLEURS, so the cause is open.
+- **More training did not help here:** 300 hours of sound are as good as 48 (31.19 and 31.20).
+- **This also touches the second version.** Its training speech was the same 16 hours and its test was FLEURS. The gain it reports, 6%, probably depends largely on FLEURS as well. No other collection was tested in noise. Its own control (the same training without noise) showed that the noise is needed, not
+  that the gain carries over to other speech.
+- **The large model:** our training of it held no THCHS-30, the collection of its closed test. Whether the published model already knew that collection is unknown.
+- Each run was made once, with one learning rate. The intervals hold for other sentences of this kind, not for other seeds.
+
+**The work on the small model ends here.** S1 is missed, the teacher does not help, more speech from one collection does not help, and in every run the characters written wrongly become more. No small model of this version is kept as a result; the file of the second version stays the small one, with the
+limit named above. What could still help is speech from many collections, or speech really spoken in noise. Neither is on this computer.

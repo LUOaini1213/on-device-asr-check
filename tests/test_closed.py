@@ -35,6 +35,15 @@ def test_each_mark_can_be_missed_alone(shipped, best, missed):
     assert [k[: len(missed[0])] if missed else k for k, ok in passed.items() if not ok] == missed
 
 
+@pytest.fixture(autouse=True)
+def nothing_real(tmp_path, monkeypatch):
+    """No test here may reach a real recogniser, the real sounds or the folder of the real texts, whatever is broken in the program.
+    On 29 December a planted mistake took the lock away, and the test below let a fourth model listen to the closed set."""
+    monkeypatch.setattr(live, "engine_of", lambda *a: pytest.fail("let in"))
+    monkeypatch.setattr(live, "TEXTS", tmp_path / "texts" / "tuning")
+    monkeypatch.setattr(sets, "AUDIO", tmp_path / "audio")
+
+
 @pytest.mark.parametrize("arguments", [["average3-1.0-int8"], ["main-1-int8"], ["published", "--blank", "1"], ["small-trained"]])
 def test_no_other_system_may_listen_to_the_closed_test(monkeypatch, arguments):
     monkeypatch.setattr("sys.argv", ["live", *arguments, "--set", "closed"])
